@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10月15日 AI Agent II × 拉霸選股｜逐幀課堂筆記</title><meta name="description" content="ECF 第四季第一堂：AI Agent 食衣住行育樂、單檔 HTML、PWA、Vercel、n8n Skill、圖表大師與拉霸選股的完整課堂筆記。"><style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#8B5E34; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head><body><div class="topbar"><a class="btn" href="../radio/#ecf">← 回上一頁</a><b>📝 10月15日 AI Agent II × 拉霸選股</b><div class="right"><a class="btn" href="s4-slot1015-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · 訂閱制第四季第一堂</span><h1>從 AI 員工的生活條件，走到<span>能部署、能重用、能驗證的工具</span></h1>
+<p class="lead">這堂 150 分鐘的課，把抽象的 Agent 拆成可照顧的「食衣住行育樂」，再一路示範單檔 HTML、PWA、Vercel、GitHub Skill、n8n 自動化、圖表大師與拉霸選股。主線不是炫技，而是把<b>資料、角色、環境、互動、訓練、創意與驗證</b>接成可重複的工作流。<br>本頁依 <b>2 小時 30 分 49 秒錄影、164 張關鍵畫面、1,328 段逐字稿與 1 份 HTML 教材</b>整理；原始付費錄影與教材不公開。</p>
+<div class="meta"><span>📅 2026/10/15（四）</span><span>👤 講師：史大、益師傅</span><span>⏱️ 150 分 49 秒</span><span>🧩 AI Agent × PWA × n8n × 拉霸選股</span><span>✍️ 整理：竹貞</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#info">0. 課程資訊與教材</a><a href="#overview">1. 一張圖看懂這堂</a><a href="#life">2. AI 員工的食衣住行育樂</a><a href="#structure">3. 真正門檻是資料結構</a><a href="#explainer">4. 把知識變成解說工具</a><a href="#language">5. 清楚寫作與參考邊界</a><a href="#build">6. 從一句需求到單檔 HTML</a><a href="#pwa">7. PWA：讓工具走進手機</a><a href="#deploy">8. Vercel 部署與公開邊界</a><a href="#wheel">9. 復刻輪子，但要懂藍圖</a><a href="#n8n">10. 用 Skill 讓 AI 建 n8n</a><a href="#verify">11. 假資料、驗證與除錯循環</a><a href="#practice">12. 課後實作：可交付流程</a><a href="#chart">13. 圖表大師與本機資料</a><a href="#slot">14. 拉霸選股：創意、資料與限制</a><a href="#quotes">15. 老師金句</a><a href="#source">16. 資料來源與整理說明</a></nav><article>
+
+<section class="chapter" id="info"><span class="chip">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table><tr><th>項目</th><th>內容</th></tr><tr><td>課程</td><td>第四季第一堂：AI Agent II，課後延伸圖表大師與拉霸選股。</td></tr><tr><td>錄影</td><td>單段 150 分 49 秒；前 116 分為 Agent 主課，後段為工具分享與投資情境。</td></tr><tr><td>教材</td><td><code>股王拉霸選股攻略_v1.html</code>，用於整合功能脈絡，不隨公開頁提供原檔。</td></tr><tr><td>整理邊界</td><td>公開頁只放去識別筆記與安全畫面；原錄影、教材、聊天、帳號、憑證與個股即時建議均不公開。</td></tr></table></div>
+<h3>HTML 教材整合出的功能全貌</h3><p>教材把拉霸選股定位成一套資料探索工具：支援截圖或 CSV 匯入、個股與觀察清單、警示與比較、共用資料、備份還原、市場排行、掃描器、績效追蹤、研究報告、供應鏈與關係圖、產業新聞、族群輪動雷達，以及估值、籌碼、技術、情緒等健康檢查。資料來源與模型串接涉及 FinMind、Groq API，另提供 PWA 與手機使用情境。</p>
+<div class="note gold">🔒 <div><b>原始素材不公開。</b>本頁不提供教材檔、錄影、API 金鑰、股票清單或可還原學員身分的畫面。</div></div></section>
+
+<section class="chapter" id="overview"><span class="chip">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2><p class="cd">一個可用的 AI 工具，不是從「寫程式」開始，而是從現況、資料、目標與驗證開始。</p>
+<div class="svgwrap"><svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9z" fill="#8B5E34"/></marker></defs><rect x="20" y="95" width="150" height="90" rx="12" fill="#F7F0E8" stroke="#c8b49e"/><text x="95" y="130" text-anchor="middle" font-size="16" font-weight="700">說清現況</text><text x="95" y="158" text-anchor="middle" font-size="12">角色與限制</text><rect x="212" y="95" width="150" height="90" rx="12" fill="#EEF4F7" stroke="#c8b49e"/><text x="287" y="130" text-anchor="middle" font-size="16" font-weight="700">整理資料</text><text x="287" y="158" text-anchor="middle" font-size="12">來源與結構</text><rect x="404" y="95" width="150" height="90" rx="12" fill="#F3EDF7" stroke="#c8b49e"/><text x="479" y="130" text-anchor="middle" font-size="16" font-weight="700">勇敢許願</text><text x="479" y="158" text-anchor="middle" font-size="12">目標與期限</text><rect x="596" y="95" width="150" height="90" rx="12" fill="#ECF5EE" stroke="#c8b49e"/><text x="671" y="130" text-anchor="middle" font-size="16" font-weight="700">交給 Agent</text><text x="671" y="158" text-anchor="middle" font-size="12">Skill 與工具</text><rect x="788" y="95" width="150" height="90" rx="12" fill="#FBF2DE" stroke="#c8b49e"/><text x="863" y="130" text-anchor="middle" font-size="16" font-weight="700">驗證交付</text><text x="863" y="158" text-anchor="middle" font-size="12">假資料與報告</text><line x1="170" y1="140" x2="205" y2="140" stroke="#8B5E34" marker-end="url(#a)"/><line x1="362" y1="140" x2="397" y2="140" stroke="#8B5E34" marker-end="url(#a)"/><line x1="554" y1="140" x2="589" y2="140" stroke="#8B5E34" marker-end="url(#a)"/><line x1="746" y1="140" x2="781" y2="140" stroke="#8B5E34" marker-end="url(#a)"/></svg><figcaption>課堂反覆出現的五步循環：現況清楚、資料可用、目標明確、Agent 執行、結果驗證。</figcaption></div>
+<div class="note blue">💡 <div>真正的升級，不是多裝一個模型，而是把「我現在在哪裡、要去哪裡、有哪些資料、怎麼知道做對了」說清楚。</div></div></section>
+
+<section class="chapter" id="life"><span class="chip">10:00–22:00</span><h2 class="ct">2. AI 員工的食衣住行育樂</h2><p class="cd">講師用日常生活的六個條件，替 Agent 的抽象架構建立共同語言。</p>
+<figure class="shot"><img src="s4-slot1015-img/01-agent-life-framework.jpg" alt="AI 員工食衣住行育樂框架"><figcaption>食衣住行育樂把算力、角色、環境、通路、訓練與創意放進同一張管理圖。［10:08］</figcaption></figure>
+<div class="twrap"><table><tr><th>面向</th><th>Agent 對應</th><th>實作提問</th></tr><tr><td>食</td><td>Token、API、OAuth、模型算力</td><td>它拿什麼資源完成任務？成本與額度如何控管？</td></tr><tr><td>衣</td><td>角色、職務說明、知識與檔案</td><td>它代表誰工作？能讀哪些資料？</td></tr><tr><td>住</td><td>本機、雲端、伺服器與安全邊界</td><td>程式與資料應住哪裡？誰可以存取？</td></tr><tr><td>行</td><td>手機、Slack、LINE、Telegram、Discord</td><td>人要從哪個入口指揮與追蹤？</td></tr><tr><td>育</td><td>Skill、規則、範例與回饋</td><td>如何讓它記住做法並持續改進？</td></tr><tr><td>樂</td><td>創意、體驗、自己造輪子</td><td>現成工具不合用時，能否做出自己的版本？</td></tr></table></div>
+<div class="golden"><div class="q">「一言不合就自己做一個輪子。」</div><div class="a">［18:00］現成工具只是起點；真正要練的是把自己的限制與審美寫進工具。</div></div></section>
+
+<section class="chapter" id="structure"><span class="chip">20:00–25:00</span><h2 class="ct">3. 真正門檻是資料結構</h2><p>課堂把 AI 時代的差異拉回資料整理：影片、對話、簡報、圖片、規則與專案若全堆在一起，模型即使能力很強也難以穩定工作。資料需要分門別類，才有機會檢查、提升品質與重用。這也是「住」與「衣」的交界：不只知道檔案放哪裡，也要知道哪一份是原始資料、哪一份是可公開成品、哪一份是執行規則。</p>
+<ol class="st"><li>原始素材與公開成品分開，避免誤分享。</li><li>每個專案保留目標、現況、限制與驗收條件。</li><li>固定命名與資料夾結構，讓 AI 可以續跑而不是每次重猜。</li><li>高風險資料先做假資料版本，流程驗證後再決定是否接真資料。</li></ol>
+<div class="golden"><div class="q">「你手上資料不夠，你就沒有足夠的判斷的機會。」</div><div class="a">［92:06］模型不是憑空變聰明；可追溯、有邏輯的資料，才讓驗證成為可能。</div></div><div class="note steel">🧭 <div>分類不是為了整齊，而是讓權限、品質、版本與責任都能被檢查。</div></div></section>
+
+<section class="chapter" id="explainer"><span class="chip">25:00–33:00</span><h2 class="ct">4. 把知識變成解說工具</h2><p class="cd">從課程內容、文章或複雜概念出發，做成單頁可操作的解說器。</p>
+<div class="shotgrid"><figure class="shot"><img src="s4-slot1015-img/02-explainer-course.jpg" alt="解說工具課程示例"><figcaption>示例把概念、步驟、例子與視覺說明放進同一頁，降低讀者跳轉成本。［25:01］</figcaption></figure><figure class="shot"><img src="s4-slot1015-img/03-reference-page.jpg" alt="線上參考頁"><figcaption>參考頁提供結構與互動靈感，但仍要補上自己的讀者、限制與教學目標。［30:40］</figcaption></figure></div>
+<p>講師借鏡線上解說方法與技術寫作規範，目的不是照搬網站，而是把複雜概念轉成短句、例子、圖示與可逐步探索的介面。好的解說工具至少要回答：誰會看、他現在懂多少、看完要能做什麼、哪些詞需要先定義、哪些內容需要一張圖而不是更多文字。</p>
+<div class="note green">✅ <div>同一份知識可以產出學習頁、簡報、流程圖與互動練習，但每一種輸出都要重新確認讀者與情境。</div></div></section>
+
+<section class="chapter" id="language"><span class="chip">30:00–40:00</span><h2 class="ct">5. 清楚寫作與參考邊界</h2>
+<figure class="shot"><img src="s4-slot1015-img/04-ste100-example.jpg" alt="ASD-STE100 清楚寫作示例"><figcaption>ASD-STE100 類型的清楚寫作示例，用限制句型與詞彙降低技術說明的歧義。［36:34］</figcaption></figure>
+<p>課堂以 ASD-STE100 的精神說明：寫得複雜不等於專業，句子越長、術語越密，模型與讀者越容易偏離原意。引用現成規範時，也要交代它是參考方法而不是萬用答案。截圖學習介面前，還應確認授權與尊重原作者；可以學框架，但不能把別人的內容、品牌或資料當成自己的。</p>
+<div class="twrap"><table><tr><th>容易失焦的寫法</th><th>較可執行的改寫</th></tr><tr><td>幫我做一個厲害的工具</td><td>讀者是第一次接觸 Agent 的行政同仁；首頁要用三步解釋並提供一個例子。</td></tr><tr><td>全部跟這個網站一樣</td><td>只學資訊層級與導覽方式；品牌、內容、圖像與資料全部換成自己的。</td></tr><tr><td>自動化完成就好</td><td>以假資料跑通，留下失敗訊息、測試報告與需要人工核准的節點。</td></tr></table></div>
+<div class="golden"><div class="q">「有時候寫得太複雜，反而影響效能和產出。」</div><div class="a">［30:00］清楚的限制與範例，往往比堆疊術語更能得到穩定結果。</div></div></section>
+
+<section class="chapter" id="build"><span class="chip">40:00–53:00</span><h2 class="ct">6. 從一句需求到單檔 HTML</h2>
+<div class="shotgrid"><figure class="shot"><img src="s4-slot1015-img/05-prompt-tool-fields.jpg" alt="提示詞產生器欄位"><figcaption>先把讀者、目的、風格與輸出欄位列出，再交給 AI 生成單檔工具。［40:01］</figcaption></figure><figure class="shot"><img src="s4-slot1015-img/06-generated-html-tool.jpg" alt="完成的單檔 HTML 工具"><figcaption>生成結果能在瀏覽器直接使用，接著以實際操作檢查欄位、版面與輸出。［49:33］</figcaption></figure></div>
+<p>現場從「AI 解說提示詞產生器」開始：先說工具幫誰、輸入什麼、輸出什麼，再指定風格與顏色。生成不是終點，還要逐項點擊、改文字、測手機寬度與確認輸出是否可複製。單檔 HTML 適合小工具與原型，優點是容易保存、分享與回退；缺點是資料庫、多人協作與權限管理有限。</p>
+<ol class="st"><li>用一句話定義使用者與任務。</li><li>列出最少必要欄位，不先堆功能。</li><li>生成後實際操作，記下看不懂或不順的地方。</li><li>每次只改一類問題，確認沒有破壞原功能。</li><li>保存可工作的版本，再進入部署。</li></ol>
+<div class="note blue">🛠️ <div>多專案平行進行時，每個任務仍要有自己的資料夾、狀態與驗收；平行不是把脈絡混在同一個對話。</div></div></section>
+
+<section class="chapter" id="pwa"><span class="chip">53:00–76:00</span><h2 class="ct">7. PWA：讓工具走進手機</h2>
+<div class="shotgrid"><figure class="shot"><img src="s4-slot1015-img/07-pwa-request.jpg" alt="把 HTML 改成 PWA 的需求"><figcaption>在既有 HTML 上提出手機安裝、圖示與更新需求，而不是重新做一套 App。［53:31］</figcaption></figure><figure class="shot"><img src="s4-slot1015-img/08-pwa-guide.jpg" alt="PWA 安裝說明"><figcaption>PWA 需要 manifest、service worker 與公開網址，還要讓小白能照步驟安裝。［54:55］</figcaption></figure></div>
+<p>PWA 是可由瀏覽器安裝到手機的網站，不等同原生 App。它讓同一個網址保有圖示、離線快取與更新能力；但只把 HTML 放在本機，手機無法穩定取得更新，因此接著需要部署。設計時應先決定哪些資料只留本機、哪些設定可同步，以及沒有網路時要顯示什麼。</p>
+<div class="note gold">⚠️ <div>「可安裝」不等於「安全」。若工具包含機密資料或帳密，仍需驗證身分、權限與傳輸方式。</div></div></section>
+
+<section class="chapter" id="deploy"><span class="chip">74:00–84:00</span><h2 class="ct">8. Vercel 部署與公開邊界</h2>
+<div class="shotgrid"><figure class="shot"><img src="s4-slot1015-img/09-vercel-projects.jpg" alt="Vercel 專案列表"><figcaption>部署平台把本機專案變成公開網址；每次更新會帶動手機 PWA 取得新版本。［74:31］</figcaption></figure><figure class="shot"><img src="s4-slot1015-img/10-deployed-game.jpg" alt="已部署互動遊戲"><figcaption>課堂即時改風格並重新部署，示範從需求、修改到網址驗證的閉環。［78:39］</figcaption></figure></div>
+<p>部署的價值是讓外部使用者能存取，也讓更新有固定入口；風險則是原本只在電腦裡的內容可能被公開。課堂特別提醒：對帳號、密碼與權限沒有概念時，不要把機密資料直接做成公開 Vercel 網站。上線前至少檢查環境變數、API 金鑰、測試資料、檔名、存取規則與是否真的需要公開。</p>
+<div class="twrap"><table><tr><th>上線前</th><th>要確認</th></tr><tr><td>資料</td><td>假資料與真資料分離，頁面不含個資、聊天與企業機密。</td></tr><tr><td>憑證</td><td>API Key 放環境變數，不寫進前端程式或 GitHub。</td></tr><tr><td>權限</td><td>公開、受邀、登入後可用要明確區分。</td></tr><tr><td>驗證</td><td>桌機、手機、無痕視窗與未登入狀態都測一次。</td></tr></table></div></section>
+
+<section class="chapter" id="wheel"><span class="chip">96:00–101:00</span><h2 class="ct">9. 復刻輪子，但要懂藍圖</h2><p>課堂用開源白板說明「輪子」的兩層意義。第一層是不要重做已經存在的基礎功能：先看 GitHub 社群、評分、文件與授權，再請 AI 檢查安全與安裝方式。第二層是不要停在照抄：現成專案背後需要資料庫、儲存位置、部署與協作規則；若不懂它的 Business Model 與使用者路徑，微調時就會卡住。</p>
+<div class="note steel">🧩 <div>復刻介面只能得到外觀；能持續修改的關鍵，是說得出資料如何流動、使用者為什麼按這個按鈕，以及錯誤時如何回復。</div></div>
+<div class="golden"><div class="q">「重點不是輪子有沒有用，重點是你有沒有造輪子的能力。」</div><div class="a">［105:00］能看懂、改動、驗證與交付，才是可帶走的能力。</div></div></section>
+
+<section class="chapter" id="n8n"><span class="chip">84:00–96:00</span><h2 class="ct">10. 用 Skill 讓 AI 建 n8n</h2>
+<div class="shotgrid"><figure class="shot"><img src="s4-slot1015-img/11-n8n-skill-repo.jpg" alt="n8n Skill 儲存庫"><figcaption>先請 AI 檢查 Skill 安全性，再安裝能生成與除錯工作流的知識包。［88:01］</figcaption></figure><figure class="shot"><img src="s4-slot1015-img/12-n8n-agent-result.jpg" alt="n8n Agent 產生結果"><figcaption>自然語言需求被拆成履歷收集、篩選、評分、草稿與標記節點。［96:29］</figcaption></figure></div>
+<p>傳統教學常從拉節點開始，學員卻容易困在介面與憑證。課堂改成先描述流程：從 Gmail 收履歷、依規則評分，高於門檻建立邀約草稿，未通過者加標籤。Skill 提供 n8n 的節點知識與除錯經驗，Agent 負責建構；人仍要負責資料、權限、門檻與驗收。</p>
+<div class="note gold">🔑 <div>n8n API 與 OAuth 憑證都是鑰匙。公開教學只能說明方法，不能展示或複製實際值。</div></div></section>
+
+<section class="chapter" id="verify"><span class="chip">90:00–109:00</span><h2 class="ct">11. 假資料、驗證與除錯循環</h2>
+<div class="shotgrid"><figure class="shot"><img src="s4-slot1015-img/13-n8n-workflow.jpg" alt="n8n 工作流畫布"><figcaption>工作流完成後，仍要逐節點確認輸入、條件、錯誤分支與輸出。［103:01］</figcaption></figure><figure class="shot"><img src="s4-slot1015-img/14-computer-use.jpg" alt="Computer Use 自動檢查流程"><figcaption>Agent 進入內建瀏覽器檢查紅字、憑證與失敗節點，形成自動除錯循環。［106:01］</figcaption></figure></div>
+<p>講師要求 AI 自製假履歷，把整條流程跑一次並產生測試報告。這個要求比「幫我做完」更重要：沒有足夠資料就沒有足夠判斷；沒有驗證報告，就不知道自動化只是畫出節點，還是真的完成。Computer Use 可以代替人點擊與檢查，但高風險動作仍要停在人類核准。</p>
+<div class="twrap"><table><tr><th>驗證層次</th><th>最低要求</th></tr><tr><td>結構</td><td>所有必要節點存在，連線與分支方向正確。</td></tr><tr><td>資料</td><td>正常、缺值、格式錯誤與邊界案例都有假資料。</td></tr><tr><td>權限</td><td>讀取、寫入、寄信、刪除等權限採最小範圍。</td></tr><tr><td>結果</td><td>通過與未通過兩條路都能重現，並留下日誌。</td></tr><tr><td>人工</td><td>外寄、付款、刪除與公開發布前保留核准點。</td></tr></table></div>
+<div class="golden"><div class="q">「難是難在你有沒有足夠的資料去驗證你的正確性。」</div><div class="a">［91:42］生成速度變快之後，測試資料與判準反而成為真正瓶頸。</div></div></section>
+
+<section class="chapter" id="practice"><span class="chip">PRACTICE</span><h2 class="ct">課後實作補充：把課堂方法變成可交付流程</h2>
+<p class="cd">這不是新增一套工具清單，而是把課堂散落在不同示範裡的工作原則，整理成可以逐項驗收的實作路線。</p>
+<h3>一、先寫任務卡，不急著開模型</h3><p>一張任務卡至少要有使用者、目前情境、要完成的結果、不能碰的資料、預定期限與成功標準。假設題目是「做一個課程解說器」，只寫功能名稱仍然不足；應補上讀者是第一次接觸主題的人、使用手機閱讀、每個概念要有例子、原始教材不能公開、完成後需能離線保存。這些文字等於課堂所說的現況與目標，也是之後判斷 Agent 有沒有走偏的依據。</p>
+<h3>二、建立資料清單與公開分級</h3><p>把資料分成公開、專案內部、敏感與不可交給模型四級。公開資料可以進展示頁；專案內部資料只進私人交付包；姓名、聊天、帳號、憑證與企業識別資料需要遮罩或改成假值；密碼、API 金鑰和未授權個資不應出現在提示詞、前端程式或版本庫。每一份檔案再標上來源、日期、負責人與是否可重用，避免幾週後只剩一堆無法追溯的「final」檔案。</p>
+<h3>三、先用最小版本驗證讀者路徑</h3><p>單檔 HTML 的第一版只需要完成一條主要路徑：輸入、處理、輸出。以解說器為例，使用者貼上一段內容，選擇讀者程度，得到短句、例子與圖解建議；先確認這條路能從頭走完，再加色彩、動畫、歷史紀錄與匯出。以拉霸工具為例，先確認候選資料能正確載入、抽取結果能回到研究頁，再增加音效、主題與遊戲化效果。這樣能把功能錯誤和視覺偏好分開處理。</p>
+<h3>四、把提示詞當規格，不當咒語</h3><p>有效的提示詞會留下可檢查的欄位：角色、輸入、輸出、限制、範例與驗收。當結果不理想時，先判斷是資料不足、目標模糊、工具做不到，還是驗收條件沒有說清楚，而不是持續加上「專業、厲害、完整」等形容詞。課堂的清楚寫作方法在這裡特別重要：一句只交代一個動作，工具名稱使用一致寫法，必要時用範例說明期望格式。</p>
+<h3>五、部署前做四種身分測試</h3><p>開發者自己的瀏覽器通常保留登入狀態、快取與權限，因此「我看得到」不能代表部署成功。至少要測試開發者、未登入訪客、手機使用者與沒有原始檔案的人。檢查首頁能否載入、按鈕是否可用、PWA 是否真的可安裝、更新後是否取得新版本、失敗時是否有可理解的訊息。若頁面需要登入，還要確認未授權者看不到資料，而不是只把按鈕藏起來。</p>
+<h3>六、為自動化準備正常與失敗樣本</h3><p>n8n 工作流不只需要一份能成功的假履歷。還要加入缺少附件、檔名錯誤、文字無法解析、分數剛好落在門檻、重複寄件、外部服務暫時失敗等案例。每個案例都要記錄預期結果：是重試、加標籤、通知人工、建立草稿，還是停止流程。測試報告應列出輸入、實際結果、預期結果、通過與否，以及失敗後下一步；只有畫出節點或跑過一次，不能算驗收。</p>
+<h3>七、讓 Skill 保存經驗，但不要無限膨脹</h3><p>課堂提到第一版 Skill 的問題：把所有除錯經驗持續塞回去，內容會越來越龐大且不可控。較穩定的做法，是把固定流程、工具知識與安全規則放在 Skill，把每個專案的資料與決策留在專案資料夾；常見錯誤整理成短小的故障排除表，過時做法則定期移除。Skill 應告訴 Agent 何時使用、輸入是什麼、輸出要長什麼樣子、失敗時怎麼停，而不是成為所有知識的倉庫。</p>
+<h3>八、把人類核准放在不可逆動作前</h3><p>寄信、付款、刪除、公開部署、修改正式資料與投資下單，都不能因為 Agent 能操作就默認授權。工作流應在動作前顯示摘要：將要對誰做什麼、會改哪些資料、能否撤回、如果失敗有什麼影響。人確認後才執行，執行後留下時間、結果與錯誤日誌。這不只是安全措施，也讓自動化能被同事理解與稽核。</p>
+<h3>九、把創意入口與判斷證據分開</h3><p>遊戲化可以降低開始探索的門檻，但不能把隨機結果包裝成確定答案。拉霸抽中的股票應被視為「接下來研究哪一個候選」，後面仍需檢查資料時間、產業位置、供應鏈、技術與籌碼指標，並記錄為何觀察、何時重新評估。相同原則也適用其他題目：隨機產生的標題、圖表或工作建議是靈感，不是通過驗收的成品。</p>
+<h3>十、完成定義要包含交班</h3><p>可交付不只是一個能打開的網址。應同時保留入口頁、使用說明、資料與隱私邊界、版本資訊、驗證結果、已知限制、原始素材位置與下一步。公開網站只放可分享的筆記與去識別圖片；私人 Drive 保存 raw、逐字稿、15 秒完整版本與下載檔。這種分層讓手機可以快速閱讀，也讓之後接手的人知道哪些內容能公開、哪些只能在授權範圍內使用。</p>
+<h3>十一、用手機情境反推資訊層級</h3><p>這堂課多次談到手機控制、PWA 與遠端使用，代表成果不能只在開發者的大螢幕上成立。手機首頁應先讓使用者看見目前狀態、最常用的下一步與需要注意的風險；長篇背景、完整紀錄與進階設定再往下放。按鈕要有清楚動詞，錯誤訊息要告訴使用者可以怎麼處理，下載檔也要標明格式與大小。若一項任務必須回到電腦才能完成，頁面應直接說明，而不是讓使用者在手機上反覆嘗試。</p>
+<h3>十二、把成本與更新納入設計</h3><p>Agent 使用的不只是訂閱費，還有模型 Token、API 次數、伺服器、儲存、維護時間與第三方服務風險。原型階段可以使用免費額度與假資料，但正式使用前要估算每次任務成本、失敗重試次數、資料保存期限與服務停止時的替代方案。外部 API 或平台一旦改版，最先受影響的往往是登入、權限與資料格式，因此 README 應記錄依賴版本、設定位置與更新後要重測的主要路徑。</p>
+<h3>十三、用回顧把一次經驗變成下一次起點</h3><p>每次完成後，不要只留下成品。回顧哪一段需求最容易被誤解、哪一份資料最能幫助判斷、哪個失敗案例原本沒有想到，以及哪些人工確認其實可以保留。穩定且會重複發生的做法，才整理進 Skill 或模板；只屬於這次專案的內容，留在專案紀錄。這樣既能累積能力，又不會讓共用規則因為大量例外而失去可讀性。下一次開工時先讀回顧，就能從已驗證的基線出發。</p>
+<div class="note green">✅ <div><b>最小驗收句：</b>我能說明工具為誰做、用什麼資料、在哪裡執行、如何更新、怎麼測試、哪些動作要人核准，以及發生錯誤時如何回復。交付前再由沒有參與開發的人依說明走一次主要流程，記錄看不懂、找不到或無法重現的地方；只有另一個人能接手，成果才真正離開開發者的腦袋，並完成回讀。</div></div></section>
+
+<section class="chapter" id="chart"><span class="chip">118:00–122:00</span><h2 class="ct">13. 圖表大師與本機資料</h2>
+<figure class="shot"><img src="s4-slot1015-img/15-chart-master.jpg" alt="圖表大師新版介面"><figcaption>圖表大師擴充到多種圖表與本機使用模式，能輸出 SVG、PNG 並支援資料分析。［118:41］</figcaption></figure>
+<p>後段分享圖表大師的新版功能：鬆餅圖、象限圖、意襲圖、馬賽克圖、金字塔圖、蜂群圖、點狀分布、網絡圖、核弦圖等。重點仍回到企業資料逐漸轉向地端：圖表工具不只要好看，也要能在不把資料送出組織的情況下完成處理與輸出。</p>
+<div class="note blue">📊 <div>選圖表前先說清楚問題：比較、趨勢、分布、關係或流向。圖表多不代表洞察多。</div></div></section>
+
+<section class="chapter" id="slot"><span class="chip">122:00–137:00</span><h2 class="ct">14. 拉霸選股：創意、資料與限制</h2>
+<figure class="shot"><img src="s4-slot1015-img/16-slot-tool.jpg" alt="股王拉霸選股工具"><figcaption>拉霸把候選清單、隨機互動與後續分析串成探索入口；結果仍需回到資料檢查。［130:01］</figcaption></figure>
+<p>拉霸與鳥卦把選股做成遊戲化互動，吸引使用者開始探索；但隨機抽中不等於投資理由。教材真正有價值的部分，是抽出候選後可以接 K 線、產業關聯、供應鏈、法人籌碼、技術指標、輪動雷達與研究報告，並保存觀察清單與績效。工具應把「靈感入口」和「判斷證據」清楚分開。</p>
+<div class="twrap"><table><tr><th>層次</th><th>工具可以做</th><th>不能代替</th></tr><tr><td>探索</td><td>拉霸、排行、掃描器、輪動雷達</td><td>個人風險承受度與資金配置。</td></tr><tr><td>研究</td><td>個股、產業、供應鏈、新聞與關係圖</td><td>資料來源真實性與時效查核。</td></tr><tr><td>追蹤</td><td>觀察清單、警示、比較與績效紀錄</td><td>買賣決策與停損紀律。</td></tr><tr><td>健康檢查</td><td>估值、籌碼、技術、情緒等多面向</td><td>專業投資建議或報酬保證。</td></tr></table></div>
+<div class="note gold">⚠️ <div><b>投資有風險。</b>本頁不整理個股名稱、價格、買賣點與即時市場判斷，也不構成投資建議。資料 API 可能延遲、缺漏或改版，任何結果都要回到來源核對。</div></div>
+<div class="golden"><div class="q">「未來要學的，是在你心中那個藍圖，如何把它實現。」</div><div class="a">［134:51］復刻框架只是第一步；Business Model、資料與判斷邏輯才決定工具能否長期使用。</div></div></section>
+
+<section class="chapter" id="quotes"><span class="chip">QUOTES</span><h2 class="ct">15. 老師金句</h2>
+<div class="golden"><div class="q">「做工具很簡單，做修改很簡單；難是難在你有沒有足夠的資料去驗證。」</div><div class="a">［91:42］AI 降低實作門檻後，資料品質與驗收成為新門檻。</div></div>
+<div class="golden"><div class="q">「你如何精準地許願，會是一個關鍵能力。」</div><div class="a">［94:00］願望要包含現況、目標、期限與驗證，不是只列功能。</div></div>
+<div class="golden"><div class="q">「當你技術實現變得很簡單的時候，真正的天花板是自己的認知。」</div><div class="a">［107:37］創造力、想像力與場域經驗，決定工具的上限。</div></div>
+<div class="golden"><div class="q">「你要去哪裡，才是 AI 時代最重要的底層思考邏輯。」</div><div class="a">［113:37］方向清楚，Agent 才能在過程中自主發揮。</div></div>
+<div class="golden"><div class="q">「我一直在強調，這不是第一不厲害的問題，是在心中有藍圖。」</div><div class="a">［140:30］語音辨識略有錯字，但上下文清楚指向：不是比模型或技術，而是先有藍圖。</div></div>
+<div class="golden"><div class="q">「投資有風險，要自己小心，不要一味相信明牌。」</div><div class="a">［136:20］工具提供觀察角度，不能取代個人查核與風險管理。</div></div>
+<div class="golden"><div class="q">「也請大家務必小心，不要貪心。」</div><div class="a">［147:31］課程尾聲再次提醒投資界線。</div></div></section>
+
+<section class="chapter" id="source"><span class="chip">SOURCE</span><h2 class="ct">16. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th>來源</th><td>2026/10/15 單段錄影 150 分 49 秒；股王拉霸選股攻略 HTML 教材一份。</td></tr><tr><th>處理</th><td>全片 76 段可續跑 ASR，合計 1,328 段；關鍵版 164 格，15 秒完整版 604 格。</td></tr><tr><th>隱私</th><td>164 格全部裁切，28 格替換；604 格全部掃描，76 格替換，另 43 格裁掉聊天欄。</td></tr><tr><th>公開</th><td>正式頁使用 16 張去識別精選畫面；原錄影、教材、raw 與完整版本只回存私人 Drive。</td></tr><tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）。</td></tr></table></div>
+<ul class="pt"><li>逐字稿由機器產生，GitHub、Vercel、n8n、PWA、ASD-STE100 等名稱依畫面與上下文校正。</li><li>58–62 分與其他靜音時段出現的重複「明鏡」幻覺已排除，不當成課程內容。</li><li>時間戳採播放器時間；引文只使用逐字稿可定位的句子，明顯口誤以說明補充，不自行創造。</li><li>後段個股、價格與買賣對話不進公開筆記；只保留工具方法、資料限制與風險提醒。</li><li>HTML 教材功能已整合為方法清單，但不提供原始程式、資料源金鑰與操作檔。</li></ul>
+<div class="note gold">🔒 <div><b>版權屬原作者與課程方。</b>本頁為去識別學習筆記；若課程方要求調整或撤下，將配合處理。</div></div></section>
+</article></div><footer><p>📝 10月15日 AI Agent II × 拉霸選股 課堂筆記 · 整理：竹貞</p><p>依全程逐字稿、關鍵畫面與 HTML 教材整理 · <a href="s4-slot1015-ai-skills.html">🗺️ 互動技能地圖</a></p></footer></body></html>
