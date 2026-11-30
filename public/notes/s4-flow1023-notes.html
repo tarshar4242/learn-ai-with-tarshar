@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10月23日 AI 流程設計｜逐幀課堂筆記</title><meta name="description" content="ECF 第四季第二堂：企業流程診斷、Mermaid／UML、AI 生成圖表、SVG、流程優化與導入驗收完整筆記。"><style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#315D78; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head><body><div class="topbar"><a class="btn" href="../radio/#ecf">← 回上一頁</a><b>📝 10月23日 AI 流程設計</b><div class="right"><a class="btn" href="s4-flow1023-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · 訂閱制第四季第二堂</span><h1>先把流程說清楚，再讓 AI 幫你<span>畫出來、改得動、驗得過</span></h1>
+<p class="lead">這堂 152 分鐘的課，從企業流程重工、等待、退件與交接斷點開始，帶到 Mermaid／UML、AI 生成圖表、SVG 可編輯輸出、Skill 反向工程、流程 Before／After 與操作手冊製作。主線不是「多一個畫圖工具」，而是把<b>現況、邊界、角色、資料、例外、驗收與改善</b>整理成 AI 能理解、人也能走查的共同語言。<br>本頁依 <b>2 小時 32 分 54 秒錄影、260 張關鍵畫面、1,781 段逐字稿</b>，以及 PPTX、HTML、DOCX、MP3 與示意圖教材整合；原始付費錄影與教材不公開。</p>
+<div class="meta"><span>📅 2026/10/23（五）</span><span>👤 講師：益師傅</span><span>⏱️ 152 分 54 秒</span><span>🧭 流程設計 × Mermaid × UML × AI</span><span>✍️ 整理：竹貞</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#info">0. 課程資訊與教材</a><a href="#overview">1. 一張圖看懂這堂</a><a href="#start">2. 流程優化先從說清現況開始</a><a href="#boundary">3. 先畫邊界，再談自動化</a><a href="#work">4. 三種工作，三種處理方式</a><a href="#data">5. 資料來源、權限與地端</a><a href="#mermaid">6. Mermaid：圖即程式碼</a><a href="#oneshot">7. One-shot 比空白許願可靠</a><a href="#editor">8. Mermaid Editor 的工作台</a><a href="#export">9. SVG 匯出後還能修改</a><a href="#ai">10. AI 生成、圖型判斷與改寫</a><a href="#reverse">11. 圖片與 Skill 反向成流程</a><a href="#improve">12. Before／After 流程優化</a><a href="#manual">13. 操作手冊與平台比較</a><a href="#prompt">14. 工作型 Prompt 與負責任 AI</a><a href="#deliver">15. 一套方法，十項交付</a><a href="#quant">16. 量化策略實驗室補充</a><a href="#practice">17. 課後實作與驗收</a><a href="#quotes">18. 老師金句</a><a href="#source">19. 資料來源與整理說明</a></nav><article>
+
+<section class="chapter" id="info"><span class="chip">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table><tr><th>項目</th><th>內容</th></tr><tr><td>課程</td><td>第四季訂閱制第二堂：AI 企業流程設計、Mermaid／UML 與工具實作。</td></tr><tr><td>錄影</td><td>單段 152 分 54 秒；前段談流程診斷，中段實作 Mermaid Editor，後段含手冊與量化工具補充。</td></tr><tr><td>教材</td><td>20 頁《AI 企業流程優化實戰》簡報、企業版與學校版 Mermaid Editor、量化策略實驗室、兩份操作手冊、Podcast 與封面圖。</td></tr><tr><td>公開範圍</td><td>只發布去識別筆記與安全精選圖；原錄影、教材原檔、聊天、帳號、API 金鑰、私人檔名與個股畫面不公開。</td></tr></table></div>
+<div class="note gold">🔒 <div><b>筆記可公開，不代表原始教材可公開。</b>頁面只轉述方法與課堂脈絡，版權仍屬講師與課程方。</div></div></section>
+
+<section class="chapter" id="overview"><span class="chip">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2><p class="cd">流程優化不是先買工具，而是先讓現況可見，接著才分工、改善、試行與驗收。</p>
+<div class="svgwrap"><svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9z" fill="#315D78"/></marker></defs><rect x="18" y="95" width="160" height="105" rx="14" fill="#EAF2F6" stroke="#9BB1BF"/><text x="98" y="132" text-anchor="middle" font-size="17" font-weight="700">盤點現況</text><text x="98" y="163" text-anchor="middle" font-size="12">起點／終點／責任</text><rect x="212" y="95" width="160" height="105" rx="14" fill="#F4F0E8" stroke="#9BB1BF"/><text x="292" y="132" text-anchor="middle" font-size="17" font-weight="700">選圖表</text><text x="292" y="163" text-anchor="middle" font-size="12">流程／序列／狀態</text><rect x="406" y="95" width="160" height="105" rx="14" fill="#EDF5EE" stroke="#9BB1BF"/><text x="486" y="132" text-anchor="middle" font-size="17" font-weight="700">交給 AI</text><text x="486" y="163" text-anchor="middle" font-size="12">範例／規則／資料</text><rect x="600" y="95" width="160" height="105" rx="14" fill="#F7EDEE" stroke="#9BB1BF"/><text x="680" y="132" text-anchor="middle" font-size="17" font-weight="700">走查改善</text><text x="680" y="163" text-anchor="middle" font-size="12">重工／等待／退件</text><rect x="794" y="95" width="160" height="105" rx="14" fill="#F1EDF7" stroke="#9BB1BF"/><text x="874" y="132" text-anchor="middle" font-size="17" font-weight="700">小規模試行</text><text x="874" y="163" text-anchor="middle" font-size="12">指標／風險／回退</text><line x1="178" y1="147" x2="210" y2="147" stroke="#315D78" stroke-width="2" marker-end="url(#a)"/><line x1="372" y1="147" x2="404" y2="147" stroke="#315D78" stroke-width="2" marker-end="url(#a)"/><line x1="566" y1="147" x2="598" y2="147" stroke="#315D78" stroke-width="2" marker-end="url(#a)"/><line x1="760" y1="147" x2="792" y2="147" stroke="#315D78" stroke-width="2" marker-end="url(#a)"/></svg><figcaption>課堂的核心循環：現況先可視化，AI 才能在清楚邊界內協助改善。</figcaption></div>
+<figure class="shot"><img src="s4-flow1023-img/01-course-overview.jpg" alt="AI 企業流程優化實戰封面"><figcaption>課程把企業與校園的流程放在同一套可視化方法裡，目標是「看得見、改得動」。［04:01］</figcaption></figure></section>
+
+<section class="chapter" id="start"><span class="chip">06:00–13:00</span><h2 class="ct">2. 流程優化先從說清現況開始</h2>
+<p>課堂一開始就拆掉一個常見誤會：只給 AI 一句話，不會自動得到貼近組織的流程。Zero-shot 只能依通用資料推測；若沒有工作執掌、實際步驟、表單、角色與例外，它做出的只是「看起來合理」的盲盒。更好的起點，是把自己如何完成工作錄成口述、列成清單或整理成 SOP，再請 AI 比較、診斷與重設。</p>
+<figure class="shot"><img src="s4-flow1023-img/02-why-redesign.jpg" alt="流程重新設計的四類浪費"><figcaption>流程卡關常見四種來源：重工、等待、退件與交接斷點；先標出來，才知道要改哪裡。［06:07］</figcaption></figure>
+<div class="twrap"><table><tr><th>症狀</th><th>現場問題</th><th>AI 可協助</th></tr><tr><td>重工</td><td>同一份資料在 ERP、Excel、表單重打。</td><td>欄位對映、摘要、分類與套表。</td></tr><tr><td>等待</td><td>簽核排隊、回覆延遲、找不到承辦人。</td><td>通知、狀態追蹤、逾時提醒。</td></tr><tr><td>退件</td><td>規格或必要欄位不足，反覆補件。</td><td>缺漏檢查、格式驗證、草稿提醒。</td></tr><tr><td>交接斷點</td><td>誰做、交給誰、誰確認不清楚。</td><td>角色與序列可視化、留下紀錄。</td></tr></table></div>
+<div class="golden"><div class="q">「你若不講清楚，它只能用拆盲盒的方式提供一個流程。」</div><div class="a">［06:00］AI 的通用知識不能代替你的場域經驗與組織規則。</div></div></section>
+
+<section class="chapter" id="boundary"><span class="chip">13:00–20:00</span><h2 class="ct">3. 先畫邊界，再談自動化</h2>
+<figure class="shot"><img src="s4-flow1023-img/03-six-flows.jpg" alt="企業與學校常見流程"><figcaption>請購、客服、請假、報修、選課與招生都能用相同方法盤點，但邊界與責任不同。［13:01］</figcaption></figure>
+<p>盤點不是把步驟列成一長串，而是先回答四件事：什麼事件觸發流程、什麼條件算結案、會產生哪些表單或紀錄、每一步由誰負責。若沒有先後順序與角色，AI 無法判斷交接、等待與例外；若沒有終點，也無法知道任務何時完成。</p>
+<div class="twrap"><table><tr><th>盤點欄位</th><th>要問的問題</th><th>可視化方式</th></tr><tr><td>起點</td><td>誰在什麼情況下發起？</td><td>流程圖起始節點。</td></tr><tr><td>終點</td><td>什麼結果才算完成？</td><td>結束節點與驗收條件。</td></tr><tr><td>角色</td><td>誰做、誰核、誰知會？</td><td>序列圖、泳道與使用案例圖。</td></tr><tr><td>產出</td><td>表單、核准、通知或資料更新？</td><td>節點輸出與狀態圖。</td></tr><tr><td>例外</td><td>退件、補件、失敗時回哪一步？</td><td>條件分支與回退路徑。</td></tr></table></div>
+<div class="golden"><div class="q">「每一段任務由誰做、做完交給誰，都要清清楚楚。」</div><div class="a">［18:00］序列圖的價值，是讓交接與等待不再藏在口頭默契裡。</div></div></section>
+
+<section class="chapter" id="work"><span class="chip">18:00–23:00</span><h2 class="ct">4. 三種工作，三種處理方式</h2>
+<figure class="shot"><img src="s4-flow1023-img/04-three-work-types.jpg" alt="三種工作三種做法"><figcaption>不是每一步都交給生成式 AI：摘要與草稿、固定規則、重要判斷應分開處理。［20:10］</figcaption></figure>
+<div class="twrap"><table><tr><th>工作類型</th><th>適合做法</th><th>例子</th></tr><tr><td>AI 輔助</td><td>生成、摘要、分類、缺漏提醒。</td><td>把會議紀錄整理成流程候選。</td></tr><tr><td>規則式自動化</td><td>固定條件、欄位對映與可重現計算。</td><td>格式檢查、狀態更新、通知。</td></tr><tr><td>人工判斷</td><td>審核、例外、機敏決策與對外發布。</td><td>核准採購、回覆客訴、正式公告。</td></tr></table></div>
+<p>挑流程時也要算 CP 值。每週只花五分鐘的工作，不一定值得建立複雜 Agent；常做、資料齊、效益高、風險可控的流程，才適合先試。所謂自動化不是刪掉所有人工，而是把人放回需要判斷的位置。</p>
+<div class="note blue">🧭 <div>優先順序四問：做得頻繁嗎？資料拿得到嗎？效益看得見嗎？失敗風險可控嗎？</div></div></section>
+
+<section class="chapter" id="data"><span class="chip">21:00–29:00</span><h2 class="ct">5. 資料來源、權限與地端</h2>
+<figure class="shot"><img src="s4-flow1023-img/05-data-sources.jpg" alt="資料來源盤點"><figcaption>每份 SOP、表單與範本都要標示來源、管理單位、版本與使用權限。［21:07］</figcaption></figure>
+<p>流程圖如果建在錯誤或過期資料上，只會把錯誤畫得更漂亮。教材要求資料盤點至少包含文件來源、紀錄來源、資料類型與整理方式；實作用公開、模擬或經核准去識別資料。機密研發、客戶資訊與內部價格若不能上雲，應改用地端模型、內部伺服器或先做匿名假資料。</p>
+<div class="twrap"><table><tr><th>資料層級</th><th>處理原則</th></tr><tr><td>公開</td><td>可作示範，但仍標示來源與版本。</td></tr><tr><td>組織內部</td><td>依權限使用，不直接放公開模型或網站。</td></tr><tr><td>機敏／個資</td><td>不上傳；先去識別或改用假資料。</td></tr><tr><td>來源不明</td><td>標記待確認，不讓 AI 自行補造規則。</td></tr></table></div>
+<div class="golden"><div class="q">「資料不會上雲，對機密性的運用就非常有幫助。」</div><div class="a">［24:00］工具選擇要跟著資料風險走，不是只比較模型排行。</div></div>
+<div class="note gold">⚠️ <div>API 金鑰、登入畫面與私人檔名不屬於教材內容；本頁已全部移除或改成去識別說明圖。</div></div></section>
+
+<section class="chapter" id="mermaid"><span class="chip">30:00–45:00</span><h2 class="ct">6. Mermaid：圖即程式碼</h2>
+<figure class="shot"><img src="s4-flow1023-img/06-text-to-flow.jpg" alt="文字 SOP 轉流程圖"><figcaption>教材把文字 SOP 拆成辨識元素、交給 AI 轉碼、調整版面與走查確認四步。［36:19］</figcaption></figure>
+<figure class="shot"><img src="s4-flow1023-img/07-mermaid-syntax.jpg" alt="Mermaid 流程圖語法"><figcaption>Mermaid 用文字定義節點與關係，原始碼可保存、版本管理，也能交給 AI 修改。［39:20］</figcaption></figure>
+<p>畫圖工具不難，難的是不知道該畫什麼。Mermaid 的優勢不是省掉所有思考，而是把圖變成可複製、可搜尋、可比較的文字。流程圖適合步驟與條件；序列圖適合人、系統與回應；狀態圖適合案件生命週期；甘特圖適合時程；使用案例圖用來對齊角色與系統邊界。</p>
+<div class="twrap"><table><tr><th>問題</th><th>推薦圖型</th><th>檢查重點</th></tr><tr><td>事情怎麼走？</td><td>Flowchart／泳道</td><td>分支、回退、負責角色。</td></tr><tr><td>誰和誰互動？</td><td>Sequence Diagram</td><td>等待、回應與資料傳遞。</td></tr><tr><td>案件現在在哪？</td><td>State Diagram</td><td>狀態變化與回頭原因。</td></tr><tr><td>誰能做什麼？</td><td>Use Case</td><td>角色、功能與範圍。</td></tr><tr><td>何時完成？</td><td>Gantt</td><td>依賴、里程碑與延遲。</td></tr></table></div></section>
+
+<section class="chapter" id="oneshot"><span class="chip">42:00–58:00</span><h2 class="ct">7. One-shot 比空白許願可靠</h2>
+<p>當 AI 不知道象限圖、泳道或特定企業版型應長什麼樣子時，最有效的不是一直重寫形容詞，而是給一個可工作的語法範例，要求它照結構換內容。這是課堂所說的 One-shot：把圖的骨架、方向、節點命名與輸出格式固定，再代入新的 SOP。</p>
+<div class="twrap"><table><tr><th>提示層次</th><th>內容</th></tr><tr><td>任務</td><td>把上傳的 SOP 轉成何種圖。</td></tr><tr><td>背景</td><td>流程情境、使用者與目的。</td></tr><tr><td>輸入</td><td>步驟、角色、表單、規則與例外。</td></tr><tr><td>範例</td><td>一段可渲染的 Mermaid 語法。</td></tr><tr><td>輸出</td><td>方向、群組、節點名稱與條件標示。</td></tr><tr><td>驗收</td><td>逐步走查，原始碼必須能重新渲染。</td></tr></table></div>
+<div class="golden"><div class="q">「把一個完整的語法範例給它看，它會去學。」</div><div class="a">［42:00］範例把抽象期待轉成可檢查的結構，能大幅降低偏離。</div></div></section>
+
+<section class="chapter" id="editor"><span class="chip">50:00–76:00</span><h2 class="ct">8. Mermaid Editor 的工作台</h2>
+<figure class="shot"><img src="s4-flow1023-img/08-editor-manual.jpg" alt="Mermaid Editor 操作手冊"><figcaption>操作手冊把元件、語法、預覽與匯出分成可循序練習的章節。［51:54］</figcaption></figure>
+<div class="shotgrid"><figure class="shot"><img src="s4-flow1023-img/09-student-leave.jpg" alt="學生請假流程案例"><figcaption>學生請假案例同時標示學生、導師與學務處，讓退件與補件路徑可見。［59:23］</figcaption></figure><figure class="shot"><img src="s4-flow1023-img/10-editor-components.jpg" alt="Mermaid Editor 元件庫"><figcaption>工具把案例、元件、語法與即時預覽放在同一畫面，降低切換成本。［60:34］</figcaption></figure></div>
+<p>企業版與學校版的差異主要在案例庫，核心工作區一致：左側選情境與元件，中間編輯原始碼，右側立即預覽。面板可以收合，讓初學者先看結果、熟悉後再進語法。工具也保留本機文件、方向切換、排版、縮放、PNG／JPG／SVG 與複製圖片等功能。</p>
+<div class="note green">✅ <div>一個好的教學工具，不是功能全部攤開，而是讓使用者能從「套案例」逐步走到「看懂語法」與「自行修改」。</div></div></section>
+
+<section class="chapter" id="export"><span class="chip">70:00–78:00</span><h2 class="ct">9. SVG 匯出後還能修改</h2>
+<div class="shotgrid"><figure class="shot"><img src="s4-flow1023-img/11-mindmap.jpg" alt="Mermaid 心智圖"><figcaption>同一份文字可生成心智圖、流程圖或其他圖型，但必須先確認問題適合哪一種表達。［70:01］</figcaption></figure><figure class="shot"><img src="s4-flow1023-img/12-editor-tree.jpg" alt="Mermaid 樹狀流程"><figcaption>樹狀流程可在工具裡調整，再匯出 SVG 到簡報繼續編輯。［74:40］</figcaption></figure></div>
+<p>課堂示範將 SVG 插入 PowerPoint，選取圖片後取消群組，便能改顏色、文字與形狀。這個流程需要 PowerPoint 2019 或 Microsoft 365 等較新版本。PNG 適合快速貼用，SVG 則適合後續品牌化與細部修改；原始 Mermaid 程式碼要一起保存，避免只剩無法重建的圖片。</p>
+<ol class="st"><li>在 Editor 完成圖型與方向。</li><li>匯出 SVG，保留 Mermaid 原始碼。</li><li>插入 PowerPoint，選取圖片後取消群組。</li><li>調整品牌色、字型、節點與線條。</li><li>重新走查，確認視覺修改沒有改壞流程含義。</li></ol>
+<div class="golden"><div class="q">「SVG 是向量圖檔，拉進 PowerPoint 取消群組，就可以修改。」</div><div class="a">［72:00］可編輯輸出讓流程圖真正進入簡報與文件工作流。</div></div></section>
+
+<section class="chapter" id="ai"><span class="chip">76:00–95:00</span><h2 class="ct">10. AI 生成、圖型判斷與改寫</h2>
+<figure class="shot"><img src="s4-flow1023-img/13-editor-manual-cover.jpg" alt="企業版教學手冊封面"><figcaption>企業版手冊把流程診斷、圖型選擇與工具操作整理成可回查的教材。［76:43］</figcaption></figure>
+<div class="shotgrid"><figure class="shot"><img src="s4-flow1023-img/14-mermaid-demo.jpg" alt="AI 生成 Mermaid 示範"><figcaption>輸入內容、圖型與特性後生成語法，仍需人工檢查節點、方向與錯誤。［79:01］</figcaption></figure><figure class="shot"><img src="s4-flow1023-img/15-quadrant.jpg" alt="四象限圖示範"><figcaption>同樣是四象限，SWOT、時間管理、DISC 與波士頓矩陣的語意完全不同。［86:17］</figcaption></figure></div>
+<p>AI 可以把上傳文件、網頁內容或文字描述轉成 Mermaid，但「四象限」不足以說明用途。使用者必須補上圖型特性，例如 SWOT、輕重緩急、人格分析或產品組合；否則幾何外觀正確，內容關係仍可能錯。生成後要檢查語法可渲染、節點不重複、條件標示完整，並確認沒有把資料不足處自行補造。</p>
+<div class="note blue">💡 <div>圖型是一種問題框架。先問「我要比較、排序、追蹤狀態，還是看角色互動」，再選圖，不要從漂亮模板反推問題。</div></div></section>
+
+<section class="chapter" id="reverse"><span class="chip">88:00–100:00</span><h2 class="ct">11. 圖片與 Skill 反向成流程</h2>
+<figure class="shot"><img src="s4-flow1023-img/16-sequence.jpg" alt="Mermaid 序列圖"><figcaption>序列圖把角色、時間順序、資料傳遞與等待回覆放進同一張圖。［89:31］</figcaption></figure>
+<p>工具可先辨識圖片中的圖型與文字，再轉成 Mermaid 原始碼；也能把 Skill 的步驟畫成流程圖，協助使用者看懂「它準備做什麼」。反向工程不是保證百分之百復刻，而是產生一份可編輯初稿。若圖片模糊、箭頭重疊或文字太小，應標示不確定處，不要讓 AI 猜成規則。</p>
+<div class="twrap"><table><tr><th>輸入</th><th>轉換後可檢查</th><th>必要人工驗收</th></tr><tr><td>現有流程圖圖片</td><td>節點、分支、方向、角色。</td><td>箭頭是否正確、文字有無漏辨。</td></tr><tr><td>Skill 說明</td><td>觸發、步驟、工具、輸出與停止條件。</td><td>權限與不可逆動作是否有核准點。</td></tr><tr><td>程式或 SOP</td><td>主要模組、資料流與例外路徑。</td><td>是否把實作細節誤當業務規則。</td></tr></table></div>
+<div class="golden"><div class="q">「Skill 裡到底寫什麼，可以先畫成流程圖來看。」</div><div class="a">［96:00］把自動化步驟可視化，是安裝、審查與交班的重要安全層。</div></div></section>
+
+<section class="chapter" id="improve"><span class="chip">100:00–110:00</span><h2 class="ct">12. Before／After 流程優化</h2>
+<figure class="shot"><img src="s4-flow1023-img/17-before-after.jpg" alt="流程優化前後比較"><figcaption>工具同時保留現況與建議流程，讓改善理由、增加或刪除的步驟可逐項比較。［103:01］</figcaption></figure>
+<p>流程改善不一定等於步驟變少。有時加入缺漏檢查、平行處理、人工覆核與失敗回退，步驟增加，但整體等待時間和返工反而下降。教材提供五個動作：刪除不產生價值的步驟、合併重複輸入、重排可平行工作、簡化表單與簽核、讓 AI 協助摘要分類與提醒。</p>
+<div class="twrap"><table><tr><th>改善動作</th><th>判斷方式</th><th>不可忽略</th></tr><tr><td>刪除</td><td>這一步是否產生必要價值？</td><td>法規、稽核與風險控制。</td></tr><tr><td>合併</td><td>同一資料是否重複輸入？</td><td>來源欄位與責任歸屬。</td></tr><tr><td>重排</td><td>哪些工作可平行？</td><td>先決條件與資源衝突。</td></tr><tr><td>簡化</td><td>欄位、簽核是否過多？</td><td>例外與追溯需求。</td></tr><tr><td>AI 協助</td><td>摘要、分類、草稿、缺漏提醒。</td><td>重要結果由人覆核。</td></tr></table></div>
+<div class="golden"><div class="q">「流程改善不一定減少步驟，可能是增加兩步，卻減少整段時間。」</div><div class="a">［102:00］評估要看總工時、等待、退件與風險，不只數方塊。</div></div></section>
+
+<section class="chapter" id="manual"><span class="chip">48:00–58:00／138:00–152:00</span><h2 class="ct">13. 操作手冊與平台比較</h2>
+<figure class="shot"><img src="s4-flow1023-img/18-syntax-manual.jpg" alt="Mermaid 語法操作手冊"><figcaption>語法手冊把圖表宣告、Frontmatter、常見圖型與可渲染範例整理成知識庫。［112:01］</figcaption></figure>
+<p>課堂用同一份需求比較多個 AI 平台製作 50、100 到 200 頁操作手冊。比較的不是「誰永遠最好」，而是完整度、圖像、細節、可編輯性、時間、費用與是否能正確引用原工具畫面。講師發現有的平台視覺漂亮但內容較薄，有的平台圖不精緻卻把規則、提醒與練習寫得更細。</p>
+<div class="twrap"><table><tr><th>比較面向</th><th>驗收問題</th></tr><tr><td>完整度</td><td>是否涵蓋介面、操作、例外、練習與故障排除？</td></tr><tr><td>正確性</td><td>按鈕名稱、語法與畫面是否和真實工具一致？</td></tr><tr><td>可編輯</td><td>Word、圖片與圖表能否繼續修改？</td></tr><tr><td>細節度</td><td>是否說明警告、版本差異與容易失敗的地方？</td></tr><tr><td>成本</td><td>訂閱、Token、等待與人工校對是否合理？</td></tr></table></div>
+<div class="golden"><div class="q">「它不一定畫得最漂亮，但細節度剛好符合我想講的主題。」</div><div class="a">［148:00］教材品質不能只看封面；能否回查、照做與改寫更重要。</div></div></section>
+
+<section class="chapter" id="prompt"><span class="chip">PROMPT & RESPONSIBILITY</span><h2 class="ct">14. 工作型 Prompt 與負責任 AI</h2>
+<p>簡報把工作型 Prompt 拆成六要素：任務、背景、輸入、規則、輸出與驗收。對企業流程而言，規則欄尤其重要：不補造企業規定，資料不足、規則衝突或來源不明時先列資訊缺口；對外發布、核准、付款與機敏資料仍走既有流程。</p>
+<div class="twrap"><table><tr><th>要素</th><th>範例</th></tr><tr><td>任務</td><td>把請購 SOP 轉成現況流程圖並找出等待點。</td></tr><tr><td>背景</td><td>給內部改善會議使用，不直接對外發布。</td></tr><tr><td>輸入</td><td>SOP、表單、角色、目前耗時與退件紀錄。</td></tr><tr><td>規則</td><td>不得補造規定；不確定處標記待確認。</td></tr><tr><td>輸出</td><td>Mermaid 原始碼、圖說、問題清單與建議流程。</td></tr><tr><td>驗收</td><td>用三個真實案例走查，角色與回退路徑皆能對上。</td></tr></table></div>
+<div class="note gold">🛡️ <div><b>三條底線：</b>機敏資料不上傳、重要結果需人工覆核、對外資訊仍走既有審核流程。</div></div></section>
+
+<section class="chapter" id="deliver"><span class="chip">DELIVERABLES</span><h2 class="ct">15. 一套方法，十項交付</h2>
+<p>教材的結語不是「學會 Mermaid」而已，而是把一條流程從盤點、圖解、診斷到試行提案完整帶回工作。每組成果要能被另一個人讀懂與重現，不能只有一張好看的流程圖。</p>
+<div class="twrap"><table><tr><th>#</th><th>交付物</th><th>最低驗收</th></tr><tr><td>01</td><td>AI 應用情境盤點表</td><td>明確列出使用者、痛點與成功條件。</td></tr><tr><td>02</td><td>資料來源盤點表</td><td>來源、版本、權限與機敏等級可追溯。</td></tr><tr><td>03</td><td>工作型 Prompt</td><td>六要素完整，不補造規則。</td></tr><tr><td>04</td><td>現況與改善後流程圖</td><td>能逐步比較增加、刪除與重排。</td></tr><tr><td>05</td><td>UML 活動圖或序列圖</td><td>角色、交接與等待清楚。</td></tr><tr><td>06</td><td>圖表原始碼與操作說明</td><td>在乾淨環境能重新渲染。</td></tr><tr><td>07</td><td>流程優化建議</td><td>每項建議對應問題與證據。</td></tr><tr><td>08</td><td>AI 風險檢核表</td><td>機敏、覆核、發布與回退皆有責任人。</td></tr><tr><td>09</td><td>ROI／人時估算</td><td>同一期間比較，假設與實測分開。</td></tr><tr><td>10</td><td>AI 導入提案</td><td>試行範圍、負責人、指標、停止條件齊全。</td></tr></table></div>
+<div class="golden"><div class="q">「先把流程畫出來，才看得到該改哪裡。」</div><div class="a">教材結語把圖表定位成診斷與協作工具，不是裝飾。</div></div></section>
+
+<section class="chapter" id="quant"><span class="chip">30:00–36:00／119:00–136:00</span><h2 class="ct">16. 量化策略實驗室補充</h2>
+<p>課堂兩次穿插量化策略與遊戲化股票工具，用來示範「有想法就做成工具」以及資料、策略、回測與介面的整合。附帶 HTML 包含回測設定、CSV 上傳、示範資料、策略排行、參數最佳化、多股批次、風險卡與策略庫。公開筆記只保留產品與流程方法，不保留個股、價格、籤詩或買賣判斷。</p>
+<div class="twrap"><table><tr><th>工具層</th><th>應驗證</th><th>不能誤解</th></tr><tr><td>資料</td><td>來源、期間、缺值、還原權息與更新時間。</td><td>載入成功不代表資料正確。</td></tr><tr><td>策略</td><td>條件、參數、交易成本與樣本外測試。</td><td>回測佳不代表未來報酬。</td></tr><tr><td>介面</td><td>輸入範圍、錯誤提示、匯出與重現。</td><td>遊戲化不等於投資依據。</td></tr><tr><td>風險</td><td>集中度、流動性、最大回撤與停損規則。</td><td>工具不能代替個人決策。</td></tr></table></div>
+<div class="note gold">⚠️ <div><b>投資有風險。</b>本頁不構成投資建議；課堂標的、價位與即時判斷皆不整理、不公開。</div></div></section>
+
+<section class="chapter" id="practice"><span class="chip">PRACTICE</span><h2 class="ct">17. 課後實作與驗收</h2>
+<h3>練習一：把一條真流程寫成可診斷資料</h3><p>選一條每月至少發生數次、資料拿得到、風險可控的流程。用口述或文字依序寫出起點、終點、角色、輸入、輸出、例外與耗時，再找一個實際案例從頭走一次。不要先請 AI 優化，先確認現況描述沒有漏步驟。</p>
+<h3>練習二：用兩種圖型看同一問題</h3><p>先用流程圖看步驟與條件，再用序列圖看角色交接。若兩張圖說法不一致，回到 SOP 找出模糊處。這個差異本身就是診斷結果，可能代表責任靠口頭默契、等待沒有被記錄，或退件後不知道回哪一步。</p>
+<h3>練習三：建立 One-shot 圖表提示</h3><p>保存一段已驗證可渲染的 Mermaid 範例，把企業名稱、個資與真實數字換成參數。提示中寫清楚圖型、方向、角色分組、節點命名、例外與輸出格式；生成後一定重新渲染，不能只看程式碼像不像。</p>
+<h3>練習四：做 Before／After 與指標</h3><p>針對重工、等待、退件或交接選一項改善。After 圖要標示哪些步驟刪除、合併、平行、簡化或交給 AI；再定義基準與指標，例如每件人工分鐘、平均等待天數、退件率與缺漏率。效益與成本使用同一期間，釋放人時不能直接寫成現金節省。</p>
+<h3>練習五：小規模試行與回退</h3><p>只選一個部門、一類表單或十個案例先跑。指定流程負責人與人工覆核人，設定成功指標與停止條件；若錯誤率、資料外洩或使用者抱怨超過門檻，就回到原流程。試行結果留下版本、輸入、輸出與失敗紀錄，讓下一輪改善有證據。</p>
+<div class="twrap"><table><tr><th>交付前檢查</th><th>通過條件</th></tr><tr><td>可重現</td><td>另一位同事能依 README 產出相同圖表。</td></tr><tr><td>可追溯</td><td>每張圖知道來自哪份 SOP、哪個版本。</td></tr><tr><td>可回退</td><td>自動化失敗時能回原流程，不遺失資料。</td></tr><tr><td>可稽核</td><td>AI 建議與人工決策分開留下紀錄。</td></tr><tr><td>可交班</td><td>原始碼、匯出圖、限制與未完成事項齊全。</td></tr></table></div>
+<div class="note green">✅ <div><b>最小完成定義：</b>流程能被另一個人看懂、走完、重現、驗證，也知道出錯時怎麼停與怎麼回復。</div></div></section>
+
+<section class="chapter" id="quotes"><span class="chip">QUOTES</span><h2 class="ct">18. 老師金句</h2>
+<div class="golden"><div class="q">「不是為了用平台而用工具，而是用它來檢視你的流程。」</div><div class="a">［10:00］模型選擇應服務問題，不應反過來主導需求。</div></div>
+<div class="golden"><div class="q">「不是為了做 AI Agent 而做 AI Agent。」</div><div class="a">［18:00］先看頻率、效益、資料與風險，再決定是否值得自動化。</div></div>
+<div class="golden"><div class="q">「難在不會設計；腦袋裡有流程，怎麼把它說成語法？」</div><div class="a">［36:00］Mermaid 降低繪圖門檻，但仍需要清楚的流程概念。</div></div>
+<div class="golden"><div class="q">「每個平台都有優勢，玩熟了就是好的平台。」</div><div class="a">［56:00］比較應回到任務、成本、細節與可驗證性。</div></div>
+<div class="golden"><div class="q">「當場要求、當場改，也是在驗證自己。」</div><div class="a">［130:00］即時修改不是表演，而是把回饋快速變成可測版本。</div></div>
+<div class="golden"><div class="q">「腦袋裡有想法、有藍圖，你就有辦法做出來。」</div><div class="a">［150:00］AI 可以建議怎麼走，但方向、場域與驗收仍由人定義。</div></div></section>
+
+<section class="chapter" id="source"><span class="chip">SOURCE</span><h2 class="ct">19. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th>來源</th><td>2026/10/23 單段錄影 152 分 54 秒；PPTX 1 份、HTML 3 份、DOCX 2 份、MP3 1 份與 JPG 1 張。</td></tr><tr><th>語音</th><td>77 段可續跑 ASR，合計 1,781 段，標點率 97%。</td></tr><tr><th>關鍵版</th><td>260 格；逐格隱私掃描後 162 格替換、55 格另裁除瀏覽器帳號與網址列。</td></tr><tr><th>完整版本</th><td>每 15 秒一格，另做獨立完整課堂版；不放公開網站。</td></tr><tr><th>公開頁</th><td>使用 18 張安全精選畫面；原錄影、教材、raw、完整版本與下載檔只回存私人 Drive。</td></tr><tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）。</td></tr></table></div>
+<ul class="pt"><li>逐字稿為機器辨識；Mermaid、UML、One-shot、NotebookLM、Groq、SVG 等名稱依教材與畫面校正。</li><li>尾段「你不用說」等連續重複屬靜音幻覺，已壓縮，不當成課程內容。</li><li>個股、價格、投資工具結果與學員對話不進公開筆記。</li><li>教材功能以轉述、表格與步驟整合，不提供原始程式、文件與下載連結。</li></ul>
+<div class="note gold">🔒 <div><b>版權屬原作者與課程方。</b>本頁為去識別學習筆記；若課程方希望調整或撤下，將配合處理。</div></div></section>
+</article></div><footer><p>📝 10月23日 AI 流程設計 課堂筆記 · 整理：竹貞</p><p>依全程逐字稿、關鍵畫面與多份教材整理 · <a href="s4-flow1023-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="../radio/#ecf">🏠 回筆記館</a></p></footer></body></html>
