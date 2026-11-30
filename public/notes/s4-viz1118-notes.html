@@ -1,0 +1,192 @@
+<!doctype html><html lang="zh-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>11月18日 第四季第三堂｜逐幀課堂筆記</title><meta name="description" content="ECF 第四季第三堂：AI 作品拆解、工具島、星脈圖譜、Mermaid Editor、程式反向工程、Agent 五種模式與 Skill 配對完整筆記。"><style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#4F6654; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head><body><div class="topbar"><a class="btn" href="../radio/#ecf">← 回上一頁</a><b>📝 11月18日 第四季第三堂</b><div class="right"><a class="btn" href="s4-viz1118-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · 訂閱制第四季第三堂</span><h1>不要只看工具多厲害，<span>要看它怎麼進入你的工作流</span></h1>
+<p class="lead">這堂 147 分 53 秒的課，從沉浸式場景、遊戲與 3D 工廠示範開始，逐步拆解 AI 程式開發助手、素材整理、工具島、星脈圖譜、Mermaid Editor、程式反向工程、五種 Agent 模式與 Skill 配對。真正的主線不是「又多認識幾個工具」，而是學會<b>先定義任務、準備上下文、保留原始資料、選對表示方式、留下可修改原檔，再用驗收把成果帶回工作</b>。</p>
+<div class="meta"><span>📅 2026/11/18（三）</span><span>👤 講師：益師傅</span><span>⏱️ 147 分 53 秒</span><span>🧭 工具選型 × 知識視覺化 × Agent</span><span>✍️ 整理：竹貞</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#info">0. 課程資訊與教材</a><a href="#overview">1. 一張圖看懂這堂</a><a href="#demo">2. 先看作品，再拆方法</a><a href="#compare">3. 三種開發助手的差異</a><a href="#context">4. 好結果來自完整上下文</a><a href="#media">5. 圖像、聲音與影片工作流</a><a href="#files">6. 先保留原始檔，再批次整理</a><a href="#island">7. 工具島：從任務找到工具</a><a href="#nexus">8. 星脈圖譜：把材料變成關聯網</a><a href="#layout">9. 同一份資料的七種讀法</a><a href="#mermaid">10. Mermaid：圖表就是可維護文字</a><a href="#editor">11. Editor 2.0 的編修與健檢</a><a href="#handoff">12. .mmd、SVG 與可追溯交付</a><a href="#reverse">13. 程式反向工程與交接</a><a href="#five">14. 從提問到 Agent 的五種模式</a><a href="#skill">15. Skill 配對不是直接安裝</a><a href="#workflow">16. 三款工具串成完整工作流</a><a href="#practice">17. 課後實作與驗收</a><a href="#quotes">18. 老師金句</a><a href="#source">19. 資料來源與整理說明</a></nav><article>
+
+<section class="chapter" id="info"><span class="chip">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table><tr><th>項目</th><th>內容</th></tr><tr><td>課程</td><td>第四季第三堂：從 AI 作品、開發助手與資料整理，走到工具導覽、關聯分析、圖表編修、Agent 模式與 Skill 選型。</td></tr><tr><td>錄影</td><td>單段 2:27:53；完整版本另以每 15 秒一格保存，不公開原始付費錄影。</td></tr><tr><td>教材</td><td>20 頁簡報、3 份 Word 手冊、9 支 HTML 工具與 2 份文字提示，共 15 份原始教材。</td></tr><tr><td>公開範圍</td><td>只發布去識別筆記、18 張安全精選畫面與互動技能地圖；原始錄影、簡報、教材、raw 與下載包均不公開。</td></tr></table></div>
+<div class="note gold">🔒 <div><b>筆記可公開，不等於教材可轉載。</b>本頁轉述課堂方法與學習脈絡，不提供原始程式、手冊、影片或下載連結。</div></div></section>
+
+<section class="chapter" id="overview"><span class="chip">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2><p class="cd">課堂把「看到一個厲害作品」轉成一條可重複的學習路徑：拆任務、補資料、選工具、保留原檔、人工走查與交付。</p>
+<div class="svgwrap"><svg viewBox="0 0 1000 330" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9z" fill="#4F6654"/></marker></defs><rect x="18" y="95" width="160" height="105" rx="14" fill="#EDF3ED" stroke="#9EAE9F"/><text x="98" y="132" text-anchor="middle" font-size="17" font-weight="700">看成品</text><text x="98" y="163" text-anchor="middle" font-size="12">先建立具體想像</text><rect x="212" y="95" width="160" height="105" rx="14" fill="#F4F0E8" stroke="#9EAE9F"/><text x="292" y="132" text-anchor="middle" font-size="17" font-weight="700">拆任務</text><text x="292" y="163" text-anchor="middle" font-size="12">輸入／規則／輸出</text><rect x="406" y="95" width="160" height="105" rx="14" fill="#EEF0F5" stroke="#9EAE9F"/><text x="486" y="132" text-anchor="middle" font-size="17" font-weight="700">補上下文</text><text x="486" y="163" text-anchor="middle" font-size="12">範例／資料／限制</text><rect x="600" y="95" width="160" height="105" rx="14" fill="#F6EEEE" stroke="#9EAE9F"/><text x="680" y="132" text-anchor="middle" font-size="17" font-weight="700">選工具</text><text x="680" y="163" text-anchor="middle" font-size="12">探索／分析／編修</text><rect x="794" y="95" width="160" height="105" rx="14" fill="#EDF3ED" stroke="#9EAE9F"/><text x="874" y="132" text-anchor="middle" font-size="17" font-weight="700">驗收交付</text><text x="874" y="163" text-anchor="middle" font-size="12">原檔／版本／回退</text><line x1="178" y1="147" x2="210" y2="147" stroke="#4F6654" stroke-width="2" marker-end="url(#a)"/><line x1="372" y1="147" x2="404" y2="147" stroke="#4F6654" stroke-width="2" marker-end="url(#a)"/><line x1="566" y1="147" x2="598" y2="147" stroke="#4F6654" stroke-width="2" marker-end="url(#a)"/><line x1="760" y1="147" x2="792" y2="147" stroke="#4F6654" stroke-width="2" marker-end="url(#a)"/></svg><figcaption>這堂課的共同方法：工具只是中段，前面要有問題與材料，後面要有驗收與可維護交付。</figcaption></div>
+<div class="twrap"><table><tr><th>層次</th><th>核心問題</th><th>課堂工具</th></tr><tr><td>探索</td><td>我有哪些工具、該從哪裡開始？</td><td>工具島、Skill 配對器。</td></tr><tr><td>理解</td><td>材料彼此有什麼關係？</td><td>星脈圖譜、七種版面。</td></tr><tr><td>表達</td><td>怎麼把流程、角色與架構說清楚？</td><td>Mermaid Editor、SVG／.mmd。</td></tr><tr><td>重建</td><td>既有程式如何交接或改寫？</td><td>程式反向工程。</td></tr><tr><td>執行</td><td>問題要直接問、查資料，還是交給 Agent？</td><td>五徑、Function Calling、ReAct。</td></tr></table></div>
+<div class="note blue">🧩 <div>五個層次可以分開使用，也能串成一條工作流；不需要為了完整而一次導入所有工具。</div></div></section>
+
+<section class="chapter" id="demo"><span class="chip">00:00–30:00</span><h2 class="ct">2. 先看作品，再拆方法</h2>
+<p>前段連續展示古城互動場景、俯視空襲遊戲、糰子兔戰機與機器人工廠。這些作品的教學價值，不在於每位學員都要做遊戲，而是把抽象的「AI 可以寫程式」變成可觀察的介面、角色、狀態、聲音、鏡頭、規則與輸出。看見完整成品後，再回頭問：它有哪些元件？輸入資料是什麼？使用者如何操作？哪裡需要重新生成？</p>
+<div class="shotgrid"><figure class="shot"><img src="s4-viz1118-img/01-immersive-scene.jpg" alt="古城沉浸式互動場景"><figcaption>沉浸式場景把人物、地點、對話與行動選單放在同一個可操作空間。［05:30］</figcaption></figure><figure class="shot"><img src="s4-viz1118-img/02-game-demo.jpg" alt="俯視空襲遊戲示範"><figcaption>遊戲示範讓需求從「做一個遊戲」細化成控制、關卡、碰撞、分數、音效與回饋。［12:30］</figcaption></figure></div>
+<figure class="shot"><img src="s4-viz1118-img/05-robot-factory.jpg" alt="3D 機器人工廠"><figcaption>機器人工廠把多站裝配、動畫、速度與影片輸出組成可檢查的流程。［28:15］</figcaption></figure>
+<div class="golden"><div class="q">「要學完整的過程，不能只看最後那張圖。」</div><div class="a">作品是入口；真正可移植的是需求拆解、迭代紀錄與驗收方法。</div></div></section>
+
+<section class="chapter" id="compare"><span class="chip">30:00–39:00／55:00–60:00</span><h2 class="ct">3. 三種開發助手的差異</h2>
+<p>課堂比較 Codex、Antigravity 與 Claude Code，不把它們排成永遠固定的名次，而是觀察速度、初稿完整度、細節修補、範例學習、長任務持續性與溝通成本。講師的經驗是：有的工具很快把骨架做到七八成，有的較慢但細節較完整；Claude 類工具在持續給範例、指出錯誤與反覆修正時，能逐步貼近使用者想要的樣子。</p>
+<div class="twrap"><table><tr><th>比較面向</th><th>要觀察什麼</th></tr><tr><td>第一版速度</td><td>從需求到可操作雛形需要多久；不要把快等同於可交付。</td></tr><tr><td>需求遵循</td><td>是否保留指定語言、版型、檔案與既有功能。</td></tr><tr><td>修正能力</td><td>收到錯誤畫面與具體範例後，能否修到位且不破壞別處。</td></tr><tr><td>上下文管理</td><td>長任務是否遺忘先前規則；能否從資料夾與文件讀取完整背景。</td></tr><tr><td>成本與風險</td><td>時間、Token、API、帳號權限與機敏資料是否可控。</td></tr></table></div>
+<div class="note blue">🧭 <div>選型不是問「哪個最好」，而是拿同一個真實任務、同一份材料與同一組驗收條件做比較。</div></div></section>
+
+<section class="chapter" id="context"><span class="chip">PROMPT & CONTEXT</span><h2 class="ct">4. 好結果來自完整上下文</h2>
+<p>一句「幫我做一個網站」只能得到通用猜測。課堂示範裡能做出完整作品，通常同時具備目標、角色、場景、操作、素材、風格、限制、輸出格式與參考範例。若需求很大，應先讓 AI 列出元件與驗收清單，再分段完成；若已有喜歡的成品，直接指出要學的結構，往往比堆疊形容詞有效。</p>
+<div class="twrap"><table><tr><th>上下文</th><th>例子</th><th>驗收</th></tr><tr><td>任務</td><td>建立可離線開啟的單檔 HTML 教學工具。</td><td>雙擊可開，核心功能不依賴伺服器。</td></tr><tr><td>使用者</td><td>初學者、講師或企業承辦。</td><td>不用先懂程式也知道第一步。</td></tr><tr><td>資料</td><td>教材、範例、圖像、欄位與版本。</td><td>來源可追溯，缺資料處不補造。</td></tr><tr><td>互動</td><td>按鈕、拖拉、搜尋、匯入、匯出。</td><td>錯誤時有訊息，重新整理不遺失重要設定。</td></tr><tr><td>限制</td><td>繁體中文、不得外洩金鑰、保留原檔。</td><td>隱私掃描、版本比對與回退皆通過。</td></tr></table></div>
+<div class="golden"><div class="q">「你要把你想要的功能說出來，也要讓它看到你喜歡的例子。」</div><div class="a">範例不是叫 AI 照抄內容，而是把期待的結構變成共同語言。</div></div></section>
+
+<section class="chapter" id="media"><span class="chip">39:00–55:00</span><h2 class="ct">5. 圖像、聲音與影片工作流</h2>
+<p>課堂示範把手冊內容轉成宣傳影片，再串接聲音服務與 API。重點不是某一個聲音或模型，而是理解多媒體工作流會跨過文字腳本、畫面比例、圖像來源、旁白、字幕、轉場、輸出與授權。任何一步只要用了真實人物、第三方帳號或金鑰，都必須在交付前分離。</p>
+<figure class="shot"><img src="s4-viz1118-img/06-mermaid-modules.jpg" alt="Mermaid 手冊影片模組"><figcaption>手冊被重組為 9 個核心模組的直式影片；先定訊息層級，再做動畫與旁白。［40:45］</figcaption></figure>
+<div class="twrap"><table><tr><th>階段</th><th>產出</th><th>風險檢查</th></tr><tr><td>腳本</td><td>每鏡一句重點、畫面與旁白。</td><td>不把教材全文直接搬進影片。</td></tr><tr><td>視覺</td><td>封面、圖卡、場景、比例與字幕安全區。</td><td>來源、肖像、品牌與可公開範圍。</td></tr><tr><td>聲音</td><td>旁白、節奏、發音與停頓。</td><td>聲音授權、真人模仿與 API 金鑰。</td></tr><tr><td>輸出</td><td>MP4、字幕、封面與版本。</td><td>畫面是否殘留帳號、桌面、聊天與檔名。</td></tr></table></div>
+<div class="note gold">⚠️ <div>API 金鑰只放在安全設定或環境變數，不放提示詞、畫面、HTML 原始碼與教學文件。</div></div></section>
+
+<section class="chapter" id="files"><span class="chip">60:00–84:00</span><h2 class="ct">6. 先保留原始檔，再批次整理</h2>
+<p>課堂多次強調：把一整批檔案交給 AI 前，先保留來源原檔，再在新資料夾處理複本。AI 可以依內容分類、重新命名、製作簡報與試算表，但不能讓分類動作變成不可逆搬移。繁體中文、欄位、輸出路徑與禁止修改的範圍要明說；完成後抽查檔案數、零位元、命名一致性與原始檔是否仍在。</p>
+<figure class="shot"><img src="s4-viz1118-img/07-ai-concepts.jpg" alt="AI 概念對照圖"><figcaption>模型、Prompt、Context、Token 與 MCP 被轉成職場比喻，協助初學者建立共同語言。［51:00］</figcaption></figure>
+<ol class="st"><li>複製來源到新工作區，原始資料唯讀保存。</li><li>先列清單與分類規則，遇到不確定檔案放「待確認」。</li><li>小批量試跑，確認命名、語言、欄位與輸出格式。</li><li>再擴大批次，過程留下日誌與失敗清單。</li><li>最後核對檔數、大小、連結與可開啟性，不以「指令跑完」當完成。</li></ol>
+<div class="golden"><div class="q">「原始檔不要動；另外開一個資料夾，讓它在裡面整理。」</div><div class="a">可回復性是 AI 檔案整理的第一條驗收線。</div></div></section>
+
+<section class="chapter" id="island"><span class="chip">84:00–92:00</span><h2 class="ct">7. 工具島：從任務找到工具</h2>
+<p>工具島把大量 HTML 工具做成可探索的空間：一座島代表一類任務，一棟建築代表一支工具。它不是把清單做成立體裝飾，而是降低第一次接觸時的選擇壓力。使用者先看全景、縮小到主題，再讀工具用途、版本與修改說明；講師也可把停靠點排成一條課程路線。</p>
+<div class="shotgrid"><figure class="shot"><img src="s4-viz1118-img/09-tool-island.jpg" alt="工具島群島總覽"><figcaption>工具依主題分成 14 座島，先從任務領域縮小範圍，再進入個別工具。［85:00］</figcaption></figure><figure class="shot"><img src="s4-viz1118-img/10-tool-spotlight.jpg" alt="工具島聚光燈"><figcaption>聚光燈一次只介紹一個工具與用途，避免在導覽時同時灌入所有功能。［88:00］</figcaption></figure></div>
+<figure class="shot"><img src="s4-viz1118-img/11-skill-time-machine.jpg" alt="Skill 時光機"><figcaption>時光機把 Claude 與 Codex 的 Skill 變化做成可回看的路線，提醒工具與能力會持續演進。［90:00］</figcaption></figure>
+<div class="note green">✅ <div>導覽工具必須把「資料」與「場景」分開。工具名稱、檔名、版本與連結要能定期核對，不能只剩漂亮模型。</div></div></section>
+
+<section class="chapter" id="nexus"><span class="chip">19:00／92:00–100:00</span><h2 class="ct">8. 星脈圖譜：把材料變成關聯網</h2>
+<figure class="shot"><img src="s4-viz1118-img/03-nexus-handbook.jpg" alt="星脈圖譜操作手冊"><figcaption>星脈圖譜手冊把基礎操作、論文探勘、程式解析與專題運用分成四篇。［19:00］</figcaption></figure>
+<p>星脈圖譜把概念、人物、論文或程式模組當成節點，把影響、引用、呼叫或其他指定關係畫成連線。球的大小、顏色與位置不是固定答案；它們會隨資料模式與圖例改變。讀圖前先看圖例與資料來源，AI 生成的關係只能作為候選，正式引用仍需回到原文、程式或外部資料查證。</p>
+<div class="twrap"><table><tr><th>輸入</th><th>適合任務</th><th>證據強度</th></tr><tr><td>主題／貼文</td><td>快速探索概念與延伸方向。</td><td>AI 推測，需人工查證。</td></tr><tr><td>文件／網址</td><td>整理教材、會議與專案材料。</td><td>可回到原文核對。</td></tr><tr><td>論文引用</td><td>找種子論文、引用網路與缺口。</td><td>書目資料加原文查證。</td></tr><tr><td>程式資料夾</td><td>理解模組、依賴與重構範圍。</td><td>靜態解析加執行測試。</td></tr></table></div>
+<div class="golden"><div class="q">「先讀圖例，再看圖；不同模式不能用同一套方式解讀。」</div><div class="a">視覺編碼是閱讀規則，不是裝飾。</div></div></section>
+
+<section class="chapter" id="layout"><span class="chip">NEXUS LAYOUTS</span><h2 class="ct">9. 同一份資料的七種讀法</h2>
+<p>力導向適合看群落與核心，環形適合比較整體分布，時間軸看演進，階層樹看上下游，心智圖適合逐層講解，象限適合按兩個維度定位，左右版型適合版本或資料集比較。切換版面不應改動原始資料；如果換個版面就產生不同關係，代表工具把視覺與資料混在一起。</p>
+<div class="twrap"><table><tr><th>你想回答</th><th>先用版面</th><th>再檢查</th></tr><tr><td>誰是核心、有哪些群落？</td><td>力導向。</td><td>節點大小的指標與孤島。</td></tr><tr><td>事情怎麼演進？</td><td>時間軸／蛇形時間軸。</td><td>日期來源與缺漏期間。</td></tr><tr><td>從哪裡往下游？</td><td>階層樹。</td><td>方向、循環依賴與多重父節點。</td></tr><tr><td>兩個版本差在哪？</td><td>左右並排。</td><td>新增、刪除、修改與共同節點。</td></tr></table></div>
+<div class="note blue">💡 <div>切換版面是換觀點，不是換資料。每次得出結論前，先確認關係是否來自來源資料，還是模型補出的推測。</div></div></section>
+
+<section class="chapter" id="mermaid"><span class="chip">94:00–112:00</span><h2 class="ct">10. Mermaid：圖表就是可維護文字</h2>
+<figure class="shot"><img src="s4-viz1118-img/04-mermaid-handbook.jpg" alt="Mermaid 企業實戰手冊"><figcaption>91 個案例橫跨流程、序列、狀態、策略、專案、資料與反向工程。［21:15］</figcaption></figure>
+<figure class="shot"><img src="s4-viz1118-img/12-mermaid-editor.jpg" alt="Mermaid Editor 編輯介面"><figcaption>同一畫面整合語法、即時預覽、方向、元件與匯出；文字原始碼才是可維護正本。［94:45］</figcaption></figure>
+<p>Mermaid 的價值不是免學流程設計，而是讓圖表能像程式碼一樣保存、比較與修改。流程圖看步驟與分支，序列圖看角色互動，狀態圖看案件生命週期，甘特圖看時程，ER 圖看資料關係。先選問題，再選圖型；不能因為某個模板漂亮，就把不適合的資料硬塞進去。</p>
+<div class="golden"><div class="q">「畫一張圖不難，難的是讓它一直是對的。」</div><div class="a">制度一改，原始碼與圖都要能跟著更新，且知道是哪個版本。</div></div></section>
+
+<section class="chapter" id="editor"><span class="chip">100:00–116:00</span><h2 class="ct">11. Editor 2.0 的編修與健檢</h2>
+<figure class="shot"><img src="s4-viz1118-img/13-sequence-diagram.jpg" alt="去背服務序列圖"><figcaption>序列圖將使用者、前端、金鑰管理與 API 依時間順序排列；畫面僅保留角色名稱，不含真實憑證。［105:00］</figcaption></figure>
+<figure class="shot"><img src="s4-viz1118-img/14-production-flow.jpg" alt="生產流程圖"><figcaption>生產流程案例把接單、排程、備料、生產與品檢轉成可編輯節點。［111:30］</figcaption></figure>
+<p>Editor 2.0 除了語法與預覽，還加入案例庫、元件拖拉、方向與對齊、樣式、縮放、版本比對、健檢、匯入與多格式匯出。AI 可以把文件轉成候選圖表，但語法通過只代表「畫得出來」，不代表流程正確。角色、條件、回退、例外與責任仍要用真實案例逐步走查。</p>
+<div class="twrap"><table><tr><th>健檢層</th><th>通過條件</th></tr><tr><td>語法</td><td>乾淨環境可重新渲染，沒有版本專屬錯誤。</td></tr><tr><td>語意</td><td>箭頭、分支、角色與狀態符合真實流程。</td></tr><tr><td>版面</td><td>縮放、列印與手機閱讀仍能辨認，不靠顏色 alone。</td></tr><tr><td>隱私</td><td>圖中沒有真實姓名、帳號、網址參數、金鑰與客戶資料。</td></tr><tr><td>版本</td><td>原始碼、匯出圖與來源文件能互相對上。</td></tr></table></div></section>
+
+<section class="chapter" id="handoff"><span class="chip">HANDOFF</span><h2 class="ct">12. .mmd、SVG 與可追溯交付</h2>
+<p>星脈圖譜可將關聯資料轉成 .mmd，交給 Mermaid Editor 繼續編修；Editor 再匯出 SVG／PNG。這條路把「探索」與「正式交付」分開：前者容許移動、篩選與假設，後者要求語意、排版、版本與責任可檢查。只交圖片會失去可維護性；只交程式碼則讓非技術使用者難以閱讀。</p>
+<div class="twrap"><table><tr><th>交付物</th><th>用途</th><th>最低要求</th></tr><tr><td>.mmd 原始碼</td><td>重建、版本比對與後續修改。</td><td>註明 Mermaid 版本與來源。</td></tr><tr><td>SVG</td><td>簡報與文件中的可編輯向量圖。</td><td>字型、顏色與群組可再修改。</td></tr><tr><td>PNG</td><td>快速預覽與不需再編輯的場合。</td><td>解析度、比例與替代文字足夠。</td></tr><tr><td>README</td><td>說明輸入、步驟、版本、限制與驗收。</td><td>另一個人能重現，不依賴口頭記憶。</td></tr></table></div>
+<div class="note green">✅ <div>最小交付不是一張漂亮圖，而是「來源＋原始碼＋可閱讀圖＋版本＋限制＋重現方法」。</div></div></section>
+
+<section class="chapter" id="reverse"><span class="chip">118:00–126:00</span><h2 class="ct">13. 程式反向工程與交接</h2>
+<figure class="shot"><img src="s4-viz1118-img/16-reverse-engineering.jpg" alt="程式反向工程工具"><figcaption>工具把既有 HTML／程式拆成創作提示、模組報告、Skill 或 Mermaid 圖，協助理解與交接。［122:00］</figcaption></figure>
+<p>反向工程適合面對「程式能跑，但沒有人說得清楚」的情況。輸入可以是單檔、程式片段、多檔資料夾或截圖；輸出則可包含功能摘要、元件清單、資料流、API、狀態機、風險與重建提示。AI 的解讀仍只是靜態候選，必須用實際執行、測試與原作者說明校正。</p>
+<div class="twrap"><table><tr><th>輸出模式</th><th>適合用途</th><th>不可省略</th></tr><tr><td>創作提示詞</td><td>讓另一個模型重建相似功能。</td><td>授權、第三方依賴與已知限制。</td></tr><tr><td>模組報告</td><td>新人交接、重構規劃。</td><td>入口、狀態、資料與失敗路徑。</td></tr><tr><td>Skill</td><td>把固定工作流程轉成可重複執行規則。</td><td>觸發、工具、核准點、停止條件。</td></tr><tr><td>Mermaid／UML</td><td>快速看架構、序列與資料模型。</td><td>箭頭與角色要回到程式驗證。</td></tr></table></div>
+<div class="golden"><div class="q">「程式可以跑，不代表它已經能交接。」</div><div class="a">交接需要把隱藏在程式裡的結構、依賴與限制說清楚。</div></div></section>
+
+<section class="chapter" id="five"><span class="chip">120:00–132:00</span><h2 class="ct">14. 從提問到 Agent 的五種模式</h2>
+<figure class="shot"><img src="s4-viz1118-img/15-five-paths-agent.jpg" alt="從提問到 Agent 五種模式"><figcaption>手冊用同一問題比較直接提問、函式呼叫、預先資料、內建工具與 ReAct。［120:30］</figcaption></figure>
+<figure class="shot"><img src="s4-viz1118-img/08-five-paths-book.jpg" alt="五徑操作手冊"><figcaption>五徑把五種模式的回答、工具呼叫、Token 與費用放在同一畫面比較。［64:45］</figcaption></figure>
+<div class="twrap"><table><tr><th>模式</th><th>誰決定下一步</th><th>適合情境</th></tr><tr><td>A 直接提問</td><td>使用者把問題一次交給模型。</td><td>解釋、草稿與不需外部資料的工作。</td></tr><tr><td>B Function Calling</td><td>模型選函式，程式執行並回傳結構化結果。</td><td>庫存、報價、請假與企業系統查詢。</td></tr><tr><td>C 預先餵資料</td><td>系統先檢索或整理，再交給模型回答。</td><td>文件問答、規章與可追溯知識。</td></tr><tr><td>D 內建工具</td><td>平台提供搜尋、程式、檔案等工具。</td><td>需要平台原生能力的快速任務。</td></tr><tr><td>E ReAct</td><td>模型在思考、行動與觀察之間迴圈。</td><td>多步探索，但需限制回合與停止條件。</td></tr></table></div>
+<div class="golden"><div class="q">「Agent 不是越自主越好；選對模式，比追求最像 Agent 更重要。」</div><div class="a">能用固定流程解決的問題，不必增加自主性、成本與風險。</div></div></section>
+
+<section class="chapter" id="skill"><span class="chip">126:00–140:00</span><h2 class="ct">15. Skill 配對不是直接安裝</h2>
+<div class="shotgrid"><figure class="shot"><img src="s4-viz1118-img/17-skill-matcher.jpg" alt="Skill 智能配對器"><figcaption>配對器依目標平台、領域與需求產生候選清單，附繁中用途與安裝提示。［126:15］</figcaption></figure><figure class="shot"><img src="s4-viz1118-img/18-skill-results.jpg" alt="Skill 配對結果"><figcaption>候選項目會顯示分數、用途與來源；分數高仍不代表安全或適用。［129:30］</figcaption></figure></div>
+<p>Skill 配對器的定位是縮小搜尋範圍，不是替使用者做安裝決策。來源可能來自不同技能庫，安裝指令也可能是推測；正式使用前要回到來源檔、閱讀 SKILL.md、檢查腳本、權限、網路、刪除與對外動作，最好先在隔離資料與小範圍任務試跑。</p>
+<ol class="st"><li>先寫清楚任務與平台，不用熱門名稱代替需求。</li><li>查看來源、作者、更新日期與實際檔案，不只看摘要。</li><li>閱讀觸發條件、工具依賴、輸出、權限與停止條件。</li><li>用假資料或非敏感副本試跑，核對它實際做了什麼。</li><li>確定能被 Codex 與 Claude 共同理解、交接與維護，再納入正式流程。</li></ol>
+<div class="note gold">🛡️ <div>外部 Skill 等同會執行的工作說明。安裝前要像審查程式一樣審查，不把「配對成功」當成「可安全使用」。</div></div></section>
+
+<section class="chapter" id="workflow"><span class="chip">INTEGRATION</span><h2 class="ct">16. 三款工具串成完整工作流</h2>
+<p>20 頁簡報把工具島、星脈圖譜與 Mermaid Editor 串成一條路：先用工具島定位任務與工具，再用星脈圖譜匯入材料、探索節點與關係，最後輸出 .mmd 到 Editor 修正語法、版面與內容，匯出 SVG／PNG 做正式交付。每一段都保留中間檔，才能回到前一步修正，而不是從頭重做。</p>
+<div class="svgwrap"><svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg"><defs><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9z" fill="#4F6654"/></marker></defs><rect x="55" y="75" width="240" height="120" rx="18" fill="#EDF3ED" stroke="#4F6654"/><text x="175" y="120" text-anchor="middle" font-size="22" font-weight="700">工具島</text><text x="175" y="153" text-anchor="middle" font-size="14">依任務找工具與路線</text><rect x="380" y="75" width="240" height="120" rx="18" fill="#EEF0F5" stroke="#4F6654"/><text x="500" y="120" text-anchor="middle" font-size="22" font-weight="700">星脈圖譜</text><text x="500" y="153" text-anchor="middle" font-size="14">匯入材料、探索關聯</text><rect x="705" y="75" width="240" height="120" rx="18" fill="#F4F0E8" stroke="#4F6654"/><text x="825" y="120" text-anchor="middle" font-size="22" font-weight="700">Mermaid Editor</text><text x="825" y="153" text-anchor="middle" font-size="14">修正、健檢、匯出</text><line x1="295" y1="135" x2="372" y2="135" stroke="#4F6654" stroke-width="3" marker-end="url(#b)"/><line x1="620" y1="135" x2="697" y2="135" stroke="#4F6654" stroke-width="3" marker-end="url(#b)"/></svg><figcaption>導覽 → 分析 → 編修；.mmd 是中間橋梁，README 與來源則維持全程可追溯。</figcaption></div>
+<div class="twrap"><table><tr><th>階段</th><th>保存</th><th>驗收</th></tr><tr><td>導覽</td><td>任務、候選工具、版本與路線。</td><td>選擇理由能說清楚，連結可用。</td></tr><tr><td>分析</td><td>來源資料、圖譜 JSON／工作區與假設。</td><td>節點與關係可回到證據。</td></tr><tr><td>編修</td><td>.mmd、版本差異與修正紀錄。</td><td>語法、語意、隱私與版面通過。</td></tr><tr><td>交付</td><td>SVG／PNG、README 與限制。</td><td>另一人可重建、可修改、可回退。</td></tr></table></div></section>
+
+<section class="chapter" id="practice"><span class="chip">PRACTICE</span><h2 class="ct">17. 課後實作與驗收</h2>
+<h3>練習一：把一個作品拆成需求表</h3><p>從課堂示範或自己的工具選一個，列出使用者、情境、輸入、互動、狀態、輸出、限制與驗收。先不要求 AI 重做，先確認自己能說清楚作品由哪些部分組成。</p>
+<h3>練習二：同一批材料做兩種圖</h3><p>把一份會議或教材放進關聯圖，再用 Mermaid 畫成流程或序列圖。比較「探索關聯」與「正式說明」的差異；所有 AI 補出的關係標記為待確認。</p>
+<h3>練習三：做一次可回復的資料夾整理</h3><p>保留唯讀來源，複製十個非敏感檔到工作區；讓 AI 分類與重新命名，再核對檔數、大小、重複與零位元。錯誤時從副本重來，不在來源上直接修。</p>
+<h3>練習四：比較五種模式</h3><p>選一個需要查資料的問題，分別用直接提問、預先資料與工具呼叫處理。記錄準確度、工具步驟、Token、成本與失敗方式；不要只評「哪個回答比較像人」。</p>
+<h3>練習五：審查一個 Skill</h3><p>讀來源與 SKILL.md，畫出觸發、步驟、工具、寫入、對外與停止條件。若有刪除、傳送、付款或帳號權限，標出人工核准點；用假資料試跑後才決定是否採用。</p>
+<div class="twrap"><table><tr><th>交付前檢查</th><th>通過條件</th></tr><tr><td>可理解</td><td>另一個人不用看原對話，也知道目的、輸入與下一步。</td></tr><tr><td>可重現</td><td>依 README 能重建核心成果。</td></tr><tr><td>可追溯</td><td>每個結論、節點與圖知道來自哪份資料。</td></tr><tr><td>可回退</td><td>原始資料、前一版本與停止條件都存在。</td></tr><tr><td>可安全共享</td><td>姓名、帳號、金鑰、聊天、檔名與付費教材未外洩。</td></tr></table></div></section>
+
+<section class="chapter" id="quotes"><span class="chip">QUOTES</span><h2 class="ct">18. 老師金句</h2>
+<div class="golden"><div class="q">「有想法、有藍圖，就有機會把它做出來。」</div><div class="a">作品不是從工具清單開始，而是從清楚的問題與使用情境開始。</div></div>
+<div class="golden"><div class="q">「每個平台都有它的優勢，玩熟了就是好平台。」</div><div class="a">熟悉包含知道它擅長什麼、會在哪裡失敗，以及怎麼驗收。</div></div>
+<div class="golden"><div class="q">「原始資料要留著，再讓 AI 去整理副本。」</div><div class="a">可回復性優先於批次速度。</div></div>
+<div class="golden"><div class="q">「不是把所有工具都拿出來，而是依任務去找。」</div><div class="a">工具島與配對器的共同價值，是降低選擇負擔。</div></div>
+<div class="golden"><div class="q">「圖能畫出來，還是要自己走一遍。」</div><div class="a">語法正確不等於流程正確；真實案例走查不可省略。</div></div>
+<div class="golden"><div class="q">「Agent 不是越自主越好。」</div><div class="a">先用最簡單、可控、可驗證的模式完成任務。</div></div></section>
+
+<section class="chapter" id="source"><span class="chip">SOURCE</span><h2 class="ct">19. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th>來源</th><td>2026/11/18 單段錄影 147 分 53 秒；PPTX 1、DOCX 3、HTML 9、TXT 2，共 15 份教材。</td></tr><tr><th>語音</th><td>74 段可續跑 ASR，合計 1,449 段；正式頁只引用經教材與畫面交叉確認的內容。</td></tr><tr><th>關鍵版</th><td>424 張候選關鍵畫面；逐張去識別後另做 raw HTML、Markdown 與手機 PDF。</td></tr><tr><th>完整版本</th><td>每 15 秒一格，共 592 格；二次全片掃描後 395 格以說明卡替換，197 格保留安全課程畫面。</td></tr><tr><th>公開頁</th><td>18 張安全精選畫面；原始錄影、簡報、教材、raw、完整版本與下載檔均不公開。</td></tr><tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）。</td></tr></table></div>
+<ul class="pt"><li>逐字稿為機器辨識；Antigravity、Claude Code、Codex、Groq、Mermaid、ReAct、Function Calling、Skill 等名稱依教材與畫面校正。</li><li>學員姓名、線上教室、聊天、帳號、桌面、本機檔名、第三方帳號與 API 憑證已移除；口述中的學員稱呼統一匿名化。</li><li>工具功能以課堂當時版本為準；實際採用前需回官方來源確認最新資訊與授權。</li><li>教材內容以轉述、表格、流程與實作整合，不提供原始程式、手冊或下載連結。</li></ul>
+<div class="note gold">🔒 <div><b>版權屬原作者與課程方。</b>本頁為去識別學習筆記；若課程方希望調整或撤下，將配合處理。</div></div></section>
+</article></div><footer><p>📝 11月18日 第四季第三堂 課堂筆記 · 整理：竹貞</p><p>依全程逐字稿、關鍵畫面、20 頁簡報與 15 份教材整理 · <a href="s4-viz1118-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="../radio/#ecf">🏠 回筆記館</a></p></footer></body></html>
