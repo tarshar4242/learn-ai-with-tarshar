@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP61 課堂筆記｜那些存在側邊欄的 AI 助理</title>
+<meta name="description" content="依直播錄影與教學簡報整理，從瀏覽器、Office 到 Google Workspace，理解不同 AI 側邊欄如何讀取、修改和跨檔工作。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#386183; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head><body>
+<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP61 課堂筆記</b><div class="right"><a class="btn" href="ep61-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · 直播電台 · EP61</span>
+<h1>讓 AI 待在工作現場，<span>先看它能讀和能改什麼</span></h1>
+<p class="lead">從瀏覽器頁面到工作表、文件和投影片，這堂直播比較不同位置的 AI 助理。<br>跟著示範看擴充功能、官方增益集、原生檔案和跨文件協作，辨識各自的作用範圍。<br>本頁依<b>51 分 14 秒錄影、逐字稿、關鍵畫面與課程簡報</b>整理，重點段落附影片時間戳。</p>
+<div class="meta"><span>📅 直播電台 EP61</span><span>👤 直播課程整理</span><span>⏱️ 51 分 14 秒</span><span>🧩 Office × Workspace × 瀏覽器</span><span>🔰 小白友善</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-browser">2. 瀏覽器側邊欄先確認哪個分頁正在分享</a><a href="#sec-word">3. Word 裡先看來源與新增範圍，再採用文字</a><a href="#sec-excel">4. Excel 的側欄有儲存格上下文，驗收要回到格子</a><a href="#sec-powerpoint">5. 跨 Word 和 PowerPoint 前，先讓來源文件可被辨認</a><a href="#sec-workspace">6. Google 文件先辨識原生側欄與外掛入口</a><a href="#sec-deck">7. 把 48 頁簡報轉成一套挑選方法</a><a href="#sec-lessons">8. 這堂課真正在教的事</a><a href="#sec-quotes">9. 老師金句</a><a href="#sec-src">10. 資料來源與整理說明</a></nav><article><section class="chapter" id="sec-info"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table><tr><th>課程名稱</th><td>那些存在側邊欄的 AI 助理</td></tr><tr><th>錄影長度</th><td>51 分 14 秒</td></tr><tr><th>教學簡報</th><td>48 張投影片，涵蓋常見安裝入口、三種操作深度、工具對照和課後練習範例。</td></tr><tr><th>複習方式</th><td>先找自己常用的工作程式，再跟著該章時間戳回看操作。</td></tr></table></div>
+<p><a href="ep61-downloads/ep61-handbook.pdf">下載課堂筆記 PDF</a> · <a href="ep61-downloads/ep61-handbook.docx">下載可編輯 Word</a></p>
+<div class="note steel">📄 <div>這份筆記將直播示範和簡報中的補充資訊分開標示。工具介面、支援範圍與方案以課堂錄影及教材當時的環境為準。</div></div>
+<figure class="shot"><img src="ep61-img/01-course.jpg" alt="EP61 課程開場圖"><figcaption>開場用一張圖把摘要、問答、整理、搜尋、生成和協作放在同一個工作場景，後續以各個軟體實際打開側邊欄比較。［02:30］</figcaption></figure>
+</section><section class="chapter" id="sec-overview"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2>
+<p class="cd">把 AI 放到文件旁邊，省下的是帶資料去另一個對話窗的步驟。能否真的修改手上的檔案，取決於助理所在的位置、檔案格式和授權範圍。</p>
+<div class="svgwrap"><svg viewBox="0 0 720 107" role="img" aria-label="先定位工作場景，再選側欄並驗收輸出"><rect x="5" y="12" width="160" height="83" rx="12" fill="#eef4fb" stroke="#cfe0f1"/><text x="85" y="45" text-anchor="middle" font-weight="700">Office 文件</text><text x="85" y="72" text-anchor="middle" font-size="12">看修訂、公式與投影片</text><text x="178" y="57" text-anchor="middle" fill="#718097">→</text><rect x="190" y="12" width="160" height="83" rx="12" fill="#eef4fb" stroke="#cfe0f1"/><text x="270" y="45" text-anchor="middle" font-weight="700">Google Workspace</text><text x="270" y="72" text-anchor="middle" font-size="12">看檔案格式與外掛入口</text><text x="363" y="57" text-anchor="middle" fill="#718097">→</text><rect x="375" y="12" width="160" height="83" rx="12" fill="#eef4fb" stroke="#cfe0f1"/><text x="455" y="45" text-anchor="middle" font-weight="700">網頁與瀏覽器</text><text x="455" y="72" text-anchor="middle" font-size="12">看分頁範圍與網站授權</text><text x="548" y="57" text-anchor="middle" fill="#718097">→</text><rect x="560" y="12" width="160" height="83" rx="12" fill="#eef4fb" stroke="#cfe0f1"/><text x="640" y="45" text-anchor="middle" font-weight="700">人做驗收</text><text x="640" y="72" text-anchor="middle" font-size="12">看實際修改與可復原性</text></svg><figcaption>先找工作所在的位置，再看助理能讀、能改、能否跨檔，最後回原文件核對。</figcaption></div>
+<div class="twrap"><table><tr><th>操作層次</th><th>下指令前要先確認的事</th></tr><tr><td>讀取</td><td>目前這個分頁或文件可不可讀？選取範圍會不會影響答案？</td></tr><tr><td>編輯</td><td>結果是建議文字、插入複本，還是直接寫入原文件？有無版本或修訂記錄？</td></tr><tr><td>代理</td><td>能否同時使用不同分頁或文件？工作範圍有沒有經過授權？</td></tr></table></div>
+<div class="note blue">💡 <div>比較助理時，可以用同一份測試文件和同一個小任務，逐一查看它看到什麼、動了哪裡、能否還原。</div></div>
+</section><section class="chapter" id="sec-browser"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">04:43–19:17</span><h2 class="ct">2. 瀏覽器側邊欄先確認哪個分頁正在分享</h2>
+<p>直播先從瀏覽器開始。老師打開擴充功能後，一面保留原有網頁，一面用側欄示範下指令。左側的工作區可以是搜尋頁，也可以另外開資料頁。右側的助理是否實際在閱讀指定網頁，要看介面顯示的分頁分享狀態，以及回答能否對上頁內內容。以網路研究來說，先關掉無關的分頁，再用一到兩個公開頁面測試，可以清楚判斷助理引用的是目前頁面還是它自行找到的資料。</p>
+<p>影片中出現一個購物搜尋例子，畫面左側仍是搜尋入口，右側助理顯示正在分享目前分頁。助理開始整理查詢方向時，仍然要核對它判定的商品型號、期間與地點。當前側欄出現「新分頁」的分享標籤時，尤其值得回頭確認目前是否真的開在想用的那張商品頁。</p>
+<figure class="shot"><img src="ep61-img/08-browser-sidebar.jpg" alt="Google 網頁與側邊助理並排"><figcaption>搜尋頁在左，詢問與回應在右。畫面底部的分頁標籤交代這次分享了哪一頁，讀者可以用它確認資料範圍。［16:40］</figcaption></figure>
+<div class="twrap"><table><tr><th>想完成的事</th><th>先指定的條件</th><th>可驗收的結果</th></tr><tr><td>摘要一個網頁</td><td>指定當前頁面與摘要長度</td><td>每個重點能指回頁內段落</td></tr><tr><td>比較商品或規格</td><td>指定年份、型號、地區及比較欄位</td><td>結果附對應頁面與可核對的規格</td></tr><tr><td>交付整理稿</td><td>說清楚需分析、搜尋或實際操作</td><td>看得到助理執行了哪些步驟</td></tr></table></div>
+<h3>分割視窗讓兩份結果可以對照</h3>
+<p>老師用側欄或分割視窗讀兩個新聞整理，在兩個工具都回傳後比較內容，接著請助理把合併的結果輸出成 .docx。示範當下的分割視窗同時開兩側，側欄本身另有獨立使用位置。比較輸出時可固定同一個題目，先各自留結果，再逐項核對兩邊都出現、只有一邊出現、或互相矛盾的說法。這段也區分了讀取兩邊的畫面與控制兩邊；老師說明課堂當時可以一起分析，控制動作未必都會成功。［11:25–13:38、18:42–19:12］</p>
+<div class="note gold">🔒 <div>安裝在自己的電腦不等於在本機完成分析。這堂課一開始提醒，雲端助理可能會把內容送往服務端，涉及公司或人事資料時先確認規範，再決定可交給工具的範圍。［04:05–04:15、24:40–24:56］</div></div>
+</section><section class="chapter" id="sec-word"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">19:23–36:45</span><h2 class="ct">3. Word 裡先看來源與新增範圍，再採用文字</h2>
+<p>轉到 Office 後，老師用 Word 示範開啟側欄與尋找增益集。在編輯區保留資料原位，旁邊的助理讀取上下文，再依需求整理段落或表格。畫面有顯示處理狀態和已完成幾項，觀察這些訊息可以區別它正在構思、剛開始做，還是已把資料放進文件。</p>
+<p>尋找官方工具時，以官方產品頁或應用程式市集內的發行者欄位對照。輸入短名稱後常會看到許多功能類似的第三方產品。若公司或學校管理員另有規範，應使用核准的工具與帳號。先開一份測試副本，要求修改一段或新增一張短表，再檢查段落位置、表格欄位，以及原文是否仍保留。</p>
+<figure class="shot"><img src="ep61-img/02-official.jpg" alt="ChatGPT for Word 官方產品頁的安裝入口"><figcaption>直播切到產品頁查找安裝入口。把這裡顯示的產品名稱和增益集清單對上，能降低裝錯同名工具的機會。［23:50］</figcaption></figure>
+<figure class="shot"><img src="ep61-img/03-word-sidebar.jpg" alt="Word 中 ChatGPT 側邊欄顯示處理中"><figcaption>側欄列出整理中的工作與完成進度。此處先從進度看任務做到哪，結果仍需回文件中央確認。［27:10］</figcaption></figure>
+<div class="note blue">📌 <div>要求「先列出會改哪幾段與為何要改」，能把預覽和正式寫入分成兩步。收到成果後，用文件的修訂紀錄或版本留存逐項檢查。</div></div>
+<h3>先定義表格欄位，再看助理怎麼規劃</h3>
+<p>實錄把過去的直播課程清單交給 Word 側欄整理，先說明表格頂端列要放什麼，再從助理的規劃或執行進度確認它是否按要求做。讀者可練習把總集數、課名、是否加播和連結拆成明確欄位，讓助理先用三筆資料試填。如果它把加播錯併進正式集數，或同一集拆成兩個標題，就先修正欄位規則再要求全表處理。［24:15–27:37］</p>
+<p>後續也示範在側欄選擇既有技能，以及用可重複的說明建立新技能。直播的例子是依課程名稱產生一張配圖。比較耐用的寫法會先說明每次輸入是一個課程名稱、想呈現什麼內容，以及結果應放在哪。只有偶爾做一次的任務，先直接下指令試流程，規格穩定後再存成技能。［30:00–36:21］</p>
+</section><section class="chapter" id="sec-excel"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">36:59–39:20</span><h2 class="ct">4. Excel 的側欄有儲存格上下文，驗收要回到格子</h2>
+<p>Excel 實作切換到一份活頁簿。側欄顯示選定的儲存格位置，這項線索能幫讀者辨認助理究竟在哪一格附近工作。即使同一品牌出現在 Word、Excel 與 PowerPoint，工作物件仍然不同。文件談的是段落和表格，試算表需要精確到工作表、公式、範圍與輸出欄位。</p>
+<p>把同一份問卷測試表留作對照。第一輪讓助理標示缺漏、重複或公式錯誤，第二輪才在副本或新工作表加入清理與統計。點開一個結果儲存格，看看它是會跟原始值更新的公式，還是普通的固定數字。課程簡報另列了樞紐、情境分析和整理格式等應用，使用時可從小範圍開始逐一驗證。</p>
+<figure class="shot"><img src="ep61-img/04-excel-sheet.jpg" alt="Excel 工作表與 ChatGPT 增益集"><figcaption>工作表和提示區並排，提示區顯示已選位置。用一格一表作為第一個測試範圍，結果比較容易回頭核對。［37:20］</figcaption></figure>
+<div class="note gold">🔎 <div>抽查公式的表名、欄名、範圍和空值處理。資料量很大時，先用小範例手算一個結果，確認兩邊的計算規則一致。</div></div>
+</section><section class="chapter" id="sec-powerpoint"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">39:20–45:10</span><h2 class="ct">5. 跨 Word 和 PowerPoint 前，先讓來源文件可被辨認</h2>
+<p>老師接著打開 PowerPoint，讓旁邊的 Claude 助理從另一個 Office 文件取得資訊，準備把文字做成投影片。畫面中可以看到投影片中央是可編輯頁面，指令則留在右側。這段示範的前提是助理能辨識來源的檔名和所在位置。先給清楚的檔案名稱、存檔後再送指令，可以少掉許多找不到文件的往返。</p>
+<p>拿到簡報後，最有用的檢查是打開一張投影片驗三件事。先選取標題和圖表，看物件是否可編輯。再對照母片，確認新增頁有沒有延續版型。最後回 Word 找原文，確認從文字改寫成簡報時，抽樣資料、原有術語和論述邏輯仍對得上。</p>
+<p>直播第一次請 PowerPoint 端找「文件 2」，因為 Word 文件尚未存檔而找不到。老師後來回 Word 端直接下指令，將直播清單交給 PowerPoint，畫面才進入製作流程。這個分水嶺說明兩件事：來源文件要有明確位置，跨程式協作也可以由來源端先發出任務，減少目的端猜錯文件。［41:21–42:33］</p>
+<figure class="shot"><img src="ep61-img/05-powerpoint.jpg" alt="PowerPoint 投影片與 Claude 助理並排"><figcaption>空白投影片留在左側，右側 Claude 提供發指令的位置。這個畫面適合先指定參照檔與輸出形式，再檢查實際生成的投影片。［40:35］</figcaption></figure>
+<figure class="shot"><img src="ep61-img/06-office-install.jpg" alt="PowerPoint 的增益集清單"><figcaption>「我的增益集」顯示當下已安裝的工具，下面另有熱門選項。安裝前從產品頁與發行者回查，安裝後從這裡核對實際出現的名稱。［44:20］</figcaption></figure>
+<div class="note steel">🔧 <div>直播第一次請側欄參考的 Word 文件尚未存檔，當時助理回覆找不到。遇到同樣狀況，先把來源存成名稱明確的檔案，再試更小的讀取任務。</div></div>
+</section><section class="chapter" id="sec-workspace"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">46:10–51:14</span><h2 class="ct">6. Google 文件先辨識原生側欄與外掛入口</h2>
+<p>最後回到瀏覽器裡的 Google 文件。示範畫面可看到 Gemini 側欄和文件編輯區。老師先提出一段簡短的介紹任務，觀察生成結果如何接進文件。這種低成本測試很適合先做，因為同一頁可能同時出現原生的 AI 功能、透過「擴充功能」進入的助理，以及更外層的瀏覽器側邊欄。</p>
+<p>教學簡報補充，Google 原生文件與在 Google 介面開啟的 Office 格式檔，外掛支援可能不同。若入口缺席，可先在副本確認檔案格式與帳號方案，必要時另存為 Google 文件、試算表或簡報。資料寫入前先留版本，也便於查看增益集是否只更新目前檔案，以及修改能否回復。</p>
+<figure class="shot"><img src="ep61-img/07-docs-gemini.jpg" alt="Google 文件的 Gemini 側邊欄"><figcaption>在 Google 文件旁提出簡短的資料介紹需求。可從結果與參考來源回查，然後再決定是否把內容寫進文件。［47:30］</figcaption></figure>
+<div class="twrap"><table><tr><th>入口類型</th><th>在課程材料裡如何辨認</th></tr><tr><td>Google 原生助理</td><td>從文件內的 Gemini 入口啟動，用目前文件做內容測試。</td></tr><tr><td>Workspace 外掛</td><td>經 Workspace 市集安裝，回到受支援的程式找「擴充功能」。</td></tr><tr><td>外部連接功能</td><td>在外部 AI 介面登入與授權 Google 檔案，操作入口留在外部服務。</td></tr></table></div>
+<p>Google 文件裡還示範把修訂限制在第一頁，並請助理以不同文字樣式指出修改位置。課堂當時也觀察到關掉其中一個側欄後，面板內呈現的內容會消失。重要的建議如果仍在側欄，先將必要內容存回文件或附註，再關掉面板。［48:29–50:00］</p>
+</section><section class="chapter" id="sec-deck"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">簡報補充</span><h2 class="ct">7. 把 48 頁簡報轉成一套挑選方法</h2>
+<p class="cd">以下整理自簡報的工具對照與練習案例。簡報列的是操作路徑和可試任務，實錄章節另外標出老師當場成功、受限或改用其他做法的步驟。</p>
+<div class="twrap"><table><tr><th>手上的工作</th><th>練習範圍</th><th>回到原檔核對</th></tr><tr><td>Word／Docs 研究摘要</td><td>選一段非機敏的「研究發現」，要求縮成約兩百字，保留原有資料與語氣。</td><td>樣本數、引文、研究結論，以及段落是否被改動。</td></tr><tr><td>Excel／Sheets 清理模擬問卷</td><td>先找缺漏、重複值和欄名問題。確認之後再另建清理表。</td><td>樣本數、變項、公式參照及原資料是否保留。</td></tr><tr><td>PowerPoint／Slides 延伸簡報</td><td>在範本中只新增兩頁，寫研究設計與分析流程，設定文字量與最小字級。</td><td>母片相容性、元件是否可編輯、圖表數值與引用。</td></tr><tr><td>網頁研究</td><td>指定正在閱讀的分頁、比較維度和結果格式，先在小範圍測試。</td><td>摘要對應的頁面、資料來源與回傳結果是否一致。</td></tr></table></div>
+<div class="note gold">🔒 <div>裝好只是第一關。簡報建議依序核對帳號、軟體版本、組織管理政策、方案或地區，以及檔案格式。用公開資料或自製測試檔試跑，比直接用真實個資容易還原和比較。</div></div>
+</section><section class="chapter" id="sec-lessons"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">00:00–51:14</span><h2 class="ct">8. 這堂課真正在教的事</h2>
+<h3>位置改變了來回的成本，也改變了權限的問題</h3>
+<p>當文件就在畫面中央時，傳資料給助理所需要的步驟變少了。對正在改稿、整理表格和做投影片的人來說，最先改善的是工作節奏。不過側欄和內容靠得更近，也需要清楚知道它讀取哪些範圍，以及哪個按鈕會觸發實際更改。把「能問內容」和「有權更動」逐項辨識，可以兼顧便利與控制。</p>
+<h3>一個可驗收的指令會寫出輸入和交付</h3>
+<p>「請改善這份檔案」無法方便地判斷改動範圍。以課堂的例子，先講明指定分頁、文件段落、儲存格或來源檔，再講清楚想要的是三個條列、可編輯的簡報頁，或另一張工作表。交付後在原先指定的位置逐項核對，若跨檔，要查來源是否是剛才存好的那份檔。</p>
+<h3>追蹤修訂、試算表公式和可編輯物件需要不同檢查</h3>
+<p>同一句提示詞放到不同軟體，對結果的期待要跟著改。Word 可以回看原文的論述和修訂。試算表要能追回計算來源。簡報頁除了內容，還要檢查字體、圖表與母片。第一次試用可只改一小塊，跑通再擴充；比較兩個助理時，用同一份副本重複相同任務，就容易看出哪一種能力有差。</p>
+<div class="note green">✅ <div>第一次開著側欄完成工作後，留下三個證據：這次的輸入範圍、前後差異，以及原內容的保留或可復原方式。</div></div>
+</section><section class="chapter" id="sec-quotes"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">QUOTES</span><h2 class="ct">9. 老師金句</h2>
+<div class="golden"><div class="q">「所以不要以為你把它灌在你的電腦，它就在你的地端跑。」</div><div class="a">［04:15］講解瀏覽器擴充之前，先說明工具安裝位置與處理資料的位置。</div></div>
+<div class="golden"><div class="q">「那他這時候他就會按照我給他的要求，按照我給他的規定。」</div><div class="a">［26:07］表格整理過程中，助理會先規劃動作，讀者可以從進度反查它理解的任務。</div></div>
+<div class="golden"><div class="q">「比如說我現在看到這個，我希望把每一門課都做一張示意圖。」</div><div class="a">［33:29］引出如何把固定的小工作整理成側欄可重複使用的技能。</div></div>
+<div class="golden"><div class="q">「因為我這邊沒有存檔。」</div><div class="a">［41:27］來源無法被跨程式流程找到，老師回到原本的 Word 檔檢查。</div></div>
+<div class="golden"><div class="q">「他一樣，你關掉之後他就不見了。」</div><div class="a">［49:54］側欄結果暫時顯示時，先決定哪些內容需要留在原文件。</div></div>
+</section><section class="chapter" id="sec-src"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">SOURCE</span><h2 class="ct">10. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th>來源</th><td>EP61 課堂錄影 1 支與原課程 48 張投影片。</td></tr><tr><th>整理者</th><td>竹貞</td></tr><tr><th>時間索引</th><td>［mm:ss］為錄影中可以回查的位置。</td></tr></table></div>
+<ul class="pt"><li>錄影逐字稿以本機語音辨識產生，產品名及引文依簡報、畫面與前後文核對。</li><li>公開頁選用經人工篩選及遮蔽的畫面。教材與課堂錄影的權利歸原作者。</li><li>公開頁整理的是當次授課流程。重做前可先在自己的帳號確認是否出現同一介面及指令入口。</li></ul>
+</section></article></div>
+<footer><p>EP61 課堂筆記 · 竹貞整理</p><p>依課堂錄影與簡報整理 · <a href="ep61-ai-skills.html">互動技能地圖</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">回直播筆記</a></p></footer></body></html>

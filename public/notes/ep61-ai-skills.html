@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EP61 互動技能地圖｜那些存在側邊欄的 AI 助理</title>
+  <style>
+    :root{color-scheme:light;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;background:#f7f8fa;color:#20334a}
+    body{margin:0;line-height:1.65}main{max-width:56rem;margin:auto;padding:1.3rem 1rem 3rem}a{color:#214c75}
+    h1{font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.25;margin:.75rem 0}header p{margin:0 0 1rem}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;margin-top:1rem}
+    article{background:white;border:1px solid #dbe6ee;border-radius:14px;padding:1rem 1.2rem}
+    h2{font-size:1.17rem;margin:0}article p{margin:.55rem 0}label{display:block;margin-top:.85rem}input{width:1.1rem;height:1.1rem;vertical-align:middle;accent-color:#386183}
+    progress{width:100%;accent-color:#386183}small{display:block;color:#495c70}footer{margin-top:1rem}
+  </style>
+</head>
+<body><main>
+  <header>
+    <a href="ep61-notes.html">← EP61 課堂筆記</a>
+    <h1>側邊欄助手實作地圖</h1>
+    <p>先挑一個你平常工作的地方，用一份測試檔實際做一遍。</p>
+    <label for="progress" id="progress-label">已完成 0／4 項</label>
+    <progress id="progress" max="4" value="0"></progress>
+    <small>勾選進度保存在目前瀏覽器。</small>
+  </header>
+  <div class="grid">
+    <article>
+      <h2>瀏覽器｜限定分頁範圍</h2>
+      <p>用一個公開網頁測試摘要，列出三個重點，再用頁面內的段落核對兩項。</p>
+      <a href="ep61-notes.html#sec-browser">看課堂示範</a>
+      <label><input type="checkbox" value="browser"> 我已對照摘要與原網頁</label>
+    </article>
+    <article>
+      <h2>Word｜修改指定段落</h2>
+      <p>選取一段測試文字，要求保留數字和結論，改寫語氣後查看原檔的修改範圍。</p>
+      <a href="ep61-notes.html#sec-word">看課堂示範</a>
+      <label><input type="checkbox" value="word"> 我已核對改寫範圍與原意</label>
+    </article>
+    <article>
+      <h2>Excel｜先查公式，再做更動</h2>
+      <p>用模擬資料請助理指出一個公式的來源，確認位置後才讓它新增分析欄。</p>
+      <a href="ep61-notes.html#sec-excel">看課堂整理</a>
+      <label><input type="checkbox" value="excel"> 我已核對公式與原始值</label>
+    </article>
+    <article>
+      <h2>Google Workspace｜確認檔案格式</h2>
+      <p>挑一份副本，在需要時換成 Google 原生格式，確認側欄入口與更新方式。</p>
+      <a href="ep61-notes.html#sec-workspace">看課堂整理</a>
+      <label><input type="checkbox" value="workspace"> 我已用測試檔確認可用功能</label>
+    </article>
+  </div>
+  <footer>竹貞整理 · 生成式 AI 應用電台 EP61</footer>
+</main>
+<script>
+  const boxes = [...document.querySelectorAll('input[type="checkbox"]')];
+  const progress = document.getElementById('progress');
+  const label = document.getElementById('progress-label');
+  const storageKey = 'ep61-skills-completed';
+  function refresh() {
+    const count = boxes.filter(box => box.checked).length;
+    progress.value = count;
+    label.textContent = `已完成 ${count}／${boxes.length} 項`;
+  }
+  let saved = [];
+  try { saved = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch {}
+  if (!Array.isArray(saved)) saved = [];
+  for (const box of boxes) {
+    box.checked = saved.includes(box.value);
+    box.addEventListener('change', () => {
+      refresh();
+      try { localStorage.setItem(storageKey, JSON.stringify(boxes.filter(item => item.checked).map(item => item.value))); } catch {}
+    });
+  }
+  refresh();
+</script>
+</body></html>
