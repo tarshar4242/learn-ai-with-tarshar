@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>研究關聯圖｜Meeting 七</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#fff9ee;--ink:#173c32;--accent:#a8442c;--muted:#4f5d75;--line:#d2c5b3;--link:#2e5aa8;--surface:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+main{max-width:1110px;padding:24px clamp(16px,4vw,40px) 42px;margin:auto}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:15px}h1,h2,p{margin:0}h1{font-size:clamp(29px,5vw,43px);line-height:1.2;letter-spacing:-.03em}header p{margin-top:5px;color:var(--muted)}.overline{font-size:.83rem;color:var(--accent);font-weight:800;letter-spacing:.07em;margin-bottom:4px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.shortcuts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.shortcuts button{min-height:42px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:5px 10px}.shortcuts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr);gap:26px;align-items:start}
+.network{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;padding:18px;background:radial-gradient(circle,#b4a79375 1px,transparent 1.1px) 0 0/15px 15px,#f7efe1;border:1px solid var(--line);border-radius:10px;align-items:center}
+.network svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{--type:#35524b;--tint:#fffdf8;position:relative;text-align:left;border:1px solid var(--type);border-left-width:4px;background:var(--tint);padding:7px 10px 8px;border-radius:5px;min-height:58px;font-size:clamp(.82rem,2vw,1rem);line-height:1.3;box-shadow:0 2px 0 #173c3210;overflow-wrap:anywhere}
+.node small{display:block;color:var(--type);font-weight:700;font-size:.76rem;margin-bottom:2px}.node b{font-weight:750}
+.teacher{--type:#983a27;--tint:#fff2e9}.paper{--type:#244f8c;--tint:#f0f5ff}.chapter{--type:#604787;--tint:#f7f1ff}.design{--type:#28634a;--tint:#edf6ed}
+.focus{grid-column:1/-1;justify-self:center;width:min(100%,270px);color:white;background:var(--ink);border-color:var(--ink);text-align:center;min-height:68px;font-weight:750;font-size:1.1rem}.focus small{color:#d8e7dd}.caption{font-size:.84rem;color:var(--muted);margin-top:9px}
+.detail{min-width:0}.detail h2{font-size:clamp(20px,3vw,28px);line-height:1.27;margin-top:3px}.tag{display:inline-block;font-size:.82rem;font-weight:700;color:var(--type);background:var(--tint);padding:3px 7px;border-radius:3px}
+#status{margin-top:7px;color:var(--muted);font-size:.86rem}#desc{margin-top:8px}.sources{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 8px}a{color:var(--link);text-underline-offset:3px}
+h3{font-size:1rem;margin:17px 0 4px}.related{list-style:none;padding:0;margin:0}.related li{border-top:1px solid var(--line);padding:8px 0}.related button{text-align:left;background:none;border:0;padding:0;font-weight:750;text-decoration:underline;text-underline-offset:3px}.related p{font-size:.91rem;color:var(--muted);margin-top:3px}.relation{font-size:.77rem;font-weight:750;color:var(--accent);margin-right:6px}
+footer{font-size:.83rem;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:9px}
+@media(max-width:750px){.layout{grid-template-columns:1fr;gap:18px}main{padding-top:17px}.network{padding:12px;gap:13px 15px}.shortcuts{gap:6px}.shortcuts button{font-size:.86rem;min-height:38px}}
+.network{position:relative;display:block;background:#14131c;border:1px solid #4d465e;border-radius:10px;overflow:hidden;padding:0}
+.network svg{display:block;width:100%;height:auto;position:static;pointer-events:auto}
+.graph-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:8px}
+.graph-tools div{display:flex;gap:5px;flex-wrap:wrap}
+.graph-tools button{min-height:36px;border:1px solid var(--line);border-radius:5px;background:var(--surface);padding:4px 10px;font-size:.85rem}
+.graph-tools button[aria-pressed=true]{color:#fff;background:var(--ink)}
+.graph-tools button:disabled{opacity:.45;cursor:default}
+.legend{display:flex;gap:4px 13px;flex-wrap:wrap;margin-top:9px;font-size:.82rem}
+.legend span:before{content:"";width:.63em;height:.63em;background:var(--dot);display:inline-block;border-radius:50%;margin-right:4px}
+#caption{margin-top:5px}.graph-note{color:var(--muted);font-size:.86rem;margin-bottom:6px}
+.related .source-mini{font-size:.82rem;display:inline-block;margin-top:3px}
+</style>
+</head>
+<body><main>
+<header><p class="overline">12/12 MEETING 七・研究關聯圖</p><p style="margin:0 0 6px;font-size:15px"><a href="../../now/?k=145">← 論文總入口</a>｜<a href="../me/?k=145">我的 Meeting 七</a>｜<a href="../../all-papers/?k=145">全文獻 132 篇</a></p><h1>研究關聯圖</h1><p>挑一個現在想弄懂的問題，再沿著相關資料往下看。</p></header>
+<nav class="shortcuts" aria-label="從研究問題開始" id="shortcuts"></nav>
+<div class="layout">
+<section aria-label="關聯圖與圖例"><div class="graph-tools"><div><button type="button" id="global">全域圖</button><button type="button" id="local">局部圖</button></div><div><button type="button" id="zoom-out" aria-label="縮小圖譜">−</button><button type="button" id="zoom-in" aria-label="放大圖譜">＋</button></div></div><div class="network" id="network"><svg id="wires" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="可點選的研究圖譜" width="420" height="382"></svg></div><div class="legend" aria-label="圖例"><span style="--dot:#5eead4">查找比較</span><span style="--dot:#f5b85f">錄音方法</span><span style="--dot:#c4a7ff">質化分析</span><span style="--dot:#8ab9ff">論文章節與寫作</span></div><p class="caption" id="caption">雙色＝跨主題。粗實線＝直接參照，細虛線＝延伸。節點越大，連到的項目越多。</p></section>
+<section class="detail" aria-label="目前項目"><div id="intro" aria-live="polite"><span class="tag" id="type"></span><h2 id="title"></h2><p id="status"></p><p id="desc"></p></div><div class="sources" id="sources"></div><h3>為什麼相連</h3><ol class="related" id="related"></ol></section>
+</div>
+<footer>關聯強度是備會用的人工判讀，依每條連線的理由解讀。選用 Meeting 七的部分資料（23 個節點）；文獻編號與全文狀態以<a href="https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/all-papers/?k=145">全文獻對照表 132 篇</a>為準。此版只連公開頁面與期刊出處，研究者私人檔案請從研究者頁用自己的帳號開。<br><a href="https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/me/?k=145">開啟 Meeting 七研究者頁</a></footer>
+</main>
+<script>
+const base='https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/';
+const links={
+  todo:base+'t1205/todo/?k=145',
+  papers:base+'m07-1212/papers/?k=145',
+  me:base+'m07-1212/me/?k=145',
+  status:base+'m07-1212/progress/?k=145',
+  refs:base+'t1205/refs/?k=145',
+  read:base+'read-1205/?k=145',
+  design:base+'m07-1212/me/?k=145',
+  word:base+'m07-1212/me/?k=145',
+  all:base+'all-papers/?k=145',
+  teacher:base+'t1205/todo/?k=145'
+};
+const types={teacher:'老師建議／待辦',paper:'文獻',chapter:'論文章節',design:'研究設計'};
+const nodes={
+  compare:['design','兩種查找後怎麼問？','訪談 v2 已整理・待 TAR 審閱','同一位使用者完成關鍵字與語意＋AI 兩種查找後，再回答開放式問題。先找最接近的前例，再核對哪些做法可以沿用。',[['研究者頁｜訪談設計 v2 與待辦',links.design],['類似做法與質化文獻',links.papers]]],
+  audio:['design','為什麼錄音，也可打字？','設計已整理・平台尚未實作','比較錄音與打字的回答長度、完成意願與參與負擔。正式收案前要對齊錄音告知、同意及資料保存。',[['研究者頁｜訪談設計 v2 與待辦',links.design],['教授版進度',links.status]]],
+  theme:['design','怎麼做主題分析？','方法待核・第三章先保留骨架','從回答中找出可追溯的主題。先讀方法原典，再確認編碼與可信度如何落實到自己的資料。',[['現行研究者頁與待補全文',links.me]]],
+  ch2:['chapter','第二章該補什麼？','補寫中・原引用依現行範圍重新核對','第二章聚焦相關文獻，補向量知識庫與檢索增強生成的發展脈絡。可從原引用清單找仍能支撐論點的來源。',[['原 22 篇參考文獻',links.refs],['研究者頁｜全文工作稿',links.word]]],
+  format:['teacher','老師要求哪些排版？','本次優先・依 12/6 待辦仍未完成','看第 5–8 節，第 7 節兩次，再檢查圖表自動編號與交互參照。AI 改 Word 要開追蹤修訂。',[['12/5 老師待辦與時間點',links.todo]]],
+  precedent:['teacher','找類似研究','12/5 老師建議・20 篇已整理','報告時能交代別人怎樣讓參與者使用工具、怎樣追問、如何分析。原話與時間點可回看整理。',[['12/5 老師待辦與時間點',links.teacher],['20 篇文獻',links.papers]]],
+  ch3:['chapter','第三章規劃','依 12/5 建議先保留骨架','保留研究流程、情境、訪談及分析要回答的問題，待方法證據和設計更清楚再寫正文。',[['研究者頁｜訪談與第三章規劃 v2',links.design]]],
+  consent:['design','錄音同意與資料處理','正式收案前待確認','確認錄音告知、允許打字的替代方式、保存期限和可存取者。倫理與收案安排依正式規則核實。',[['11/28 進度與同意書記錄',base+'meeting-1128/?k=145']]],
+  sample:['design','樣本與飽和','樣本安排待確認','以樣本多樣性、研究問題與分析方式理解資料飽和。相關研究的數字要放回各自情境。',[['待補全文清單',links.me]]],
+  task:['design','查找情境題','題型與經驗卡來源待核','釐清參與者拿到的是日常任務情境，以及兩種查法是否使用可比較的條件。',[['研究者頁｜現行訪談設計',links.design]]],
+  unresolved:['teacher','下次要問老師什麼？','會前待核・來源含聽辨待確認','是否保留 1–5 分、是否納入民眾、是否同步文獻庫，以及前後測當時的意思。',[['老師待辦末段「還沒定的」',links.todo]]],
+  review:['chapter','原 22 篇引用','12/5 會前文獻快照','逐篇確認支撐哪一段。原來支撐滿意度量表的文獻，等量表用途明確再決定怎麼引用。',[['22 篇參考文獻',links.refs]]]
+};
+const edges=[
+ ['compare','precedent',2,'12/5 老師要求先找別人怎麼做，再說明本研究的方法依據。'],
+ ['compare','A88',2,'同一批人用過兩種工具後，再做半結構訪談與主題分析。'],
+ ['compare','A87',2,'比較 AI 答案引擎與一般搜尋，可參考任務設計和追問。'],
+ ['compare','task',2,'兩種方式需放進可比較的任務條件，先確定情境題。'],
+ ['compare','audio',2,'查找完成後如何收回答，直接影響訪談流程。'],
+ ['compare','unresolved',1,'是否保留滿意度或前後測，會影響正式流程。'],
+ ['compare','A86',1,'有比較多種查找工具的先例。操作中放聲思考與操作後回答要分清。'],
+ ['precedent','A89',2,'提供 AI 對話結合搜尋與用後訪談的先例。'],
+ ['audio','A90',2,'比較錄音與打字作答，可用來理解回答負擔與缺答。'],
+ ['audio','A100',2,'補充錄音與打字的回答量、退出情況等設計取捨。'],
+ ['audio','consent',2,'用聲音收集資料前，需要對齊告知、同意和保存規則。'],
+ ['audio','ch3',2,'資料收集方式決定方法章要寫清楚哪些程序。'],
+ ['theme','A92',2,'主題分析的核心原典，優先取得並核對原文。'],
+ ['theme','A102',2,'提供分析可信賴度的判斷與報告參考。'],
+ ['theme','ch3',2,'分析方法、流程和品質應能在第三章交代。'],
+ ['theme','sample',1,'樣本情境與資料充分性會影響分析的範圍。'],
+ ['sample','A93',2,'跨研究檢視資料飽和，協助說明樣本選擇。'],
+ ['sample','A94',2,'提供飽和觀察的經典案例，研究數字須核對適用條件。'],
+ ['task','A91',2,'模擬工作任務提供檢索研究情境題的設計依據。'],
+ ['ch2','review',2,'檢查舊引用是否仍支撐理論、研究脈絡與現行方法。'],
+ ['ch2','format',1,'第二章修改時也沿用自動編號與追蹤修訂。'],
+ ['ch2','precedent',1,'相近研究若能支撐研究缺口或比較脈絡，可列為第二章候選。'],
+ ['format','ch3',1,'第三章正文開始後沿用同一套圖表與 Word 修訂規則。']
+];
+Object.assign(nodes,{"A87": ["paper", "A87 Narayanan Venkit 等（2025）", "已有研讀摘要・原文引用待個人核對", "21 位專業人員比較 AI 答案引擎與 Google，歸納 16 項限制與設計建議", [["20 篇一覽（含研讀狀態）", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/papers/?k=145"], ["期刊出處", "https://doi.org/10.1145/3715275.3732089"]]], "A88": ["paper", "A88 Zubair 等（2025）", "已有研讀摘要・原文引用待個人核對", "24 人兩種工具都用過後做半結構訪談＋主題分析，「做完兩種再訪談」的先例", [["20 篇一覽（含研讀狀態）", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/papers/?k=145"], ["期刊出處", "https://doi.org/10.14236/ewic/BCSHCI2025.13"]]], "A89": ["paper", "A89 Capra & Arguello（2023）", "已有研讀摘要・原文引用待個人核對", "10 人用 AI 對話＋搜尋完成任務後訪談，看查找行為怎麼改變", [["20 篇一覽（含研讀狀態）", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/papers/?k=145"], ["期刊出處", "https://doi.org/10.48550/arXiv.2307.03826"]]], "A90": ["paper", "A90 Lenzner 等（2024）", "已有研讀摘要・原文引用待個人核對", "1,001 人隨機分打字或錄音回答開放題：錄音較長，但不回答的人較多", [["20 篇一覽（含研讀狀態）", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/papers/?k=145"], ["期刊出處", "https://doi.org/10.1093/jssam/smae031"]]], "A86": ["paper", "A86 Wardle 等（2025）", "全文待取得", "27 人用 Google、ChatGPT、語音助理查同一情境題，錄音放聲思考後做主題分析", [["期刊出處", "https://doi.org/10.2196/79961"], ["缺全文清單", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/me/?k=145"]]], "A91": ["paper", "A91 Borlund（2003）", "全文待取得", "用「模擬工作任務情境」引發需求，經驗卡設計的方法依據", [["期刊出處", "https://informationr.net/ir/8-3/paper152.html"], ["缺全文清單", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/me/?k=145"]]], "A92": ["paper", "A92 Braun & Clarke（2006）", "全文待取得", "主題分析六步驟原典", [["期刊出處", "https://doi.org/10.1191/1478088706qp063oa"], ["缺全文清單", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/me/?k=145"]]], "A93": ["paper", "A93 Hennink & Kaiser（2022）", "全文待取得", "系統性回顧：質化研究多少人會達到資料飽和", [["期刊出處", "https://doi.org/10.1016/j.socscimed.2021.114523"], ["缺全文清單", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/me/?k=145"]]], "A94": ["paper", "A94 Guest 等（2006）", "全文待取得", "60 份訪談實驗，前 12 份就出現大部分主題", [["期刊出處", "https://doi.org/10.1177/1525822X05279903"], ["缺全文清單", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/me/?k=145"]]], "A100": ["paper", "A100 Höhne 等（2024）", "已有研讀摘要・原文引用待個人核對", "1,001 人隨機分打字或錄音：錄音字數較多，中途退出也較多", [["20 篇一覽（含研讀狀態）", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/papers/?k=145"], ["期刊出處", "https://doi.org/10.1177/08944393231160961"]]], "A102": ["paper", "A102 Nowell 等（2017）", "全文待取得", "主題分析每一步怎麼建立可信賴度", [["期刊出處", "https://doi.org/10.1177/1609406917733847"], ["缺全文清單", "https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/m07-1212/me/?k=145"]]]});
+const shortcuts=[['compare','比較查找'],['audio','錄音與打字'],['theme','主題分析'],['ch2','第二章'],['format','老師排版交辦']];
+const byId=id=>document.getElementById(id);
+function el(tag,text,cls){const x=document.createElement(tag);if(text)x.textContent=text;if(cls)x.className=cls;return x}
+const palette={compare:'#5eead4',audio:'#f5b85f',theme:'#c4a7ff',write:'#8ab9ff'};
+const positions={
+ compare:[175,158,'兩種查找','compare'],precedent:[123,101,'找類似研究','compare','write'],
+ A88:[70,158,'A88','compare'],A87:[37,112,'A87','compare'],A89:[61,51,'A89','compare'],
+ A86:[54,210,'A86','compare'],task:[135,224,'情境題','compare'],A91:[79,258,'A91','compare'],
+ unresolved:[173,55,'待問老師','write','compare'],
+ ch2:[259,80,'第二章','write','compare'],review:[335,52,'22 篇引用','write'],format:[340,110,'排版','write'],
+ audio:[297,173,'錄音與打字','audio','compare'],A90:[357,153,'A90','audio'],
+ A100:[378,201,'A100','audio'],consent:[327,237,'錄音同意','audio'],
+ ch3:[239,225,'第三章','theme','audio'],theme:[202,285,'主題分析','theme'],
+ A92:[119,296,'A92','theme'],A102:[150,345,'A102','theme'],sample:[283,292,'樣本','theme'],
+ A93:[349,279,'A93','theme'],A94:[333,343,'A94','theme']
+};
+const nav=byId('shortcuts');
+for(const [key,label] of shortcuts){
+ const button=el('button',label);button.type='button';button.dataset.id=key;button.onclick=()=>go(key);nav.append(button);
+}
+const svg=byId('wires');
+const ns='http://www.w3.org/2000/svg';
+const sub=(name,attrs={},label)=>{const e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(label)e.textContent=label;return e};
+let mode=location.hash?'local':'global',zoom=1;
+function viewport(){
+ const w=420/zoom,h=382/zoom;
+ svg.setAttribute('viewBox',[(420-w)/2,(382-h)/2,w,h].join(' '));
+ byId('zoom-out').disabled=zoom<=1;byId('zoom-in').disabled=zoom>=1.8;
+}
+function drawGraph(id,neighbors){
+ const near=new Set(neighbors.map(n=>n[0])),visible=mode==='global'?Object.keys(positions):[id,...near],coords={};
+ const count=new Map(Object.keys(nodes).map(k=>[k,0]));
+ for(const [a,b] of edges){count.set(a,count.get(a)+1);count.set(b,count.get(b)+1)}
+ for(const key of visible)coords[key]=positions[key].slice(0,2);
+ if(mode==='local'){
+  coords[id]=[210,187];
+  neighbors.forEach(([key,w],i)=>{
+   const a=i*2*Math.PI/neighbors.length-Math.PI/2;
+   const r=w===2?1:1.15;
+   coords[key]=[210+r*132*Math.cos(a),181+r*124*Math.sin(a)];
+  });
+ }
+ const defs=sub('defs');
+ const bg=sub('radialGradient',{id:'field',cx:'50%',cy:'47%',r:'73%'});
+ bg.append(sub('stop',{offset:0,'stop-color':'#252236'}),sub('stop',{offset:1,'stop-color':'#100f17'}));defs.append(bg);
+ const style=sub('style',{},`
+ text{font-family:PingFang TC,Microsoft JhengHei,system-ui,sans-serif;paint-order:stroke;stroke:#171422;stroke-width:3px;stroke-linejoin:round;fill:#f8f6ff;text-anchor:middle;pointer-events:none}
+ .ball{cursor:pointer}.ball:focus{outline:none}.ball:focus-visible .hit,.ball:hover .hit{stroke:#fff;stroke-width:1.4px;stroke-dasharray:3 3}
+ `);defs.append(style);
+ for(const [trail,color] of Object.entries(palette)){
+   const gradient=sub('radialGradient',{id:'ball-'+trail,cx:'34%',cy:'30%',r:'76%'});
+   gradient.append(sub('stop',{offset:0,'stop-color':'#fff','stop-opacity':.92}),sub('stop',{offset:.35,'stop-color':color}),sub('stop',{offset:1,'stop-color':color,'stop-opacity':.60}));defs.append(gradient);
+ }
+ const graphTitle=sub('title',{},(mode==='global'?'全域':'局部')+'研究關聯圖');
+ svg.replaceChildren(graphTitle,defs,sub('rect',{width:420,height:382,fill:'url(#field)'}));
+ for(const [a,b,w,why] of edges){
+   if(!coords[a]||!coords[b])continue;
+   const active=a===id||b===id;
+   if(mode==='local'&&!active)continue;
+   const [x1,y1]=coords[a],[x2,y2]=coords[b];
+   const line=sub('line',{x1,y1,x2,y2,stroke:active?palette[positions[a===id?b:a][3]]:'#a29ab4','stroke-width':active?(w===2?2.2:1.3):1,'stroke-opacity':active?.86:.52});
+   if(w===1)line.setAttribute('stroke-dasharray','4 4');
+   line.append(sub('title',{},why));svg.append(line);
+ }
+ for(const key of visible){
+   const [x,y]=coords[key],[,,label,trail,cross]=positions[key];
+   const active=key===id,r=active?12:Math.sqrt(24+count.get(key)*13);
+   const group=sub('g',{class:'ball',role:'button',tabindex:0,'aria-label':nodes[key][1],'aria-pressed':String(active),'data-node':key,transform:`translate(${x} ${y})`});
+   group.append(sub('title',{},nodes[key][1]),sub('circle',{r:19,fill:'transparent',class:'hit'}));
+   if(active)group.append(sub('circle',{r:r+4,fill:'none',stroke:'#fff','stroke-width':1.2}));
+   group.append(sub('circle',{r,fill:'url(#ball-'+trail+')'}));
+   if(cross) group.append(sub('path',{d:`M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r} A ${r/2} ${r/2} 0 0 1 0 0 A ${r/2} ${r/2} 0 0 0 0 ${-r}`,fill:'url(#ball-'+cross+')','pointer-events':'none'}));
+   group.append(sub('text',{y:r+14,'font-size':active?13:11,'font-weight':active?800:650},label));
+   group.onclick=()=>go(key);
+   group.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(key)}};
+   svg.append(group);
+ }
+ viewport();
+}
+function render(){
+ const selected=location.hash.slice(1),id=Object.hasOwn(nodes,selected)?selected:'compare';
+ const [type,title,status,desc,sources]=nodes[id];
+ const neighbors=edges.filter(e=>e[0]===id||e[1]===id).map(([a,b,weight,why])=>[a===id?b:a,weight,why]).sort((a,b)=>b[1]-a[1]);
+ for(const b of nav.children)b.setAttribute('aria-pressed',String(b.dataset.id===id));
+ byId('global').setAttribute('aria-pressed',String(mode==='global'));byId('local').setAttribute('aria-pressed',String(mode==='local'));
+ drawGraph(id,neighbors);
+ byId('type').textContent=types[type];byId('type').className='tag '+type;
+ byId('title').textContent=title;byId('status').textContent=status;byId('desc').textContent=desc;
+ const sourceList=byId('sources');sourceList.replaceChildren();
+ for(const [label,url] of sources){const a=el('a',label);a.href=url;sourceList.append(a)}
+ const related=byId('related');related.replaceChildren();
+ for(const [key,weight,why] of neighbors){
+  const li=el('li'),button=el('button',nodes[key][1]);button.type='button';button.onclick=()=>go(key);
+  const [label,url]=nodes[key][4][0],source=el('a',label,'source-mini');source.href=url;
+  li.append(el('span',weight===2?'直接參照':'延伸','relation'),button,el('p',why),source);related.append(li);
+ }
+}
+function go(id){
+ mode='local';zoom=1;
+ if(location.hash.slice(1)===id){render();return}
+ location.hash=id;
+}
+for(const key of ['global','local'])byId(key).onclick=()=>{mode=key;zoom=1;render()};
+byId('zoom-in').onclick=()=>{zoom=Math.min(1.8,zoom+.2);viewport()};
+byId('zoom-out').onclick=()=>{zoom=Math.max(1,zoom-.2);viewport()};
+addEventListener('hashchange',()=>{mode=location.hash?'local':'global';zoom=1;render()});
+render();
+</script>
+</body></html>
