@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EP62 課堂筆記｜第一次用 OpenBot 就上手</title>
+<meta name="description" content="從 OpenBot 安裝、模型連線與研究助理規格，到用活動記錄驗證公開網頁查詢。依 EP62 課堂錄影、關鍵畫面及兩份簡報整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#3f8560; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" onclick="if(history.length>1){history.back();return false}">← 回上一頁</a>
+  <b>EP62 課堂筆記</b>
+  <div class="right"><a class="btn" href="ep62-ai-skills.html">🗺️ 互動技能地圖</a></div>
+</div>
+<header class="hero">
+  <span class="ep">生成式 AI 應用電台 · 直播電台 EP62</span>
+  <h1>第一次用 OpenBot，從<span>一個能驗收的任務</span>開始</h1>
+  <p class="lead">把想做的事交給能呼叫工具的助理，還得知道它在哪裡執行、可以動哪些東西，以及做到哪裡才算完成。<br>這集從 AI 工具與代理人的分工切入，示範 OpenBot 的設定、模型連線、研究助理草稿和瀏覽器查證。<br>本頁依<b>35 分 16 秒錄影、關鍵畫面與兩份課程簡報</b>整理，重點段落附影片時間戳。</p>
+  <div class="meta"><span>📻 EP62 直播</span><span>⏱️ 35 分 16 秒</span><span>📚 簡報 27 頁與 26 頁</span><span>🧩 安裝 × 連線 × 驗收</span><span>🔰 小白友善</span></div>
+</header>
+<div class="layout">
+<nav class="toc">
+  <div class="t">目 錄</div>
+  <a href="#sec-info">0. 課程資訊與教材</a>
+  <a href="#sec-overview">1. 一張圖看懂這堂</a>
+  <a href="#sec-agent">2. 先分清回答與執行的差別</a>
+  <a href="#sec-setup">3. 先選執行位置，再完成安裝</a>
+  <a href="#sec-provider">4. 看到模型選單後，確認登入與呼叫</a>
+  <a href="#sec-bot">5. 用可驗收的規格建立研究助理</a>
+  <a href="#sec-search">6. 從工具活動回查證據</a>
+  <a href="#sec-deck">7. 用簡報把操作延伸成日常工作</a>
+  <a href="#sec-takeaways">8. 這堂課真正在教的事</a>
+  <a href="#sec-quotes">9. 老師金句與回看片段</a>
+  <a href="#sec-src">10. 資料來源與整理說明</a>
+</nav>
+<article>
+<section class="chapter" id="sec-info">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--cyan))">COURSE INFO</span>
+  <h2 class="ct">0. 課程資訊與教材</h2>
+  <div class="twrap"><table>
+    <tr><th>課程名稱</th><td>EP62｜第一次用 OpenBot 就上手</td></tr>
+    <tr><th>錄影</th><td>1 支，長 35 分 16 秒</td></tr>
+    <tr><th>主題</th><td>安裝與執行環境、模型連線、代理人任務設定、瀏覽工具查證</td></tr>
+    <tr><th>簡報</th><td>直播簡報 27 頁，含額外開場頁；教學簡報 26 頁。兩份可讀出的教學頁採相同頁碼，正文對照標示為「簡報第 N 頁」。</td></tr>
+    <tr><th>跟練材料</th><td>自訂的公開查證問題、可核對的原始資料頁面、一份可控制範圍的助理任務。</td></tr>
+  </table></div>
+  <p><a href="https://tarshar4242.github.io/learn-ai-with-tarshar/notes/ep62-downloads/ep62-handbook.pdf">下載課堂筆記 PDF</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/notes/ep62-downloads/ep62-handbook.docx">下載可編輯 Word</a></p>
+  <div class="note gold">🔒 <div>本頁選用課堂畫面的操作區域。外圍會議、帳號與工作列資訊經裁切。錄影和簡報由課程原資料夾提供。</div></div>
+</section>
+<section class="chapter" id="sec-overview">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">OVERVIEW</span>
+  <h2 class="ct">1. 一張圖看懂這堂</h2>
+  <p class="cd">把安裝流程走完只是第一階段。從模型能回答、到工具能執行、到你能檢查結果，每一步都可以用一個小任務驗證。</p>
+  <div class="svgwrap">
+  <svg viewBox="0 0 720 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="環境、模型、任務、驗收四階段">
+    <rect x="12" y="30" width="156" height="92" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/>
+    <rect x="192" y="30" width="156" height="92" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/>
+    <rect x="372" y="30" width="156" height="92" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/>
+    <rect x="552" y="30" width="156" height="92" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/>
+    <path d="M172 76h14m-5-5 5 5-5 5m171-5h14m-5-5 5 5-5 5m171-5h14m-5-5 5 5-5 5" fill="none" stroke="#9B9B9B" stroke-width="2"/>
+    <g text-anchor="middle" font-size="16" font-weight="700" fill="#255066"><text x="90" y="65">選執行位置</text><text x="270" y="65">接模型</text><text x="450" y="65">交第一個任務</text><text x="630" y="65">核對來源</text></g>
+    <g text-anchor="middle" font-size="13" fill="#5f5f5f"><text x="90" y="90">雲端或自行部署</text><text x="270" y="90">登入後實際測試</text><text x="450" y="90">範圍、限制、成品</text><text x="630" y="90">沿工具記錄回查</text></g>
+  </svg>
+  <figcaption>一個可驗收的工作流程，從設定環境開始，以人工檢查結果收尾。</figcaption>
+  </div>
+</section>
+<section class="chapter" id="sec-agent">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--cyan))">00:00–11:59</span>
+  <h2 class="ct">2. 先分清回答與執行的差別</h2>
+  <p class="cd">開頭以常見生成式 AI 工具、代理人工具與實際介面畫面作鋪陳。先看工作需要何種能力，再判斷要開哪一個工具。</p>
+  <p>如果只要整理想法、改寫段落或生成大綱，一次對話已經可以交付。當工作要跨過「打開網頁、找資料、沿來源查證、整理結果」，工具授權和工作記錄便成了任務的一部分。OpenBot 的介面把對話、助理、可用模型、外部連線和設定放在同一個工作空間，工作中可以回頭查看每一步用了什麼能力。</p>
+  <p>講者也比較了兩種委派方式。一種是助理使用自己的執行環境；另一種是透過授權操作使用者所在的環境。在前者，使用者可從回報和活動記錄掌握進度。在後者，要先知道它能操作到哪些 App 或資料，重要動作才有清楚的人工檢查位置。OpenBot 作為開源選項被放進這個脈絡，課程接著示範同一個介面如何接上不同模型。</p>
+  <figure class="shot"><img src="ep62-img/00-ai-tools.jpg" alt="課堂開頭的生成式人工智慧工具整理" loading="lazy"><figcaption>開場投影片列出常見的生成式 AI 工具，接下來的示範逐步轉到能夠代操作與回報過程的代理人。［01:00］</figcaption></figure>
+  <div class="shotgrid">
+    <figure class="shot"><img src="ep62-img/05-task-agents.jpg" alt="任務型代理人的投影片畫面" loading="lazy"><figcaption>投影片用 Codex、Claude Code 等例子介紹任務型代理人。看圖上的代理人分類，可以連回這一段「交辦一件工作後如何收尾」的討論。［01:55］</figcaption></figure>
+    <figure class="shot"><img src="ep62-img/06-persistent-agents.jpg" alt="持續型代理人的投影片畫面" loading="lazy"><figcaption>下一張投影片改列持續型代理人。分類讓讀者可以比較作業完成後是否還要持續運作，以及後續從哪裡查看進度。［02:55］</figcaption></figure>
+  </div>
+  <div class="twrap"><table>
+    <tr><th>工作需求</th><th>第一次驗收什麼</th></tr>
+    <tr><td>整理已有文字</td><td>比對摘要與輸入，確認關鍵條件和欄位完整。</td></tr>
+    <tr><td>到公開網頁找證據</td><td>沿工具記錄點回網站，確認原頁支持摘要。</td></tr>
+    <tr><td>以一組固定限制反覆交辦</td><td>把用途與限制放進助理設定，用相同規格再測一次。</td></tr>
+  </table></div>
+  <div class="note blue">💡 <div>先用一個能在幾分鐘內人工檢查的任務。查不到來源時，要求標記缺件，之後才容易分辨是搜尋範圍、資料來源，還是主題本身出了問題。</div></div>
+  <h3>同一個題目，分成兩輪</h3>
+  <p>以整理公開資訊為例，第一輪可以先問助理「需要查哪些資料」，取得一份應查欄位。第二輪才要求使用瀏覽工具，列出每一筆實際查到的來源。比較兩輪後，就能看出哪些是事前規劃、哪些是已找到的資訊；如果只看到一份語氣流暢的摘要，搭配活動紀錄可縮小查驗範圍。</p>
+  <h3>換一台電腦接著做時，先整理工作檔</h3>
+  <p>在 <b>［06:14］</b> 的問答裡，講者用 Google 共用資料夾來說明如何在不同電腦接手。可先把輸入、產物和待核對事項放在能存取的工作位置，再替每台電腦上的助理說明應從哪一份檔案接續。這樣交接的基準是檔案與進度紀錄；登入、外部連線和工具權限仍各自在執行環境核對。</p>
+</section>
+<section class="chapter" id="sec-setup">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--pink))">12:00–19:59</span>
+  <h2 class="ct">3. 先選執行位置，再完成安裝</h2>
+  <p>錄影在約 <b>［10:00–12:00］</b> 先從專案的 GitHub 說明頁認識取得方式，再看 OpenBot Cloud、企業方案、自行部署，以及連線既有服務等入口。每一個選項決定助理在哪裡運作。用雲端時，登入後要確認帳號與工作空間；自行部署則要另外確認電腦能否安裝與啟動；連到組織服務時，要知道伺服器由誰維護、使用哪個帳號。</p>
+  <figure class="shot"><img src="ep62-img/01-setup-options.jpg" alt="OpenBot 設定的雲端方案與自行部署入口" loading="lazy"><figcaption>初始設定畫面的左側列出執行選項，右側說明目前選中的雲端方案及登入流程。這一步會影響助理執行的位置和登入路徑。［13:00］</figcaption></figure>
+  <p>講者在 <b>［15:00 前後］</b>特別提到 App、網站和檔案的變更權限。跟著設定時可以先把「讀取」和「修改」分開理解，確認哪些操作需要再詢問。進到模型選擇後，實作裡會看到既有帳號授權與金鑰設定兩條路，各自用哪一種取決於當下所選的供應商。</p>
+  <h3>第一次安裝的核對順序</h3>
+  <ol class="st">
+    <li>依裝置和晶片選安裝檔。簡報將 Windows、Apple silicon 和 Intel Mac 分開說明。</li>
+    <li>啟動後看清楚目前選的是雲端、本機自行部署，還是連線既有服務。</li>
+    <li>照實際介面完成帳號登入和模型設定，再回到應用程式測試一則對話。</li>
+  </ol>
+  <div class="note steel">🔧 <div>簡報第 4–10 頁提供桌面版路徑、首次設定與 Windows 環境提示。錄影畫面名稱與簡報部分名稱不同，跟練時以當前應用程式的選項說明為準。</div></div>
+  <h3>畫面卡住時，先記住卡在哪一步</h3>
+  <p>下載、帳號驗證、安裝元件、模型設定和開啟工作空間是幾個可以分別核對的階段。假如瀏覽器顯示已登入，可回到應用程式確認它是否接到此次登入；假如服務已啟動但第一則訊息沒有回覆，排查就從模型設定和供應商狀態開始。這樣做也能保留已完成的設定，避免每次都從頭安裝。</p>
+</section>
+<section class="chapter" id="sec-provider">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--green))">20:00–23:59</span>
+  <h2 class="ct">4. 看到模型選單後，確認登入與呼叫</h2>
+  <p>進到 AI providers 清單，畫面可見不同供應商和 OpenAI 相容端點。按鈕、登入狀態和實際模型是三個層次。清單出現某選項表示系統提供一條連線路徑；在設定完成後，仍要發一則測試訊息，並核對該輪實際使用的模型。</p>
+  <p>接近 <b>［29:00–32:00］</b>，錄影再次跑過模型的授權流程。講者先確認單個模型能用，再談交派多個模型做不同工作。比較模型可以沿用同一題、同一份資料與同一份驗收條件，先排除連線失敗，之後才比較品質差異。</p>
+  <p>在 <b>［19:00–21:19］</b> 的設定導覽，講者先看資料分享、通知、模型供應商，最後看助理要用哪個電腦環境。三者影響不同事情：資料分享決定服務如何使用輸入，通知決定何時叫人介入，電腦工具決定助理能否代操作。選項依實際介面判斷，有疑問時，先用低風險資料測試。</p>
+  <figure class="shot"><img src="ep62-img/02-provider-options.jpg" alt="人工智慧供應商校驗清單" loading="lazy"><figcaption>供應商列表同時展示已連線標記、登入提示、API 金鑰提示與相容端點。比較各列的設定條件，才能判斷下一步是選模型、登入，還是補端點設定。［21:00］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th>畫面訊號</th><th>可採用的檢核</th></tr>
+    <tr><td>供應商名稱已出現</td><td>點開設定，確認它支援的登入方式及需填的欄位。</td></tr>
+    <tr><td>連線狀態有勾選</td><td>試送一個只需兩句回覆的問題，檢查是否能實際回答。</td></tr>
+    <tr><td>工具列或回答顯示模型</td><td>用當輪資訊確認是哪個模型完成回覆，保留錯誤或切換原因。</td></tr>
+  </table></div>
+  <div class="note gold">🔑 <div>模型費用與使用上限跟採用的帳號、模型或端點有關。憑證留在供應商指定的設定流程中，筆記和對話不用記錄其內容。</div></div>
+  <div class="note steel">🧩 <div>同一個工具可以連不同模型；有些工作需要模型本身回答，有些會另外呼叫瀏覽工具。測模型時可先用純文字小題，測瀏覽時再交一個能確認原始網址的查詢。</div></div>
+  <h3>回看現場卡關</h3>
+  <p>做文獻助理時，講者回到 Settings 檢查 xAI 供應商和 Grok 的模型選擇。之後再走一遍另一個供應商的既有帳號授權，回到助理對話打招呼測試，最後在選單確認可選模型。這段示範保留了重新連線和重開應用程式的做法。［27:00–32:00］</p>
+</section>
+<section class="chapter" id="sec-bot">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--amber))">24:00–29:59</span>
+  <h2 class="ct">5. 用可驗收的規格建立研究助理</h2>
+  <p>錄影以研究助理為例，讓一般助理先草擬新 Bot 的角色與指令。畫面出現建立前的確認選項，這時可以閱讀草稿、補條件，再決定是否建立。示範的研究規格要求可核對的文獻、清楚的輸出欄位，並交代當指定模型無法使用時要怎麼回報。</p>
+  <p>在這一段，講者以 Windows 的語音輸入交代任務，再查看文字結果。口頭交辦可以用「名稱、工作、分工、交付條件」四段，送出前看一次轉錄的工具名和關鍵限制是否正確。建立後可再依用途加入記憶、固定作法、技能或外部工具；每次加上一項，以同一個小題重新確認結果。［24:26–27:00］</p>
+  <figure class="shot"><img src="ep62-img/03-bot-draft.jpg" alt="建立研究助理前的確認區域" loading="lazy"><figcaption>助理在建立前列出研究規格和確認選項。此處要核對草稿有沒有交代文獻去重、來源可回查及模型無法使用時的處理方式。［25:00］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th>規格欄位</th><th>能驗收的寫法</th></tr>
+    <tr><td>資料範圍</td><td>先收同儕審查研究，預印本另行註記。按 DOI 或題名去重。</td></tr>
+    <tr><td>研究輸出</td><td>每篇列出研究方法、重點、限制與閱讀狀態，再附可回查的來源資料。</td></tr>
+    <tr><td>模型分工</td><td>有授權且可用才使用指定模型。發生替代時，回報實際使用的模型。</td></tr>
+    <tr><td>資料界線</td><td>找不到全文就標明目前依據的層級。未經授權的私人文件不納入外部工具。</td></tr>
+  </table></div>
+  <p>決定要不要長期使用這個助理時，可以先讓它處理同一個簡單問題，再看是否每次都依同一份規格回填欄位。以研究助理為例，一篇找得到 DOI、兩篇找不到全文，也可以是合格結果，前提是每篇的查閱狀態明確。</p>
+  <div class="note blue">📝 <div>課後練習可以拿一份人已驗過的文獻清單當對照。用助理的輸出逐列檢查題名、作品類型和研究方法，也檢查它有沒有把出自摘要的敘述標成已讀全文。若欄位遺漏，回到助理規格補上欄位，下一輪就能沿用。</div></div>
+</section>
+<section class="chapter" id="sec-search">
+  <span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--blue))">30:00–35:15</span>
+  <h2 class="ct">6. 從工具活動回查證據</h2>
+  <p>錄影後段用松山機場的資料查詢示範工具執行。畫面可以展開「Search the web」與「Read web pages」；看摘要時，可以同時知道系統搜尋了什麼，以及它讀到了哪個站點。釐清查證內容要再往前一步，核對來源頁是否包含被引用的那個說法。</p>
+  <figure class="shot"><img src="ep62-img/04-source-activity.jpg" alt="松山機場查詢的工具活動" loading="lazy"><figcaption>工具活動顯示搜尋和讀取網頁兩種動作，來源紀錄列出機場官方網域。這裡可以追查摘要是根據哪個網站整理的。［33:00］</figcaption></figure>
+  <ol class="st">
+    <li>選一個公開且容易核對的問題。要求回傳原始來源連結。</li>
+    <li>取得結果後，展開工具活動，看它是否真的開過來源頁面。</li>
+    <li>點回來源，比對要採用的欄位。主張若涉及機場代碼、日期、航廈或路線等不同欄位，逐項對照。</li>
+    <li>若找不到支持某項結論的頁面，要求補查，或把那項標為待確認。</li>
+  </ol>
+  <div class="note green">✅ <div>一輪入門查證可用三個條件驗收：問題範圍清楚、能看到去過的來源、關鍵資訊在原頁找得到。</div></div>
+  <p>如果活動顯示只讀一頁，而任務包含數個彼此不同的問題，可以把輸出拆成可以逐列判斷的表格。每一列標出來源與目前狀態。來源僅能支持部分內容時，就能明確保留該部分，把其他欄位標為待查。</p>
+</section>
+<section class="chapter" id="sec-deck">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--teal))">00:00–35:15</span>
+  <h2 class="ct">7. 用簡報把操作延伸成日常工作</h2>
+  <p class="cd">以下是簡報列出的延伸功能及三組練習。可拿來複習和練習，並以本頁時間碼查看錄影實作。</p>
+  <div class="twrap"><table>
+    <tr><th>簡報頁</th><th>功能與練習</th><th>驗收點</th></tr>
+    <tr><td>第 13–16 頁</td><td>先對話，再使用瀏覽器。需要登入時人工接手，再以 Connections 授權外部服務。</td><td>能分辨模型回答和外部工具動作。需要對外操作時，先檢查對象、內容、權限。</td></tr>
+    <tr><td>第 17–19 頁</td><td>由 Bots 設定專屬用途，從 Skills 把重複操作整理成流程，用 Routines 規劃執行時機。</td><td>每種功能各自試一次。助理規格可核對，操作流程可重現，例行任務預設先產出供人工檢查的草稿。</td></tr>
+    <tr><td>第 20 頁</td><td>比較兩個政府公開資料集。</td><td>每列含資料集名稱、來源網址、日期或待確認標示。</td></tr>
+    <tr><td>第 21 頁</td><td>用模擬會議紀錄整理決議與待辦。</td><td>每項負責角色、期限都有原文依據。資料未載明時直接註記。</td></tr>
+    <tr><td>第 22 頁</td><td>研究報告先整理資料來源，再根據確認過的資料起草。</td><td>把來源清單與報告段落對起來，能分辨查得的事實、分析與建議。</td></tr>
+    <tr><td>第 23–25 頁</td><td>排查環境、帳號、模型、工具，依序查到出問題的那一層。</td><td>至少完成一輪問答和一次公開搜尋，並能找到活動記錄與核准介面。</td></tr>
+  </table></div>
+  <p>如果要把同一件事做成每週例行工作，可以先用測試資料完成兩輪手動演練。第一輪檢查結果能否回查，第二輪檢查中途出錯時能否看懂活動記錄。兩輪結果都能檢查，才容易把執行時機、交付欄位和人工放行的位置寫進例行設定。</p>
+  <div class="note steel">📚 <div>三種簡報練習可以用同一套欄位驗收。開放資料看主管機關與更新日期，會議紀錄看原文有無交代負責人與期限，研究報告看每一段是否能回到核准過的來源清單。</div></div>
+</section>
+<section class="chapter" id="sec-takeaways">
+  <span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--pink))">00:00–35:15</span>
+  <h2 class="ct">8. 這堂課真正在教的事</h2>
+  <h3>把設定完成與任務成功各測一次</h3>
+  <p>進到主畫面後，先確認模型能回覆，再確認瀏覽器等工具能取得來源。若只有一個步驟測不通，就有抓得住的排查起點。</p>
+  <h3>在助理設定裡寫清楚證據長什麼樣</h3>
+  <p>研究任務裡，知道只能讀到摘要，也是一項可用資訊。把資料完整度和查證狀態放進固定欄位，日後沿表回查才有辦法分辨原文根據和整理意見。</p>
+  <h3>把人工核准放在會改變事情的位置</h3>
+  <p>公開搜尋可先用低風險題測試。寄送、發布、刪除、分享和擴大授權之前，仍由人檢查具體影響並決定是否執行。</p>
+  <h3>讓後續處理的人接得上</h3>
+  <p>留存簡短的任務條件、採用來源和待查事項。自己下一次重新開啟工作時，或換另一位同事處理時，可以從已驗過的結果接著走。這也是活動內容比一則對話摘要更有價值的地方。</p>
+</section>
+<section class="chapter" id="sec-quotes">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--purple))">QUOTES</span>
+  <h2 class="ct">9. 老師金句與回看片段</h2>
+    <div class="golden"><div class="q">「這些都是被我稱為是任務型的 Agent，基本上他們都是一塊一塊的。」</div><div class="a">［02:34］講者以一個對話或一個專案處理一件工作的方式，說明他對任務型代理人的定位。</div></div>
+  <div class="golden"><div class="q">「它跟其他的任務型的 Agent 最大的不同就是他們本身具備了自己的電腦。」</div><div class="a">［03:13］接著介紹持續型代理人，對照執行環境和使用者自己電腦之間的關係。</div></div>
+  <div class="golden"><div class="q">「那今天要介紹的叫做 OpenBot。它意味著它是一個開源的工具。」</div><div class="a">［04:20］把工具分類拉回本集示範，先從能接不同模型的工作空間談起。</div></div>
+  <div class="golden"><div class="q">「你開一個 Google 的雲端空間就可以共用了。」</div><div class="a">［06:14］有人詢問換電腦如何接續時，講者用共用資料夾解釋工作檔案的交接方式。</div></div>
+  <div class="golden"><div class="q">「我只要改你的 App，改你的網站，改你的檔案的時候，都要來問。」</div><div class="a">［15:00］以三種會造成實際變更的操作說明核准開關的用途。</div></div>
+  <div class="golden"><div class="q">「我通常我的課程開始前，我都會建議大家先來看設定。」</div><div class="a">［19:00］準備開始任務前，先走到介面設定，辨認資料分享和工具權限。</div></div>
+  <div class="golden"><div class="q">「然後建立的過程中，它就會問你誰要負責什麼。」</div><div class="a">［24:21］建立文獻助理時，講者把確認分工視為設定的一部分。</div></div>
+  <div class="golden"><div class="q">「我要建立一個叫做文獻助手的 Bot。」</div><div class="a">［25:07］跟著畫面進到建立草稿，看一般助理怎麼把口頭交辦整理成可確認的指令。</div></div>
+  <div class="golden"><div class="q">「那我通常建好之後我會先來試試看。」</div><div class="a">［30:06］登入流程返回後，仍要回到對話驗證模型是否真的接上。</div></div>
+  <div class="golden"><div class="q">「我可以選擇這些模型來幫我做事情。」</div><div class="a">［31:33］已連線的模型能供後續任務選擇，再由設定交代各自的工作。</div></div>
+  <div class="golden"><div class="q">「你想要試試看 OpenBot，可以在不同的 AI 工具裡面做互相串連。」</div><div class="a">［34:43］課末把開源方案的學習重點收在工具編排和模型分工。</div></div>
+</section>
+<section class="chapter" id="sec-src">
+  <span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span>
+  <h2 class="ct">10. 資料來源與整理說明</h2>
+  <div class="twrap"><table>
+    <tr><th>課堂材料</th><td>EP62 錄影一支，與同課程兩份 OpenBot 簡報。</td></tr>
+    <tr><th>整理依據</th><td>按錄影實作、39 個關鍵畫面時間點與 318 段機器轉錄整理。另將簡報延伸練習集中說明。九段轉錄有重複字形，已標記回聽。</td></tr>
+    <tr><th>時間戳</th><td>方括號標記對應錄影播放器的分秒。簡報頁數使用投影片顯示的教學編號。</td></tr>
+    <tr><th>整理</th><td>竹貞（逐幀筆記）</td></tr>
+  </table></div>
+  <p>應用程式介面、連線供應商和方案可能隨版本調整。課堂提到的中文化說明，其附加文字檔大小為 0，內容無法核對。引用講者原話時可用時間戳回聽。原始教材和課堂畫面版權屬原作者。</p>
+</section>
+</article>
+</div>
+<footer><p>📝 EP62 課堂筆記 · 生成式 AI 應用電台</p><p>竹貞整理 · <a href="ep62-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">🏠 回筆記館入口</a></p></footer>
+</body>
+</html>

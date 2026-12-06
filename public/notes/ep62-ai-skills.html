@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP62 互動技能地圖｜第一次用 OpenBot 就上手</title>
+<style>
+:root{font-family:system-ui,"PingFang TC",sans-serif;color:#202722;background:#f7f6f3;accent-color:#3f8560}
+*{box-sizing:border-box}
+body{max-width:60rem;margin:auto;padding:1.3rem;line-height:1.7}
+a{color:#256844}
+header{margin:2rem 0}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.12;margin:.4rem 0}
+h2{font-size:1.18rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr));gap:1rem}
+.card{background:white;border:1px solid #e1e6df;border-radius:1rem;padding:1.1rem 1.3rem;display:flex;flex-direction:column}
+.card label{display:flex;align-items:center;gap:.5rem;margin-top:auto;padding-top:.8rem;font-weight:650}
+.card input{width:1.15rem;height:1.15rem}
+.progress{display:flex;gap:.6rem;align-items:center;margin-bottom:1rem}
+progress{max-width:60vw}
+footer{margin-top:2rem;color:#59685e}
+</style>
+</head>
+<body>
+<nav aria-label="返回"><a href="ep62-notes.html">← EP62 課堂筆記</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">直播筆記總目錄</a></nav>
+<header><p>生成式 AI 應用電台 · EP62</p><h1>用 OpenBot 完成第一件事</h1><p>每張卡是一個練習。做完後勾選，進度會留在目前的瀏覽器。</p></header>
+<div class="progress"><progress id="progress" aria-label="練習進度" max="8" value="0"></progress><span id="count" aria-live="polite">0／8</span></div>
+<main class="grid">
+<section class="card"><h2>選執行環境</h2><p>讀出目前採用雲端、本機自行部署還是組織伺服器，說清楚由誰管理。</p><p><a href="ep62-notes.html#sec-setup">回看設定入口</a></p><label><input type="checkbox" value="setup">完成此練習</label></section>
+<section class="card"><h2>測一次模型連線</h2><p>選一個已完成設定的模型，交辦一則短問題，記下實際使用的模型。</p><p><a href="ep62-notes.html#sec-provider">回看模型連線</a></p><label><input type="checkbox" value="model">完成此練習</label></section>
+<section class="card"><h2>寫下助理的交付規格</h2><p>為一個研究助理明定資料範圍、交付欄位、查不到資料時的回報方式。</p><p><a href="ep62-notes.html#sec-bot">回看研究助理草稿</a></p><label><input type="checkbox" value="bot">完成此練習</label></section>
+<section class="card"><h2>讓助理做一次公開搜尋</h2><p>挑選公開且能回查的題目，打開活動記錄對照搜尋詞與讀過的網站。</p><p><a href="ep62-notes.html#sec-search">回看工具活動</a></p><label><input type="checkbox" value="search">完成此練習</label></section>
+<section class="card"><h2>核對一條原始證據</h2><p>從結果中選一個關鍵欄位，點到來源並找到足以支持該敘述的段落。</p><p><a href="ep62-notes.html#sec-search">回看查證步驟</a></p><label><input type="checkbox" value="evidence">完成此練習</label></section>
+<section class="card"><h2>選一個人工核准點</h2><p>對照分享、寄送、發布及刪除情境，寫清楚需要核准的對象、內容與影響。</p><p><a href="ep62-notes.html#sec-takeaways">回看核准重點</a></p><label><input type="checkbox" value="review">完成此練習</label></section>
+<section class="card"><h2>演練一次會議紀錄</h2><p>只用模擬紀錄整理決議、待辦、負責角色和期限，逐項對回原始文字。</p><p><a href="ep62-notes.html#sec-deck">回看簡報延伸練習</a></p><label><input type="checkbox" value="meeting">完成此練習</label></section>
+<section class="card"><h2>設計例行工作的驗收點</h2><p>選一項每週需要整理的公開資料，用兩次手動測試確認輸出和排查路徑。</p><p><a href="ep62-notes.html#sec-deck">回看例行任務</a></p><label><input type="checkbox" value="routine">完成此練習</label></section>
+</main>
+<footer>EP62 · 竹貞整理</footer>
+<script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+const savedKey='tarshar-ep62-openbot-progress';
+let saved=[];
+try{const parsed=JSON.parse(localStorage.getItem(savedKey)||'[]');if(Array.isArray(parsed))saved=parsed;}catch{}
+function sync(){
+  const checked=boxes.filter(box=>box.checked).map(box=>box.value);
+  document.getElementById('progress').value=checked.length;
+  document.getElementById('count').textContent=checked.length+'／'+boxes.length;
+  try{localStorage.setItem(savedKey,JSON.stringify(checked));}catch{}
+}
+boxes.forEach(box=>{box.checked=saved.includes(box.value);box.addEventListener('change',sync);});
+sync();
+</script>
+</body>
+</html>
