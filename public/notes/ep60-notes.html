@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EP60 課堂筆記｜研究生的新外掛：先看資料庫，再把判斷權留給自己</title>
+<meta name="description" content="EP60 研究生的新外掛 YILA AI 課堂筆記：文獻型 AI 先看背後資料庫、免費點數與資安底線、Lite 模式文獻檢索、與 SciSpace 欄位對照、研究缺口驗證、用 DOI 精讀 PDF、從 GitHub 安裝開源 Skills 並做出有出處的簡報，以及點數與 Token 的成本差別。依 40 分 29 秒錄影、44 張關鍵畫面、342 段逐字稿與 8 頁簡報整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#3f8560; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" style="border-color:#c5dccd" onclick="if(history.length>1){history.back();return false}">← 回上一頁</a>
+  <b>📝 EP60 課堂筆記</b>
+  <div class="right"><a class="btn" href="ep60-ai-skills.html">🗺️ 互動技能地圖</a></div>
+</div>
+
+<header class="hero">
+  <span class="ep">生成式 AI 應用電台 · EP60 · YILA AI</span>
+  <h1>研究生的新外掛：<span>先看資料庫，再把判斷權留給自己</span></h1>
+  <p class="lead">這堂介紹 2026 年 10 月推出的學術研究 Agent「Yila AI」，老師開場就提醒：文獻型 AI 強不強，<b>先看它背後收了哪些資料庫</b>，而不是只看 Agent 多會講。<br>主線分成兩條路：網頁工作台示範<b>文獻檢索、研究缺口驗證、Chat with PDF</b>，並和 SciSpace 對照；再把 GitHub 上的<b>開源 Skills</b>裝進自己的 AI 助理，現場做出一份有出處的 5 頁簡報。<br>本頁依<b>40 分 29 秒錄影、44 張關鍵畫面、342 段逐字稿與 8 頁簡報</b>整理，重點段落附影片時間戳。</p>
+  <div class="meta">
+    <span>📅 2026/11/14 直播</span>
+    <span>👤 講師：課程講師</span>
+    <span>⏱️ 全長 40 分 29 秒</span>
+    <span>🧩 主題：文獻檢索 × 研究缺口 × 開源 Skills</span>
+    <span>🔰 小白友善</span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="t">目 錄</div>
+  <a href="#sec-info">0. 課程資訊與教材</a>
+  <a href="#sec-overview">1. 一張圖看懂這堂</a>
+  <a href="#sec-database">2. 挑文獻 AI，先問它背後買了哪些資料庫</a>
+  <a href="#sec-account">3. 免費點數先用完，資安與信任先設底線</a>
+  <a href="#sec-search">4. 新增研究：用 Lite 模式先跑出一張論文清單</a>
+  <a href="#sec-scispace">5. 跟 SciSpace 對照：欄位能不能延伸，決定能不能做文獻矩陣</a>
+  <a href="#sec-gap">6. 研究缺口驗證：它給的是趨勢建議，不是你的研究空白</a>
+  <a href="#sec-pdf">7. Chat with PDF：用 DOI 抓全文，讓它陪你逐段拆解</a>
+  <a href="#sec-github">8. 開源 Skills：把 GitHub 上的工作流裝進自己的 AI 助理</a>
+  <a href="#sec-slides">9. 一句指令做出有出處的簡報，「去空話」最實用</a>
+  <a href="#sec-cost">10. 點數怎麼算：網頁扣 Yila 點數，裝到本機用自己的 Token</a>
+  <a href="#sec-deck">11. 簡報補充：研究設計、科研圖表與交付前檢查</a>
+  <a href="#sec-real">12. 這堂課真正在教的事</a>
+  <a href="#sec-quotes">13. 老師金句</a>
+  <a href="#sec-src">14. 資料來源與整理說明</a>
+</nav>
+
+<article>
+<section class="chapter" id="sec-info">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--cyan))">COURSE INFO</span>
+  <h2 class="ct">0. 課程資訊與教材</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:120px">課程名稱</th><td>EP60 研究生的新外掛！YILA AI 從文獻檢索到論文寫作</td></tr>
+    <tr><th>直播日期</th><td>2026/11/14（依錄影畫面上的系統日期；錄影未口述日期）</td></tr>
+    <tr><th>講師</th><td>課程講師</td></tr>
+    <tr><th>錄影長度</th><td>40 分 29 秒（單段錄影；01:20–04:16 為現場調整麥克風與網路）</td></tr>
+    <tr><th>本堂主題</th><td>文獻型 AI 的資料庫判讀、Yila AI 網頁工作台（檢索、研究缺口、讀 PDF）、與 SciSpace 對照、開源 Skills 接進自己的 AI 助理</td></tr>
+    <tr><th>要先準備</th><td>一個可登入的帳號、一個自己想研究的題目或一篇有 DOI 的論文；若要走開源路線，需要一個能安裝 Skills 的 AI 助理</td></tr>
+  </table></div>
+  <h3>📁 課程資料夾（Google Drive）</h3>
+  <p>原始錄影與完整簡報保留在課程資料夾，不對外公開；本頁只放整理後的筆記與逐張去識別的必要畫面。</p>
+  <div class="twrap"><table>
+    <tr><th style="width:240px">教材檔案</th><th>在本頁的用途</th></tr>
+    <tr><td><code>錄影回放_EP60…mp4</code></td><td>核對實際操作順序、介面畫面與老師原話；本頁時間戳都對應這支錄影。</td></tr>
+    <tr><td><code>簡報_EP60…pptx</code>（8 頁）</td><td>直播中只投影第 1、2 頁；第 3–8 頁的研究設計、科研圖表與工具比較，本頁放在第 11 章「簡報補充」，不冒充成現場示範。</td></tr>
+  </table></div>
+  <h3>帶走一份正式手冊</h3>
+  <p><a href="https://tarshar4242.github.io/learn-ai-with-tarshar/notes/ep60-downloads/ep60-handbook.pdf">下載課堂筆記 PDF</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/notes/ep60-downloads/ep60-handbook.docx">下載可編輯 Word</a></p>
+  <div class="note steel">📖 <div>本頁不鏡像原始錄影或整份簡報。Yila AI 是新工具，介面、點數、價格與開源專案內容都可能更新，實際使用前請回官方網站與 GitHub 頁面再核對一次。</div></div>
+  <div class="note gold">🔒 <div><b>公開畫面已逐張檢查。</b>錄影是線上會議的螢幕分享，本頁截圖都裁掉了與會者視窗、聊天室、瀏覽器分頁與書籤列、系統工作列，並遮去側欄的帳號名稱；登入授權、帳號電子郵件與會議介面畫面一律不使用。</div></div>
+</section>
+
+<section class="chapter" id="sec-overview">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--teal))">OVERVIEW</span>
+  <h2 class="ct">1. 一張圖看懂這堂</h2>
+  <p class="cd">同一套 Yila AI 有兩種用法：在網頁上用點數跑，或把開源 Skills 裝進自己的 AI 助理、用自己的 Token 跑。兩條路的底下，壓著同樣三個檢查。</p>
+  <div class="svgwrap">
+  <svg viewBox="0 0 980 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yila AI 兩種使用路線與三個檢查">
+    <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9B9B9B"/></marker></defs>
+    <rect x="20" y="20" width="940" height="40" rx="10" fill="#F4F3F0" stroke="#DBD9D5"/>
+    <text x="490" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#191919">起點：先搞懂它背後收了哪些資料庫（中英文、簡體文獻比例、Open Access）</text>
+    <text x="40" y="96" font-size="14.5" font-weight="700" fill="#166a4c">路線 A　網頁工作台（扣 Yila 點數）</text>
+    <rect x="20" y="108" width="210" height="92" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/>
+    <text x="125" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">1．文獻檢索</text><text x="125" y="166" text-anchor="middle" font-size="12.5" fill="#5f5f5f">論文清單＋相關性評分</text><text x="125" y="186" text-anchor="middle" font-size="12.5" fill="#5f5f5f">對照 SciSpace 欄位</text>
+    <rect x="270" y="108" width="210" height="92" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/>
+    <text x="375" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">2．研究缺口驗證</text><text x="375" y="166" text-anchor="middle" font-size="12.5" fill="#5f5f5f">四步計畫與反證檢索</text><text x="375" y="186" text-anchor="middle" font-size="12.5" fill="#5f5f5f">產出是趨勢建議</text>
+    <rect x="520" y="108" width="210" height="92" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/>
+    <text x="625" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">3．Chat with PDF</text><text x="625" y="166" text-anchor="middle" font-size="12.5" fill="#5f5f5f">給 DOI 抓全文</text><text x="625" y="186" text-anchor="middle" font-size="12.5" fill="#5f5f5f">中英對照逐段拆解</text>
+    <line x1="230" y1="154" x2="264" y2="154" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/><line x1="480" y1="154" x2="514" y2="154" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <text x="40" y="236" font-size="14.5" font-weight="700" fill="#255066">路線 B　開源 Skills（用自己的 Token）</text>
+    <rect x="20" y="248" width="300" height="70" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/>
+    <text x="170" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">4．從 GitHub 安裝 Skills</text><text x="170" y="302" text-anchor="middle" font-size="12.5" fill="#5f5f5f">交給自己的 AI 助理下載安裝</text>
+    <rect x="360" y="248" width="370" height="70" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/>
+    <text x="545" y="278" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">5．做出有出處的 5 頁簡報</text><text x="545" y="302" text-anchor="middle" font-size="12.5" fill="#5f5f5f">去空話、附講者備註、註明資料出處</text>
+    <line x1="320" y1="283" x2="354" y2="283" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <rect x="770" y="108" width="190" height="210" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/>
+    <text x="865" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">一直要做的</text>
+    <text x="865" y="175" text-anchor="middle" font-size="12.5" fill="#5f5f5f">不餵太多自己的資料</text>
+    <text x="865" y="205" text-anchor="middle" font-size="12.5" fill="#5f5f5f">核對每筆文獻與 DOI</text>
+    <text x="865" y="235" text-anchor="middle" font-size="12.5" fill="#5f5f5f">缺口回到自己的專業判斷</text>
+    <text x="865" y="265" text-anchor="middle" font-size="12.5" fill="#5f5f5f">先用完免費點數</text>
+    <text x="865" y="295" text-anchor="middle" font-size="12.5" fill="#5f5f5f">再決定要不要付費</text>
+    <text x="490" y="356" text-anchor="middle" font-size="12.5" fill="#5f5f5f">兩條路做的事很像，差在花的是誰的錢（Yila 點數或自己的 Token），以及能不能直接連到它的線上文獻服務。</text>
+  </svg>
+  <figcaption>網頁工作台適合先體驗與查文獻；開源 Skills 適合已經有 AI 助理、想把寫作與簡報流程變成自己工具的人。兩條路都不能取代研究者自己的判斷。</figcaption>
+  </div>
+  <div class="note blue">💡 <div>如果只記得一句話，記這句：<b>文獻型 AI 的上限，是它背後的資料庫；它的產出，是你下判斷前的初稿。</b>［06:09・22:12］</div></div>
+</section>
+
+<section class="chapter" id="sec-database">
+  <span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--blue))">00:00–01:20 · 04:16–06:40</span>
+  <h2 class="ct">2. 挑文獻 AI，先問它背後買了哪些資料庫</h2>
+  <p class="cd">老師開場和重新開麥後都先講同一件事：大家在享受研究缺口、寫作建議、文獻佐證的時候，真正決定品質的不是 Agent 有多強，而是這套工具「買了多少 paper」當背後的資料。</p>
+  <p>他的理由很實際：少了你領域的那一塊資料，AI 只能拿不是你領域的東西一直餵給你，你怎麼問、怎麼搜都找不到真正相關的文獻。很多人以為用了 SciSpace、Research Rabbit 這類工具，想找的資料就全部都有，其實要先看它們各自收了什麼。</p>
+  <h3>老師怎麼描述 Yila AI 的資料特色</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:140px">面向</th><th>課堂上的說法</th><th>讀者可以怎麼用這個資訊</th></tr>
+    <tr><td>推出時間</td><td>2026 年 10 月剛推出的綜合型工具，涵蓋文獻、寫作與統計分析。</td><td>新工具功能變動快，同一個操作過幾週可能就不同。</td></tr>
+    <tr><td>團隊與文獻</td><td>老師說是印度團隊，但成員多為中國相關領域學者，所以會出現大量以中國為主體的簡體中文文獻；英文文獻也在增加。</td><td>這是老師的觀察，本頁未另外查證；研究主題和中國相關時，它可能比較好用。</td></tr>
+    <tr><td>介面語言</td><td>有中文介面，但偏簡體中文。</td><td>畫面上看到簡體字是工具本身的介面，不代表輸出都是簡體。</td></tr>
+    <tr><td>定位</td><td>功能長得很像 SciSpace，正在追上它。</td><td>可以拿熟悉的工具當對照組，比較同一題目的結果（見第 5 章）。</td></tr>
+  </table></div>
+  <div class="golden"><div class="q">「所以大家有時候一窩蜂的去使用這些文件型的工具會有個缺點，就是要先搞懂它背後到底埋了哪些資料庫。」</div><div class="a">［06:09］這是整堂的起點：選工具之前先問資料來源，不是先比功能。</div></div>
+  <div class="note steel">🧩 <div>台灣使用者最常問的繁體中文文獻，老師的看法是要看國內資料庫業者願不願意整合；技術上用現在的軟體加 Agent 做得出來，關鍵是有沒有授權的資料。課堂提到的國內資料庫名稱語音辨識不清楚，本頁標為〔待確認〕，不代為補上。［35:15］</div></div>
+</section>
+
+<section class="chapter" id="sec-account">
+  <span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--pink))">06:40–11:00</span>
+  <h2 class="ct">3. 免費點數先用完，資安與信任先設底線</h2>
+  <p class="cd">打開網站、點「開啟 Research」進入工作台之前，老師先講了三個底線：先別付費、別餵太多自己的資料、別完全相信它。</p>
+  <figure class="shot"><img src="ep60-img/01-yila-home.jpg" alt="Yila AI 首頁輸入框" loading="lazy"><figcaption>Yila AI 首頁中間是一個輸入框，可以「提出研究問題、貼上論文網址，或描述你需要的草稿」；下方是文獻檢索、文獻綜述、科研繪圖、學術海報等快捷入口。右上角的「開啟 Research」才會進入完整工作台。［08:19］</figcaption></figure>
+  <h3>開始前的三條底線</h3>
+  <ol class="st">
+    <li><b>先用免費點數：</b>老師說註冊會先送 500 點，另外互相使用邀請碼雙方各得 200 點；先用完再決定要不要付費，不要一看到新工具就刷卡。</li>
+    <li><b>不要餵太多自己的資料：</b>他提醒這是中國相關團隊的工具，看介面用語就感覺得出來；近來帳號被盜的狀況多，資安要自己先設好前提。</li>
+    <li><b>不要完全相信它：</b>如果要找中國知網（CNKI）這類中國相關資料，它可以當一個不錯的入口，但只當輔助。</li>
+  </ol>
+  <div class="golden"><div class="q">「所以我今天你不要餵太多你自己的資料。你也不要太完全的相信他。」</div><div class="a">［09:25］老師在示範前先畫好使用界線，後面所有功能都建立在這兩句之上。</div></div>
+  <h3>工作台的基本配備</h3>
+  <ul class="pt">
+    <li><b>記憶：</b>對它說「請幫我記憶」，它會記住你長期的研究主題與偏好。［10:30 之後］</li>
+    <li><b>回報：</b>功能壞掉可以像開工單一樣回報給團隊。</li>
+    <li><b>指南：</b>每項功能都有示範，例如文獻矩陣、用多篇文章當 reviewer 幫你找缺點的同儕審查，以及怎麼讀一篇論文。</li>
+    <li><b>科研智能體：</b>文獻檢索、文獻綜述之後，接著是資料分析、研究設計、畫圖、製表，最後可以做簡報，每一步都扣點數。</li>
+  </ul>
+  <div class="note gold">🔒 <div><b>資安提醒照原意保留。</b>老師的原話是「先不要急著要去升級，因為升級他就叫你刷卡付費了」。未公開的研究資料、受訪者資料、機關內部文件，都不適合直接丟進任何雲端研究工具；要用之前請先看所屬單位與指導教授的規範。［10:30］</div></div>
+</section>
+
+<section class="chapter" id="sec-search">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--teal))">11:00–16:00</span>
+  <h2 class="ct">4. 新增研究：用 Lite 模式先跑出一張論文清單</h2>
+  <p class="cd">老師點「新增研究」，模式選 Lite，直接用一句話丟題目：生成式 AI 與 AI Agent 在公部門與軍事上的應用。他自己也說這是一個非常廣的題目，目的是先看工具怎麼整理。</p>
+  <ol class="st">
+    <li>進工作台點<b>「新增研究」</b>。</li>
+    <li>模式先選<b>Lite</b>；付費方案老師說「其實不便宜」，從 20 到 50（課堂未說明幣別與計費週期）。</li>
+    <li>輸入題目，可以加一句要它推薦 Q1 等較好的期刊文章。</li>
+    <li>等它回覆：即使用中文回答，也會附上它找到的文章。</li>
+    <li>打開<b>「論文結果」</b>表格逐篇看。</li>
+  </ol>
+  <figure class="shot"><img src="ep60-img/02-paper-results.jpg" alt="Yila AI 論文結果表" loading="lazy"><figcaption>「論文結果」一次列出 60 篇。每篇左欄是標題、年份、來源（例如 OpenAlex）、作者與期刊；中欄是<b>相關性評分</b>（例如 95／100）、相關程度與一句理由；右欄是摘要。右上角「新增欄位」可以再加欄。［14:31］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:140px">欄位</th><th>它給你什麼</th><th>使用時要注意</th></tr>
+    <tr><td>論文</td><td>標題、年份、來源資料庫、引用數、作者、期刊。</td><td>來源與 DOI 要自己點開核對。</td></tr>
+    <tr><td>相關性</td><td>評分＋相關程度＋一句理由。</td><td>這是它對「你這句題目」的判斷，題目寫得太廣，分數就不太有意義。</td></tr>
+    <tr><td>摘要</td><td>文章摘要或它整理的重點。</td><td>部分文章會顯示「該來源暫未提供摘要」。</td></tr>
+    <tr><td>新增欄位</td><td>課堂上只看到「文獻類型」與「關鍵詞」兩種。</td><td>老師說目前就這樣，不能像 SciSpace 一樣自訂研究設計、變數等欄位。</td></tr>
+  </table></div>
+  <div class="note steel">🔧 <div>示範題目刻意下得很廣，結果也偏向公部門文獻；這一段是看介面，不是在示範一個好的研究題目。真正用的時候，題目要縮到你論文的研究問題。</div></div>
+</section>
+
+<section class="chapter" id="sec-scispace">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--purple))">14:30–19:20</span>
+  <h2 class="ct">5. 跟 SciSpace 對照：欄位能不能延伸，決定能不能做文獻矩陣</h2>
+  <p class="cd">為了讓第一次聽的人看懂「欄位」差在哪，老師現場打開 SciSpace 跑同一個題目，兩邊並排比較。</p>
+  <figure class="shot"><img src="ep60-img/03-scispace-columns.jpg" alt="SciSpace 文獻回顧建議欄位" loading="lazy"><figcaption>SciSpace 的 Literature Review 右側「Suggested columns」可以一直加欄：TL;DR、Conclusions、Results、Methods Used、Literature Survey、Contributions、Practical Implications 等。老師要強調的就是這個延伸能力。［19:01］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">比較項目</th><th>Yila AI（課堂所見）</th><th>SciSpace（課堂所見）</th></tr>
+    <tr><td>論文清單</td><td>有，含相關性評分與理由。</td><td>有，可勾選、取得 PDF、轉 Podcast、單篇聊天。</td></tr>
+    <tr><td>自訂欄位</td><td>目前只有文獻類型、關鍵詞。</td><td>可加研究方法、研究發現、結論、貢獻等，用側邊欄拉出來呈現。</td></tr>
+    <tr><td>單篇閱讀</td><td>Open Access 文章可點進去看摘要、原文、下載。</td><td>同樣可以，另有 Chat with PDF。</td></tr>
+    <tr><td>引用與匯出</td><td>可產生 APA 等格式的引用，也可以匯入書目管理工具。</td><td>課堂未示範。</td></tr>
+    <tr><td>老師的評語</td><td>「抓資料」目前還不夠用，未來欄位一定會增加。</td><td>功能較完整，旁邊還能延伸。</td></tr>
+  </table></div>
+  <div class="note blue">💡 <div>研究生真正需要的是<b>文獻矩陣</b>：每篇的研究方法、變數、發現能不能並排比較。看一個文獻工具，先試它能不能把這幾欄抓出來，比看它摘要寫得漂不漂亮更重要。</div></div>
+  <div class="note steel">🔧 <div>逐字稿把書目管理工具聽成「Rotero」，依上下文判斷是 Zotero；SciSpace 也被聽成「SCI Space」「SPS」。本頁統一寫成正式名稱。［16:00–18:45］</div></div>
+</section>
+
+<section class="chapter" id="sec-gap">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--amber))">19:20–23:00 · 36:20–38:00</span>
+  <h2 class="ct">6. 研究缺口驗證：它給的是趨勢建議，不是你的研究空白</h2>
+  <p class="cd">回到 Yila AI，老師點選「研究空白與選題驗證」，輸入一個想研究的方向（解放軍在生成式 AI 與 AI Agent 上的應用），讓它用 Agent 的方式自己去查資料、比對、給建議。</p>
+  <figure class="shot"><img src="ep60-img/04-gap-plan.jpg" alt="研究缺口驗證的四步計畫" loading="lazy"><figcaption>Agent 先完成檢索：「初步檢索已取得 56 筆文獻（OpenAlex、萬方、Google Scholar 三源）」，接著列出四步計畫：拆解候選缺口（≤5 個）並設計反證檢索、執行廣域檢索與反證檢索、建立最接近文獻表與三證據卡評分、產出 gap-validation.md 與 candidate-topics.xlsx。［21:49］</figcaption></figure>
+  <h3>它怎麼找缺口</h3>
+  <ol class="st">
+    <li>把你的題目拆成關鍵字，在它收錄的文獻裡搜尋。</li>
+    <li>從現有文獻看出<b>趨勢</b>，提出可能的缺口。</li>
+    <li>對每個候選缺口找<b>正反兩面</b>的證據，再整理最接近的文獻。</li>
+    <li>最後給四、五個可能的寫作方向，也會標出「可能被誤以為是缺口」與它不確定的地方。［36:20–37:09］</li>
+  </ol>
+  <div class="golden"><div class="q">「還是要回到你自己本身的專業。」</div><div class="a">［21:00］老師說這些缺口是它根據表面資料給的趨勢建議，不代表全然的意見。</div></div>
+  <div class="twrap"><table>
+    <tr><th style="width:180px">Agent 給你的</th><th>你還要自己做的</th></tr>
+    <tr><td>趨勢與候選缺口</td><td>確認它看的是哪些 paper，回到原文判斷是不是真的沒人做。</td></tr>
+    <tr><td>正反證據整理</td><td>檢查證據是否來自你領域的核心期刊，而不是邊緣來源。</td></tr>
+    <tr><td>建議的寫作方向</td><td>對照指導教授的方向與自己的資料可得性，決定要不要採用。</td></tr>
+    <tr><td>不熟的領域</td><td>老師建議先從較簡單的文獻探討或問答開始，建立基本概念，再用缺口驗證。</td></tr>
+  </table></div>
+  <div class="golden"><div class="q">「還是缺少了一些人的味道，你還是要自己看。」</div><div class="a">［22:12］它做得看起來很嚴謹，老師仍會點進每篇 paper 看它到底讀了什麼。</div></div>
+  <div class="note gold">⚠️ <div>同課程簡報第 4 頁把這件事寫得更直接：示範結果「3 項高信心、2 項中等」，<b>不能據此證明研究空白</b>。研究缺口要寫進論文，一定要有你自己檢索與閱讀的證據。</div></div>
+</section>
+
+<section class="chapter" id="sec-pdf">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--green))">23:00–28:20</span>
+  <h2 class="ct">7. Chat with PDF：用 DOI 抓全文，讓它陪你逐段拆解</h2>
+  <p class="cd">接著示範單篇論文精讀。老師給它一個 DOI，Yila AI 會自己去找這篇文章、問你要不要取得全文，再像讀書會的帶讀人一樣，一段一段帶你拆。</p>
+  <ol class="st">
+    <li>貼上 <b>DOI</b>（文章的身分證號碼）；找不到 DOI 也可以讓它用題目搜尋。課堂示範的是 <code>10.1002/cb.1536</code>，一篇計畫行為理論（TPB）跨國適用性的期刊論文。</li>
+    <li>它找到後會問你要不要取得這篇，取得後上傳解析。</li>
+    <li>它先問你<b>最想讀哪個方向</b>，例如老師選「變數的操作型定義」。</li>
+    <li>解析圖表，產生<b>左邊中文、右邊英文</b>的對照翻譯，並標上筆記。［27:55–28:00］</li>
+  </ol>
+  <p>老師也點到「研究矛盾矩陣」這類功能：比較不同研究在同一個假設上，結果是否顯著、方向是否一致。後面還有統計圖、做簡報，留給學員自己用點數試。</p>
+  <figure class="shot"><img src="ep60-img/05-paid-export.jpg" alt="付費後可下載文件提示" loading="lazy"><figcaption>精讀結果出來後想匯出，跳出「付費後可下載文件」：免費可以線上預覽，但要匯出 PPT、Word、Excel、PDF 或 Markdown 需要升級付費方案。背景可見它已整理出研究重點與頁碼出處。［37:38］</figcaption></figure>
+  <div class="golden"><div class="q">「如果你用文獻想要有人先幫你做初步，當然我都說這些都是參考。」</div><div class="a">［28:00］中英對照與筆記是它的特色，但老師仍把它定位為初步整理。</div></div>
+  <div class="note blue">💡 <div>用 DOI 找文章，本身就是一個核對動作：DOI 對得上，代表這篇文章真的存在。AI 給你的參考文獻，最基本的檢查就是逐筆查 DOI。</div></div>
+</section>
+
+<section class="chapter" id="sec-github">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--blue))">28:20–31:30</span>
+  <h2 class="ct">8. 開源 Skills：把 GitHub 上的工作流裝進自己的 AI 助理</h2>
+  <p class="cd">這是老師最想推的第二條路：Yila AI 很多功能是開源的流程，放在 GitHub 上。如果你已經會用 AI 助理，可以叫它把這些 Skills 下載安裝，不必每次都在網頁上扣點數。</p>
+  <figure class="shot"><img src="ep60-img/06-github-repos.jpg" alt="Yila-AI GitHub 專案清單" loading="lazy"><figcaption>Yila-AI 的 GitHub 組織頁列出多個公開專案，例如 <code>yila-plugins</code>（給 AI 助理用的研究工作台與可編輯圖表外掛）、<code>awesome-defensive-writing</code>（60 組中英雙語、強調證據的寫作提示詞與 Skill）、科研圖表提示詞等。［29:17］</figcaption></figure>
+  <ol class="st">
+    <li>搜尋 <b>Yila AI 的 GitHub</b>，進到它的組織頁。</li>
+    <li>複製網址，交給自己的 AI 助理，請它<b>下載並安裝</b>。</li>
+    <li>助理裝好後會回報：課堂上它回報 5 個專案都已下載、5 個寫作技能已放進技能庫。</li>
+    <li>它也會主動問：要不要把 Yila 的<b>線上服務</b>也接上？因為那要用老師自己的帳號登入、每次使用會扣 Yila 點數，所以讓使用者選「接上」或「先不用」。［31:24–33:13］</li>
+  </ol>
+  <div class="note green">✅ <div>這一段值得學的不只是安裝，而是<b>助理在碰到要花錢、要登入的地方會停下來問</b>。自己設定 AI 助理時，也可以要求它：凡是要用帳號或扣點數的步驟，先問再做。</div></div>
+  <div class="note steel">🔧 <div>逐字稿把 GitHub 聽成「GipRAR」「GPUF」、把老師用的桌面 AI 助理聽成「GoPod」，畫面上的視窗名稱是 Grok Bot。課堂另一處說「用 Coke 或 Codex」，前者無法從畫面確認，本頁標〔待確認〕。</div></div>
+</section>
+
+<section class="chapter" id="sec-slides">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--rose))">31:30–36:20</span>
+  <h2 class="ct">9. 一句指令做出有出處的簡報，「去空話」最實用</h2>
+  <p class="cd">裝好之後，老師用口語下指令：用 research-presentation 這個 Skill，做一份 5 頁、介紹「Grok Bot 在學術上的應用」的簡報。助理先列大綱給他確認，再自己找版型、排版、填內容。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="ep60-img/07-slide-outline.jpg" alt="AI 助理提出的簡報大綱" loading="lazy"><figcaption>助理提出的大綱：找文獻與查證（串接 Semantic Scholar、整理成文獻矩陣、核對每筆引用是否存在）、寫作與潤色（刪掉空話、去 AI 腔、不更動數據和主張）、研究流程自動化、使用界線與結論；並說明「每頁都會附講者備註，並註明資料出處」。老師回「直接做，不用再問我」。［32:31］</figcaption></figure>
+    <figure class="shot"><img src="ep60-img/08-generated-slide.jpg" alt="AI 助理做出的簡報頁" loading="lazy"><figcaption>做出來的第 2 頁「找文獻與查證：每筆引用都逐一核對」，分成搜尋、篩選、文獻矩陣、引用核對四格，右側是流程圖，頁尾標出資料來源。版型一開始是英文佔位字，填內容後才換成中文。［38:31］</figcaption></figure>
+  </div>
+  <h3>Skills 裡哪個最好用</h3>
+  <p>老師對幾個寫作技能的評價很直接：要把文字完全「去 AI 化」很難；改得比較不工整，他覺得還好；<b>最有效的是刪空話</b>。所謂空話，是 AI 寫一段鋪陳後，最後一句常寫得很誇大，例如「期待建立更美好的寫作人生」。他會把這個功能拿來當寫完之後的檢查。</p>
+  <div class="golden"><div class="q">「然後他最後一句都會寫得很誇大。期待建立更美好的寫作人生等等。這些其實是空話，他就把它刪掉。」</div><div class="a">［32:30］老師用一句很常見的結尾，說明「空話」長什麼樣子。</div></div>
+  <div class="golden"><div class="q">「我覺得最有效。最有效果就是去空話。」</div><div class="a">［34:38］比較幾個寫作技能之後，他只推薦這一項。</div></div>
+  <div class="twrap"><table>
+    <tr><th style="width:180px">做簡報的步驟</th><th>課堂上的實際狀況</th></tr>
+    <tr><td>下指令</td><td>口語說出要用的 Skill、頁數、主題。</td></tr>
+    <tr><td>確認大綱</td><td>助理先問「大綱可以嗎？版型要怎麼處理？」，老師授權直接做。</td></tr>
+    <tr><td>版型</td><td>使用 Yila 開源專案裡的簡報版型，不是助理自己另外找的。</td></tr>
+    <tr><td>花費</td><td>用的是自己 AI 助理的 Token，不扣 Yila 點數；約 3–5 分鐘完成。</td></tr>
+  </table></div>
+  <div class="golden"><div class="q">「我通常都會開好，然後去做別的事，等他完成，我再回來看一下他的結果到哪邊。」</div><div class="a">［36:16］長任務交給 Agent 背景跑，人回來驗收，是老師的工作節奏。</div></div>
+</section>
+
+<section class="chapter" id="sec-cost">
+  <span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--teal))">38:00–40:29</span>
+  <h2 class="ct">10. 點數怎麼算：網頁扣 Yila 點數，裝到本機用自己的 Token</h2>
+  <p class="cd">結尾老師把兩條路的成本講清楚，也回答學員最常問的「那搜尋文獻呢？」。</p>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">用法</th><th>花的是什麼</th><th>課堂說明的限制</th></tr>
+    <tr><td>網頁工作台</td><td>Yila 點數（註冊送點、邀請碼加點，用完要付費）。</td><td>匯出 Word、PPT 等文件需要付費方案。</td></tr>
+    <tr><td>本機 Skills</td><td>自己 AI 助理的 Token，不扣 Yila 點數。</td><td>寫作、簡報等 Skill 可直接用。</td></tr>
+    <tr><td>本機搜尋文獻</td><td>仍要連到 Yila 的線上服務，一樣扣點數。</td><td>文獻資料庫在它的線上服務裡，Skill 本身不含資料庫。</td></tr>
+  </table></div>
+  <div class="golden"><div class="q">「使用你自己的Token數不是使用YILA的點數。」</div><div class="a">［40:00］直播最後一句補充，把兩條路的差別收成一句話。</div></div>
+  <div class="note steel">📖 <div><b>兩個來源說法不同，照實並列。</b>老師在 39:21 說「目前他沒有 MCP 可以連」，只能從 GitHub 下載 Skill；但同一時段畫面上的 <code>yila-plugins</code> 專案說明寫著可透過 MCP 接 Codex、Claude Code、WorkBuddy，課程簡報第 7 頁也列了「MCP OAuth」。可能是功能剛上線或說法不同步，使用前請以官方最新說明為準。</div></div>
+  <div class="note gold">📌 <div>老師的提醒：網頁若開著瀏覽器翻譯造成畫面怪異，可以先關掉，因為它本來就能直接呈現中文。用本機助理安裝 Skill 不必等 Yila 推出專屬連線，一般的 AI 助理就能直接下載使用。［39:21–40:29］</div></div>
+</section>
+
+<section class="chapter" id="sec-deck">
+  <span class="chip" style="background:linear-gradient(90deg,var(--pink),var(--orange))">簡報 P3–P8</span>
+  <h2 class="ct">11. 簡報補充：研究設計、科研圖表與交付前檢查</h2>
+  <p class="cd">課程資料夾的簡報共 8 頁，直播只投影到第 2 頁。下面整理第 3–8 頁的內容，<b>這些不是直播當下的操作示範</b>，是同課程教材的補充，方便你知道這套工具還能做到哪裡。</p>
+  <figure class="shot"><img src="ep60-img/10-deck-workbench.jpg" alt="簡報第 2 頁 Yila AI 研究工作台" loading="lazy"><figcaption>簡報第 2 頁把工作台分三段：探索與理解（中英文檢索、雙語閱讀、研究缺口驗證）、分析與建構（研究設計、Protocol 草案、科研圖表）、寫作與發表（潤稿、Word／PPT 排版、海報）。直播在這頁停留後就切到網站實作。［07:56；簡報第 2 頁］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">簡報頁</th><th>流程</th><th>簡報特別標註的提醒</th></tr>
+    <tr><td>第 3 頁 文獻綜述到研究引言</td><td>設定範圍 → 搜尋綜述 → 撰寫引言（指定 APA 引用）→ 核驗輸出（補齊空白引用、核對 DOI 與作者、匯出 Word）</td><td>28 篇參考文獻的示範，不等於 PRISMA 系統性回顧。</td></tr>
+    <tr><td>第 4 頁 研究缺口與題目驗證</td><td>輸入前言 → 檢索比對 → 評估輸出（Excel 分析表、中英文報告、價值・貢獻・可行性）</td><td>示範結果不能據此證明研究空白。</td></tr>
+    <tr><td>第 5 頁 研究設計</td><td>提供指引（32 項質性研究報告檢核表）→ 形成 Protocol（對象、抽樣、資料收集、分析與倫理）→ 研究者決策</td><td>簡報註明檢核表名稱疑似 COREQ，使用前核對原始指引。</td></tr>
+    <tr><td>第 6 頁 資料分析與科研圖表</td><td>匯入資料 → 檢查圖型適配 → 選擇科研圖型 → 輸出 SVG</td><td>森林圖缺少必要欄位時 Agent 先提醒、不硬畫；SVG 可編輯不等於統計正確。</td></tr>
+    <tr><td>第 7 頁 論文排版與開源擴充</td><td>指定期刊格式（未指定示範 APA）、輸出可編輯 Word；論文轉簡報或海報</td><td>四項開源 Skills：研究寫作、英文潤稿、去模板化、論文簡報。</td></tr>
+  </table></div>
+  <figure class="shot"><img src="ep60-img/09-deck-tools.jpg" alt="簡報第 8 頁工具比較與研究品質檢查" loading="lazy"><figcaption>簡報第 8 頁：Yila AI 偏中文研究工作流、研究設計與成果輸出；SciSpace 的文獻閱讀與系統性回顧流程較完整。頁尾的「交付前檢查：來源真實・數據一致・推論有據」可以直接當你的檢核三問。［簡報第 8 頁］</figcaption></figure>
+  <div class="code">請依研究前言與指引檢查缺口，提出 Protocol；列出證據、未知與待決事項，不得虛構。</div>
+  <p>這是簡報第 8 頁給的實作提示詞，逐字照抄。重點在最後兩個要求：把「未知與待決事項」列出來，並明確要求「不得虛構」。</p>
+</section>
+
+<section class="chapter" id="sec-real">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--cyan))">00:00–40:29</span>
+  <h2 class="ct">12. 這堂課真正在教的事</h2>
+  <h3>一、工具的上限是資料庫</h3><p>文獻型 AI 再會講，資料庫裡沒有你領域的文章就找不到。選工具前先問它收了什麼、中英文與簡體文獻的比例、Open Access 能拿到多少。</p>
+  <h3>二、AI 找的缺口是起點，不是結論</h3><p>研究缺口驗證給的是表面資料上的趨勢建議。要寫進論文，還是要點回每篇 paper、回到自己的專業與指導教授的判斷。</p>
+  <h3>三、每一筆引用都要能被核對</h3><p>用 DOI 抓文章、讓簡報每頁註明資料出處，都是同一個習慣：AI 給的東西要能追溯回原文。</p>
+  <h3>四、同一套工具可以有兩種買法</h3><p>網頁用點數、本機用自己的 Token；開源 Skills 讓你把好用的寫作流程變成自己的工具，但文獻資料庫仍在它的線上服務裡。</p>
+  <h3>五、先設底線再上手</h3><p>先用免費點數、不餵太多自己的資料、不完全相信它；讓 AI 助理在要登入或扣點數時先問你。</p>
+  <div class="note green">✅ <div>最小驗收：<b>能說出這套工具的資料來源特色、用一個自己的題目跑出論文清單並核對三篇 DOI、知道哪些功能扣點數、能說明 AI 給的缺口還缺哪些證據。</b></div></div>
+</section>
+
+<section class="chapter" id="sec-quotes">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--rose))">QUOTES</span>
+  <h2 class="ct">13. 老師金句</h2>
+  <div class="golden"><div class="q">「那在餵的時候就會很痛苦的原因就是你可能永遠找不到跟你的研究領域相關的資料。」</div><div class="a">［06:03］解釋為什麼資料庫缺一塊，後面怎麼分析都痛苦。</div></div>
+  <div class="golden"><div class="q">「所以大家有時候一窩蜂的去使用這些文件型的工具會有個缺點，就是要先搞懂它背後到底埋了哪些資料庫。」</div><div class="a">［06:09］整堂的起點：先問資料來源，再比功能。</div></div>
+  <div class="golden"><div class="q">「你可以充分的把這500點，使用完畢之後，再決定要不要用。」</div><div class="a">［09:11］面對新工具，先用免費額度試，再決定是否付費。</div></div>
+  <div class="golden"><div class="q">「所以我今天你不要餵太多你自己的資料。你也不要太完全的相信他。」</div><div class="a">［09:25］示範前先畫好資安與信任的底線。</div></div>
+  <div class="golden"><div class="q">「還是要回到你自己本身的專業。」</div><div class="a">［21:00］AI 給的研究缺口只是趨勢建議。</div></div>
+  <div class="golden"><div class="q">「還是缺少了一些人的味道，你還是要自己看。」</div><div class="a">［22:12］看起來嚴謹的 Agent 產出，仍要人回頭逐篇確認。</div></div>
+  <div class="golden"><div class="q">「如果你用文獻想要有人先幫你做初步，當然我都說這些都是參考。」</div><div class="a">［28:00］把中英對照與自動筆記定位成初步整理。</div></div>
+  <div class="golden"><div class="q">「然後他最後一句都會寫得很誇大。期待建立更美好的寫作人生等等。這些其實是空話，他就把它刪掉。」</div><div class="a">［32:30］用一句常見結尾說明什麼是空話。</div></div>
+  <div class="golden"><div class="q">「我覺得最有效。最有效果就是去空話。」</div><div class="a">［34:38］比較幾個寫作技能後，老師只推薦這一項。</div></div>
+  <div class="golden"><div class="q">「我通常都會開好，然後去做別的事，等他完成，我再回來看一下他的結果到哪邊。」</div><div class="a">［36:16］長任務交給 Agent 背景跑，人回來驗收。</div></div>
+  <div class="golden"><div class="q">「使用你自己的Token數不是使用YILA的點數。」</div><div class="a">［40:00］直播最後一句，說清楚開源路線的成本差別。</div></div>
+</section>
+
+<section class="chapter" id="sec-src">
+  <span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span>
+  <h2 class="ct">14. 資料來源與整理說明</h2>
+  <div class="twrap"><table>
+    <tr><th>來源</th><td>EP60 課堂錄影 1 支（40:29，線上會議螢幕分享）與同課程簡報 8 頁。</td></tr>
+    <tr><th>整理方式</th><td>全程本機處理；場景偵測保留 44 張關鍵畫面（其中 13 張含會議介面、帳號或無內容，已整幀換成說明圖，其餘裁切去識別），產生 342 段逐字稿，再依逐字稿手寫章節、合讀簡報。公開頁精選 8 張課堂畫面與 2 張簡報頁。</td></tr>
+    <tr><th>時間戳</th><td>［mm:ss］對應錄影播放器時間；簡報補充另標頁碼，不冒充錄影當下的操作。</td></tr>
+    <tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr>
+  </table></div>
+  <h3>已知限制，請先看過再引用</h3>
+  <ul class="pt">
+    <li>逐字稿是機器產生的，人名與工具名常聽錯。有畫面或上下文佐證的已統一（Yila AI、SciSpace、GitHub、Zotero、Semantic Scholar、Lite 模式等，約 8 類）；無法確認的（「Coke」所指工具、國內資料庫名稱）標〔待確認〕，沒有猜測補詞。</li>
+    <li>01:20–04:16 是現場調整麥克風與網路，片頭開頭有一段語音辨識的重複幻覺，已從逐字稿與本頁捨棄。</li>
+    <li>老師對 Yila AI 團隊背景、文獻來源比例、付費價格的說法是課堂口述，本頁未另行查證；價格「從 20 到 50」課堂未說明幣別與週期。</li>
+    <li>老師說「目前沒有 MCP 可以連」，與畫面上 GitHub 專案說明不同；本頁兩者並列，請以官方最新說明為準。</li>
+    <li>簡報第 3–8 頁未在直播中講解，本頁放在第 11 章並標示為補充。</li>
+    <li>示範題目涉及軍事與公部門研究，只是用來測試工具，不代表任何立場；示範中出現的論文標題、作者與 DOI 皆為公開學術資訊。</li>
+    <li>逐字稿中的學員提問與聊天室內容、與會者名稱，本頁一律隱去；截圖已裁掉會議介面、帳號、書籤列與工作列。</li>
+    <li>教材與課堂畫面版權屬原作者。若原作者或課程方希望撤下，請透過<a href="https://tarshar4242.github.io/learn-ai-with-tarshar/contact/">聯絡頁</a>告知，將即刻移除。</li>
+  </ul>
+</section>
+</article>
+</div>
+
+<footer>
+  <p>📝 EP60 課堂筆記 · 生成式 AI 應用電台 · 竹貞整理</p>
+  <p>依錄影關鍵畫面、全程逐字稿與簡報整理 · <a href="ep60-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">🏠 回筆記館入口</a></p>
+</footer>
+</body>
+</html>

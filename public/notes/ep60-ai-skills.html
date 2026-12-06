@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP60 互動技能地圖｜YILA AI 文獻研究</title>
+<style>
+body{margin:0;background:#f4f8f5;color:#20372b;font:1rem/1.65 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:1.2rem}a{color:#216747}h1{line-height:1.25}section{margin:1rem 0;padding:1rem 1.25rem;background:white;border:1px solid #cfe0d4;border-radius:12px}h2{font-size:1.1rem;margin:0 0 .5rem}label{display:block;padding:.35rem 0}input{accent-color:#216747;margin-right:.6rem}progress{width:100%;accent-color:#216747}footer{padding:1rem 0;color:#4a6153}
+</style>
+</head>
+<body>
+<main>
+<a href="ep60-notes.html">← 回 EP60 課堂筆記</a>
+<h1>從找文獻到寫作交付</h1>
+<p>選一個手上的研究題目，做完一項就勾一項。進度會記在這個瀏覽器。</p>
+<p id="status" aria-live="polite"></p>
+<progress aria-label="技能練習進度" id="progress"></progress>
+<section>
+<h2>先看資料庫與檢索結果</h2>
+<label><input id="source" type="checkbox">記下工具涵蓋的資料庫，選兩筆結果回查原始頁或 DOI。</label>
+<label><input id="matrix" type="checkbox">把研究方法、樣本與結果設成三個文獻矩陣欄位。</label>
+<a href="ep60-notes.html#sec-database">回看資料庫與來源判讀</a>
+</section>
+<section>
+<h2>精讀與驗證研究缺口</h2>
+<label><input id="pdf" type="checkbox">拿一篇有 DOI 的文章做精讀，回原文定位回答引用的段落。</label>
+<label><input id="gap" type="checkbox">從候選缺口選一個，記下支持它的文獻和還需要查的反例。</label>
+<a href="ep60-notes.html#sec-gap">回看研究缺口示範</a>
+</section>
+<section>
+<h2>比較工作流程並驗收</h2>
+<label><input id="choice" type="checkbox">按任務比較網頁工作台和開源技能的成本與交付格式。</label>
+<label><input id="output" type="checkbox">抽查一頁簡報的資料出處，確認內容能回溯到原文。</label>
+<a href="ep60-notes.html#sec-slides">回看寫作與簡報示範</a>
+</section>
+<footer>逐幀筆記整理 · 竹貞</footer>
+</main>
+<script>
+const key = 'tarshar-ep60-skills';
+const checks = [...document.querySelectorAll('input[type="checkbox"]')];
+const progress = document.querySelector('#progress');
+const status = document.querySelector('#status');
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+for (const check of checks) check.checked = Array.isArray(saved) && saved.includes(check.id);
+function update() {
+  const completed = checks.filter(check => check.checked).map(check => check.id);
+  progress.max = checks.length;
+  progress.value = completed.length;
+  status.textContent = `已完成 ${completed.length}／${checks.length} 項`;
+  try { localStorage.setItem(key, JSON.stringify(completed)); } catch {}
+}
+for (const check of checks) check.addEventListener('change', update);
+update();
+</script>
+</body>
+</html>
