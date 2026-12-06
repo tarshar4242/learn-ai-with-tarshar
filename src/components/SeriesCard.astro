@@ -1,8 +1,27 @@
 ---
 import content from '../data/content.json';
+import radio from '../data/radio.json';
+import ecf from '../data/ecf.json';
+import subscription from '../data/subscription.json';
+import dahuiliu from '../data/dahuiliu.json';
+import plans from '../data/plans.json';
+import life from '../data/life.json';
+import edm from '../data/edm.json';
 
 const { series, reveal = true } = Astro.props;
 const audiences = content.audiences;
+const base = import.meta.env.BASE_URL;
+const siteOrigin = 'https://tarshar4242.github.io';
+const seriesUrl = new URL(series.url, siteOrigin);
+const isLocalSeries = seriesUrl.origin === siteOrigin && seriesUrl.pathname.startsWith(base);
+const route = isLocalSeries ? seriesUrl.pathname.slice(base.length) : '';
+const liveCount = radio.length + ecf.length + subscription.length + dahuiliu.length;
+const currentCounts = {
+  'radio/': `4 系列 · ${liveCount} 筆索引`,
+  'plans/': `${plans.length} 份 · 公部門・機關工作坊`,
+  'life/': `${life.length} 件 · 實作成品`,
+  'edm/': `${edm.length} 期 · 一期一期加`,
+};
 
 function audName(id) {
   const a = audiences.find((x) => x.id === id);
@@ -27,8 +46,8 @@ const badgeLabel = restricted ? '限 ' + series.aud.map(audName).join('・') : '
     <div class="title">{series.title}</div>
     <div class="desc">{series.desc}</div>
     <div class="foot">
-      <span class="count-pill">{series.count}</span>
-      <a href={series.url} target="_blank" rel="noopener">進入系列 ›</a>
+      <span class="count-pill">{currentCounts[route] ?? series.count}</span>
+      <a href={isLocalSeries ? seriesUrl.pathname + seriesUrl.search + seriesUrl.hash : series.url} target="_blank" rel="noopener">進入系列 ›</a>
     </div>
   </div>
 </div>

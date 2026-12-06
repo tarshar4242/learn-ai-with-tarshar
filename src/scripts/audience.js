@@ -18,6 +18,10 @@
 
   applyAudienceFilter(unlocked);
   applyNavFilter(unlocked);
+  document.querySelectorAll('[data-count-visible]').forEach((counter) => {
+    const items = document.querySelectorAll(counter.dataset.countVisible);
+    counter.textContent = Array.from(items).filter((item) => !item.hidden).length;
+  });
   preserveKeyOnInternalLinks(kParam, base);
 
   function applyAudienceFilter(unlocked) {
