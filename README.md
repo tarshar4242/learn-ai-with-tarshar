@@ -9,14 +9,14 @@
 跟課程筆記館（kt-sweet-journey）不一樣的地方：這個網站可以依對象給不同的專屬網址（分眾），
 而且有一個可以自己改內容的後台。
 
-## 同樂會獨立入口
+## 同樂島獨立入口
 
 主選單「工具集」下方新增兩個入口，頁尾亦可進入：
 
 - [知識同樂島](https://tarshar-knowledge-festival.tarshar4242.chatgpt.site/) — 全網站探索、帳號收藏與熱門統計；目前僅擁有者可用。提供網址不會自動授權其他帳號。
-- [研究同樂島](https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/island/) — 五展區、十五攤位的研究園區；沿用原公開版本。
+- [研究同樂島](https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/island/) — 五展區、十五攤位的研究園區。現行進度由論文總入口接續，展區摘要跟著 Meeting 更新。
 
-兩個網址可分開提供。選單由 `src/lib/nav.js` 維護，側欄與頁尾共用；本次僅新增入口，不更動兩站分享設定或研究試玩分支。
+兩個網址可分開提供。選單由 `src/lib/nav.js` 維護，側欄與頁尾共用。研究同樂島的攤位與快照維護在 `public/thesis-library/purple/island/data.json`；知識同樂島由私人 Sites 專案讀取正式發布版本重建索引。
 
 ## 怎麼改內容（不用寫程式）
 
@@ -54,16 +54,10 @@
 **要注意**：這是「軟性」保護，擋得住不小心點錯的人，擋不住真的想繞過的人（打開網頁原始碼看得到全部內容）。
 不要拿來放真正機密的東西。
 
-## 還有一步妳要做：接上表單
+## 邀約與電子報
 
-首頁的電子報訂閱框、聯絡頁的邀約表單，目前都還沒有真的接到任何地方——填了會顯示送出，但妳收不到信。
-
-1. 到 https://formspree.io 免費註冊帳號
-2. 建立表單，拿到一組表單代碼
-3. 跟我（或任何一位 AI 助手）說這組代碼，我幫妳把 `src/pages/contact.astro` 和
-   `src/components/NewsletterBox.astro` 裡的 `YOUR_FORM_ID` 換掉
-
-這步驟需要妳本人註冊帳號，AI 不能代辦。
+- 邀約頁的寫信按鈕使用網站已公開的品牌信箱，會開啟訪客的郵件軟體。
+- 首頁可直接開啟主題式電子報期數索引。
 
 ## 技術細節（給接手的工程師／AI 看）
 

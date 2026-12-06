@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import content from '../data/content.json';
 
 const { text, contactInfo } = content;
+const publicEmail = contactInfo.find(({ label, aud }) => label === 'EMAIL' && aud.length === 0)?.value;
 ---
 
 <Layout page="contact" title="邀約授課與合作" description={text.contactLead}>
@@ -14,25 +15,12 @@ const { text, contactInfo } = content;
     </div>
 
     <div class="grid" data-reveal="1">
-      <!--
-        TODO（Tarshar 需要做的一步）：跟首頁電子報訂閱框一樣，
-        這裡也要接免費表單服務 Formspree（https://formspree.io）。
-        註冊帳號、建立表單後，把下面 action 網址的 YOUR_FORM_ID
-        換成妳的表單代碼即可，這樣送出的邀約需求會真的寄進妳的信箱。
-        兩處（這裡跟首頁電子報）可以用同一個 Formspree 帳號建兩個表單。
-      -->
-      <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-        <label>單位／姓名
-          <input type="text" name="name" required />
-        </label>
-        <label>聯絡 Email
-          <input type="email" name="email" required />
-        </label>
-        <label>課程需求
-          <textarea name="message" rows="5" placeholder="對象、人數、時數、希望解決的工作痛點"></textarea>
-        </label>
-        <button type="submit">送出需求</button>
-      </form>
+      {publicEmail && (
+        <div class="contact-panel">
+          <p>來信時請附上單位、參與對象與人數、預計時數，以及想解決的問題。</p>
+          <a class="contact-link" href={`mailto:${publicEmail}`}>寫信洽詢</a>
+        </div>
+      )}
 
       <div class="info-list">
         {contactInfo.map((c) => {
@@ -81,7 +69,7 @@ const { text, contactInfo } = content;
     gap: 32px;
     align-items: start;
   }
-  .contact-form {
+  .contact-panel {
     display: grid;
     gap: 16px;
     padding: 30px;
@@ -90,35 +78,15 @@ const { text, contactInfo } = content;
     border-radius: var(--radius-lg);
     box-shadow: 0 6px 22px var(--c-shadow-strong);
   }
-  .contact-form label {
-    display: grid;
-    gap: 8px;
-    font-size: var(--fs-15);
-    color: var(--c-body-soft);
-  }
-  .contact-form input,
-  .contact-form textarea {
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--c-border-form);
-    font-size: var(--fs-15);
-    font-family: inherit;
-    outline: none;
-    background: var(--c-bg-form);
-    resize: vertical;
-  }
-  .contact-form button {
+  .contact-panel p { margin: 0; line-height: 1.8; }
+  .contact-link {
     padding: 14px;
     border-radius: var(--radius-pill);
-    border: none;
     background: var(--c-brand);
     color: #fff;
     font-size: var(--fs-17);
-    font-family: inherit;
-    cursor: pointer;
-    transition: transform .2s ease;
+    text-align: center;
   }
-  .contact-form button:hover { transform: translateY(-2px); }
 
   .info-list { display: grid; gap: 16px; }
   .info-card {
