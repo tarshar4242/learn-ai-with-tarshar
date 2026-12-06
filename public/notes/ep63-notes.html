@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EP63 課堂筆記｜把資料做成讀者可以操作的網站</title><meta name="description" content="依 EP63 錄影與簡報整理的 Gemini Notebook 網站操作與查核筆記。"><style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#2f667e; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head>
+<body>
+<div class="topbar"><a class="btn" href="../radio/?k=145#radio" style="border-color:#c3d9df" onclick="if(history.length>1){history.back();return false}">← 回上一頁</a><b>📝 EP63 課堂筆記</b><div class="right"><a class="btn" href="ep63-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · EP63</span>
+<h1>把筆記資料，做成<span>讀者可以操作的網站</span></h1>
+<p class="lead">把直播課程清單放進 Gemini Notebook，再寫出讀者真正要做的事。<br>跟著錄影看對話與 Studio 的分工，並用簡報對照查核、分享與個人輸入的邊界。<br>本頁依<b>錄影關鍵畫面、全程逐字稿與簡報</b>整理，重點段落附影片時間戳。</p>
+<div class="meta"><span>直播電台 EP63</span><span>⏱️ 錄影 30 分 14 秒</span><span>🗂️ 同課簡報 21 頁</span><span>🧩 主題：來源 × Studio × 網站</span><span>🔰 初學者友善</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a>
+<a href="#sec-overview">1. 一張圖看懂這堂</a>
+<a href="#sec-names">2. 先認入口：三個相近名稱指向不同工作空間</a>
+<a href="#sec-prompt">3. 把課程索引改寫成讀者可以操作的需求</a>
+<a href="#sec-generate">4. 從對話送出網站需求，再到 Studio 找成果</a>
+<a href="#sec-result">5. 實查兩種生成畫面：從總覽的數字一路點到課程卡片</a>
+<a href="#sec-slides">6. 同一份來源也能做簡報，先分清產出與用途</a>
+<a href="#sec-examples">7. 收看現場切換時，辨識成品、登入與分享三種狀態</a>
+<a href="#sec-design">8. 用六種網站形態反推資料的整理方式</a>
+<a href="#sec-share">9. 重建後重新驗收，分享前先核對整本筆記本</a>
+<a href="#sec-takeaway">10. 這堂課真正在教的事</a>
+<a href="#sec-quotes">11. 老師金句</a>
+<a href="#sec-src">12. 資料來源與整理說明</a></nav><article><section class="chapter" id="sec-info">
+<span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--teal))">COURSE INFO</span>
+<h2 class="ct">0. 課程資訊與教材</h2>
+
+<div class="twrap"><table><tbody>
+<tr><th>課程名稱</th><td>直播電台 EP63｜Gemini Notebook 網頁功能操作與應用</td></tr>
+<tr><th>整理依據</th><td>課堂錄影 30 分 14 秒、同課簡報 21 頁</td></tr>
+<tr><th>本堂主題</th><td>用筆記本來源生成互動網站，核對結果與讀者存取條件</td></tr>
+</tbody></table></div>
+<p>搭配手冊回顧操作步驟與查核重點。<a href="ep63-downloads/ep63-handbook.pdf">下載 PDF</a> · <a href="ep63-downloads/ep63-handbook.docx">下載可編輯 Word</a></p>
+<div class="note gold">🔒 <div>精選畫面截取操作內容，裁去瀏覽器工具列、系統工作列與與會者區域。錄影與完整簡報依原資料夾權限提供。</div></div>
+</section>
+<section class="chapter" id="sec-overview">
+<span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--purple))">OVERVIEW</span>
+<h2 class="ct">1. 一張圖看懂這堂</h2>
+<p>課堂以直播電台資料示範。先界定來源與讀者的問題，再檢查選出的操作是否真的縮短查找時間。</p><div class="svgwrap"><svg viewBox="0 0 885 122" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="選來源、下指令、開啟成果、查核後分享"><rect x="12" y="24" width="186" height="74" rx="10" fill="#EEF4FB" stroke="#CFE0F1"/><text x="105" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">挑選來源</text><text x="105" y="77" text-anchor="middle" font-size="12.5" fill="#5f5f5f">選取可用版本與欄位</text><path d="M207 61h20m-6-5 6 5-6 5" fill="none" stroke="#5f5f5f" stroke-width="2"/><rect x="237" y="24" width="186" height="74" rx="10" fill="#FBF7EC" stroke="#EFE3C4"/><text x="330" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">描述需求</text><text x="330" y="77" text-anchor="middle" font-size="12.5" fill="#5f5f5f">定義讀者要做的事</text><path d="M432 61h20m-6-5 6 5-6 5" fill="none" stroke="#5f5f5f" stroke-width="2"/><rect x="462" y="24" width="186" height="74" rx="10" fill="#EDF7F1" stroke="#CBE6D5"/><text x="555" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">到 Studio 開啟</text><text x="555" y="77" text-anchor="middle" font-size="12.5" fill="#5f5f5f">辨認本次生成的成果</text><path d="M657 61h20m-6-5 6 5-6 5" fill="none" stroke="#5f5f5f" stroke-width="2"/><rect x="687" y="24" width="186" height="74" rx="10" fill="#EEF2F5" stroke="#D2DFE7"/><text x="780" y="53" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">查核後分享</text><text x="780" y="77" text-anchor="middle" font-size="12.5" fill="#5f5f5f">試操作並檢查權限</text></svg><figcaption>網站的每一項互動，都能回到一份來源與一個要解決的問題。</figcaption></div></section>
+<section class="chapter" id="sec-names">
+<span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--pink))">00:00–02:29</span>
+<h2 class="ct">2. 先認入口：三個相近名稱指向不同工作空間</h2>
+
+<p>課堂先用時間線交代產品的變化，再把焦點放在新增的互動網站。簡報把更名、簡報與影片的共創流程、互動網站分列成三件事。學一項新功能時，先確定自己所在的介面與想交付的形式，就不必在同樣叫「筆記本」的頁面裡到處找按鈕。</p>
+<div class="twrap"><table><thead><tr><th>你在哪裡</th><th>在這堂課如何使用</th></tr></thead><tbody>
+<tr><td>Gemini Notebook</td><td>挑選研究來源，從對話要求生成內容，再到 Studio 開啟成果。</td></tr>
+<tr><td>Gemini 裡的 notebooks</td><td>在 Gemini 整理主題並與筆記來源互動；同一份名稱出現於不同入口時，仍要核對可用功能。</td></tr>
+<tr><td>Gemini Canvas</td><td>用來編修文件、應用或程式碼，走的是另一套編輯與交付流程。</td></tr>
+</tbody></table></div>
+<div class="note steel">🔧 <div>簡報第 3–5 頁是課程當時的版本與開通資訊。介面、帳戶與用量會影響你看到的功能。</div></div>
+<div class="golden"><div class="q">「做好之後一樣可以下載。下載是一個 HTML 的版本。」</div><div class="a">［02:00］老師說明課堂示例的下載格式，另開檔案可回看網頁。</div></div></section>
+<section class="chapter" id="sec-prompt">
+<span class="chip" style="background:linear-gradient(90deg,var(--green),var(--teal))">02:29–05:41</span>
+<h2 class="ct">3. 把課程索引改寫成讀者可以操作的需求</h2>
+
+<p>畫面以一份直播課程清單當例子。集數和課名只是資料，還要告訴 Notebook 讀者打開網站要做什麼。單純貼上數十個標題，容易得到另一份長清單。指定主題分組、集數篩選、搜尋或展開摘要，才可能減少讀者翻找資料的時間。</p>
+<p>簡報第 16 頁以統計講義為例，示範同一種下指令的方法：交代大學生預習的情境，安排概念比較、生活案例和自我測驗，要求點開名詞就看到說明，作答後顯示理由。範本同時要求標出來源未提供的部分，再由教師核對引用與題目。用途不同時，保留這組結構，換掉來源、讀者與要測試的互動。</p>
+<div class="twrap"><table><thead><tr><th>需求成分</th><th>電台課程索引可以怎麼寫</th></tr></thead><tbody>
+<tr><td>來源範圍</td><td>使用這次選取的直播課程清單，集數與課名以清單為準。</td></tr>
+<tr><td>閱讀目的</td><td>給想回找某一堂課、或想按主題複習的讀者。</td></tr>
+<tr><td>互動</td><td>提供關鍵字搜尋與主題篩選，點選一門課時顯示對應集數。</td></tr>
+<tr><td>驗收</td><td>拿相近名稱的兩集實測，再找一筆資料查原清單；沒有資料時明白顯示。</td></tr>
+</tbody></table></div>
+<figure class="shot"><img src="ep63-img/01-course-list.jpg" alt="對話框中的課程索引" loading="lazy"><figcaption>輸入區列出多期直播的主題。集數和課名是轉成索引所需的最小單位，有了個別標記才可核對篩選結果。［02:35］</figcaption></figure><div class="golden"><div class="q">「那這個網站你要告訴他一些特點。」</div><div class="a">［05:11］課程從一份清單開始，老師要模型按時間軸組織每一集。</div></div></section>
+<section class="chapter" id="sec-generate">
+<span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--orange))">05:11–08:58</span>
+<h2 class="ct">4. 從對話送出網站需求，再到 Studio 找成果</h2>
+
+<p>簡報第 6 頁的操作入口是對話框。先打開已放入來源的筆記本，檢查這次要使用哪幾份資料，接著用 <code>make me a site</code> 加上網站用途與互動需求。輸出是基於這次挑選的內容，資料夾再大也不能代替清楚的來源選擇。</p>
+<ol class="st"><li><b>檢查來源：</b>同名檔案有多個版本時，確認勾選的是準備交付的版本。</li><li><b>描述讀者的動作：</b>寫明搜尋、篩選或作答後要出現什麼。</li><li><b>找出本次成果：</b>在 Studio 辨識對應的結果，開啟新分頁查看。</li><li><b>拿真實資料試一次：</b>點至少一個主要互動，再抽查文字與數值是否對得上來源。</li></ol>
+<div class="note blue">💡 <div>設計動作時可以從一項開始。「讓讀者輸入課名，就找到所屬集數」比「做得很有互動感」更容易測。</div></div>
+<figure class="shot"><img src="ep63-img/02-dashboard-summary.jpg" alt="課程儀表板的統計與分布" loading="lazy"><figcaption>第一個可見的儀表板將數字摘要和課程主題分布排在一起。先核對圖表的統計基礎，再用長條圖判斷哪一類值得展開。［08:50］</figcaption></figure></section>
+<section class="chapter" id="sec-result">
+<span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--cyan))">08:30–08:58 · 10:30–11:47</span>
+<h2 class="ct">5. 實查兩種生成畫面：從總覽的數字一路點到課程卡片</h2>
+
+<p>錄影先打開一個儀表板式成果。畫面把課程數、工具數、個人學習進度與主題分布集中在頂端，讀者可以先估資料範圍。另一個成果採時間軸，在摘要中列出階段、工具組合和類別，往下則按集並列課程名稱、工具標籤與展開細節的入口。這兩種產物回答不同問題：前者便於估計整體範圍，後者讓人找到下一堂想複習的課。</p>
+<p><b>實作可從集數一致性著手。</b>錄影畫面有「65」的總覽，也有以「63 堂」描述範圍的簡報，部分卡片還有加播、分段與缺集的口徑。這些數字各自對應的是畫面特定欄位，不宜當作同一個已查實的總數。驗收前先決定 EP2.1、EP2.2、加播各算一筆或一組，再把網站與實際來源逐項核對。</p>
+<div class="twrap"><table><thead><tr><th>畫面</th><th>可幫上忙的地方</th><th>多試一步</th></tr></thead><tbody>
+<tr><td>儀表板</td><td>看哪一類主題較多，從類別切入</td><td>點主題後重新對照清單，核對圖表的計數口徑。</td></tr>
+<tr><td>時間軸</td><td>從任一期或某一階段找到相關課程</td><td>查相近課名，檢查是否能開到各自的卡片。</td></tr>
+<tr><td>摘要數字</td><td>快速知道頁面涵蓋多大範圍</td><td>把分集、插播、未上架資料的計算方式列在旁邊。</td></tr></tbody></table></div>
+<figure class="shot"><img src="ep63-img/03-site-structure.jpg" alt="互動網站的總覽與時間軸" loading="lazy"><figcaption>另一個網站先把課程、階段、工具組合與領域放在四個區塊。畫面下方接著時間軸，讀者可以由摘要進到各期課程。［10:30］</figcaption></figure>
+<figure class="shot"><img src="ep63-img/04-course-cards.jpg" alt="時間軸中的單集資料卡" loading="lazy"><figcaption>頁面下拉到單集卡片，顯示標題、課程類別與操作入口。抽查相近課名是否都開到正確卡片，可驗證分類和搜尋邏輯。［11:00］</figcaption></figure><div class="golden"><div class="q">「我的時間軸要橫向的呈現。」</div><div class="a">［13:48］老師舉例把版型方向寫清楚，有助於後續查閱與重做。</div></div></section>
+<section class="chapter" id="sec-slides">
+<span class="chip" style="background:linear-gradient(90deg,var(--pink),var(--rose))">06:00–08:30 · 09:26–10:30 · 11:47–17:12</span>
+<h2 class="ct">6. 同一份來源也能做簡報，先分清產出與用途</h2>
+
+<p>這段畫面切換到 Studio 的簡報設定，稍後回看生成的課程架構與頁面。相同的電台資料可以按知識整理、工作流程、AI Agent 等路線編排，也能整理成靜態簡報。看得到幾個主題框架，只證明它可以被閱讀；網站還需要另外驗證使用者能否找資料、操作與回到原始來源。</p>
+<p>課堂實作同時要求三頁的 PPTX 和互動 HTML，並說明 Studio 原生簡報也是第三種路徑。兩種可下載版本的驗收側重點不同：PPTX 打開後要能選取文字並改字級，HTML 要能逐頁操作。若要用 Studio 內建的共創流程，先讀它給的簡報大綱，確認它有掌握你要講的順序，再決定要不要繼續生成。［06:00–08:30 · 11:47–12:53］</p>
+<p>在簡報畫面回看分組時，可以把原清單的首尾各挑一集實做快速對照，再看中間是否有漏集、交疊、錯置。課堂示範的概括性分段只是一種閱讀路徑。若某集跨兩個主題，可保留次要標籤，同時讓集數和題名維持唯一。</p>
+<p>老師另外示範怎麼在簡報需求中直接寫字級：課堂例子要求字最小 24 點，減少下載後逐頁拉大文字的時間。這個尺寸是講課用的設定示例，還是要打開輸出的檔案，從最後一排的閱讀距離檢查段落、圖表標籤與字太小的地方。</p>
+<p>［15:19–17:12］問答另談到簡報備忘稿。可以在生成前寫清楚這次不需講者備忘稿，或在已生成的成品上利用具備權限的側邊欄助理處理，再逐頁確認。老師也區分一次性的簡短硬要求和可重複使用的結構規格。內容容易漏看時，可以用短句把要求圈出；若下一次也要照做，就寫成固定欄位，例如頁數、最低字級、是否產生備忘稿。</p>
+<div class="twrap"><table><thead><tr><th>成品</th><th>交付前測什麼</th></tr></thead><tbody><tr><td>簡報</td><td>主題和順序容易理解，投影片中的集數與原清單一致。</td></tr><tr><td>互動網站</td><td>搜尋、展開或篩選真的有效，操作後顯示的資料與來源一致。</td></tr><tr><td>可回查的參考資料</td><td>截取的文字、數字與課程來源都能在授權範圍內對帳。</td></tr></tbody></table></div>
+<figure class="shot"><img src="ep63-img/05-studio-slide-settings.jpg" alt="Studio 自訂簡報選項" loading="lazy"><figcaption>畫面出現簡報設定面板，可辨認格式、語言和需求輸入區。這些設定屬於簡報生成流程，和操作網站的介面不同。［12:15］</figcaption></figure>
+<figure class="shot"><img src="ep63-img/06-presentation-clusters.jpg" alt="生成簡報中的三大主題" loading="lazy"><figcaption>簡報把課程整理成知識、自動化和代理三條主線。這是幫助閱讀的分組，集數和題名仍需對照原清單。［14:10］</figcaption></figure>
+<figure class="shot"><img src="ep63-img/07-studio-preview.jpg" alt="Studio 內預覽生成簡報" loading="lazy"><figcaption>Studio 預覽中出現課程工具矩陣。預覽可用來看標題和結構，若要移交或供人獨立操作，還要另驗實際交付格式。［15:20］</figcaption></figure><div class="golden"><div class="q">「你可以做一件事情，就可以把兩三個功能一起做。」</div><div class="a">［12:53］同一批課程來源用來製作簡報，也用來生成互動網頁。</div></div></section>
+<section class="chapter" id="sec-examples">
+<span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--teal))">23:44–27:28</span>
+<h2 class="ct">7. 收看現場切換時，辨識成品、登入與分享三種狀態</h2>
+
+<p>老師在結尾示範兩種更新路線。第一種從原成品提出變更，把新增項目、希望保留的版面與應更新的標題寫清楚，然後重新開啟結果。第二種改把輸出放入自己維護的網站，在固定入口管理呈現與內容。若只是維持一份清單，有時更適合指定只改某一張卡；來源頻繁變動時，應先定義更新流程與驗收方式。［23:44–25:29］</p>
+<p>課程投影片另外把應用區分為官方示例、外部實測與課程構想。時間軸和資料儀表板有具體示例，文獻與政策導覽可先挑一個小範圍試作。若要把題目、搜尋與計算疊在一頁，最好先想哪個動作最能幫讀者完成任務，再用一個已知答案做最基本的驗收。</p>
+<p>［25:56］畫面另切到 Google Sites 的空白頁。這一段可以拿來理解「編排發布頁」和「在 Notebook 由來源生成互動頁」在操作上的差異。看到空白頁與網站編輯入口，不能確認已完成上架或實際權限設定。想把成品放入固定課程入口時，最後要用讀者身分測一次實際網址。</p>
+<div class="note steel">🔧 <div>課堂以 Google Sites 示意另一個編輯入口，記錄到空白頁的操作。網站嵌入、錄影權限和公開入口應各自實測。</div></div>
+<figure class="shot"><img src="ep63-img/08-sites-canvas.jpg" alt="Google Sites 空白編輯頁" loading="lazy"><figcaption>畫面另行開啟網頁編輯工具，空白頁仍等著輸入名稱與標題。這個畫面對應網站編排的起點，實際分享範圍要在後續驗收。［25:56］</figcaption></figure></section>
+<section class="chapter" id="sec-design">
+<span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--purple))">02:40–03:42</span>
+<h2 class="ct">8. 用六種網站形態反推資料的整理方式</h2>
+
+<p>下面是教材示例的應用延伸。讀者適合按手上的素材與問題挑形態，沒有必要從網站外觀或功能數量開始。清楚的標題、欄位和單位，也會讓後面的查核與重做更容易。</p>
+<p>［13:38–13:55］課堂另提到用 YAML 寫可沿用的規格。可以把時間軸方向、資料欄位、哪些按鈕要出現、按下後顯示什麼分開列，下次就能只替換資料或一個欄位。若內容只有一句臨時要求，直接寫在對話裡也足夠。</p>
+<div class="twrap"><table><thead><tr><th>使用情境</th><th>先準備好什麼</th><th>找一個可測的動作</th></tr></thead><tbody>
+<tr><td>視覺解說或時間軸</td><td>名詞、定義，或按年整理的事件與來源</td><td>點年份看事件，再回原文核對日期。</td></tr>
+<tr><td>資料儀表板</td><td>一致的欄位、單位、缺值和計算規則</td><td>選定同一月份、類別，對照表格和圖表。</td></tr>
+<tr><td>任務與期限</td><td>明確的任務、期限、狀態</td><td>勾一項並重新開啟，檢查本人看到的狀態。</td></tr>
+<tr><td>自我測驗或模擬</td><td>講義證據、題目、答案與回饋</td><td>分別測對、錯與未作答的回饋。</td></tr>
+<tr><td>查詢工具或計算器</td><td>可信的公式、單位與預設值</td><td>先帶一筆已知結果，再測極端值。</td></tr>
+<tr><td>研究與政策資料導覽</td><td>文獻的研究問題、方法、樣本和限制</td><td>用兩份同主題文獻測篩選，回原文查論證。</td></tr>
+</tbody></table></div>
+</section>
+<section class="chapter" id="sec-share">
+<span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--pink))">14:59–15:13 · 23:44–27:28</span>
+<h2 class="ct">9. 重建後重新驗收，分享前先核對整本筆記本</h2>
+
+<p>教材將修改、分享與資料保存列為不同問題。重新生成後，比對舊版和新版、抽查未要求修改的地方；如果來源檔已更新，也要重新檢查 Studio 的成果。互動頁的外觀看起來合理，日期、引文、公式、分母和空白欄位仍可能有錯。</p>
+<p>依課堂簡報，收件者需要整本筆記本的存取權。把網址傳出去之前，應先用乾淨的資料筆記本確認可見來源。個人的勾選、輸入與作答保存適合自我練習；若學校要彙整全班作答，應以可收件、可管理資料範圍的工具另行安排。</p>
+<div class="twrap"><table><thead><tr><th>檢查</th><th>實際驗收方式</th></tr></thead><tbody>
+<tr><td>內容</td><td>任選一筆數字、日期與引用，各回到指定來源找依據。</td></tr><tr><td>互動</td><td>測預設值、邊界值、查無資料和重新開啟後的行為。</td></tr><tr><td>權限</td><td>在預定的觀看條件下查看可見資料，記錄下載、取消分享與刪除會造成的差異。</td></tr>
+</tbody></table></div>
+<div class="note gold">🔒 <div>課程所述功能與許可條件以當時帳戶情況為背景。分享含課堂教材、研究資料或其他非公開來源的筆記本之前，須先確定內容可提供給預定讀者。</div></div>
+<div class="golden"><div class="q">「然後你就在這個舊的資料告訴他，幫我加入這個網站中。」</div><div class="a">［24:43］加入新課程時，課堂示例從既有成果提出更新要求。</div></div></section>
+<section class="chapter" id="sec-takeaway">
+<span class="chip" style="background:linear-gradient(90deg,var(--green),var(--teal))">00:00–30:14</span>
+<h2 class="ct">10. 這堂課真正在教的事</h2>
+
+<h3>一、把來源變成一條閱讀路徑</h3><p>同一份清單可以變成簡報、索引、時間軸。先寫讀者要找什麼以及點哪裡，再決定工具和版面。</p>
+<h3>二、讓證據跟得上互動</h3><p>決定一個篩選或計算欄位時，也要找出哪一張原表、哪一份講義能證明答案。工具做出畫面後，讀者才知道接下來該相信哪一筆。</p>
+<h3>三、把分享當作單獨一關</h3><p>用編輯帳號做出成品之後，再換到讀者視角驗收。能開頁、能看來源與能彙整別人的資料，是各自要確認的條件。</p>
+</section>
+<section class="chapter" id="sec-quotes">
+<span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--orange))">QUOTES</span>
+<h2 class="ct">11. 老師金句</h2>
+<div class="golden"><div class="q">「做好之後一樣可以下載。下載是一個 HTML 的版本。」</div><div class="a">［02:00］老師說明課堂示例的下載格式，另開檔案可回看網頁。</div></div>
+<div class="golden"><div class="q">「那這個網站你要告訴他一些特點。」</div><div class="a">［05:11］課程從一份清單開始，老師要模型按時間軸組織每一集。</div></div>
+<div class="golden"><div class="q">「你可以做一件事情，就可以把兩三個功能一起做。」</div><div class="a">［12:53］同一批課程來源用來製作簡報，也用來生成互動網頁。</div></div>
+<div class="golden"><div class="q">「第一個是，我要求它的字體至少要 24 號字體。」</div><div class="a">［13:06］檢視產出時，老師回到要求中明寫的字級下限。</div></div>
+<div class="golden"><div class="q">「我的時間軸要橫向的呈現。」</div><div class="a">［13:48］老師舉例把版型方向寫清楚，有助於後續查閱與重做。</div></div>
+<div class="golden"><div class="q">「然後你就在這個舊的資料告訴他，幫我加入這個網站中。」</div><div class="a">［24:43］加入新課程時，課堂示例從既有成果提出更新要求。</div></div></section>
+<section class="chapter" id="sec-src">
+<span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span>
+<h2 class="ct">12. 資料來源與整理說明</h2>
+
+<div class="twrap"><table><tbody>
+<tr><th>來源</th><td>EP63 錄影 1 支與同課簡報 21 頁。</td></tr>
+<tr><th>整理方式</th><td>本機轉錄並擷取 32 張關鍵畫面，依操作主線推展。簡報中的延伸應用另外標註。</td></tr>
+<tr><th>時間戳</th><td>章節與圖說的［mm:ss］對應錄影播放器。</td></tr>
+<tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr>
+</tbody></table></div>
+<h3>閱讀與引用</h3><ul class="pt"><li>使用者介面與帳戶條件以課程當時展示為準。</li><li>機器轉錄可能聽錯專有名詞，引述請回原錄影核對。</li><li>簡報所列官方示例、外部展示與課堂延伸用途有各自的證據範圍。</li><li>教材與課堂畫面版權屬原作者。如希望撤下，請由 <a href="../contact/">聯絡頁</a> 告知。</li></ul>
+</section></article></div>
+<footer><p>📝 EP63 課堂筆記 · 生成式 AI 應用電台 · 竹貞</p>
+<p>依錄影關鍵畫面、全程逐字稿與簡報整理 · <a href="ep63-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="../radio/?k=145#radio">🏠 回筆記館入口</a></p></footer>
+</body></html>

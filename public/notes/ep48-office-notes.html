@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EP48-OFFICE 課堂筆記｜有了 AI Agent 之後，還需要 Office 巨集嗎？</title><meta name="description" content="用 AI 產生 VBA，用 Excel 重複執行已確認的規則。">
+<title>EP48 課堂筆記｜有了 AI Agent 之後，還需要 Office 巨集嗎？</title><meta name="description" content="用 AI 產生 VBA，用 Excel 重複執行已確認的規則。">
 <style>
 :root{
   --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
@@ -73,8 +73,8 @@ footer a{color:var(--ink2)}
 @media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
 @media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
 </style></head><body>
-<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP48-OFFICE 課堂筆記</b><div class="right"><a class="btn" href="ep48-office-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
-<header class="hero"><span class="ep">生成式 AI 應用電台 · EP48-OFFICE</span><h1><span>有了 AI Agent 之後，還需要 Office 巨集嗎？</span></h1>
+<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP48 課堂筆記</b><div class="right"><a class="btn" href="ep48-office-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · EP48</span><h1><span>有了 AI Agent 之後，還需要 Office 巨集嗎？</span></h1>
 <p class="lead">用 AI 產生 VBA，用 Excel 重複執行已確認的規則。<br>以旅遊支出為例，完成資料準備、巨集驗算、工具列按鈕與增益集封裝。<br>本頁依直播錄影、逐字稿、關鍵畫面與兩份簡報整理，重點段落附影片時間戳。</p>
 <div class="meta"><span>📅 2026/08/07</span><span>📒 直播筆記</span><span>⏱️ 62 分 19 秒</span><span>🧩 Excel × VBA × 增益集</span><span>🔰 逐步實作</span></div></header>
 <div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-why">2. 為什麼說這是假議題</a><a href="#sec-spark">3. 新工具：Gemini Spark</a><a href="#sec-sample">4. 準備素材：讓 AI 生一份模擬資料</a><a href="#sec-dashboard">5. NotebookLM 做出儀表板</a><a href="#sec-write">6. 主戲：用 Spark 寫 Excel VBA</a><a href="#sec-run">7. 手把手：把 VBA 貼進 Excel</a><a href="#sec-ribbon">8. 把巨集變成工具列按鈕</a><a href="#sec-layers">9. 三層關係：VBA → 巨集 → 增益集</a><a href="#sec-share">10. 怎麼給別人用：三種做法</a><a href="#sec-debug">11. 卡關實錄：找不到 .xlam</a><a href="#sec-skill">12. 收尾：把整套流程存成 Skill</a><a href="#sec-recap">13. 本集回顧與預告</a><a href="#sec-quotes">14. 老師金句</a><a href="#sec-source">15. 資料來源與整理說明</a></nav><article><section class="chapter" id="sec-info"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2><div class="twrap"><table><tr><th>項目</th><th>來源</th></tr><tr><td>正式課名</td><td>有了 AI Agent 之後，還需要 Office 巨集嗎？</td></tr><tr><td>錄影</td><td>2026/08/07，62 分 19 秒，91 張關鍵畫面</td></tr><tr><td>簡報一</td><td>Office 巨集實作，9 頁</td></tr><tr><td>簡報二</td><td>初探 Gemini Spark，10 頁</td></tr></table></div><p><a href="ep48-office-downloads/ep48-office-handbook.pdf">下載課堂筆記 PDF</a> · <a href="ep48-office-downloads/ep48-office-handbook.docx">下載可編輯 Word</a></p><div class="note gold">📌 <div>示範使用模擬旅遊資料。正式資料應沿用工作單位的保管政策，網址、帳號與工作列已從本頁關鍵畫面裁除。</div></div></section><section class="chapter" id="sec-overview"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2><div class="svgwrap"><svg viewBox="0 0 720 108" role="img" aria-label="用合成資料先跑通，接著按分享對象選擇封裝格式。"><rect x="12" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="89" y="44" text-anchor="middle" font-size="15" font-weight="700">準備測試資料</text><text x="89" y="70" text-anchor="middle" font-size="12">明確定義欄位</text><text x="173" y="57" fill="#718097">→</text><rect x="192" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="269" y="44" text-anchor="middle" font-size="15" font-weight="700">用 AI 寫 VBA</text><text x="269" y="70" text-anchor="middle" font-size="12">描述規則與驗收值</text><text x="353" y="57" fill="#718097">→</text><rect x="372" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="449" y="44" text-anchor="middle" font-size="15" font-weight="700">在 Excel 執行</text><text x="449" y="70" text-anchor="middle" font-size="12">核對輸出與錯誤</text><text x="533" y="57" fill="#718097">→</text><rect x="552" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="629" y="44" text-anchor="middle" font-size="15" font-weight="700">封裝後重用</text><text x="629" y="70" text-anchor="middle" font-size="12">巨集、增益集或技能</text></svg><figcaption>用合成資料先跑通，接著按分享對象選擇封裝格式。</figcaption></div></section><section class="chapter" id="sec-why"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">00:00–02:46</span><h2 class="ct">2. 為什麼說這是假議題</h2><p>課堂把同一項報表工作拆成程式的設計和執行。示範把抽象欄位與計算需求交給 AI 寫成 VBA，再於 Excel 桌面執行並驗算。是否連線、讀哪份檔案和寫到哪個工作表，仍以實際程式及檔案的儲存設定為準。</p><div class="note gold">📌 <div>先用測試活頁簿確認範圍和輸出，巨集受單位安全設定限制時，應使用核准流程。</div></div><figure class="shot"><img loading="lazy" src="ep48-office-img/01-title.jpg" alt="課程封面把問題放在同一張畫面上：AI 負責理解需求，Office 巨集負責重複操作。"><figcaption>課程封面把問題放在同一張畫面上：AI 負責理解需求，Office 巨集負責重複操作。［01:01］</figcaption></figure></section><section class="chapter" id="sec-spark"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">02:46–05:29</span><h2 class="ct">3. 新工具：Gemini Spark</h2><p>本集不是一開始就講巨集，先花了 20 分鐘介紹這週剛出的 Gemini Spark，因為後面整套 VBA 就是用它寫出來的。</p>
@@ -88,19 +88,19 @@ footer a{color:var(--ink2)}
   <li><b>技能（Skill）：</b>做好一套流程可以叫它「記起來」，之後直接叫用。
       這一點在本集最後被實際用到了。</li>
 </ul></section><section class="chapter" id="sec-sample"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">05:29–12:00</span><h2 class="ct">4. 準備素材：讓 AI 生一份模擬資料</h2><p>為了讓大家跟著練，講者請 AI 現場生一份「日本大阪 7 日遊支出金額表」當範例資料。</p>
-<div class="note gold">
+<div class="note gold">📌 <div>
   <b>操作提醒：</b>拿到雲端的試算表後，<b>先下載成 Excel 檔再改</b>，不要直接改線上的內容。
-</div>
+</div></div>
 <p><span class="tag">07:18</span>順帶提到 Google 自己的自動化叫 GAS（Google Apps Script），
 和 Excel VBA 是同一件事的兩個版本，本集講的是 Excel 這邊。</p>
 
 <figure class="shot"><img loading="lazy" src="ep48-office-img/02-sample.jpg" alt="以七天旅遊支出為例在試算表準備測試資料，可先確認欄位結構與金額欄的格式。"><figcaption>以七天旅遊支出為例在試算表準備測試資料，可先確認欄位結構與金額欄的格式。［11:37］</figcaption></figure></section><section class="chapter" id="sec-dashboard"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">12:00–23:53</span><h2 class="ct">5. NotebookLM 做出儀表板</h2><p>先示範「全部在雲端做」是什麼樣子，當作後面地端做法的對照組。</p>
-<div class="note gold">
+<div class="note gold">📌 <div>
   <b>本集最實用的一個坑（13:19）：</b>
   NotebookLM <b>不能直接吃 Excel 檔</b>。要先把檔案上傳到 Google 雲端硬碟，
   在雲端硬碟裡<b>另存成 Google 試算表</b>，才讀得到。
   講者的吐槽：「他不能讀 Excel，但可以產生 Excel，很吊詭吧。」
-</div>
+</div></div>
 <p><span class="tag">14:55</span>指令大意：根據這個檔案製作分析，要樞紐分析、儀表板、統計圖表。</p>
 <p><span class="tag">16:18</span>產出一份 Excel，裡面有支出儀表板（每日新台幣長條圖、類別圓餅圖）、
 四大 KPI、樞紐分析表。<b>但整個過程資料都在雲端。</b></p>
@@ -115,13 +115,13 @@ footer a{color:var(--ink2)}
   扮演 <b>Excel VBA 與增益集的除錯專家</b>，把我的需求轉成 Code，<b>並且具備排錯能力</b>。進入角色。
 </div>
 <h3>第二步：不用給資料，只給結構（24:08）</h3>
-<div class="note green">
+<div class="note green">📌 <div>
   <b>怕洩密的人看這段。</b>AI 寫 VBA 需要的其實只有三樣：
   <b>欄位標題</b>（日期、天數、細目、類別、日幣、台幣）、<b>表格名稱</b>、<b>工作表名稱</b>。
   講者把其他欄位全部隱藏，只截圖標題列丟過去。
   「他只要有這些資訊就可以 run，沒有資料也沒關係。」
   真的敏感的話，連表名都可以改成「XX 試算表」。
-</div>
+</div></div>
 
 <figure class="shot"><img loading="lazy" src="ep48-office-img/04-excel-structure.jpg" alt="Excel 範例表格先提供欄位與配置，讓助理寫程式時依欄位位置設計。"><figcaption>Excel 範例表格先提供欄位與配置，讓助理寫程式時依欄位位置設計。［26:01］</figcaption></figure></section><section class="chapter" id="sec-run"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">28:25–31:26</span><h2 class="ct">7. 手把手：把 VBA 貼進 Excel</h2><ol class="st">
   <li><b>叫出「開發人員」索引標籤</b>：檔案 → 選項 → 自訂功能區 → 勾選開發人員 → 確定。
@@ -130,12 +130,12 @@ footer a{color:var(--ink2)}
   <li><b>插入 → 模組</b>，把 AI 給的程式碼<b>貼上</b></li>
   <li><b>儲存</b>，然後<b>執行</b></li>
 </ol>
-<div class="note gold">
+<div class="note gold">📌 <div>
   <b>報錯了怎麼辦（29:18）——本集最重要的心法：</b>
   「誰寫錯了就交給誰去修。」把錯誤訊息<b>原封不動貼回去</b>給寫這段 code 的 AI。
   講者現場那次的原因是貨幣符號，AI 自己改完就過了。
   他也建議<b>多截圖給它看</b>，AI 看畫面比看你形容準。
-</div>
+</div></div>
 <p><span class="tag">31:02</span>跑成功後回到 Excel，支出總額、按類別總額、按天數總額都自動算出來了。</p></section><section class="chapter" id="sec-ribbon"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">31:26–36:28</span><h2 class="ct">8. 把巨集變成工具列按鈕</h2><ol class="st">
   <li>檔案 → 選項 → <b>自訂功能區</b></li>
   <li>右邊按<b>新增索引標籤</b>，重新命名（例如「財務報表」）</li>
@@ -143,10 +143,10 @@ footer a{color:var(--ink2)}
   <li>把它<b>移進</b>你新增的標籤，重新命名成看得懂的中文（例如「支出彙整」），挑一個圖示</li>
   <li>確定 → 工具列上就多了一顆按鈕，之後資料更新只要按它</li>
 </ol>
-<div class="note gold">
+<div class="note gold">📌 <div>
   <b>坑（33:25）：</b>巨集被 AI 改過（產生新的一支）之後，按鈕還指著<b>舊的</b>那一支，
   會叫不動。要回到自訂功能區，把舊的刪掉、把新的重新拉進來。
-</div>
+</div></div>
 <p><span class="tag">37:24</span>常見疑問：跑這些 code 會消耗 AI 點數嗎？<b>不會</b>，執行時是在你的 Excel 地端跑，跟 AI 無關。</p>
 
 <figure class="shot"><img loading="lazy" src="ep48-office-img/05-ribbon.jpg" alt="Excel 的自訂功能區有左右兩欄，從指令清單選巨集，再配置到要顯示的索引標籤。"><figcaption>Excel 的自訂功能區有左右兩欄，從指令清單選巨集，再配置到要顯示的索引標籤。［32:50］</figcaption></figure></section><section class="chapter" id="sec-layers"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">36:28–39:53</span><h2 class="ct">9. 三層關係：VBA → 巨集 → 增益集</h2><div class="twrap">
@@ -201,12 +201,12 @@ footer a{color:var(--ink2)}
   <p style="margin:10px 0 0;font-size:14px;color:var(--dim)">
     檔名自己改。<code>FileFormat:=55</code> 就是「增益集」這個格式，這是關鍵。</p>
 </div>
-<div class="note green">
+<div class="note green">📌 <div>
   <b>可以帶走的三個習慣：</b>
   ①&nbsp;卡住就截圖，不要用文字形容畫面。
   ②&nbsp;AI 給的替代方案不合意，就明確說「我要做的是 X」，不要跟著它跑偏。
   ③&nbsp;做完一步要回報「我拿到了」，它才會接回原本的步驟繼續帶你。
-</div>
+</div></div>
 
 <figure class="shot"><img loading="lazy" src="ep48-office-img/07-check.jpg" alt="Excel 實際顯示執行訊息，讓講者回到工作表核對結果。"><figcaption>Excel 實際顯示執行訊息，讓講者回到工作表核對結果。［56:31］</figcaption></figure></section><section class="chapter" id="sec-skill"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">57:03–59:23</span><h2 class="ct">12. 收尾：把整套流程存成 Skill</h2><p>整場最有價值的一個動作。講者對 Spark 說的大意是：</p>
 <div class="card">
