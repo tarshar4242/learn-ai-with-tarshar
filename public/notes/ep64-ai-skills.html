@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP64 互動技能地圖｜從 MCP 驗證到研究工作流</title>
+<style>
+body{margin:0;background:#f4f8f5;color:#20372b;font:1rem/1.65 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:1.2rem}a{color:#216747}h1{line-height:1.25}section{margin:1rem 0;padding:1rem 1.25rem;background:white;border:1px solid #cfe0d4;border-radius:12px}h2{font-size:1.1rem;margin:0 0 .5rem}label{display:block;padding:.35rem 0}input{accent-color:#216747;margin-right:.6rem}progress{width:100%;accent-color:#216747}footer{padding:1rem 0;color:#4a6153}
+</style>
+</head>
+<body>
+<main>
+<a href="ep64-notes.html">← 回 EP64 課堂筆記</a>
+<h1>從 MCP 驗證到研究工作流</h1>
+<p>跟著這堂課的操作做一遍，每完成一項就打勾。進度會記在這個瀏覽器。</p>
+<p id="status" aria-live="polite"></p>
+<progress aria-label="技能練習進度" id="progress"></progress>
+<section><h2>核對設定和工具</h2><label><input id="step-0-0" type="checkbox">確認 API 啟用於同一專案。</label><label><input id="step-0-1" type="checkbox">比對同帳號的筆記本清單及資源 ID。</label><a href="ep64-notes.html#sec-cloud">回看課堂段落</a></section><section><h2>準備來源並核對狀態</h2><label><input id="step-1-0" type="checkbox">選擇工具後記下伺服器名稱。</label><label><input id="step-1-1" type="checkbox">採一筆公開來源，追到可讀狀態。</label><a href="ep64-notes.html#sec-third-party">回看課堂段落</a></section><section><h2>核對研究產物</h2><label><input id="step-2-0" type="checkbox">產生一項問答或報告並回看引用。</label><label><input id="step-2-1" type="checkbox">標記證據不足的段落及下一次更新內容。</label><a href="ep64-notes.html#sec-practice">回看課堂段落</a></section>
+<footer>逐幀筆記整理 · 竹貞</footer>
+</main>
+<script>
+const key = 'tarshar-ep64-skills';
+const checks = [...document.querySelectorAll('input[type="checkbox"]')];
+const progress = document.querySelector('#progress');
+const status = document.querySelector('#status');
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+for (const check of checks) check.checked = Array.isArray(saved) && saved.includes(check.id);
+function update() {
+  const completed = checks.filter(check => check.checked).map(check => check.id);
+  progress.max = checks.length;
+  progress.value = completed.length;
+  status.textContent = `已完成 ${completed.length}／${checks.length} 項`;
+  try { localStorage.setItem(key, JSON.stringify(completed)); } catch {}
+}
+for (const check of checks) check.addEventListener('change', update);
+update();
+</script>
+</body>
+</html>

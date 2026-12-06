@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP64 課堂筆記｜Gemini Notebook 串接新時代：官方 MCP × 第三方 MCP × AI Agent 延伸應用</title><meta name="description" content="用一個可回查的測試筆記本，理解官方 MCP、第三方工具和桌面助理各負責哪一段。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#43677f; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head><body>
+<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP64 課堂筆記</b><div class="right"><a class="btn" href="ep64-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · EP64</span><h1><span>Gemini Notebook 串接新時代：官方 MCP × 第三方 MCP × AI Agent 延伸應用</span></h1>
+<p class="lead">用一個可回查的測試筆記本，理解官方 MCP、第三方工具和桌面助理各負責哪一段。<br>從 Google Cloud 與網頁授權走到桌面驗證，再看如何蒐集來源、問答、製作研究成果。<br>本頁依直播錄影、逐字稿、關鍵畫面與 36 頁簡報整理，重點段落附影片時間戳。</p>
+<div class="meta"><span>📅 2026/12/04</span><span>📒 直播筆記</span><span>⏱️ 53 分 38 秒</span><span>🧩 Gemini Notebook × MCP × 研究工作流</span><span>🔰 逐步實作</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-context">2. 先看助理怎麼調用工具</a><a href="#sec-cloud">3. Google Cloud 專案要維持同一套設定</a><a href="#sec-web">4. 分開檢查網頁授權和工具呼叫</a><a href="#sec-web-demo">5. 把對話裡的分析轉成新的筆記本</a><a href="#sec-desktop">6. 桌面 Agent 提供另一條驗證路線</a><a href="#sec-third-party">7. 先指定官方或第三方，再看實際工具回應</a><a href="#sec-notebook">8. 打開筆記本核對來源、問答與工作室</a><a href="#sec-output">9. 讓逐字稿和簡報都有可檢查的規格</a><a href="#sec-practice">10. 把 11 個練習串成一條研究流程</a><a href="#sec-recap">11. 這堂課真正在教的事</a><a href="#sec-quotes">12. 老師金句</a><a href="#sec-source">13. 資料來源與整理說明</a></nav><article><section class="chapter" id="sec-info"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2><p>這堂直播在 2026 年 12 月 4 日示範如何從外部 AI 助理操作 Gemini Notebook。錄影長 53 分 38 秒，搭配 36 頁簡報。本頁的時間戳是影片位置，簡報練習另標頁碼。</p>
+<div class="twrap"><table><tr><th>來源</th><th>用法</th></tr><tr><td>直播錄影 1 支</td><td>核對設定、切換工具、卡關及最後的筆記本畫面。</td></tr><tr><td>課程簡報 36 頁</td><td>補充設定順序、工具名與 11 項研究練習。</td></tr></table></div>
+<p><a href="ep64-downloads/ep64-handbook.pdf">下載課堂筆記 PDF</a> · <a href="ep64-downloads/ep64-handbook.docx">下載可編輯 Word</a></p>
+<div class="note gold">🔒 <div>設定畫面涉及帳號與憑證，公開筆記的畫面只保留教學所需的區域。以下設定名稱依直播和簡報記錄，帳號資格與介面會隨服務更新。</div></div></section><section class="chapter" id="sec-overview"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2><div class="svgwrap"><svg viewBox="0 0 720 108" role="img" aria-label="先取得一個可核對的回應，再用同一路徑處理研究資料。"><rect x="12" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="89" y="44" text-anchor="middle" font-size="15" font-weight="700">選工作入口</text><text x="89" y="70" text-anchor="middle" font-size="12">網頁或桌面助理</text><text x="173" y="57" fill="#718097">→</text><rect x="192" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="269" y="44" text-anchor="middle" font-size="15" font-weight="700">驗證工具呼叫</text><text x="269" y="70" text-anchor="middle" font-size="12">先比對筆記本清單</text><text x="353" y="57" fill="#718097">→</text><rect x="372" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="449" y="44" text-anchor="middle" font-size="15" font-weight="700">建立研究來源</text><text x="449" y="70" text-anchor="middle" font-size="12">留 ID、狀態與出處</text><text x="533" y="57" fill="#718097">→</text><rect x="552" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="629" y="44" text-anchor="middle" font-size="15" font-weight="700">回到筆記本</text><text x="629" y="70" text-anchor="middle" font-size="12">驗引文與產物</text></svg><figcaption>先取得一個可核對的回應，再用同一路徑處理研究資料。</figcaption></div>
+<p>把 AI Agent、MCP 和筆記本看成三個角色。Agent 接收你交代的目標，MCP 把它接到可呼叫的工具，Gemini Notebook 則保存筆記本和來源。真正過關時，你能在原筆記本看到對應結果。</p>
+<div class="twrap"><table><tr><th>角色</th><th>課堂任務</th><th>核對方法</th></tr><tr><td>AI Agent</td><td>把一句需求拆成工具、資料和目標。</td><td>看它實際使用哪個工具。</td></tr><tr><td>MCP</td><td>把請求送到指定服務。</td><td>看回應、錯誤代碼與資源 ID。</td></tr><tr><td>Gemini Notebook</td><td>存來源，提供問答與 Studio 製作入口。</td><td>從網頁核對同一本筆記本。</td></tr></table></div></section><section class="chapter" id="sec-context"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">00:00–08:00</span><h2 class="ct">2. 先看助理怎麼調用工具</h2><p>開場先說明當堂官方 MCP 的使用範圍，接著用 ChatGPT、Canva 等工具舉例說明連接方式。先想清楚工作在哪一端發生，就能分辨瀏覽器裡的對話、外部助理用 MCP 操作筆記本，以及筆記本網頁上的直接問答。</p>
+<p>拿少量公開資料建立測試本。一開始指定「列出筆記本」，再核對是否看到自己的測試項目。這個動作只讀取清單，出錯時較容易分辨是授權、工具路由還是帳號選擇問題。</p>
+<figure class="shot"><img loading="lazy" src="ep64-img/01-agent-intro.jpg" alt="開場用助理對話帶出 Agent 的角色。畫面是對工具與任務的說明，後面才進入 Notebook 的串接實作。"><figcaption>開場用助理對話帶出 Agent 的角色。畫面是對工具與任務的說明，後面才進入 Notebook 的串接實作。［01:30］</figcaption></figure></section><section class="chapter" id="sec-cloud"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">08:00–15:30</span><h2 class="ct">3. Google Cloud 專案要維持同一套設定</h2><p>直播進入 Google Cloud 授權頁。簡報第 5–12 頁把前置工作按順序拆開：開啟 Notebook 網頁、選擇 Cloud 專案、啟用 Gemini Notebook API、填品牌資訊、設定測試使用者與 Notebook 權限，最後建立對應的 OAuth 用戶端。</p>
+<ol class="st"><li>核對主控台目前選到的專案，確認 API 在同一專案啟用。</li><li>選擇確定要用來登入的測試帳號，從資料存取頁核對 Notebook 所需權限。</li><li>用戶端依實作入口設定。網頁型連接器需要核對對方提供的完整重新導向網址。</li></ol>
+<figure class="shot"><img loading="lazy" src="ep64-img/02-cloud-api.jpg" alt="直播投影示範 Gemini Notebook API 的啟用方式。核對專案後，才為該專案啟用服務。"><figcaption>直播投影示範 Gemini Notebook API 的啟用方式。核對專案後，才為該專案啟用服務。［10:00］</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="ep64-img/04-oauth-client.jpg" alt="直播簡報把 OAuth 用戶端分為類型、命名、回呼設定，實作時先核對目前的 Cloud 專案。"><figcaption>直播簡報把 OAuth 用戶端分為類型、命名、回呼設定，實作時先核對目前的 Cloud 專案。［13:20］</figcaption></figure>
+<div class="note blue">💡 <div>只要讀取清單時，先用足夠的最小讀取權限。要建立或匯入時，再依操作需要選擇寫入權限。</div></div></section><section class="chapter" id="sec-web"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">15:30–21:38</span><h2 class="ct">4. 分開檢查網頁授權和工具呼叫</h2><p>畫面先比較 Google Cloud 與 ChatGPT 的設定，再看到網頁連接器欄位。建立 OAuth 用戶端、在連接器貼上對應值、完成 Google 同意、返回聊天並呼叫工具，是四個可各自核對的步驟。看到登入完成時，接著回到對話檢查第一個工具呼叫。</p>
+<p>20:08 的說明補充了首次安裝的帳號驗證，20:32 講者確認顯示已連線，再開始測試實際匯入。排錯時可依這個順序辨識是卡在同意畫面，還是連線後的工具操作。</p>
+<div class="twrap"><table><tr><th>卡住的位置</th><th>先核對什麼</th></tr><tr><td>找不到自訂 MCP 入口</td><td>查工作區能否新增連接器，以及管理員設定。</td></tr><tr><td>重新導向不符</td><td>複製客戶端實際給出的完整回呼網址，逐字比對。</td></tr><tr><td>登入通過但工具回錯</td><td>檢查帳號、已啟用的 API、授權範圍及客戶端支援。</td></tr></table></div>
+<figure class="shot"><img loading="lazy" src="ep64-img/06-web-entry.jpg" alt="直播簡報先辨識網頁新增自訂 MCP 的入口與權限。帳號看不到入口時，可用簡報的桌面路徑繼續。"><figcaption>直播簡報先辨識網頁新增自訂 MCP 的入口與權限。帳號看不到入口時，可用簡報的桌面路徑繼續。［18:20］</figcaption></figure>
+<div class="note gold">🔒 <div>教學畫面的憑證欄位不收錄。實際設定時，把密鑰留在產品提供的安全儲存位置。</div></div></section><section class="chapter" id="sec-web-demo"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">21:38–24:30</span><h2 class="ct">5. 把對話裡的分析轉成新的筆記本</h2><p>錄影示範先在對話整理科技新聞，形成可回寫的文字內容。22:01 時畫面已在討論把完整 Markdown 匯入，包含新聞摘要、來源網址、技術動向及產業分析。講者接著指定要開新筆記本，畫面在 23:11 顯示新增筆記本並已加資料，再切到筆記本介面。</p>
+<p>跟做時可選一則短新聞，把原始來源和助理整理後的內容分別標記。這樣後續找引用時，可分辨是原文、課堂分析或助理推論。驗收時回筆記本的來源欄核對新增項目。</p>
+<div class="note steel">📖 <div>講者在 22 分鐘左右指出當次是官方版本，並當場回筆記本核對新增的內容。Podcast 與其他產製工作依當堂展示回筆記本介面操作。</div></div></section><section class="chapter" id="sec-desktop"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">24:30–26:31</span><h2 class="ct">6. 桌面 Agent 提供另一條驗證路線</h2><p>直播切到桌面 Agent，簡報第 18–22 頁另說明可沿用原 Cloud 專案。桌面路徑需要認證、伺服器端點與計費專案資訊，然後在客戶端載入該伺服器。核對兩處就能縮小問題：客戶端清單有伺服器，以及實際工具能回傳同帳號的筆記本。</p>
+<p>簡報以 gcloud 取得短效權杖，並列出 Antigravity、Codex 和 Claude Code 的設定位置。客戶端格式不同，核對時要同時確認端點、授權標頭和專案資訊。短效授權屆期後，重新認證再試一個只讀呼叫。</p>
+<div class="note steel">🧩 <div>比較兩條路時，用同一個測試本和同一個只讀請求。這樣可以判斷差異是否出在客戶端。</div></div></section><section class="chapter" id="sec-third-party"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">26:31–43:00</span><h2 class="ct">7. 先指定官方或第三方，再看實際工具回應</h2><p>桌面示範會碰到名稱相近的選項。簡報第 23–25 頁把兩個第三方專案分開：jacob-bd 提供 MCP／CLI 工作流，teng-lin 提供 Python 與 CLI 的入口，並有選配 MCP。它們各自有登入、設定及工具清單，實際使用前先核對所裝的工具。</p>
+<figure class="shot"><img loading="lazy" src="ep64-img/03-desktop-tools.jpg" alt="桌面 Agent 正在檢查第三方工具的登入與設定。等到回傳工具結果，再判斷這條路可否使用。"><figcaption>桌面 Agent 正在檢查第三方工具的登入與設定。等到回傳工具結果，再判斷這條路可否使用。［32:00］</figcaption></figure>
+<div class="twrap"><table><tr><th>需求</th><th>簡報建議從哪裡開始</th><th>驗收</th></tr><tr><td>建立筆記本並匯入來源</td><td>官方 MCP 的筆記本與來源工具。</td><td>回原網頁核對名稱、ID 與匯入狀態。</td></tr><tr><td>做筆記本問答或 Studio 產製</td><td>筆記本網頁，或確認已登入且列出相應功能的第三方工具。</td><td>打開回傳的來源或成果，核對出處。</td></tr><tr><td>從本機加入 PDF</td><td>簡報另列官方 REST 上傳與第三方工具。</td><td>檢查題名、正文與來源是否可讀。</td></tr></table></div>
+<p>37 分鐘後畫面切到終端機做第三方登入。42:00 講者看到已取回筆記本清單，43:01 左右桌面助理回應顯示清單與來源查詢，包括資源 ID 和來源數量。這一段的可追溯證據是每個工具實際回了什麼，後續指定筆記本時用同一個 ID 核對。</p></section><section class="chapter" id="sec-notebook"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">43:00–52:59</span><h2 class="ct">8. 打開筆記本核對來源、問答與工作室</h2><p>備妥工具路徑後，回 Gemini Notebook 網頁看匯入後的內容。直播畫面可看到來源、對話與工作室的分區。切回網頁的價值是核對成果確實落在指定筆記本，找得到來源項目，並能回查助理回答引用哪份材料。</p>
+<figure class="shot"><img loading="lazy" src="ep64-img/05-studio.jpg" alt="筆記本右欄列出多種工作室產出。從這裡選擇適合目前研究資料的整理方式。"><figcaption>筆記本右欄列出多種工作室產出。從這裡選擇適合目前研究資料的整理方式。［48:00］</figcaption></figure>
+<p>若來源正在處理，先保留來源 ID 和狀態，等它能讀取後再問答。若來源失敗，記錄那筆的網址與原因，方便只重試失敗的項目。</p>
+<p>尾段示範畫面出現一份根據筆記本內容整理的簡報。回顧時可沿著來源清單、整理後的說明、簡報的重點頁逐層核對。尤其是案例結論，應回到來源取得脈絡與原始依據。</p></section><section class="chapter" id="sec-output"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">47:15–52:59</span><h2 class="ct">9. 讓逐字稿和簡報都有可檢查的規格</h2><p>講者在 47:29 左右示範把一段音訊整理成帶有時間戳的文字，接著要求每位講者的發言分開成段。當助理對段落規則理解不一致時，他補了可模仿的格式示例，再核對回傳。逐字稿雖然已分段，講者稱呼仍可能被聽錯，回對音訊才能確認。</p>
+<p>簡報示範另外指定文字大小與輸出尺寸，等待助理製作後打開產物看內容是否重疊。把檢核條件寫成可觀察的結果，例如每段有時間、每頁有完整圖文、讀者能回到來源，才能在工作完成後逐一核對。</p></section><section class="chapter" id="sec-practice"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">簡報 26–36 頁</span><h2 class="ct">10. 把 11 個練習串成一條研究流程</h2><p>這些是簡報提供的練習，包含正式設定完成後可跟做的任務。</p>
+<div class="twrap"><table><tr><th>練習</th><th>交付檢查</th></tr>
+<tr><td>1. 列筆記本</td><td>從網頁找到同名筆記本並核對 ID。</td></tr>
+<tr><td>2. 建研究本</td><td>先查是否有同名測試本，避免反覆建立。</td></tr>
+<tr><td>3. 找公開文獻</td><td>留題名、作者、年份和 DOI，區別摘要與全文。</td></tr>
+<tr><td>4. 批次匯入</td><td>確認待匯入清單，逐筆回報來源 ID、狀態和失敗原因。</td></tr>
+<tr><td>5. 上傳本機 PDF</td><td>確認筆記本能讀到對的文件與正文。</td></tr>
+<tr><td>6. 帶引文問答</td><td>挑重要主張回查引文，確認原意沒有走樣。</td></tr>
+<tr><td>7. 建比較矩陣</td><td>每篇一列，方法、結果或限制未交代時據實標示。</td></tr>
+<tr><td>8. 生成研究簡報</td><td>核對關鍵頁的主張、來源與實際頁數。</td></tr>
+<tr><td>9. 生成研究報告</td><td>標記限制及待查證事項，逐筆回來源驗證。</td></tr>
+<tr><td>10. 回寫確認過的分析</td><td>先由研究者確認版本，再加入筆記本並確認可讀。</td></tr>
+<tr><td>11. 每週更新</td><td>和上次 DOI 清單比對，跳過已收錄資料並留下失敗紀錄。</td></tr></table></div></section><section class="chapter" id="sec-recap"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">50:30–53:38</span><h2 class="ct">11. 這堂課真正在教的事</h2><ol class="st"><li>把連線驗證和研究工作拆開。先列清單，再在測試本做一件變更。</li><li>同時用兩種 MCP 時，在提示中寫明伺服器、工具、目標筆記本和預期回傳。</li><li>匯入時記來源和狀態，問答時回引文，產製後打開檔案驗收。</li><li>投影片、週報與回寫的內容由研究者確認，其他證據不足之處標示清楚。</li></ol></section><section class="chapter" id="sec-quotes"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">QUOTES</span><h2 class="ct">12. 老師金句</h2><div class="golden"><div class="q">「目前只能從這邊放資料進去。」</div><div class="a">［00:00］說明當堂官方 MCP 示範的能力範圍。</div></div>
+<div class="golden"><div class="q">「在這邊告訴他我的這個測試的使用者加入。」</div><div class="a">［12:40］正在核對哪些帳號可以使用剛建立的測試設定。</div></div>
+<div class="golden"><div class="q">「他已經成功的連線上了。那我們會來測試看看他的結果是什麼。」</div><div class="a">［20:32］完成連線後才進入工具呼叫驗證。</div></div>
+<div class="golden"><div class="q">「如果你今天願意相信第三方的工具，我們來試試看第三方的工具。」</div><div class="a">［26:31］介紹功能前先提出信任條件，再比較額外能力。</div></div>
+<div class="golden"><div class="q">「他只要其中一個環節跑掉，他就連不上。」</div><div class="a">［32:21］談到服務更新後，第三方工具需要跟著維護。</div></div>
+<div class="golden"><div class="q">「好了，他說連上了，然後我現在有幾本筆記本。」</div><div class="a">［42:00］第三方路徑登入後，開始檢查實際清單。</div></div></section><section class="chapter" id="sec-source"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">SOURCE</span><h2 class="ct">13. 資料來源與整理說明</h2><div class="twrap"><table><tr><th>項目</th><th>說明</th></tr><tr><td>原始來源</td><td>12 月 4 日直播錄影及配套 36 頁簡報。</td></tr><tr><td>整理方式</td><td>依照錄影、校對過的關鍵畫面和簡報，分開記錄示範與課後練習。</td></tr><tr><td>整理</td><td>竹貞。</td></tr></table></div>
+<div class="note steel">📖 <div>逐字稿由語音辨識產生，工具名以畫面或教材核對。錄影時間戳用於回看實際操作，簡報頁碼用於回查練習來源。</div></div></section></article></div>
+<footer><p>生成式 AI 應用電台 · 竹貞整理</p><p><a href="ep64-ai-skills.html">互動技能地圖</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">回直播筆記</a></p></footer></body></html>
