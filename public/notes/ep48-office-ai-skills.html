@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP48 互動技能地圖｜把 Excel 報表做成可重用的巨集</title>
+<style>
+body{margin:0;background:#f4f8f5;color:#20372b;font:1rem/1.65 system-ui,sans-serif}main{max-width:720px;margin:auto;padding:1.2rem}a{color:#216747}h1{line-height:1.25}section{margin:1rem 0;padding:1rem 1.25rem;background:white;border:1px solid #cfe0d4;border-radius:12px}h2{font-size:1.1rem;margin:0 0 .5rem}label{display:block;padding:.35rem 0}input{accent-color:#216747;margin-right:.6rem}progress{width:100%;accent-color:#216747}footer{padding:1rem 0;color:#4a6153}
+</style>
+</head>
+<body>
+<main>
+<a href="ep48-office-notes.html">← 回 EP48 課堂筆記</a>
+<h1>把 Excel 報表做成可重用的巨集</h1>
+<p>跟著這堂課的操作做一遍，每完成一項就打勾。進度會記在這個瀏覽器。</p>
+<p id="status" aria-live="polite"></p>
+<progress aria-label="技能練習進度" id="progress"></progress>
+<section><h2>準備測試資料</h2><label><input id="step-0-0" type="checkbox">建立測試用的支出表並固定欄名。</label><label><input id="step-0-1" type="checkbox">先寫下預期的分類總額。</label><a href="ep48-office-notes.html#sec-sample">回看課堂段落</a></section><section><h2>執行並驗算</h2><label><input id="step-1-0" type="checkbox">把已檢視的 VBA 貼進測試活頁簿。</label><label><input id="step-1-1" type="checkbox">執行一次並核對輸出。</label><a href="ep48-office-notes.html#sec-run">回看課堂段落</a></section><section><h2>封裝與重跑</h2><label><input id="step-2-0" type="checkbox">比較 .xlsm、.bas、.xlam 的分享範圍。</label><label><input id="step-2-1" type="checkbox">換一份測試表確認可以重跑。</label><a href="ep48-office-notes.html#sec-share">回看課堂段落</a></section>
+<footer>逐幀筆記整理 · 竹貞</footer>
+</main>
+<script>
+const key = 'tarshar-ep48-office-skills';
+const checks = [...document.querySelectorAll('input[type="checkbox"]')];
+const progress = document.querySelector('#progress');
+const status = document.querySelector('#status');
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+for (const check of checks) check.checked = Array.isArray(saved) && saved.includes(check.id);
+function update() {
+  const completed = checks.filter(check => check.checked).map(check => check.id);
+  progress.max = checks.length;
+  progress.value = completed.length;
+  status.textContent = `已完成 ${completed.length}／${checks.length} 項`;
+  try { localStorage.setItem(key, JSON.stringify(completed)); } catch {}
+}
+for (const check of checks) check.addEventListener('change', update);
+update();
+</script>
+</body>
+</html>

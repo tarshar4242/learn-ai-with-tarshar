@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP48-OFFICE 課堂筆記｜有了 AI Agent 之後，還需要 Office 巨集嗎？</title><meta name="description" content="用 AI 產生 VBA，用 Excel 重複執行已確認的規則。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#456b65; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head><body>
+<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP48-OFFICE 課堂筆記</b><div class="right"><a class="btn" href="ep48-office-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · EP48-OFFICE</span><h1><span>有了 AI Agent 之後，還需要 Office 巨集嗎？</span></h1>
+<p class="lead">用 AI 產生 VBA，用 Excel 重複執行已確認的規則。<br>以旅遊支出為例，完成資料準備、巨集驗算、工具列按鈕與增益集封裝。<br>本頁依直播錄影、逐字稿、關鍵畫面與兩份簡報整理，重點段落附影片時間戳。</p>
+<div class="meta"><span>📅 2026/08/07</span><span>📒 直播筆記</span><span>⏱️ 62 分 19 秒</span><span>🧩 Excel × VBA × 增益集</span><span>🔰 逐步實作</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-why">2. 為什麼說這是假議題</a><a href="#sec-spark">3. 新工具：Gemini Spark</a><a href="#sec-sample">4. 準備素材：讓 AI 生一份模擬資料</a><a href="#sec-dashboard">5. NotebookLM 做出儀表板</a><a href="#sec-write">6. 主戲：用 Spark 寫 Excel VBA</a><a href="#sec-run">7. 手把手：把 VBA 貼進 Excel</a><a href="#sec-ribbon">8. 把巨集變成工具列按鈕</a><a href="#sec-layers">9. 三層關係：VBA → 巨集 → 增益集</a><a href="#sec-share">10. 怎麼給別人用：三種做法</a><a href="#sec-debug">11. 卡關實錄：找不到 .xlam</a><a href="#sec-skill">12. 收尾：把整套流程存成 Skill</a><a href="#sec-recap">13. 本集回顧與預告</a><a href="#sec-quotes">14. 老師金句</a><a href="#sec-source">15. 資料來源與整理說明</a></nav><article><section class="chapter" id="sec-info"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2><div class="twrap"><table><tr><th>項目</th><th>來源</th></tr><tr><td>正式課名</td><td>有了 AI Agent 之後，還需要 Office 巨集嗎？</td></tr><tr><td>錄影</td><td>2026/08/07，62 分 19 秒，91 張關鍵畫面</td></tr><tr><td>簡報一</td><td>Office 巨集實作，9 頁</td></tr><tr><td>簡報二</td><td>初探 Gemini Spark，10 頁</td></tr></table></div><p><a href="ep48-office-downloads/ep48-office-handbook.pdf">下載課堂筆記 PDF</a> · <a href="ep48-office-downloads/ep48-office-handbook.docx">下載可編輯 Word</a></p><div class="note gold">📌 <div>示範使用模擬旅遊資料。正式資料應沿用工作單位的保管政策，網址、帳號與工作列已從本頁關鍵畫面裁除。</div></div></section><section class="chapter" id="sec-overview"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2><div class="svgwrap"><svg viewBox="0 0 720 108" role="img" aria-label="用合成資料先跑通，接著按分享對象選擇封裝格式。"><rect x="12" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="89" y="44" text-anchor="middle" font-size="15" font-weight="700">準備測試資料</text><text x="89" y="70" text-anchor="middle" font-size="12">明確定義欄位</text><text x="173" y="57" fill="#718097">→</text><rect x="192" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="269" y="44" text-anchor="middle" font-size="15" font-weight="700">用 AI 寫 VBA</text><text x="269" y="70" text-anchor="middle" font-size="12">描述規則與驗收值</text><text x="353" y="57" fill="#718097">→</text><rect x="372" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="449" y="44" text-anchor="middle" font-size="15" font-weight="700">在 Excel 執行</text><text x="449" y="70" text-anchor="middle" font-size="12">核對輸出與錯誤</text><text x="533" y="57" fill="#718097">→</text><rect x="552" y="12" width="155" height="82" rx="10" fill="#eef4fb" stroke="#cfe0f1"/><text x="629" y="44" text-anchor="middle" font-size="15" font-weight="700">封裝後重用</text><text x="629" y="70" text-anchor="middle" font-size="12">巨集、增益集或技能</text></svg><figcaption>用合成資料先跑通，接著按分享對象選擇封裝格式。</figcaption></div></section><section class="chapter" id="sec-why"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">00:00–02:46</span><h2 class="ct">2. 為什麼說這是假議題</h2><p>課堂把同一項報表工作拆成程式的設計和執行。示範把抽象欄位與計算需求交給 AI 寫成 VBA，再於 Excel 桌面執行並驗算。是否連線、讀哪份檔案和寫到哪個工作表，仍以實際程式及檔案的儲存設定為準。</p><div class="note gold">📌 <div>先用測試活頁簿確認範圍和輸出，巨集受單位安全設定限制時，應使用核准流程。</div></div><figure class="shot"><img loading="lazy" src="ep48-office-img/01-title.jpg" alt="課程封面把問題放在同一張畫面上：AI 負責理解需求，Office 巨集負責重複操作。"><figcaption>課程封面把問題放在同一張畫面上：AI 負責理解需求，Office 巨集負責重複操作。［01:01］</figcaption></figure></section><section class="chapter" id="sec-spark"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">02:46–05:29</span><h2 class="ct">3. 新工具：Gemini Spark</h2><p>本集不是一開始就講巨集，先花了 20 分鐘介紹這週剛出的 Gemini Spark，因為後面整套 VBA 就是用它寫出來的。</p>
+<ul class="pt">
+  <li><b>它是什麼：</b>把 Agentic 能力（AI Agent）直接放進 Gemini 裡面，
+      功能定位等同 ChatGPT 的 work 與 Claude 的 Cowork。</li>
+  <li><b>在哪裡：</b>打開 Gemini，側邊選單就有 Spark。</li>
+  <li><b>誰有：</b>講者在直播時說明了當時的付費方案與開放進度。</li>
+  <li><b>會做什麼：</b>排程（時間到自動做某件事）、整合 Google 家族（Gmail、日曆、雲端硬碟），
+      例如每天早上把還沒回的信整理給你。</li>
+  <li><b>技能（Skill）：</b>做好一套流程可以叫它「記起來」，之後直接叫用。
+      這一點在本集最後被實際用到了。</li>
+</ul></section><section class="chapter" id="sec-sample"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">05:29–12:00</span><h2 class="ct">4. 準備素材：讓 AI 生一份模擬資料</h2><p>為了讓大家跟著練，講者請 AI 現場生一份「日本大阪 7 日遊支出金額表」當範例資料。</p>
+<div class="note gold">
+  <b>操作提醒：</b>拿到雲端的試算表後，<b>先下載成 Excel 檔再改</b>，不要直接改線上的內容。
+</div>
+<p><span class="tag">07:18</span>順帶提到 Google 自己的自動化叫 GAS（Google Apps Script），
+和 Excel VBA 是同一件事的兩個版本，本集講的是 Excel 這邊。</p>
+
+<figure class="shot"><img loading="lazy" src="ep48-office-img/02-sample.jpg" alt="以七天旅遊支出為例在試算表準備測試資料，可先確認欄位結構與金額欄的格式。"><figcaption>以七天旅遊支出為例在試算表準備測試資料，可先確認欄位結構與金額欄的格式。［11:37］</figcaption></figure></section><section class="chapter" id="sec-dashboard"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">12:00–23:53</span><h2 class="ct">5. NotebookLM 做出儀表板</h2><p>先示範「全部在雲端做」是什麼樣子，當作後面地端做法的對照組。</p>
+<div class="note gold">
+  <b>本集最實用的一個坑（13:19）：</b>
+  NotebookLM <b>不能直接吃 Excel 檔</b>。要先把檔案上傳到 Google 雲端硬碟，
+  在雲端硬碟裡<b>另存成 Google 試算表</b>，才讀得到。
+  講者的吐槽：「他不能讀 Excel，但可以產生 Excel，很吊詭吧。」
+</div>
+<p><span class="tag">14:55</span>指令大意：根據這個檔案製作分析，要樞紐分析、儀表板、統計圖表。</p>
+<p><span class="tag">16:18</span>產出一份 Excel，裡面有支出儀表板（每日新台幣長條圖、類別圓餅圖）、
+四大 KPI、樞紐分析表。<b>但整個過程資料都在雲端。</b></p>
+<p><span class="tag">08:00</span>順帶講 NotebookLM 本週更新：可以直接產出 Word、Excel、PowerPoint、PDF。
+講者建議在自訂指令裡設定「每次輸出時提醒我可以產生哪些檔案格式」。</p>
+<p><span class="tag">21:37</span>官方說 NotebookLM 內建約 120 組文書處理技能，
+所以它才有辦法自己做樞紐分析和儀表板。</p>
+
+<div class="twrap"><table><tr><th>路徑</th><th>示範用途</th><th>驗收</th></tr><tr><td>網頁版</td><td>來源匯入與產生視覺化</td><td>先打開來源核對欄位</td></tr><tr><td>Excel 桌面</td><td>定期執行固定統計</td><td>把分類加總與原始表交叉比對</td></tr></table></div><figure class="shot"><img loading="lazy" src="ep48-office-img/03-notebook.jpg" alt="來源加入筆記本後，講者把項目改成有辨識度的名稱，方便後續選取試算表並核對出處。"><figcaption>來源加入筆記本後，講者把項目改成有辨識度的名稱，方便後續選取試算表並核對出處。［14:57］</figcaption></figure></section><section class="chapter" id="sec-write"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">23:53–28:25</span><h2 class="ct">6. 主戲：用 Spark 寫 Excel VBA</h2><h3>第一步：先讓 AI 進入角色（18:00）</h3>
+<p>下需求之前先設定人設，講者現場打的大意是：</p>
+<div class="card">
+  扮演 <b>Excel VBA 與增益集的除錯專家</b>，把我的需求轉成 Code，<b>並且具備排錯能力</b>。進入角色。
+</div>
+<h3>第二步：不用給資料，只給結構（24:08）</h3>
+<div class="note green">
+  <b>怕洩密的人看這段。</b>AI 寫 VBA 需要的其實只有三樣：
+  <b>欄位標題</b>（日期、天數、細目、類別、日幣、台幣）、<b>表格名稱</b>、<b>工作表名稱</b>。
+  講者把其他欄位全部隱藏，只截圖標題列丟過去。
+  「他只要有這些資訊就可以 run，沒有資料也沒關係。」
+  真的敏感的話，連表名都可以改成「XX 試算表」。
+</div>
+
+<figure class="shot"><img loading="lazy" src="ep48-office-img/04-excel-structure.jpg" alt="Excel 範例表格先提供欄位與配置，讓助理寫程式時依欄位位置設計。"><figcaption>Excel 範例表格先提供欄位與配置，讓助理寫程式時依欄位位置設計。［26:01］</figcaption></figure></section><section class="chapter" id="sec-run"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">28:25–31:26</span><h2 class="ct">7. 手把手：把 VBA 貼進 Excel</h2><ol class="st">
+  <li><b>叫出「開發人員」索引標籤</b>：檔案 → 選項 → 自訂功能區 → 勾選開發人員 → 確定。
+      （沒開的話這個功能區是不見的）</li>
+  <li>開發人員 → <b>Visual Basic</b>（VBA 編輯器）</li>
+  <li><b>插入 → 模組</b>，把 AI 給的程式碼<b>貼上</b></li>
+  <li><b>儲存</b>，然後<b>執行</b></li>
+</ol>
+<div class="note gold">
+  <b>報錯了怎麼辦（29:18）——本集最重要的心法：</b>
+  「誰寫錯了就交給誰去修。」把錯誤訊息<b>原封不動貼回去</b>給寫這段 code 的 AI。
+  講者現場那次的原因是貨幣符號，AI 自己改完就過了。
+  他也建議<b>多截圖給它看</b>，AI 看畫面比看你形容準。
+</div>
+<p><span class="tag">31:02</span>跑成功後回到 Excel，支出總額、按類別總額、按天數總額都自動算出來了。</p></section><section class="chapter" id="sec-ribbon"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">31:26–36:28</span><h2 class="ct">8. 把巨集變成工具列按鈕</h2><ol class="st">
+  <li>檔案 → 選項 → <b>自訂功能區</b></li>
+  <li>右邊按<b>新增索引標籤</b>，重新命名（例如「財務報表」）</li>
+  <li>左邊的下拉選單改選 <b>巨集</b>，找到剛剛寫好的那一支</li>
+  <li>把它<b>移進</b>你新增的標籤，重新命名成看得懂的中文（例如「支出彙整」），挑一個圖示</li>
+  <li>確定 → 工具列上就多了一顆按鈕，之後資料更新只要按它</li>
+</ol>
+<div class="note gold">
+  <b>坑（33:25）：</b>巨集被 AI 改過（產生新的一支）之後，按鈕還指著<b>舊的</b>那一支，
+  會叫不動。要回到自訂功能區，把舊的刪掉、把新的重新拉進來。
+</div>
+<p><span class="tag">37:24</span>常見疑問：跑這些 code 會消耗 AI 點數嗎？<b>不會</b>，執行時是在你的 Excel 地端跑，跟 AI 無關。</p>
+
+<figure class="shot"><img loading="lazy" src="ep48-office-img/05-ribbon.jpg" alt="Excel 的自訂功能區有左右兩欄，從指令清單選巨集，再配置到要顯示的索引標籤。"><figcaption>Excel 的自訂功能區有左右兩欄，從指令清單選巨集，再配置到要顯示的索引標籤。［32:50］</figcaption></figure></section><section class="chapter" id="sec-layers"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">36:28–39:53</span><h2 class="ct">9. 三層關係：VBA → 巨集 → 增益集</h2><div class="twrap">
+<table>
+  <tr><th>層級</th><th>是什麼</th><th>用來做什麼</th></tr>
+  <tr><td><b>VBA</b>（Visual Basic）</td><td>語言</td><td>寫程式的語法本身</td></tr>
+  <tr><td><b>巨集</b> Macro</td><td>用 VBA 寫成的一段程式</td><td>執行一件重複性工作</td></tr>
+  <tr><td><b>增益集</b> Add-in</td><td>把功能封裝成 Excel 外掛</td><td>裝了以後跨檔案、給多人用</td></tr>
+</table>
+</div>
+<p>講者的說法：「從小東西寫完程式，包裝成一個一個巨集，再到增益集。彼此是層級的關係。」
+簡報建議的學習順序也一樣：先懂 VBA，再做巨集，最後學增益集。</p></section><section class="chapter" id="sec-share"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">39:53–48:00</span><h2 class="ct">10. 怎麼給別人用：三種做法</h2><div class="grid">
+  <div class="card">
+    <h4>A ·&nbsp;<code>.xlsm</code> 分享整份檔案</h4>
+    <p>另存新檔時把檔案類型改成<b>「Excel 啟用巨集的活頁簿」</b>。
+    存成 <code>.xlsx</code> 巨集會直接消失。</p>
+    <p><span class="tag">最適合</span>單一範本、報表、專案檔</p>
+  </div>
+  <div class="card">
+    <h4>B ·&nbsp;<code>.bas</code> 匯出模組</h4>
+    <p>在 VBA 編輯器裡把模組<b>匯出</b>成 <code>.bas</code>，
+    要用的時候到另一個檔案<b>匯入檔案</b>再存檔。</p>
+    <p><span class="tag">講者評語</span>可行，但比較麻煩</p>
+  </div>
+  <div class="card">
+    <h4>C ·&nbsp;<code>.xlam</code> 增益集 <span class="tag">推薦</span></h4>
+    <p>封裝成外掛，安裝之後<b>任何 Excel 檔都能用</b>，也能給別人裝。</p>
+    <p><span class="tag">講者評語</span>比 .bas 更好用，之前教 .bas，現在改推這個</p>
+  </div>
+</div>
+<h3>增益集長什麼樣子（44:00）</h3>
+<p>講者拿 Excel 內建的<b>「資料分析」</b>當例子——單因子 ANOVA、描述性統計、直方圖、抽樣、迴歸、t 檢定，
+那一整包就是一個增益集。做自己的增益集，等於做一個屬於你的工具箱。</p>
+<h3>安裝步驟（54:46）</h3>
+<ol class="st">
+  <li>開發人員 → <b>Excel 增益集</b> → 瀏覽</li>
+  <li>選到你的 <code>.xlam</code> 檔 → 確定</li>
+  <li>找不到執行入口的話：選項 → 快速存取工具列 → 類別選<b>增益集</b>，把它加進去</li>
+</ol>
+
+<div class="twrap"><table><tr><th>格式</th><th>移動的單位</th><th>適用範圍</th></tr><tr><td>.xlsm</td><td>完整活頁簿</td><td>保留範本及巨集</td></tr><tr><td>.bas</td><td>VBA 模組</td><td>匯入另一活頁簿</td></tr><tr><td>.xlam</td><td>增益集</td><td>受信任環境跨檔使用</td></tr></table></div><figure class="shot"><img loading="lazy" src="ep48-office-img/06-addin.jpg" alt="詢問助理如何把已驗證的 VBA 封裝成增益集，讓同一功能可以跨檔使用。"><figcaption>詢問助理如何把已驗證的 VBA 封裝成增益集，讓同一功能可以跨檔使用。［45:30］</figcaption></figure></section><section class="chapter" id="sec-debug"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">48:00–57:03</span><h2 class="ct">11. 卡關實錄：找不到 .xlam</h2><p>這一段講者自己卡了將近 10 分鐘，但示範價值很高——<b>卡住的時候怎麼跟 AI 求救</b>。</p>
+<ol class="st">
+  <li>另存新檔的檔案類型清單裡<b>找不到 .xlam</b>（Excel 版本差異，有些人有有些人沒有）</li>
+  <li>做法：<b>截圖給 AI 看</b>，直接說「我的類型選擇沒有 .xlam 檔，如何處理」</li>
+  <li>AI 先給替代方案（改用二進位活頁簿），講者回它「<b>我要做的是增益集</b>」把它拉回來</li>
+  <li>最後 AI 給出解法：<b>用 VBA 直接產生</b>——在 VBA 編輯器按 <code>Ctrl+G</code> 叫出即時運算視窗，
+      貼上一行指令按 Enter，<code>.xlam</code> 檔直接生在桌面</li>
+</ol>
+<div class="card">
+  <p style="margin:0 0 8px"><b>影片 54:00 畫面上那行指令</b>（已對照影片確認）：</p>
+  <div class="twrap"><code style="display:block;padding:12px;white-space:pre">ActiveWorkbook.SaveAs Filename:=Environ("USERPROFILE") &amp; "\Desktop\旅遊支出統計工具.xlam", FileFormat:=55</code></div>
+  <p style="margin:10px 0 0;font-size:14px;color:var(--dim)">
+    檔名自己改。<code>FileFormat:=55</code> 就是「增益集」這個格式，這是關鍵。</p>
+</div>
+<div class="note green">
+  <b>可以帶走的三個習慣：</b>
+  ①&nbsp;卡住就截圖，不要用文字形容畫面。
+  ②&nbsp;AI 給的替代方案不合意，就明確說「我要做的是 X」，不要跟著它跑偏。
+  ③&nbsp;做完一步要回報「我拿到了」，它才會接回原本的步驟繼續帶你。
+</div>
+
+<figure class="shot"><img loading="lazy" src="ep48-office-img/07-check.jpg" alt="Excel 實際顯示執行訊息，讓講者回到工作表核對結果。"><figcaption>Excel 實際顯示執行訊息，讓講者回到工作表核對結果。［56:31］</figcaption></figure></section><section class="chapter" id="sec-skill"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">57:03–59:23</span><h2 class="ct">12. 收尾：把整套流程存成 Skill</h2><p>整場最有價值的一個動作。講者對 Spark 說的大意是：</p>
+<div class="card">
+  把上述的動作<b>保留正確的流程</b>，形成技能。理由是：中間有些做法繞了遠路，
+  請你只保留正確的那條（例如 .xlam 那段，直接用指令產生就好）。
+</div>
+<p>存成技能之後，開一個新任務「製作每月現金流報表」，它就直接沿用整套流程——
+<b>剛剛走過的冤枉路不用再走一次</b>。講者的話：「他直接導入了你剛剛辛苦跟他對話過程的心酸血淚。」</p></section><section class="chapter" id="sec-recap"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">59:23–62:19</span><h2 class="ct">13. 本集回顧與預告</h2><ol class="st">
+  <li><b>Gemini Spark</b>：Gemini 裡的 AI Agent，等同 ChatGPT work 與 Claude Cowork，去點點看。</li>
+  <li><b>NotebookLM</b>：現在能產出 Word／Excel／PPT／PDF。不能讀 Excel，但能產生 Excel——
+      要讀就先上傳 Google 雲端硬碟轉成試算表。</li>
+  <li><b>Excel 這條線</b>：用 AI 寫 VBA → 做成巨集 → 封裝成增益集，全程在地端跑。</li>
+</ol></section><section class="chapter" id="sec-quotes"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">QUOTES</span><h2 class="ct">14. 老師金句</h2><div class="golden"><div class="q">「我沒有直接把我的資料上雲端或者是給AI跑。」</div><div class="a">［02:00］釐清本次示範交給 AI 的資訊範圍。</div></div><div class="golden"><div class="q">「誰寫錯了就交給誰去修。」</div><div class="a">［29:27］先保留完整錯誤訊息，交回原本寫程式的助理定位。</div></div><div class="golden"><div class="q">「但是我要做的是增益集。」</div><div class="a">［51:27］用預期的交付格式拉回偏離的建議。</div></div><div class="golden"><div class="q">「我建議大家一定要自己去點一點按一按。」</div><div class="a">［59:00］讓操作可由自己重複驗證。</div></div></section><section class="chapter" id="sec-source"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">SOURCE</span><h2 class="ct">15. 資料來源與整理說明</h2><div class="twrap"><table><tr><th>項目</th><th>說明</th></tr><tr><td>來源</td><td>2026/08/07 直播錄影與兩份簡報</td></tr><tr><td>整理方式</td><td>依現有 617 段逐字稿、關鍵畫面及同集課堂筆記重新校整</td></tr><tr><td>整理</td><td>竹貞，承接知臨的原整理</td></tr></table></div><div class="note steel">📌 <div>介面、方案與匯入限制按錄影當日呈現。辨識稿中的人名和工具名仍可能有錯，對外引用前可依時間回查。</div></div></section></article></div>
+<footer><p>生成式 AI 應用電台 · 竹貞整理</p><p><a href="ep48-office-ai-skills.html">互動技能地圖</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">回直播筆記</a></p></footer></body></html>
