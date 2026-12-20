@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP66 課堂筆記｜Google Antigravity 學術研究實戰：從文獻搜尋、引用查核到資料萃取</title><meta name="description" content="生成式 AI 應用電台 EP66（黃晨，2026/12/12 直播）。介紹 Google Antigravity 內建的 Scientific Literature 外掛：外掛與 MCP 的分工、@ 與 / 的用法、AI 輔助文獻的常見錯誤與三角檢證、OpenAlex 搜尋與免費金鑰、讓 Agent 下載全文與付費牆的應對、dataset-curator 跨論文比較表、citation-checker 兩層查核與頁碼原文標記，以及 Muse 側邊欄同時操作多個 AI。依 48 分 47 秒錄影 70 張關鍵畫面＋463 段逐字稿＋51 頁簡報整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#4b5e9a; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head><body>
+<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" style="border-color:#c9d0e6" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP66 課堂筆記</b><div class="right"><a class="btn" href="ep66-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · EP66 · Google Antigravity 學術研究實戰</span><h1>讓 AI 找文獻之前，先讓它<span>交出可以回查的證據</span></h1>
+<p class="lead">這一集介紹 Google Antigravity 內建的 <b>Scientific Literature</b> 外掛：它把文獻搜尋、全文下載、引用查核和資料萃取包成 19 項技能，裝好就能用斜線叫出來。<br>主線從 AI 輔助找文獻最常犯的錯誤開始，接著實際示範 <b>OpenAlex 搜尋與免費金鑰</b>、讓 Agent 下載全文、用 <b>dataset-curator</b> 把五篇論文攤成比較表、用 <b>citation-checker</b> 逐層核對引用並要求頁碼與原文，最後補上 Muse 側邊欄同時操作多個 AI 的示範。<br>本頁依<b>直播錄影 48 分 47 秒、70 張關鍵畫面、463 段逐字稿與 51 頁簡報</b>整理，重點段落附影片時間戳。</p>
+<div class="meta"><span>📅 2026/12/12（六）07:00 直播</span><span>👤 講師：黃晨（生成式 AI 應用電台）</span><span>⏱️ 全長 48 分 47 秒（單段錄影）</span><span>🧩 主題：文獻搜尋 × 引用查核 × 資料萃取</span><span>🔰 研究生友善</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-install">2. 外掛已經內建，啟用後 19 項技能一起進來</a><a href="#sec-command">3. @ 指定對象、/ 叫技能，指令要帶任務與交付格式</a><a href="#sec-pitfalls">4. AI 輔助文獻的常見錯誤，先用三角檢證抓回來</a><a href="#sec-routes">5. 找文獻有三條路，MCP 補上專業資料庫那一段</a><a href="#sec-search">6. 先列出技能，再用 OpenAlex 找候選並接上免費金鑰</a><a href="#sec-download">7. 讓 Agent 下載全文，找不到就換招</a><a href="#sec-dataset">8. dataset-curator 把五篇論文攤成同一張比較表</a><a href="#sec-citation">9. citation-checker 查兩層：文獻在不在，主張有沒有根據</a><a href="#sec-evidence">10. 要它交出頁碼、原文和顏色標記，自己也能核</a><a href="#sec-qa">11. 問答：存到本機、中文化介面、不一定每次打斜線</a><a href="#sec-muse">12. 加碼：Muse 側邊欄同時操作多個 AI</a><a href="#sec-practice">13. 簡報練習：一次研究任務交出三份成果</a><a href="#sec-recap">14. 這堂課真正在教的事</a><a href="#sec-quotes">15. 老師金句</a><a href="#sec-src">16. 資料來源與整理說明</a></nav><article>
+
+<section class="chapter" id="sec-info"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table><tr><th style="width:110px">課程名稱</th><td>EP66｜Google Antigravity 學術研究實戰（Scientific Literature）：從文獻搜尋、引用查核到資料萃取</td></tr><tr><th>直播日期</th><td>2026/12/12（六）上午 07:00–08:00，線上直播</td></tr><tr><th>講師</th><td>黃晨（生成式 AI 應用電台）</td></tr><tr><th>本堂主題</th><td>Antigravity 內建的 Scientific Literature 外掛：搜尋、下載、查核、萃取四段工作怎麼接起來，以及每一段怎麼留下可回查的證據。</td></tr><tr><th>示範題材</th><td>「離職傾向」相關的實證研究：先找候選論文、下載全文，再比較研究設計並核對引用。</td></tr><tr><th>要先準備</th><td>安裝好 Google Antigravity；若要提高查詢額度，另外準備 OpenAlex、NCBI、openFDA 的免費金鑰。</td></tr></table></div>
+<h3>🧰 這一頁用到的材料</h3>
+<div class="twrap"><table><tr><th>材料</th><th>在本頁怎麼用</th></tr><tr><td>直播錄影 1 支（48 分 47 秒）</td><td>章節時間戳、操作順序與老師原話都以錄影為準。</td></tr><tr><td>課程簡報 51 頁</td><td>補足技能名稱、用途與練習題；簡報內容以重點整理呈現，不轉貼原檔。</td></tr><tr><td>關鍵畫面 70 張</td><td>從中挑出 15 張有資訊的畫面，裁成只剩教學內容。</td></tr></table></div>
+<p><a href="ep66-downloads/ep66-handbook.pdf">下載課堂筆記 PDF</a> · <a href="ep66-downloads/ep66-handbook.docx">下載可編輯 Word</a> · <a href="ep66-downloads/ep66-notes-pack.zip">下載離線筆記包（網頁＋圖片＋PDF＋Word）</a></p>
+<div class="note gold">🔒 <div>錄影是螢幕分享，畫面裡會出現會議室名單、聊天訊息、帳號名稱、電子郵件與書籤列。本頁截圖一律只裁出投影片或工具的內容區，會議室、社群動態與檔案總管畫面一張都不收；逐字稿裡的與會者稱呼也已隱去。</div></div>
+<div class="note steel">📖 <div>原始錄影與簡報版權屬講師所有，本頁只放整理後的筆記與裁切畫面，不提供原檔下載。若講師或課程方希望調整或撤下，來信告知即刻處理。</div></div></section>
+
+<section class="chapter" id="sec-overview"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2>
+<figure class="svgwrap"><svg viewBox="0 0 760 250" role="img" aria-label="Scientific Literature 的研究工作順序：搜尋、下載與處理、查核或萃取，每一段都留下可回查的證據，最後由研究者複核。">
+<rect x="14" y="20" width="160" height="96" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/><text x="94" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">① 搜尋</text><text x="94" y="76" text-anchor="middle" font-size="12.5" fill="#5f5f5f">OpenAlex、PubMed</text><text x="94" y="96" text-anchor="middle" font-size="12.5" fill="#5f5f5f">留關鍵字與候選清單</text>
+<text x="186" y="72" font-size="18" fill="#9B9B9B">→</text>
+<rect x="206" y="20" width="160" height="96" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/><text x="286" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">② 下載與處理</text><text x="286" y="76" text-anchor="middle" font-size="12.5" fill="#5f5f5f">paper-finder 取全文</text><text x="286" y="96" text-anchor="middle" font-size="12.5" fill="#5f5f5f">保留頁碼與來源座標</text>
+<text x="378" y="72" font-size="18" fill="#9B9B9B">→</text>
+<rect x="398" y="20" width="160" height="96" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/><text x="478" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">③ 查核</text><text x="478" y="76" text-anchor="middle" font-size="12.5" fill="#5f5f5f">citation-checker</text><text x="478" y="96" text-anchor="middle" font-size="12.5" fill="#5f5f5f">書目在不在＋主張對不對</text>
+<rect x="590" y="20" width="160" height="96" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/><text x="670" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">③ 萃取</text><text x="670" y="76" text-anchor="middle" font-size="12.5" fill="#5f5f5f">dataset-curator</text><text x="670" y="96" text-anchor="middle" font-size="12.5" fill="#5f5f5f">同一套欄位比較多篇</text>
+<text x="566" y="72" font-size="13" fill="#9B9B9B">或</text>
+<rect x="14" y="146" width="736" height="88" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/><text x="382" y="178" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">每一段都要求「原文、頁碼、出處」→ 研究者回到 PDF 複核</text><text x="382" y="204" text-anchor="middle" font-size="12.5" fill="#5f5f5f">三角檢證：同一個主張，從摘要、研究方法、統計表三個地方各找一次證據</text><text x="382" y="224" text-anchor="middle" font-size="12.5" fill="#5f5f5f">找不到、缺全文、要付費的，標成「待確認」，不讓 AI 自己補</text>
+<line x1="382" y1="118" x2="382" y2="144" stroke="#9B9B9B" stroke-dasharray="4 3"/></svg><figcaption>這堂課的主線：讓 AI 代你跑搜尋、下載、查核或萃取，但每一步都要交出可以回查的證據，最後由你自己核。</figcaption></figure>
+<div class="note blue">💡 <div>如果只記得一句話，記這句：<b>不要只問 AI「有沒有」，要它把「在哪一頁、原文怎麼寫」一起交出來。</b></div></div>
+<div class="twrap"><table><tr><th>角色</th><th>它負責什麼</th><th>你要看什麼</th></tr><tr><td>外掛程式（Plugin）</td><td>把技能、工具和檢視器打包成一個可安裝的套件。</td><td>外掛頁面有沒有顯示已加入、技能有沒有啟用。</td></tr><tr><td>技能（Skill）</td><td>告訴 Agent 這類工作要照什麼步驟做，用斜線叫出來。</td><td>選的技能跟你要做的事是否對得上。</td></tr><tr><td>MCP 工具</td><td>真正去連資料庫、下載、解析的可呼叫功能。</td><td>回傳的識別碼、狀態、錯誤原因。</td></tr><tr><td>檢視器</td><td>把查核或萃取結果攤開成可篩選的畫面。</td><td>待確認項目、缺值、來源引文。</td></tr></table></div></section>
+
+<section class="chapter" id="sec-install"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">02:26–06:00</span><h2 class="ct">2. 外掛已經內建，啟用後 19 項技能一起進來</h2>
+<p>開場先講清楚：雖然叫 Scientific，但它不只處理自然科學，社會科學、生物醫療也都包在裡面。安裝不需要打任何指令，因為 Antigravity 已經把它放在<b>外掛程式</b>清單裡，找到之後啟用就好。老師當場示範的動作是「先停用、再按啟用」，畫面出現已加入的狀態就算完成。</p>
+<p>中間他順手打開 Gemini 網頁版的「連接器」頁面做對照：同樣叫外掛或連接器，兩邊的介面長得不一樣，不要用 Gemini 網頁版的畫面去找 Antigravity 的設定。</p>
+<ol class="st"><li>打開 Antigravity，進入<b>外掛程式</b>（簡報寫法是 Customizations → Marketplace → Science 分類）。</li><li>找到 <b>Scientific Literature</b>，按加入或啟用。</li><li>回頭檢查外掛頁面的技能、帳戶與 MCP 分頁，確認技能和檢視器都是啟用狀態。</li></ol>
+<figure class="shot"><img src="ep66-img/01-plugin-mcp.jpg" alt="簡報：外掛程式與 MCP 的關係" loading="lazy"><figcaption>簡報用工具箱和機器人兩個圖示區分外掛與 MCP：外掛把功能打包成可安裝的套件，MCP 是讓 AI 連接工具與資料的標準協定。下方黑底那條把 Scientific Literature 拆成 Skills、MCP 工具、檢視器三塊，後面每一段示範都會用到其中一塊。［05:31］</figcaption></figure>
+<div class="twrap"><table><tr><th>技能分類</th><th>做什麼</th><th>本堂示範到的</th></tr><tr><td>搜尋</td><td>找候選文獻與書目資料</td><td>OpenAlex 搜尋</td></tr><tr><td>下載與處理</td><td>取得全文、拆出頁碼與表格</td><td>paper-finder 下載、paper-processing 解析</td></tr><tr><td>查核、萃取與檢視</td><td>核對引用、整理成資料表</td><td>citation-checker、dataset-curator</td></tr></table></div>
+<div class="note steel">🔧 <div>技能數量老師前後講了兩個數字：開場說「19 項」（與簡報一致），中段又說「總共有 17 個」。本頁以簡報的 19 項為準，技能總表見第 13 章。</div></div></section>
+
+<section class="chapter" id="sec-command"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">06:00–06:40 · 12:41</span><h2 class="ct">3. @ 指定對象、/ 叫技能，指令要帶任務與交付格式</h2>
+<p>老師用一句話分清兩個符號：<b>小老鼠 @ 叫工具或內容</b>，用來指定要處理的檔案、資料夾、規則或對話，也可以直接選 Scientific Literature 外掛；<b>斜線 / 叫技能或快捷指令</b>，從清單選內建命令或已安裝的技能。外掛裝好後 19 項技能都會一起出現在斜線清單裡，不必每次先把外掛叫出來。</p>
+<figure class="shot"><img src="ep66-img/02-at-slash.jpg" alt="簡報：@ 與 / 怎麼用" loading="lazy"><figcaption>左欄是 @（引用內容與外掛），右欄是 /（選擇命令與技能）。底下的示範把兩者串成一句：先用 / 選 Citation Checker，再用 @ 選稿件，然後說清楚要列出原句、證據位置與修訂建議。［06:09］</figcaption></figure>
+<p>簡報第 9 頁進一步要求：光叫出技能名稱不夠，還要補上<b>材料、範圍和交付格式</b>，並指定哪些欄位要留給人工確認。畫面上的示範指令是：</p>
+<div class="code">/citation-checker 檢查這份稿件的引用。請列出原文主張、來源證據、頁碼與待確認原因，並在完成後開啟引用檢視器。</div>
+<div class="note blue">🎯 <div>寫指令時可以照這個順序檢查：用哪個技能 → 處理哪份材料 → 範圍與限制 → 要交出哪些欄位 → 哪裡要標「待確認」。</div></div></section>
+
+<section class="chapter" id="sec-pitfalls"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">06:40–09:30 · 11:50–12:40</span><h2 class="ct">4. AI 輔助文獻的常見錯誤，先用三角檢證抓回來</h2>
+<p>進入工具之前，老師先講他「非常非常喜歡講」的一段：用 AI 找文獻時最常出什麼問題。早期最常見的是<b>幽靈文獻</b>，題名、作者、期刊看起來都合理，實際上對不起來；現在多數工具會用 DOI 查核，但 DOI 只涵蓋期刊，智庫報告和網頁資料查不到。</p>
+<p>更隱蔽的是第二種：你下指令要 AI「找出支持 X 對 Y 有效的論述」，它就順著你的話去讀，可能過度詮釋、過度樂觀。簡報把這些整理成十類錯誤，每類都有「錯誤辨識」與「修正做法」兩欄；直播講了前四類，其餘六類留在簡報供課後自讀。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep66-img/03-missing-studies.jpg" alt="簡報：漏找研究或誤排文獻" loading="lazy"><figcaption>第 1 類「漏找研究或誤排文獻」：先分清是根本沒找到，還是找到後被排除。修正做法是搭配學科資料庫與中文索引，並分開記錄檢索與篩選理由。［07:05］</figcaption></figure><figure class="shot"><img src="ep66-img/04-confirmation-bias.jpg" alt="簡報：選材順著預設立場" loading="lazy"><figcaption>第 2 類「選材順著預設立場」：「證明有效」式的提問會把答案導向單一方向。底部那句中立提問「哪些條件下，研究出現不同結果？」是這頁最值得抄下來的。［08:02］</figcaption></figure></div>
+<div class="twrap"><table><tr><th>直播講的四類</th><th>怎麼發現</th><th>怎麼修正</th></tr><tr><td>1 漏找或誤排</td><td>索引、語言或全文取得限制，可能漏掉研究；找到後也可能誤判納入資格。</td><td>搭配學科資料庫與中文索引，用關鍵文獻測試查詢，分開記錄檢索與篩選理由。</td></tr><tr><td>2 順著預設立場</td><td>只找支持 X 有效的研究，忽略相反或未達顯著的結果。</td><td>改問 X 與 Y 的關係及適用條件，先訂納入標準再搜尋，按研究設計判讀證據強度。</td></tr><tr><td>3 虛構文獻或書目錯配</td><td>文獻看起來合理，但真實論文也可能被配錯作者、年份或 DOI。</td><td>核對篇名、作者、年份與出版資訊；查無紀錄或資料衝突時，先標為待查。</td></tr><tr><td>4 把摘要、轉引或舊版當原典</td><td>只讀摘要就引用全文層級的細節，或把預印本當正式版。</td><td>追到原始研究、註明閱讀範圍、核對正式版與更正撤稿公告；引用哪個版本就留下該版本的查核紀錄。</td></tr></table></div>
+<h3>簡報另外六類，課後自己對照</h3>
+<div class="twrap"><table><tr><th>錯誤類型</th><th>一句話提醒</th></tr><tr><td>5 擷取錯數字、欄位或來源</td><td>每個數字都要對到正確研究與時間點；未取得、未提及、解析不清要分開標記。</td></tr><tr><td>6 改寫放大語氣與適用範圍</td><td>把「相關」寫成「因果」、把特定樣本寫成普遍規律，都是文字變順後的放大。</td></tr><tr><td>7 逐篇列摘要或硬湊比較</td><td>同一個詞不代表研究能直接合併；比較前先核對定義、族群、測量與設計。</td></tr><tr><td>8 憑漏搜宣告缺口</td><td>「沒有搜到」不等於「沒有研究」；缺口要說清楚缺什麼證據、本研究怎麼補。</td></tr><tr><td>9 文字順暢卻缺乏學術判斷</td><td>「影響深遠」這類評價句，要接得上具體證據、依據與適用範圍。</td></tr><tr><td>10 研究與 AI 使用過程無法追溯</td><td>保留查詢、取捨與人工覆核紀錄，系統性回顧可參照 PRISMA 與 PRISMA-S。</td></tr></table></div>
+<p>老師給的解法是<b>三角檢證</b>：請 AI 列出這篇文章裡可以支持這個論點的三處內容。研究論文結構性很強，摘要、研究設計和結論對同一個構面的說法彼此有關聯，從同一篇的三個地方交叉比對，選題時會比較準。至於漏找，他的看法比較寬：就算是人也會漏掉重要文獻，重點是知道 AI 會受限於它連得到的資料庫。</p>
+<div class="golden"><div class="q">「他可能過度的詮釋、過度的樂觀、過度的解釋都有可能。」</div><div class="a">［08:30］提醒拿到「一篇看似正確的文獻」時不要太早高興，AI 是順著你的問法在讀。</div></div>
+<div class="note steel">📖 <div>簡報第 29 頁有一個示意案例：原研究只是學生自陳的 AI 使用與便利性「相關」，引用句卻寫成「AI 已證實能提高所有公務員績效」。對象、測量概念、因果推論三處都被擴大，這正是第 9 章 citation-checker 第二層要抓的問題。</div></div></section>
+
+<section class="chapter" id="sec-routes"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">09:30–11:50</span><h2 class="ct">5. 找文獻有三條路，MCP 補上專業資料庫那一段</h2>
+<p>AI 找文獻除了網頁搜尋，也會受限於它背後的資料庫，很多付費資料庫根本進不去。老師的解法是三條路並用，而且這些付費資料庫也陸續提供 MCP 連線管道。</p>
+<figure class="shot"><img src="ep66-img/05-three-routes.jpg" alt="圖卡：用 AI 查文獻的 3 種途徑" loading="lazy"><figcaption>老師自己整理的圖卡：①網頁搜尋快速找公開資訊、②Deep Research 多來源整合深入分析、③MCP 專業資料庫補充專業文獻與書目（列出 SciSpace、Semantic Scholar、PubMed、Crossref、圖書館付費資料庫）。底部一句話把三條路串成「從公開資訊到專業資料庫」的完整蒐集流程。［10:28］</figcaption></figure>
+<div class="twrap"><table><tr><th>途徑</th><th>怎麼用</th><th>限制</th></tr><tr><td>① 網頁搜尋</td><td>用雙引號鎖定關鍵詞，指定從 Google Scholar 搜尋。</td><td>只看得到公開頁面。</td></tr><tr><td>② Deep Research</td><td>多來源整合，常找到意想不到的內容。</td><td>來源廣但雜，仍要逐筆核對。</td></tr><tr><td>③ MCP 連資料庫</td><td>前兩條都找不到時，透過 MCP 直接連專業資料庫。</td><td>每個 MCP 背後的資料庫不同，免費版不一定有中文文獻。</td></tr></table></div>
+<p>中文文獻方面，老師提到華藝等中文資料庫未來應該也會開放 MCP 串接，但多半需要付費。另一個提醒是：AI 常常只抓了<b>摘要</b>就開始引用，你還是要讓它實際看到全文資料，三角檢證才能解決擷取錯誤，以及統計表裡 P 值、T 值這類它沒注意到的細節。</p>
+<div class="note steel">🔧 <div>逐字稿把「Deep Research」辨識成「地理搜尋」，把「華藝」辨識成「華裔」。本頁依圖卡文字與講者電腦的書籤名稱校正。</div></div></section>
+
+<section class="chapter" id="sec-search"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">12:40–16:50</span><h2 class="ct">6. 先列出技能，再用 OpenAlex 找候選並接上免費金鑰</h2>
+<p>回到操作，最簡單的第一步是直接對 Agent 說「<b>列出你的 Skill</b>」，它就會把外掛裡有哪些技能講給你聽。這堂實際試三個最新更新的：<b>citation-checker、dataset-curator、下載（paper-finder）</b>。</p>
+<p>示範題目是「離職」相關的文獻。Agent 自己選了 OpenAlex 搜尋工具，回傳時依引用次數挑出這個領域常被讀的幾篇。搜尋過程中它會主動建議你接上 API 金鑰，因為有金鑰後可以做的事更多，而且<b>是免費的</b>。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep66-img/06-ncbi-key.jpg" alt="簡報：NCBI 生醫文獻與研究資料" loading="lazy"><figcaption>NCBI 這頁把「為什麼要連」寫成數字：未帶金鑰每秒 3 次，使用金鑰每秒 10 次。底部結論是小量查詢可以不連，批次研究建議連。［15:02］</figcaption></figure><figure class="shot"><img src="ep66-img/07-openfda-key.jpg" alt="簡報：openFDA 藥品、醫材與食品資料" loading="lazy"><figcaption>openFDA 這頁的差距更大：未帶金鑰每日 1,000 次，使用金鑰每日 120,000 次，底部寫著每日額度提高 120 倍。申請路徑是 Get your API key → 以電子郵件申請 → 貼回外掛。［25:47］</figcaption></figure></div>
+<ol class="st"><li>回到 Antigravity 的<b>外掛程式</b>，點進 Scientific Literature，切到<b>帳戶</b>分頁。</li><li>看到 OpenAlex、NCBI、openFDA 三個金鑰欄位，點「取得 API 金鑰」到官方頁面註冊。</li><li>用電子郵件登錄，收信點驗證後就能拿到金鑰，貼回對應欄位。</li></ol>
+<div class="note gold">🔑 <div>簡報特別提醒：金鑰只放外掛指定的安全欄位，<b>不要貼進對話</b>。要確認有沒有設定好，可以用 <code>/credentials</code> 請它檢查「這次任務需要哪些憑證、目前是否已設定」，並明講不要顯示或回傳金鑰內容。</div></div></section>
+
+<section class="chapter" id="sec-download"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">16:50–21:20</span><h2 class="ct">7. 讓 Agent 下載全文，找不到就換招</h2>
+<p>老師在這裡強調 Agent 的概念：既然它是 Agent，就叫它直接下載，不用自己一篇一篇點。他下的指令很短：</p>
+<div class="code">下載到我的資料夾並給我連結
+有 PDF 的地方請都幫我下載</div>
+<figure class="shot"><img src="ep66-img/08-download-list.jpg" alt="Antigravity 回報已下載的論文清單" loading="lazy"><figcaption>Agent 回報的下載結果：每篇列出檔名、檔案大小、OpenAlex 編號與 DOI 連結。下方另開一段「未能自動下載的 2 篇」，逐篇寫出原因（例如來源頁面被擋、未設定金鑰）和可以手動前往的頁面。先處理有的、沒有的拿出來另外處理，這就是老師說的分流。［18:29］</figcaption></figure>
+<h3>找不到全文時的三招</h3>
+<ol class="st"><li><b>複製篇名直接要 PDF</b>：把那篇的題名複製回對話，打「請給我PDF」，它會到網路上用各種方法找這篇的 PDF。</li><li><b>換一個搜尋快的工具</b>：老師說要速度快可以開 ChatGPT 的網頁搜尋，貼上篇名找下載點。</li><li><b>逐一試連結，不被付費頁面嚇到</b>：示範的那篇三個連結都打不開，最後從 ResearchGate 下載成功。</li></ol>
+<figure class="shot"><img src="ep66-img/09-paywall-fallback.jpg" alt="Agent 說明為什麼無法下載，右邊是大學典藏頁" loading="lazy"><figcaption>左邊是 Agent 解釋為什麼抓不到：開放取用來源被機器人驗證擋下（HTTP 403），期刊官方頁面又是付費牆。右邊是它找到的大學典藏頁，這種頁面通常有可直接下載的版本。看到「要錢」先別放棄，先用上面的招數再試一次。［21:01］</figcaption></figure>
+<div class="golden"><div class="q">「所以不要被它講的嚇到。這邊點開就可以用。」</div><div class="a">［19:29］Agent 回報找不到或要付費時，老師直接點開它給的連結證明其實下載得到。</div></div></section>
+
+<section class="chapter" id="sec-dataset"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">21:20–26:00 · 31:00 · 35:14</span><h2 class="ct">8. dataset-curator 把五篇論文攤成同一張比較表</h2>
+<p>拿到 PDF 之後，老師第一個會用的是 <b>dataset-curator</b>，他形容它「像傢俱型錄般整理文獻」：用一致的欄位把每篇研究的結構抽出來，再比較相同與相異。它其實不一定要先下載全文，但老師偏好先下載，理由是<b>他要看得到真實的資料</b>：既然它能把重點萃取出來，就順便把原文也一起給他。</p>
+<figure class="shot"><img src="ep66-img/10-dataset-curator.jpg" alt="簡報：dataset-curator 像家具型錄般整理文獻" loading="lazy"><figcaption>文獻 A、B、C 三張卡片用同一套欄位：研究對象、研究方法、測量指標、主要結果。下方分成「比較相同」（找出共同對象、方法與概念）和「比較相異」（辨認情境、測量與結果差異）。底部那句是操作守則：先定義欄位與單位，保留每筆資料的原文與頁碼。［35:14］</figcaption></figure>
+<figure class="shot"><img src="ep66-img/11-dataset-compare.jpg" alt="dataset-curator 產出的論文比較表" loading="lazy"><figcaption>實際產出的比較表：每列一篇論文，欄位依序是研究設計與樣本（例如 N = 478、N = 339、N = 937）、自變項／中介／調節／依變項、統計方法（EFA、CFA、SEM、Bootstrap、Hayes PROCESS 等），最右邊是使用的軟體版本。一眼就能看出哪幾篇用了同一套分析方法。［31:01］</figcaption></figure>
+<p>表格出來之後，對哪一格有疑問就把它框起來，直接在對話裡問。老師提醒：<b>解析完之後多問幾個問題是沒關係的</b>，第一次要等它把文件拆解完，後面問統計方法、問某個變數、問某個概念，速度都會快很多。</p>
+<div class="note blue">💡 <div>簡報第 33 頁把資料表的規則講得更細，值得先想清楚再叫它萃取：<b>一列代表什麼</b>（一篇研究、一個樣本還是一項結果）、<b>每個欄位的定義與允許值</b>、<b>缺值怎麼標</b>（保留原始單位，缺的明確標記，不讓 AI 補）。</div></div></section>
+
+<section class="chapter" id="sec-citation"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">26:00–31:00</span><h2 class="ct">9. citation-checker 查兩層：文獻在不在，主張有沒有根據</h2>
+<p>趁萃取在跑，老師介紹 12 月 1 日更新後的 citation-checker。它有兩層功能，第一層比較表面，第二層才是這次的新東西。</p>
+<figure class="shot"><img src="ep66-img/12-citation-two-layers.jpg" alt="簡報：citation-checker 的兩大功能" loading="lazy"><figcaption>左邊「文獻是否存在」：確認論文與出版紀錄，比對題名、作者、年份與 DOI，標示書目錯誤或查無紀錄。右邊「內容是否存在」：回到被引用文獻的全文，核對原文是否有相關證據，再判斷是否支持引用的主張。底部兩行是使用原則：只有參考文獻清單就查書目；有可查核的內文主張才核對全文，缺全文就標成待確認。［27:01］</figcaption></figure>
+<p>老師說第二層「其實就是三角檢證」：它會回到全文去找證據。示範時他想確認「這篇的樣本是不是來自澳洲」，就用 citation-checker 要求給原始資料。回傳結果會告訴你這個說法出現在哪裡（例如論文摘要和研究方法），以及原文怎麼寫，所以你可以放心樣本數真的是 426。</p>
+<p>關鍵在指令的後半段。只叫它查，它會說「引用是正確的」，但你看不到證據；一定要明講<b>要原文和出處</b>，它才會想盡辦法去找。</p>
+<div class="golden"><div class="q">「然後看不到證據啊都是你講的。我想要看到證據。」</div><div class="a">［30:00］說明為什麼 citation-checker 的指令一定要加上「原文內容出處」這幾個字。</div></div>
+<div class="note steel">🧩 <div>查核完成後，簡報建議用 <code>/citation-check-viewer</code> 載入互動檢視器，把書目差異、主張結果和 PDF 標記並排檢查，優先看「待確認」與「缺全文」的項目。這一段直播時間有限，沒有實際打開檢視器。</div></div></section>
+
+<section class="chapter" id="sec-evidence"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">31:00–36:40</span><h2 class="ct">10. 要它交出頁碼、原文和顏色標記，自己也能核</h2>
+<p>這是本堂的進階用法。既然 citation-checker 能給原文，老師就再往前推一步：不只它查，他自己也要能查。為了讓自己核對得更方便，他換了一篇美國飯店員工樣本、做調節式中介分析的論文，指令加上：</p>
+<div class="code">請你告訴我在第幾頁，內容跟不同顏色呈現</div>
+<p>回傳的結果依論文結構排好：第三章的研究設計、各構面的驗證性因素分析（CFA）、測量模型，逐項標出 PDF 第幾頁、第幾節，並附上原文摘錄。它還用四種顏色把測量模型品質的證據分開：整體模型配適度、收斂效度與信度、區別效度（HTMT）、共同方法變異檢定，最後匯總成「CFA 測量模型品質三角檢證」。</p>
+<p>老師也提醒，它解構後產生的純文字檔很難讀，<b>真正要核對還是回到 PDF</b>。如果是統計類的論文，他固定會請它把表格萃取出來，因為看表比看文字快。</p>
+<figure class="shot"><img src="ep66-img/13-table-pages.jpg" alt="萃取出的統計表格總覽，含頁碼" loading="lazy"><figcaption>表格總覽把一篇論文的統計表逐張列出：表格編號、原文標題、所在頁碼（同時給 PDF 頁與期刊頁，例如 PDF p.8 對應期刊 p.719）、核心內容。核對時照著頁碼翻 PDF，就能確認它摘的數字對不對。［36:37］</figcaption></figure>
+<p>老師順便講了看統計表的順序：第一張通常是信效度，再來是相關係數，最後才是 SEM，看模型有沒有成立。</p>
+<div class="golden"><div class="q">「真的你告訴說一定要寫原文內容出處。他就會無所不用其極的去找。」</div><div class="a">［30:30］同一招也回答了學員的追問：要它做三角檢證，就把三角檢證的要求直接寫進指令。</div></div></section>
+
+<section class="chapter" id="sec-qa"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">34:20–39:00</span><h2 class="ct">11. 問答：存到本機、中文化介面、不一定每次打斜線</h2>
+<p>三個工具示範完，老師收束成一句：找文獻、citation-checker、dataset-curator 今天都講到了，而且<b>都是內建的，只是比較少人用</b>。接著回答直播中的幾個問題。</p>
+<div class="twrap"><table><tr><th>問題</th><th>老師的回答</th></tr><tr><td>文獻要放哪裡？</td><td>既然在用 Agent，就把它下載到自己的資料夾，不要只放在網路上，比較安心。下載之後還能交給其他 Agent 繼續做事。</td></tr><tr><td>ChatGPT、Claude Code 能不能做？</td><td>ChatGPT 的 Codex 要自己找第三方寫好的工具；Claude Code 也做得到類似的事。這一套是 Google 自己出的，所以在 Antigravity 最順。</td></tr><tr><td>Antigravity 介面怎麼中文化？</td><td>有人寫好中文化版本放在 GitHub 上，搜尋工具名稱加上 GitHub 就找得到；去英語系國家上課可以一鍵切回英文。老師說他用起來還算穩定。</td></tr><tr><td>API 金鑰在哪設？</td><td>外掛程式 → Scientific Literature → 帳戶分頁。例如對藥品有興趣就申請 openFDA 的金鑰。</td></tr><tr><td>每次都要打斜線嗎？</td><td>不用。直接用中文說要查什麼也可以，只是速度會比較慢，因為它要先理解你到底要做什麼；關鍵字已經很明確時，直接講就很好找。</td></tr></table></div>
+<div class="golden"><div class="q">「我說每次都一定要打開那個斜線嗎？不用。」</div><div class="a">［38:23］斜線只是捷徑；說清楚任務比記住指令名稱更重要。</div></div>
+<div class="note steel">🔧 <div>中文化版本的工具名稱，逐字稿辨識不清，錄影畫面也沒有拍到完整名稱〔待確認〕，本頁不寫出名稱，以免誤導。</div></div></section>
+
+<section class="chapter" id="sec-muse"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">39:00–44:30</span><h2 class="ct">12. 加碼：Muse 側邊欄同時操作多個 AI</h2>
+<p>最後十分鐘老師加碼示範 Muse from Meta。他把它定位成「社群化的 AI Agent」：可以連很多社群媒體，找社群資料很快。老師自己習慣把它放在瀏覽器側邊欄，因為側邊欄可以同時控制其他分頁裡的 AI。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep66-img/14-muse-store.jpg" alt="Chrome 線上應用程式商店的 Muse from Meta 頁面" loading="lazy"><figcaption>Muse from Meta 是 Chrome 擴充功能，商店頁面顯示評分 4.7、約 100 萬使用者。安裝後從側邊欄開啟，畫面上方會提示它已開始偵錯（控制）這個瀏覽器。［42:37］</figcaption></figure><figure class="shot"><img src="ep66-img/15-muse-three-way.jpg" alt="Muse 側邊欄回報三路同時查" loading="lazy"><figcaption>側邊欄回報「三路同時查」：Gemini 已送出搜尋、ChatGPT 已開新對話送出同樣要求，Muse 自己也在查。三個結果可以互相比較。［43:01］</figcaption></figure></div>
+<p>老師的評價很直接：搜尋社群媒體、爬蟲還不錯，行政工作也可以；但如果要做學術，要先調整它的設定。設定分三塊：<b>Identity（身分）、靈魂、專家記憶</b>，點進去就能改。至於用 Muse 寫論文，他的回答是不行，做行政和搜尋可以。</p>
+<div class="golden"><div class="q">「就是要給他一些靈魂的設定。」</div><div class="a">［43:44］回應「Muse 能不能拿來做學術」：預設人設偏社群，學術用途要先改設定。</div></div>
+<div class="note gold">⚠️ <div>這類 Agent 會直接控制你的瀏覽器分頁。示範時它同時操作了 Gemini 與 ChatGPT 的對話，自己使用時留意它能看到哪些分頁，登入中的帳號與私人資料要先關掉。</div></div></section>
+
+<section class="chapter" id="sec-practice"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">簡報 10–41 頁</span><h2 class="ct">13. 簡報練習：一次研究任務交出三份成果</h2>
+<p>直播只示範了三個技能，簡報把全部 19 項按研究工作順序排好，並附一個完整的練習題。以下是整理後的對照，課後可以照著挑技能。</p>
+<div class="twrap"><table><tr><th>工作階段</th><th>技能</th><th>什麼時候用</th></tr><tr><td>搜尋</td><td><code>/literature-search-openalex</code></td><td>跨領域文獻、作者機構與引用資料，先從這裡開始。</td></tr><tr><td>搜尋</td><td><code>/literature-search-arxiv</code>、<code>/literature-search-biorxiv</code></td><td>預印本；要保留版本日期並另外確認出版狀態。</td></tr><tr><td>搜尋</td><td><code>/pubmed-database</code>、<code>/literature-search-europepmc</code></td><td>生醫文獻與開放全文；PMID 是書目識別，PMCID 對應全文。</td></tr><tr><td>搜尋</td><td><code>/clinical-trials-database</code>、<code>/openfda-database</code></td><td>試驗登錄與監管資料；通報件數不能直接推論因果。</td></tr><tr><td>下載與處理</td><td><code>/paper-finder</code>、<code>/paper-processing</code></td><td>依已知線索下載全文與補充檔，再拆成保留頁碼與座標的內容。</td></tr><tr><td>查核</td><td><code>/citation-checker</code>、<code>/citation-check-viewer</code></td><td>查書目與主張，查完載入檢視器並排看證據。</td></tr><tr><td>萃取</td><td><code>/dataset-curator</code>、<code>/curated-dataset-viewer</code></td><td>依欄位跨論文萃取，用互動表格檢查缺值並匯出。</td></tr><tr><td>名稱對應</td><td><code>/map-ncbi-taxonomy</code>、<code>/map-uberon</code></td><td>統一物種與解剖名稱；含糊時列候選，不強行配對。</td></tr><tr><td>特殊領域</td><td><code>/predictingthepast</code></td><td>拉丁文、古希臘文銘文研究。</td></tr><tr><td>環境與重用</td><td><code>/credentials</code>、<code>/uv</code>、<code>/workflow-skill-creator</code></td><td>設定金鑰、準備 Python 環境、把做完的流程存成可重用的技能。</td></tr></table></div>
+<h3>練習題：以「公部門 AI 素養與工作績效」為例</h3>
+<ol class="st"><li>搜尋五篇候選研究，記錄檢索條件、版本與取得狀態。</li><li>下載並拆解材料，檢查稿件裡的引用關係。</li><li>先確認欄位定義，再萃取資料，檢視來源後匯出。</li></ol>
+<div class="twrap"><table><tr><th>要交出的成果</th><th>裡面要有什麼</th></tr><tr><td>材料清單</td><td>搜尋條件、版本與取得狀態，缺全文的寫清楚原因。</td></tr><tr><td>引用查核表</td><td>原句、證據、問題與修訂建議。</td></tr><tr><td>來源資料表</td><td>欄位定義、數值與複核紀錄。</td></tr></table></div>
+<div class="note gold">📌 <div>簡報最後一頁的提醒：來源可回查，研究結論仍須由研究者判斷。完整來源框選的預設範圍是 10 份文件以內、100 頁以內；批次更大時預設只做到頁級來源，需要時再另外啟動完整驗證。</div></div></section>
+
+<section class="chapter" id="sec-recap"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">06:40–36:40</span><h2 class="ct">14. 這堂課真正在教的事</h2>
+<h3>一、問法決定 AI 讀到什麼</h3><p>「證明 X 有效」會把 AI 推向單一答案。改問「在哪些條件下研究出現不同結果」，再先訂納入標準，選材才不會順著你的立場走。</p>
+<h3>二、證據要能回查，不是聽它說對</h3><p>citation-checker 第一層只確認文獻存在；真正有用的是第二層，而且只有在指令裡明講「原文、出處、頁碼」時才會拿到。</p>
+<h3>三、三角檢證是一個可以下的指令</h3><p>同一個主張，請它從摘要、研究方法、統計表三處各找一次證據，再用顏色分開呈現，你自己就能在 PDF 上核對。</p>
+<h3>四、Agent 的價值是把雜事做完</h3><p>下載、分流、萃取成比較表都可以交給它，但成果要存在自己的資料夾；找不到、要付費、缺全文的，標成待確認，不讓它自己補。</p>
+<h3>五、工具會更新，流程要固定</h3><p>搜尋 → 下載與處理 → 查核或萃取 → 人工複核，這個順序不會因為換工具而改變。做順了，就用 workflow-skill-creator 把它存成自己的技能。</p></section>
+
+<section class="chapter" id="sec-quotes"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">QUOTES</span><h2 class="ct">15. 老師金句</h2>
+<div class="golden"><div class="q">「雖然說他叫做 Scientific，但他其實不只是科學。」</div><div class="a">［01:35］開場說明外掛涵蓋社會科學、自然科學與生物醫療。</div></div>
+<div class="golden"><div class="q">「它順著你的預設立場。它找到這種幽靈文獻。什麼都是虛構的。」</div><div class="a">［07:09］AI 找文獻最早、也最常見的問題。</div></div>
+<div class="golden"><div class="q">「他可能過度的詮釋、過度的樂觀、過度的解釋都有可能。」</div><div class="a">［08:30］拿到看似正確的文獻時要先想到的三種偏差。</div></div>
+<div class="golden"><div class="q">「因為就算是人也會有漏掉一些重要的文獻。」</div><div class="a">［09:25］對漏找比較寬容，重點放在知道資料庫的限制。</div></div>
+<div class="golden"><div class="q">「你還是要讓他實際看到資料。」</div><div class="a">［12:00］AI 常只讀摘要就引用，全文才是三角檢證的前提。</div></div>
+<div class="golden"><div class="q">「記得我們在使用 Agent 的時候，你就不用再自己動手去下載。」</div><div class="a">［17:12］把下載整批交給 Agent，有的先處理、沒有的另外處理。</div></div>
+<div class="golden"><div class="q">「所以不要被它講的嚇到。這邊點開就可以用。」</div><div class="a">［19:29］Agent 回報找不到時，自己點開連結再確認一次。</div></div>
+<div class="golden"><div class="q">「記得你這邊分解完了，分解完多問幾個問題是沒問題的。」</div><div class="a">［26:00］第一次解析要等，之後的追問會很快。</div></div>
+<div class="golden"><div class="q">「然後看不到證據啊都是你講的。我想要看到證據。」</div><div class="a">［30:00］citation-checker 的指令一定要加上原文出處。</div></div>
+<div class="golden"><div class="q">「真的你告訴說一定要寫原文內容出處。他就會無所不用其極的去找。」</div><div class="a">［30:30］要三角檢證，就把三角檢證寫進指令。</div></div>
+<div class="golden"><div class="q">「把它下載下來吧，不要放在網路上，放在你的資料夾也比較安心。」</div><div class="a">［34:21］三個工具講完後的重申。</div></div>
+<div class="golden"><div class="q">「我說每次都一定要打開那個斜線嗎？不用。」</div><div class="a">［38:23］斜線是捷徑，說清楚任務更重要。</div></div>
+<div class="golden"><div class="q">「就是要給他一些靈魂的設定。」</div><div class="a">［43:44］Muse 要拿來做學術，得先改人設。</div></div></section>
+
+<section class="chapter" id="sec-src"><span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span><h2 class="ct">16. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th style="width:110px">來源</th><td>2026/12/12 直播錄影單段，全長 48 分 47 秒；課程簡報 51 頁。</td></tr><tr><th>整理方式</th><td>全程本機處理：擷取 70 張關鍵畫面、產生 463 段逐字稿，再依逐字稿手寫章節目錄，並對照簡報補足技能名稱。</td></tr><tr><th>時間戳</th><td>章節標題與引文後方的［mm:ss］對應錄影播放器時間；第 13 章的「簡報頁」對應課程簡報頁碼。</td></tr><tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr></table></div>
+<h3>已知限制，請先看過再引用</h3>
+<ul class="pt"><li>逐字稿是機器產生的，人名與工具名會聽錯。可確定的錯字（Deep Research、華藝、citation-checker、dataset-curator、信效度等）已依畫面與簡報校正；不確定的保留原樣或標〔待確認〕，沒有猜測補詞。</li><li>錄影開頭的靜音段被辨識成歌詞字幕署名，另有少數亂碼字元，整理時已整段捨棄，不會出現在本頁。</li><li>老師口頭的技能數量有「19 項」和「17 個」兩種說法，本頁以簡報的 19 項為準。</li><li>逐字稿中出現的與會者稱呼、聊天室名稱，本頁一律隱去。</li><li>課堂截圖只保留投影片與工具內容區，已裁掉線上會議室名單、帳號名稱、電子郵件、書籤列與工作列。</li><li>引用到作業、論文或簡報之前，請對照錄影原始段落再確認一次。</li></ul>
+<div class="note gold">📄 <div>原始錄影、簡報檔、逐字稿與講者分享的連結不放在這一頁。</div></div></section>
+</article></div>
+<footer><p>📝 EP66 課堂筆記 · 生成式 AI 應用電台（黃晨）</p><p>依錄影關鍵畫面＋全程逐字稿＋課程簡報整理 · <a href="ep66-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">🏠 回直播筆記</a></p></footer></body></html>
