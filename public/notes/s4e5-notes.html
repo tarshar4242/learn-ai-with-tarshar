@@ -1,0 +1,428 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ECF 第四季第五堂 課堂筆記｜把 Muse 當雲端助理，把程式綁進空間與 Skill</title>
+<meta name="description" content="生成式AI應用電台 ECF 第四季第五堂（益師傅，2026/12/12）課堂筆記：AI Agent 與 Agentic AI 的差別、Muse 雲端助理的串接與定位、一句話把 Mermaid Editor 變成 Skill、ElevenLabs 與 Higgsfield 的 MCP 與 API 計費、Muse 空間嵌入程式與自建伺服器穿過 CORS、提示詞重複利用、星命譜空間實作與每日排程、Muse for Meta 擴充功能、Muse 與 Claude Duet 比較、Claude 把程式包成 Skill 與 MCP 的選擇、自製擷取與程式解析工具、三家 AI 分工，以及民航局評審的三模型交叉評分。依 2 小時 45 分錄影 209 張去識別化關鍵畫面＋1798 段逐字稿整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#3E6B58; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media (max-width:600px){
+  .topbar{width:100vw;box-sizing:border-box;padding:8px 12px;gap:8px}
+  .topbar b{order:3;width:100%;padding-bottom:3px;text-align:center;font-size:13px}
+  .topbar .right{margin-left:auto}
+  .topbar a.btn{padding:6px 9px;font-size:12px}
+}
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head><body>
+<div class="topbar"><a class="btn" href="../radio/#ecf" style="border-color:#c3d6cd" onclick="if(history.length>1){history.back();return false}">← 回上一頁</a><b>📝 ECF 第四季第五堂 課堂筆記</b><div class="right"><a class="btn" href="s4e5-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式AI應用電台 · ECF 第四季 · 第五堂（12月12日直播）</span><h1>把 Muse 當成雲端助理，<span>把程式綁進空間與 Skill</span>，它才會照你的規格做事</h1><p class="lead">這堂從網路上的 Muse「災情」講起，先把 <b>AI Agent 與 Agentic AI</b> 分清楚：一個照你的流程藍圖做事，一個拿著目標自己找事做；Muse 屬於後者，是 Meta 的<b>雲端 AI 助理</b>，不是桌面上處理本機檔案的 AI Agent。<br>主線是<b>「程式比提示詞精準，提示詞比盲問精準」</b>：把 Mermaid Editor 一句話變成 Skill、把台股儀表板與星命譜嵌進 Muse 的「空間」並自建伺服器穿過 CORS、排程每天 6:30 推送運勢；再到 Claude 把同一支程式包成 Skill 與 MCP 的比較、三家 AI 的分工，以及民航局評審用三個 AI 交叉評分的做法。<br>本頁依<b>2 小時 45 分錄影、209 張去識別化關鍵畫面＋全程逐字稿 1798 段</b>整理，重點段落附影片時間戳。</p><div class="meta"><span>📅 2026/12/12（六）直播</span><span>👤 講師：益師傅（ECF）</span><span>⏱️ 全長 2 小時 45 分 32 秒（單段錄影）</span><span>🧩 主題：Muse 空間 × Skill 與 MCP × 多 AI 交叉評分</span><span>🔰 小白友善</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-agentic">2. AI Agent 照藍圖做事，Agentic AI 拿著目標自己找事做</a><a href="#sec-muse">3. Muse 開箱：先串 Gmail 與行事曆，別把它當 AI Agent</a><a href="#sec-skill-muse">4. 一句話把 Mermaid Editor 變成 Muse 的 Skill，但成品要自己驗</a><a href="#sec-voice">5. 串 ElevenLabs 與 Higgsfield：訂閱點數和 API 計費是兩回事</a><a href="#sec-cloud">6. 雲端助理的主場是訊息與手機，不是你的硬碟</a><a href="#sec-space">7. 空間像 ChatGPT 專案，但能放程式，還能自建伺服器穿過 CORS</a><a href="#sec-reuse">8. 為什麼要固定下來：提示詞可以重複利用，公式不變只換條件</a><a href="#sec-starchart">9. 實作：把星命譜嵌進空間，AI 改用 Muse 自己的</a><a href="#sec-handbook">10. 插曲：一支程式就能長出一本手冊</a><a href="#sec-schedule">11. 排程與主動提醒：讓助理每天 6:30 自己來報到</a><a href="#sec-limits">12. 空間的邊界：20MB、副聊天室，和 FB 看不到誰偷看你</a><a href="#sec-extension">13. Muse for Meta 擴充功能：讓助理看得到你開著的網頁</a><a href="#sec-duet">14. Muse 還是 Claude Duet：免費最香，平台沒有絕對</a><a href="#sec-claude-skill">15. Claude 把 Mermaid Editor 包成 Skill：程式直接給，不必先轉提示詞</a><a href="#sec-mcp">16. Skill 還是 MCP：自己用選 Skill，要給別的工具共用才架 MCP</a><a href="#sec-tools">17. 兩支自製工具：網頁資料擷取器與程式解析器</a><a href="#sec-roles">18. 三家 AI 怎麼分工：Claude 寫程式、Antigravity 做影片、Codex 做分析</a><a href="#sec-grading">19. 交叉評分：三個 AI 各評一份，再讓 Codex 比對差異</a><a href="#sec-real">20. 這堂課真正在教的事</a><a href="#sec-quotes">21. 老師金句</a><a href="#sec-src">22. 資料來源與整理說明</a></nav><article>
+<section class="chapter" id="sec-info">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--cyan))">COURSE INFO</span>
+  <h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table>
+<tr><th style="width:120px">課程名稱</th><td>ECF 第四季第五堂：Muse 雲端助理、空間運用、Mermaid Editor 的 Skill 與 MCP</td></tr>
+<tr><th>直播日期</th><td>2026/12/12（六）晚上，錄影全長 <b>2 小時 45 分 32 秒</b></td></tr>
+<tr><th>講師</th><td>益師傅（ECF）</td></tr>
+<tr><th>本堂主題</th><td>AI Agent 與 Agentic AI 的差別、Muse 的串接與空間、程式嵌入空間與 CORS、排程、Skill 與 MCP 的選擇、多平台分工與交叉評分</td></tr>
+<tr><th>課堂定位</th><td>以示範與講解為主。老師說今天「比較偏向講解」，現場主要帶大家一起做的是「把星命譜嵌進空間」這一段。</td></tr>
+<tr><th>公開界線</th><td>本頁只公開重新整理的學習筆記與去識別化畫面；原始錄影、教材檔與工具檔不公開。</td></tr>
+</table></div>
+<h3>📚 教材與附件怎麼被整合進筆記</h3>
+<div class="twrap"><table><tr><th style="width:230px">教材／附件</th><th>課堂上拿來做什麼</th><th>本頁位置</th></tr>
+<tr><td><code>Mermaid_Editor_v2.3.2.html</code></td><td>12/7 修過按鈕消失問題的版本，示範轉成 Muse 與 Claude 的 Skill、再包成 MCP。</td><td>第 4、15、16 章</td></tr>
+<tr><td><code>星命譜.html</code></td><td>全班一起做的實作：嵌進 Muse 的「算命」空間，再排程每天推送運勢。</td><td>第 9、11 章</td></tr>
+<tr><td><code>親子餐廳企劃書.pdf</code>（62 頁）</td><td>老師說已取得原作者同意使用；拿來測 Mermaid Skill 能畫出哪些流程圖、循序圖與分析圖。</td><td>第 4、16 章</td></tr>
+<tr><td><code>claude_mermaid_7格.png</code>、<code>mermaid_MCP_7格.png</code></td><td>用 Higgsfield 漫畫風格畫的兩張七格圖，分別說明「Claude × Mermaid Editor」與「Mermaid Editor MCP」。</td><td>第 15、16 章</td></tr>
+<tr><td><code>ai_agent_vs_agentic_player.html</code></td><td>以牛肉麵店為例、六張動態圖的短片播放器，開場用來區分 AI Agent 與 Agentic AI。</td><td>第 2 章</td></tr>
+<tr><td>兩支直式短片（課程精華介紹、Agent Platform 手冊介紹）</td><td>課後提供的本堂九點精華小抄，以及老師前一本手冊的介紹短片；本頁只用來核對章節重點。</td><td>第 2、22 章</td></tr>
+</table></div>
+<div class="note gold">🔒 <div><b>來源素材維持私人。</b>畫面已裁掉 Teams 與會者欄與桌面工作列；整幀是與會者畫面、雲端硬碟共用視窗（含電子郵件）或社群動態（含他人姓名與照片）的 32 格已整格替換。老師示範時露出的 API 金鑰、個人帳號與生辰資料，本頁一律不收錄。</div></div>
+<div class="note steel">📖 <div>教材與工具檔版權屬原作者，本頁是 Tarshar 的學習整理，不提供原檔下載；若原作者或課程方希望撤下，告知後即刻處理。</div></div>
+</section>
+<section class="chapter" id="sec-overview">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">OVERVIEW</span>
+  <h2 class="ct">1. 一張圖看懂這堂</h2>
+<p class="cd">同一支 Mermaid Editor 程式，這堂走了三條路：餵給 Muse 變成 Skill、嵌進 Muse 的空間、交給 Claude 包成 Skill 或 MCP。三條路背後是同一個判斷：越能把規格固定下來，AI 的輸出越可控。</p>
+<div class="svgwrap"><svg viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="盲問、提示詞、程式三層精準度，以及 Muse 空間、Skill、MCP 三種落地方式">
+<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9B9B9B"/></marker></defs>
+<text x="20" y="28" font-size="15" font-weight="700" fill="#3E6B58">精準度階梯（程式 ＞ 提示詞 ＞ 盲問）</text>
+<rect x="20" y="44" width="200" height="80" rx="12" fill="#F4F3F0" stroke="#DBD9D5"/><text x="120" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#191919">盲問</text><text x="120" y="100" text-anchor="middle" font-size="12.5" fill="#5f5f5f">AI 自由發揮，結果飄</text>
+<rect x="260" y="44" width="200" height="80" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/><text x="360" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">固定提示詞／專案</text><text x="360" y="100" text-anchor="middle" font-size="12.5" fill="#5f5f5f">公式不變，只換條件</text>
+<rect x="500" y="44" width="200" height="80" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/><text x="600" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">綁定程式</text><text x="600" y="100" text-anchor="middle" font-size="12.5" fill="#5f5f5f">照程式規格輸出</text>
+<line x1="220" y1="84" x2="254" y2="84" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/><line x1="460" y1="84" x2="494" y2="84" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+<rect x="740" y="44" width="220" height="80" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/><text x="850" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">Mermaid Editor</text><text x="850" y="100" text-anchor="middle" font-size="12.5" fill="#5f5f5f">同一支 HTML 程式</text>
+<line x1="700" y1="84" x2="734" y2="84" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="20" y="176" font-size="15" font-weight="700" fill="#3E6B58">三種落地方式</text>
+<rect x="20" y="192" width="290" height="116" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/><text x="165" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">Muse 的 Skill／空間</text><text x="165" y="248" text-anchor="middle" font-size="12.5" fill="#5f5f5f">雲端助理，關機也能跑、可排程</text><text x="165" y="268" text-anchor="middle" font-size="12.5" fill="#5f5f5f">空間內可自建伺服器穿過 CORS</text><text x="165" y="288" text-anchor="middle" font-size="12.5" fill="#5f5f5f">寫程式的細節度較弱</text>
+<rect x="345" y="192" width="290" height="116" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/><text x="490" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">Claude 的 Skill</text><text x="490" y="248" text-anchor="middle" font-size="12.5" fill="#5f5f5f">程式直接打包進 Skill</text><text x="490" y="268" text-anchor="middle" font-size="12.5" fill="#5f5f5f">在自己的對話裡用，圖最精準</text><text x="490" y="288" text-anchor="middle" font-size="12.5" fill="#5f5f5f">不用另外架伺服器</text>
+<rect x="670" y="192" width="290" height="116" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/><text x="815" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">MCP 服務</text><text x="815" y="248" text-anchor="middle" font-size="12.5" fill="#5f5f5f">獨立服務，多個 AI 都能呼叫</text><text x="815" y="268" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Codex、Antigravity、Cursor 共用</text><text x="815" y="288" text-anchor="middle" font-size="12.5" fill="#5f5f5f">適合團隊共享，圖較精簡</text>
+<line x1="850" y1="124" x2="165" y2="188" stroke="#9B9B9B" stroke-width="1.2" marker-end="url(#ar)"/><line x1="850" y1="124" x2="490" y2="188" stroke="#9B9B9B" stroke-width="1.2" marker-end="url(#ar)"/><line x1="850" y1="124" x2="815" y2="188" stroke="#9B9B9B" stroke-width="1.2" marker-end="url(#ar)"/>
+</svg><figcaption>上排是整堂的判斷尺度，下排是同一支程式的三種落地方式：要隨時被助理叫起來用，放進 Muse 空間；自己在 Claude 裡畫圖，做成 Skill；要讓多個 AI 工具共用，才包成 MCP。</figcaption></div>
+<div class="note blue">💡 <div>如果只記得一句話，記這句：<b>程式一定會比提示詞來得更加精準，而提示詞又會比所謂的盲問來得更加的好。</b>［100:31］</div></div>
+</section>
+<section class="chapter" id="sec-agentic">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--cyan))">00:00–12:00 · 76:00–79:00</span>
+  <h2 class="ct">2. AI Agent 照藍圖做事，Agentic AI 拿著目標自己找事做</h2>
+<p class="cd">網路上流傳 Muse 會「偷改帳號」，老師的看法是：很多人原本用不同帳號登入 IG、FB，Muse 一次串接這些平台時要求驗證，大家因此改了帳密、登入不順，就怪到 Muse 身上。要用好它，得先弄清楚它是哪一類 AI。</p>
+<h3>兩種 AI 的分工</h3>
+<p>老師用自己的話區分：<b>AI Agent</b> 是你心裡先有一張流程藍圖（Workflow），告訴它每天下午 1:30 去查股票、回報收盤價與三大法人買賣超，它就照排程一步一步做完再回報；<b>Agentic AI</b> 則是你只給一個框架或願景，例如「幫我檢查信箱」，它會自己找事情做。</p>
+<p>他舉自己的 Muse 為例：串好 Gmail 與 Google 行事曆後，它主動提醒他台南的演講行程；看到成果展的共用資料夾已有三個人上傳成果，就主動問要不要先幫他做一份總結報告，PowerPoint 或 Word 都可以。</p>
+<div class="twrap"><table><tr><th style="width:120px">比較</th><th>AI Agent（AI 代理）</th><th>Agentic AI（代理式 AI）</th></tr>
+<tr><td>你給它什麼</td><td>一個明確任務、一條流程</td><td>一個開放目標、一張藍圖</td></tr>
+<tr><td>怎麼運作</td><td>一個大模型配工具，思考、行動、檢查的迴圈，遇錯自己修</td><td>規劃者拆解計畫，分派給多個專職代理平行作業，最後由查核代理把關</td></tr>
+<tr><td>老師的比喻</td><td>部門主管：照交代循序做好，自己檢查後回報</td><td>執行長：董事長只說要明年策略，他自己規劃、分派</td></tr>
+<tr><td>例子</td><td>查台北牛肉麵店上個月營收</td><td>該不該在台中開牛肉麵分店</td></tr></table></div>
+<div class="shotgrid"><figure class="shot"><img src="s4e5-img/01-ai-agent-vs-agentic.jpg" alt="AI Agent vs Agentic AI 短片第一張" loading="lazy"><figcaption>老師之前做的短片播放器開場：「AI 代理對比代理式 AI」，第一張就是 AI 代理的迴圈，中間是大模型，四周是思考、行動、檢查、重複，底下標出 run_sql、read_schema 兩個工具。［05:15］</figcaption></figure><figure class="shot"><img src="s4e5-img/02-start-with-one-agent.jpg" alt="先從一個代理開始" loading="lazy"><figcaption>短片第五張的黃金原則：只有「各項工作需要不同的工具」或「各部分可以同時平行執行」兩個條件成立，才拆成多個代理，否則只會增加交接延遲與 Token 費用。［07:01］</figcaption></figure></div>
+<div class="note blue">🔑 <div>短片收尾那句很好記：<b>單一明確任務用 AI 代理，複雜跨專業目標用代理式 AI。</b>老師接著說，他認為 Muse 比較像 Agentic AI，是一個會自己觀察、主動回報的助理。</div></div>
+<div class="golden"><div class="q">「以前的AI是根據我們一個命令一個動作。」</div><div class="a">［10:31］對照 Muse 這類助理：給它框架就會自己找事做，不再是一個命令一個動作。</div></div>
+</section>
+<section class="chapter" id="sec-muse">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--teal))">12:00–15:40</span>
+  <h2 class="ct">3. Muse 開箱：先串 Gmail 與行事曆，別把它當 AI Agent</h2>
+<p class="cd">第一次進 Muse 會用 FB 帳號登入，它會自我介紹是你的個人助理，問你要不要幫它取名字。老師把名字改成自己的稱號，後來又丟一張戴眼鏡的圖，讓它換成「戴眼鏡的 ECF」人物。</p>
+<ol class="st"><li>用 <b>FB 帳號</b>登入 Muse，開頭那支介紹短片看完即可。</li><li>它會問要不要串 <b>Gmail</b> 與 <b>Google 行事曆</b>：老師說當然要串，這是它主動提醒你的來源。</li><li>想換名字或人物形象，直接用對話跟它說，它會給選項讓你挑。</li></ol>
+<div class="note gold">⚠️ <div><b>Outlook 目前不是它的強項。</b>老師說 Muse 串 Outlook 走的是 API，用起來不太方便；它是雲端上的助理，Outlook 偏地端運用，要串雲端 Outlook 是另一套做法，他之後有方案再分享。</div></div>
+<p>他特別提醒：Muse 是 <b>AI 助理</b>，不要期待它用 MCP 串接所有軟體。同一家公司真正拿來做 Agent 工作的產品是 <b>Manus</b>，那類事情應該交給 Manus，而不是硬叫 Muse 做。</p>
+<div class="golden"><div class="q">「他不是AI Agents，所以你不要把他想成他一定要都用MCP串接所有的軟體，他只是一個助理。」</div><div class="a">［14:30］整堂反覆出現的定位提醒，決定了後面哪些事交給 Muse、哪些留給桌面 AI。</div></div>
+</section>
+<section class="chapter" id="sec-skill-muse">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--blue))">15:40–28:00</span>
+  <h2 class="ct">4. 一句話把 Mermaid Editor 變成 Muse 的 Skill，但成品要自己驗</h2>
+<p class="cd">老師說「一開始就玩進階的」：把自己寫的 Mermaid Editor（HTML 程式）上傳給 Muse，用一句話要它變成 Skill。他連說三次「這句話很重要」。</p>
+<div class="code">將上面上傳的程式改為Skill，以後我只要講產生Mermaid PPTX，你就可以幫我根據這資料產生可以編輯的Mermaid圖表的PPTX。</div>
+<p>Muse 跑完後，Skill 資料夾裡真的把那支 HTML 程式一起打包進去。之後只要丟一份資料（上傳或從雲端找），說「產生 Mermaid PPTX」，它就照程式的規格畫出<b>可以編輯</b>的流程圖。</p>
+<figure class="shot"><img src="s4e5-img/03-mermaid-editor-chart-list.jpg" alt="Mermaid Editor 2.3.2 圖表類別" loading="lazy"><figcaption>Mermaid Editor 本體：左側「案例」頁籤可選企業案例（67 套）與圖表類別，中間是渲染出的流程圖，下方有連線模式、改名、複製等編輯工具。老師的重點是：變成 Skill 之後，這裡每一種圖表都能用對話直接叫出來。［24:29］</figcaption></figure>
+<h3>實測：用親子餐廳企劃書出圖</h3>
+<p>他上傳親子餐廳企劃書，說「幫我產生一個 Mermaid 的 PPTX」。Muse 畫面上的連線是斷的，但下載 PPTX 打開後線是連著的；問題在流程圖本身，老師自己也問「這算流程圖嗎？」</p>
+<p>接著他指定圖表類型：「顧客從點餐到出餐的循序圖」。成品同樣不及格：循序圖應該上下對應每個角色的往返，這張只有幾條線，太簡陋。</p>
+<div class="shotgrid"><figure class="shot"><img src="s4e5-img/04-muse-pptx-overview.jpg" alt="Muse 產出的企劃總覽 PPTX" loading="lazy"><figcaption>Muse 產出的 PPTX 第一頁「企劃總覽」：品牌在上，往下分出地點、核心價值、產品三支，再接一排方塊。圖是可編輯的，但結構過於扁平。［23:31］</figcaption></figure><figure class="shot"><img src="s4e5-img/05-muse-sequence-diagram.jpg" alt="Muse 產出的點餐到出餐循序圖" loading="lazy"><figcaption>指定「循序圖」後的成品：顧客、入口服務處、餐廳外場、餐廳內場四條生命線，但往返訊息很少，老師直說「答案是不 OK」。［27:39］</figcaption></figure></div>
+<div class="note steel">🧩 <div><b>這段照實記錄示範結果。</b>老師說拿 AI 助理做 AI Agent 的事「有點不公平」，他只是想驗證做不做得到；同樣的事在 Claude 的 Duet 細節度好很多（見第 14、15 章）。</div></div>
+<h3>為什麼給程式比給提示詞好</h3>
+<p>直接在 ChatGPT 上傳檔案、要它寫 Mermaid 語法再輸出 SVG 也做得到，但老師指出兩個缺點：輸出的 SVG <b>不能編輯</b>；而且那是零樣本，AI 依自己的想像畫，不一定符合循序圖的標準語法。綁定程式之後，輸出一定照程式的規範走。</p>
+<p>他也回頭修正自己：以前做 PDF 切割時，他硬把程式改寫成提示詞，現在發現<b>整支程式給 AI，效果更精準</b>，因為它是套用程式的功能，而不是揣摩提示詞。</p>
+<div class="note steel">📖 <div>老師全堂說「Little Shot」，指的是不給範例直接下指令，也就是一般說的 zero-shot（零樣本）；本頁照原話脈絡改寫，不另外替換術語。</div></div>
+<div class="golden"><div class="q">「我把一個程式變成一個Skill，直接跟所謂的Muse combine在一起。」</div><div class="a">［16:00］他說「有人不知道就不知道這樣贏」，這句是後面空間、Skill、MCP 三章的起點。</div></div>
+</section>
+<section class="chapter" id="sec-voice">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--amber))">28:00–36:00</span>
+  <h2 class="ct">5. 串 ElevenLabs 與 Higgsfield：訂閱點數和 API 計費是兩回事</h2>
+<p class="cd">老師問 Muse 能不能串 Claude、Codex、Antigravity，它查過後回答目前沒有這些內建連接器。理由還是同一個：它是雲端助理，不是桌面版。接著他改串兩個創作平台。</p>
+<h3>ElevenLabs：讓助理用自己的聲音說話</h3>
+<ol class="st"><li>告訴 Muse 要串 <b>ElevenLabs 的 V4 模型</b>，提供自己的 API 金鑰、聲音 ID。</li><li>串好後它直接讓你試聽，老師示範的是自己的克隆聲音向大家打招呼。</li><li>再給一個參考影片連結與一份資料（他用自己那本講 ReAct 與 Function Calling 的手冊），要它「根據這個連結做出類似的影片，使用 ECF 聲音」，得到一支 1 分 17 秒的影片。</li></ol>
+<p>格式和參考影片完全不同，但聲音有高低起伏的情緒，老師說這就是 V4 的效果，之後會帶大家一步一步做影片。</p>
+<figure class="shot"><img src="s4e5-img/06-elevenlabs-v4-flow.jpg" alt="ElevenLabs 流程畫面" loading="lazy"><figcaption>ElevenLabs 的「流程」畫面：兩個 Eleven v4 的文字轉語音節點各產出一段 6 秒音檔，右側選聲音、下方輸入文字。頂端橫幅寫著「使用 ElevenCreative MCP 可節省 50% 點數」，正好呼應下一段 MCP 與 API 的計費差別。［31:01］</figcaption></figure>
+<div class="note gold">🔑 <div><b>金鑰就是帳號密碼。</b>老師示範時畫面露出自己的 API 金鑰，並提醒「不要用我的，我到時候會把它停用」。本頁不收錄那一格；自己操作時，金鑰只貼在工具的設定欄，不要截圖分享。</div></div>
+<h3>Higgsfield：為什麼最後沒在 Muse 串</h3>
+<p>Higgsfield 平台內可以用 Seedance、Nano Banana、Image 2.6 等模型，訂閱後每月有固定點數，透過第三方串接通常比直接串原廠便宜。但 Muse 告訴他：它<b>沒有 MCP 串接方式，只能用 API</b>。</p>
+<div class="twrap"><table><tr><th style="width:120px">串接方式</th><th>怎麼計費</th><th>老師的選擇</th></tr>
+<tr><td>MCP（在 Claude、Antigravity）</td><td>用你在平台上的訂閱額度</td><td>改在這裡串，已經訂閱就不多花錢</td></tr>
+<tr><td>API（Muse 唯一能用的）</td><td>另外收費，和訂閱分開算</td><td>放棄：明明有訂閱還要多付 API 錢</td></tr></table></div>
+<p>他用 ChatGPT 打比方：在 ChatGPT 裡用只要有訂閱就好，但串 OpenAI 的 API 就要額外付費。</p>
+<figure class="shot"><img src="s4e5-img/07-higgsfield-home.jpg" alt="Higgsfield 首頁" loading="lazy"><figcaption>Higgsfield 首頁：上排是 Seedance 2.5、Nano Banana 3.0 等模型，下方是限時優惠與 MCP for Claude 等入口。老師說它當天打很大的折扣，常做行銷短片的人一個月幾百元值得。［34:01］</figcaption></figure>
+</section>
+<section class="chapter" id="sec-cloud">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--green))">36:00–44:00 · 86:00–90:00</span>
+  <h2 class="ct">6. 雲端助理的主場是訊息與手機，不是你的硬碟</h2>
+<p class="cd">老師花了不少時間強調一個容易搞混的地方：Codex 這類桌面 AI Agent 可以被授權管理你電腦裡的資料夾，Muse 不行。它的資料在雲端，所以「電腦關機也能做」，但前提是你得先把資料丟上去。</p>
+<div class="twrap"><table><tr><th style="width:120px">比較</th><th>桌面 AI Agent（例：Codex、Antigravity）</th><th>雲端 AI 助理（Muse）</th></tr>
+<tr><td>資料在哪</td><td>直接指到本機一個或多個資料夾</td><td>要上傳；多個檔案先壓成 ZIP 再丟</td></tr>
+<tr><td>擅長什麼</td><td>整理請款單、分析一批 PDF、做簡報與影片</td><td>盯信箱、行事曆、IG 與 FB 訊息，主動回報</td></tr>
+<tr><td>電腦關機</td><td>不能做</td><td>照樣能做，用手機也能下指令</td></tr>
+<tr><td>舊檔案怎麼用</td><td>每次指資料夾</td><td>曾經上傳過的檔案會留在它的工作區，之後提檔名就能用</td></tr></table></div>
+<p>老師以前也問過 Muse「整理整個資料夾該怎麼做」，它的回答正是：放進 Muse 的工作區資料夾；在電腦上的就壓成 ZIP 傳上來。他再問檔案能保留多久，它沒有給答案，只說單一檔案上限 20MB。</p>
+<h3>串社群訊息：讓助理替你過濾留言</h3>
+<ol class="st"><li>用 <b>＋</b> 開一個新的對話（副聊天室），不要什麼都堆在主聊天室，內容會越積越亂。</li><li>跟它說要串 <b>IG 的 Message</b> 與 <b>FB 的 Messenger</b>。原本就用 FB 登入的話，它會直接幫你串好；老師是在高鐵上串的。</li><li>下指令請它找留言，例如把 IG 上和某主題有關的留言全部列出；需要的話再要它做成 Excel 或 Google 試算表。</li><li>加一條過濾規則，例如只在留言和課程有關時才通知你，否則訊息一多反而更困擾。</li><li>手機安裝 <b>Muse for Meta</b> App，它會同步作業狀態並主動跳出提醒。</li></ol>
+<div class="note blue">💡 <div>老師常收到留言送連結、送提示詞的訊息，現在交給助理整理，他就不用一則一則點開看。這正是 Muse 這類助理最順手的工作：<b>串好之後它會主動去看，不用你每次叫它。</b></div></div>
+</section>
+<section class="chapter" id="sec-space">
+  <span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--pink))">44:00–54:00 · 82:00–84:00</span>
+  <h2 class="ct">7. 空間像 ChatGPT 專案，但能放程式，還能自建伺服器穿過 CORS</h2>
+<p class="cd">老師說網路上很少人談 Muse 的「空間」。他的解釋是：把空間想成雲端電腦裡的一個專案，ChatGPT 專案只能放提示詞與檔案，空間還能放程式、圖片、影音，固定要處理的事就做成一個空間。</p>
+<h3>建立空間的兩種做法</h3>
+<div class="twrap"><table><tr><th style="width:150px">做法</th><th>怎麼說</th><th>老師的評語</th></tr>
+<tr><td>用描述讓它自己寫</td><td>「我想要做一個叫出題小幫手，可以根據我上傳的檔案來出題」，再補「題目最多可以到 500 題，有是非、選擇、填充」</td><td>它真的自己寫出一個出題介面，但花時間，程式細節度不如 Claude 或 Antigravity</td></tr>
+<tr><td>把寫好的程式嵌進去</td><td>上傳自己的 HTML 程式，請它做成空間裡的網站</td><td>成功率高，畫面與功能原封不動</td></tr></table></div>
+<figure class="shot"><img src="s4e5-img/08-quiz-space.jpg" alt="Muse 的 AI 出題空間" loading="lazy"><figcaption>Muse 自己寫出的「AI 出題空間」：左邊上傳 PDF、Word、PowerPoint 或文字當教材，右邊設定單選、多選、是非、簡答題數與難度、作答對象。老師只用一句描述，連「適合對象」這類欄位都是它自己加的。［46:01］</figcaption></figure>
+<p>實際出題時，它依「企業培訓專員」的設定一次生成 25 題，還會建議不要一次出到 500 題；預設大約 20、30 題，要到 100 題就得明講「選擇題或多選題最多可以到 100 題」。</p>
+<h3>台股儀表板：在空間裡自建伺服器</h3>
+<p>這段老師說「應該很少人知道可以這麼做」。他上傳自己的台股個股分析程式，只說了一句：</p>
+<div class="code">幫我製作一個空間臺股個股分析的儀表版。把上傳程式直接嵌入使用</div>
+<p>程式要向 FinMind 抓股票交易資料，在 Claude 或 Gemini Canvas 這類平台上跑一定被 <b>CORS</b> 擋掉，所以以前他都得把程式下載到本機才能用。Muse 測試時也被擋，但它主動建議<b>在空間裡建一個伺服器版本</b>做中繼，結果真的抓得到資料。</p>
+<figure class="shot"><img src="s4e5-img/09-stock-dashboard.jpg" alt="空間裡的台股 AI 儀表板" loading="lazy"><figcaption>嵌進空間的「台股 AI 儀表板」：輸入股票代號（例如 2330）按「開始分析」，上方可下載儀表板 PNG、圖表 PNG、CSV 與 HTML 報告。重點不在畫面，而在它跑在 Muse 上卻能向外部 API 拿資料。［47:31］</figcaption></figure>
+<p>他還順手拿掉 Groq API：原本串 Groq 是因為程式要獨立運作，現在 Muse 本身就有 AI，解析直接用它的就好，不必受 Groq 每分鐘流量與 Token 數的限制；但 FinMind 是資料來源，仍然要保留。</p>
+<div class="note steel">🛠️ <div><b>白話：CORS 是什麼。</b>瀏覽器的安全規則：一個網站上的程式不能隨便向別的網站要資料。放在 AI 平台上跑的網頁程式因此常被擋；放在自己電腦，或像這裡另開一台伺服器代為轉接，就能拿到資料。</div></div>
+<div class="note gold">⚠️ <div>台股儀表板是程式與串接示範，畫面上的分析結果<b>不是投資建議</b>。</div></div>
+</section>
+<section class="chapter" id="sec-reuse">
+  <span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--blue))">52:00–64:00</span>
+  <h2 class="ct">8. 為什麼要固定下來：提示詞可以重複利用，公式不變只換條件</h2>
+<p class="cd">空間要拿來做什麼？老師的答案是「你固定在處理的事」：過去的業績、統計數據、公司產品資料、反覆要做的分析。他順勢把整套觀念的來源講了一遍。</p>
+<h3>從 ChatGPT 專案講起</h3>
+<p>直接請 ChatGPT「根據上傳檔案做行銷 4P 分析」，它會做，但那是零樣本，照它自己的理解分析。把設計好的 4P 提示詞放進一個專案，之後只換檔案，分析的公式不變，輸出就照你要的方式呈現，<b>可控性比較高</b>。</p>
+<p>老師用 (A＋B)² 比喻：展開式是固定的，代入不同的 A、B 就得到不同結果。他說自己在 2024 年 5 月於 FB 提出「提示詞可以重複利用」，同年 10 月整理出提示詞十二大運用，並提到 Google 在 2025 年 2 月的提示詞白皮書也談到參數帶入與提示詞重複利用。</p>
+<div class="twrap"><table><tr><th style="width:140px">層次</th><th>你固定了什麼</th><th>結果</th></tr>
+<tr><td>盲問</td><td>什麼都沒固定</td><td>AI 去網路哪裡找、怎麼排，你都不知道</td></tr>
+<tr><td>專案＋提示詞</td><td>分析公式</td><td>換檔案就換結果，格式穩定</td></tr>
+<tr><td>空間＋程式</td><td>公式、介面與資料來源</td><td>只要說「執行空間裡的台股分析，代號 2471」，輸出最精準</td></tr></table></div>
+<div class="golden"><div class="q">「為什麼提示詞可以重複利用？因為公式不變，Workflow不變，整個流程不變，但是我給它的條件是改變的。」</div><div class="a">［61:50］他把這句當成學 AI Agent 的地基：流程概念要先建立起來。</div></div>
+<h3>PDF 切割空間：提示詞做的，偶爾會失敗</h3>
+<p>他另外示範用以前的「PDF 切割提示詞」建的空間：丟一本 PDF 進去，它自動偵測章節並切割。老師坦白說這個做法有時偵測會失敗，所以後來改用「把程式直接給它」的方式，就不會有這個問題。</p>
+<div class="note gold">📌 <div><b>空間的硬限制：單一檔案不能超過 20MB。</b>老師提到過去分析一個單位的八份長官報告 PDF，用 Antigravity 或 Codex 直接指資料夾就行；在 Muse 就得先壓成 ZIP 上傳。換來的好處是資料上雲後，改天要換格式重產都不用開電腦。</div></div>
+<div class="golden"><div class="q">「假如你要學AI Agent之前，我建議你把ChatGPT的專案先搞清楚，它到底在做什麼。」</div><div class="a">［61:41］回應「空間到底是什麼」：玩法和專案一樣，只是空間能裝的東西更多，變成一個大的程式。</div></div>
+</section>
+<section class="chapter" id="sec-starchart">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--orange))">64:00–72:00</span>
+  <h2 class="ct">9. 實作：把星命譜嵌進空間，AI 改用 Muse 自己的</h2>
+<p class="cd">這是當堂全班一起做的一段。老師提供 12/6 最後版本的星命譜程式，帶大家把它變成 Muse 裡的「算命」空間。</p>
+<ol class="st"><li>在聊天區用 <b>＋</b> 開一個新的對話，避免和其他事情混在一起。</li><li>上傳 <code>星命譜.html</code>，等它上傳完成。</li><li>輸入：「請幫我將上傳的程式製作成一個空間的運用，把這個程式變成一個網站。」並指定<b>空間名稱叫「算命」</b>。換行用 Shift＋Enter。</li><li>補兩句：「直接做成伺服器版」，以及「AI 的部分請改成用 Muse 的 AI 就好，不需要用 Groq API」。</li><li>送出後等待。老師說 Muse 建空間很久，5 到 10 分鐘、甚至十幾分鐘都有。</li><li>完成後在空間裡輸入出生年月日、時辰與性別，按排盤，就能看到命盤與今日運勢。</li></ol>
+<figure class="shot"><img src="s4e5-img/10-star-chart-space.jpg" alt="嵌進 Muse 空間的星命譜" loading="lazy"><figcaption>嵌進「算命」空間後的星命譜：上方三個分頁是八字命理、姓名學、血型星座，下方是今日運勢的查詢日期（2026/12/12）與「AI 今日運勢」按鈕。整個畫面與原程式一模一樣，沒有被 Muse 簡化。［100:26］</figcaption></figure>
+<div class="note gold">⚠️ <div><b>兩個容易踩的小坑。</b>一是性別欄要記得改，老師說有人忘了改就不準；二是 Muse 會把上傳的檔案一律改名成 upload 開頭，事後看不出剛剛丟的是哪一支程式，要自己記得。</div></div>
+<p>為什麼要拿掉 Groq API？老師的理由很實際：程式已經綁在 Muse 裡，它本身就有 AI，不用再為每分鐘的 Token 上限排隊等待。課程尾聲他問大家是否嵌入成功，有學員回報成功。</p>
+<div class="note steel">🔒 <div>老師示範排盤與排程時輸入了自己的出生資料，本頁一律不收錄個人生辰，只保留操作步驟。</div></div>
+</section>
+<section class="chapter" id="sec-handbook">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--pink))">70:00–78:00</span>
+  <h2 class="ct">10. 插曲：一支程式就能長出一本手冊</h2>
+<p class="cd">等空間建置的空檔，老師秀了他最近用 AI 做的程式手冊，說「很想教，但怕影響生計」，還沒決定什麼時候公開做法。</p>
+<div class="shotgrid"><figure class="shot"><img src="s4e5-img/11-mermaid-handbook-cover.jpg" alt="Mermaid 企業實戰案例手冊封面" loading="lazy"><figcaption>《Mermaid 企業實戰案例手冊》第二版封面，同系列還有 Vibe Coding 成長手冊、星脈圖譜手冊。［74:03］</figcaption></figure><figure class="shot"><img src="s4e5-img/12-mermaid-handbook-page.jpg" alt="手冊內頁含程式截圖" loading="lazy"><figcaption>內頁：AI 自己替程式截圖、填入案例跑出結果，並放大該看的區塊；切換到暗色模式時，截圖也跟著用暗色。［75:11］</figcaption></figure></div>
+<ul class="pt"><li><b>練習題拆到 364 題</b>，每題有獨立編號，並說明編號規則；書裡附 QR Code 讓讀者刷題。</li><li>章節有前言、閱讀注意事項、原文書常見的 Attention 提醒、本章練習重點與上機練習。</li><li>寫完書還能再做成影片介紹，老師說「以後出一個軟體，就可以做成一本書」。</li></ul>
+<div class="note steel">📖 <div>老師強調自己花很多時間校正，提示詞要下得精準、一開始的要求要講清楚，成品才會這麼準。<b>他沒有公開做法</b>，本頁也不推測，只記錄成品長什麼樣子。</div></div>
+</section>
+<section class="chapter" id="sec-schedule">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--cyan))">79:00–86:00 · 98:00–104:00 · 128:00–131:00</span>
+  <h2 class="ct">11. 排程與主動提醒：讓助理每天 6:30 自己來報到</h2>
+<p class="cd">空間建好之後，真正好用的是「不用你開口」。老師示範兩種：你下的排程，以及它根據信箱與行事曆主動找你。</p>
+<h3>你下的排程</h3>
+<p>在算命空間的對話裡，他這樣說（生辰部分本頁略去）：</p>
+<div class="code">請於每天早上6點半幫我透過算命的方式提供相關的資訊給我。
+我的出生年月日為〔略〕。出生時辰為〔略〕。我的性別為〔略〕。
+記得提供給我今日的運勢資料。</div>
+<p>怕它沒用到空間裡的程式，就加一句「透過空間中的算命」。他之後在另一個對話問「目前的工作中有哪幾個排程的工作要執行」，Muse 回報明早 6:30 有一個今日運勢排程。</p>
+<aside class="note"><strong>操作紀錄</strong><p>Muse 的回覆：與排程有關的工作只有一個，12 月 13 日（週日）早上 6:30 算命空間的今日運勢；其他背景工作是系統自己的。最後一句還問要不要改成每天固定時間。［130:06］</p></aside>
+<p>同樣的事在 Claude 的 Duet 也做得到：他讓 Duet 每天早上抓 Yahoo 科技新聞，因為沒指定版型，排版就由它自由發揮；星命譜則照程式算，輸出穩定。</p>
+<div class="golden"><div class="q">「程式一定會比提示詞來得更加精準，而提示詞又會比所謂的盲問來得更加的好。」</div><div class="a">［100:31］解釋為什麼排程要指定「空間中的算命」，而不是只說「幫我算運勢」。</div></div>
+<h3>它主動找你</h3>
+<ul class="pt"><li>當天去台南上課前，它在手機 App 提醒剩不到 40 分鐘，附上台南的天氣。</li><li>發現他還在上課，就說「這則先不用回覆，下課再看」，並先準備好結業收尾的四個部分。</li><li>行事曆有衝突、有人在等你回覆的信件（不是廣告信），它都會跳出來提醒，問你要不要調整或改期。</li></ul>
+<div class="note blue">💡 <div>Muse 建空間時會自己跑測試、確認沒問題才交出來，老師說這就是 Agentic AI 的迴圈。但他仍建議：<b>程式先在專業的 AI 寫好，再嵌進空間</b>，成功率比在 Muse 裡要求它寫高。［79:34］</div></div>
+</section>
+<section class="chapter" id="sec-limits">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--purple))">86:00–94:00</span>
+  <h2 class="ct">12. 空間的邊界：20MB、副聊天室，和 FB 看不到誰偷看你</h2>
+<p class="cd">這一段老師把自己摸索時「很笨的提問」都攤開來，說從笨問題裡學到經驗也很好。</p>
+<ul class="pt"><li><b>只要空間就要說清楚。</b>他請 Muse 建「民航局競賽」空間，它很雞婆地自己做了一個航空展飛安活動。下次要先說「我只要空間，資料我再傳給你」。</li><li><b>主聊天室與副聊天室分開。</b>每個主題開一個副聊天室，對話才不會互相干擾。</li><li><b>用漫畫盤點自己的運用。</b>他請 Muse 用漫畫畫出目前有幾個空間，以及最近串接了哪些服務。</li></ul>
+<aside class="note"><strong>操作紀錄</strong><p>Muse 依最近對話畫出的六格漫畫與說明：Gmail＋行事曆、ElevenLabs 語音、Facebook 社團、IG 與 Messenger 私訊、Higgsfield MCP（這項其實沒串成功）、Mermaid MCP。老師提醒圖中文字目前還好，但細節偶爾會出錯。［87:35］</p></aside>
+<h3>FB 能統計什麼、不能統計什麼</h3>
+<aside class="note"><strong>操作紀錄</strong><p>問「誰最常在 FB 上看我的貼文」，Muse 直接說看不到：個人貼文只看得到按讚、留言、分享的人與總觸及數；粉絲專頁也只有總瀏覽數；限時動態要在 App 裡 24 小時內自己點。它還提醒市面上宣稱做得到的第三方 App 大多是假的。［92:04］</p></aside>
+<div class="twrap"><table><tr><th style="width:240px">指令</th><th>結果</th></tr>
+<tr><td>誰最常看我的貼文</td><td>做不到，Facebook 不提供</td></tr>
+<tr><td>統計自己社團這一週我的貼文按讚數前 20 名</td><td>做得到，列出貼文清單</td></tr>
+<tr><td>這一週誰最常按讚</td><td>做不到</td></tr>
+<tr><td>公開社團中與某主題有關的文章</td><td>做得到，但必須是公開的</td></tr></table></div>
+<div class="golden"><div class="q">「從笨的提問裡頭學到經驗也很好。」</div><div class="a">［91:23］他說自己常問很白痴的問題，但正是這樣才摸清助理的能力邊界。</div></div>
+</section>
+<section class="chapter" id="sec-extension">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--cyan))">94:00–98:00</span>
+  <h2 class="ct">13. Muse for Meta 擴充功能：讓助理看得到你開著的網頁</h2>
+<p class="cd">Muse 是 Meta 自家的產品，抓 FB、IG 的資料特別快。想讓它讀到你正在看的頁面，例如某篇貼文底下是誰留言，就要在瀏覽器裝它的擴充功能。</p>
+<aside class="note"><strong>操作紀錄</strong><p>Chrome 線上應用程式商店的「Muse from Meta」擴充功能頁：4.7 顆星、367 個評分、100 萬使用者。老師請大家當場裝起來。［95:13］</p></aside>
+<ol class="st"><li>到 Chrome 線上應用程式商店搜尋 <b>Muse from Meta</b>，加到 Chrome。</li><li>打開想詢問的網頁（老師示範的是自己的 FB 社團），按擴充功能把 Muse 開在側邊欄。</li><li>在側邊欄直接問，例如「幫我整理左側的相關資料」，它就讀得到旁邊頁面的內容；Yahoo 新聞要摘要也可以。</li></ol>
+<p>老師說這和 Gemini 在 Chrome 裡的側邊欄、以前 Edge 的工具是同一個概念，Codex、ChatGPT 也有類似功能。他的提醒是：不要刻意把原本在 AI 平台上做的事都搬給助理，助理的本分是幫你盯郵件、訊息與空間資料的變化。</p>
+</section>
+<section class="chapter" id="sec-duet">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--rose))">100:00–106:00 · 154:00–162:00</span>
+  <h2 class="ct">14. Muse 還是 Claude Duet：免費最香，平台沒有絕對</h2>
+<p class="cd">同樣的「助理＋空間＋排程」概念，Claude 的 Duet 也做得到，差別在費用與細節度。老師把自己已經在 Duet 做好的星命譜、科技新聞、台股分析秀給大家看。</p>
+<aside class="note"><strong>操作紀錄</strong><p>Claude Duet 左側工作階段有「台股個股分析儀表板」「抓取 Yahoo 科技新聞」「星命譜」三項；中間浮出的是他的抓取工具面板。老師指出同一支台股程式在 Duet 會被 CORS 擋住，這在他看來是「合理」的，反倒是 Muse 開了伺服器這個口。［118:11］</p></aside>
+<div class="twrap"><table><tr><th style="width:120px">比較</th><th>Muse</th><th>Claude Duet</th></tr>
+<tr><td>費用</td><td>目前免費</td><td>要有 Claude 訂閱才能用</td></tr>
+<tr><td>細節度</td><td>寫程式、畫圖的細節較弱</td><td>Claude 本來的細節度就很好</td></tr>
+<tr><td>台股儀表板</td><td>空間內可建伺服器，抓得到資料</td><td>被 CORS 擋，照規矩不能用</td></tr>
+<tr><td>老師的建議</td><td>不用錢就好好用到完</td><td>已經訂閱 Claude，就直接用 Duet</td></tr></table></div>
+<p>他對 Muse 的評語很直接：「免費最香，也最狠」，等你開了很多專案、離不開它，再開始收費。他也提到 Muse 會紅，是因為免費，加上 FB 本身就是自家的大力推送；若以使用者評價來看，他覺得最近 Grok Bot 比較好，細節度不錯、也蠻聽話。</p>
+<div class="note blue">🎯 <div>老師另外提醒買過 Gemini 半價方案的人，先把 <b>Antigravity 桌面版</b>裝起來，之後要帶大家用 Antigravity 或 Muse 做短片。</div></div>
+<div class="golden"><div class="q">「平臺沒有絕對，也沒有哪一個比較好，就是你用習慣，他就是一個好的平臺」</div><div class="a">［106:00］回應「Muse、Duet、Antigravity 哪個比較好」的提問。</div></div>
+</section>
+<section class="chapter" id="sec-claude-skill">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--cyan))">106:00–119:00</span>
+  <h2 class="ct">15. Claude 把 Mermaid Editor 包成 Skill：程式直接給，不必先轉提示詞</h2>
+<p class="cd">原本說 Mermaid MCP 改天再講，老師最後還是講了，因為「其實只是一句話而已」。起點是他在 Claude 的對話裡上傳 Mermaid Editor，問了這句：</p>
+<div class="code">有辦法提到 mermaid 運用時就呼叫上傳的程式來執行並且畫出</div>
+<p>Claude 回覆把它包成一個技能 <code>mermaid-editor-render.skill</code>，可以從檔案卡下載。過程中它還改了他的程式，讓 Mermaid Editor 能<b>從網址後面接參數</b>（編碼後的語法），變成可以直接渲染的版本。</p>
+<ol class="st"><li>上傳程式並說出上面那句話，Claude 產出 Skill 檔。</li><li>Claude 沒辦法直接替你安裝，要到 <b>Customize → Skills</b> 上傳 zip；老師注意到 Codex 可以直接安裝，這裡卻要自己上傳。</li><li>安裝後，在對話裡說「畫一個 Mermaid 流程圖並給我 PPTX」，它就照程式出圖。</li></ol>
+<figure class="shot"><img src="s4e5-img/18-claude-mermaid-skill.jpg" alt="Claude 產出的 Mermaid 圖解 PPTX" loading="lazy"><figcaption>左邊是 Claude 交出的兩個檔案「碼鏡 v2 Mermaid 圖解」PPTX 與「Mermaid editor render」zip，下方是用 Higgsfield 畫七格漫畫的指令；右邊預覽 PPTX 第 4、5 頁：一張心智圖與「分析與教學產出流程」。［113:31］</figcaption></figure>
+<p>他拿另一支程式（碼鏡 v2）測試，請它「將上傳的程式轉換成 Mermaid 的 PPTX」，一次畫出五頁圖解。老師最在意的發現是：他問 Claude「Skill 裡是不是包含了 Mermaid Editor 這支程式」，答案是有。</p>
+<div class="note green">✅ <div><b>他修正了自己過去的做法。</b>以前他都先把程式轉成提示詞，再做成 Skill；現在知道可以把程式整支交給 Claude 打包，它還會順手把程式改成能用參數帶入。程式變成 Skill 之後，還能請 AI 每天固定時間執行這個 Skill，等於程式自己會跑。</div></div>
+<p>最後他請 Claude 透過 Higgsfield 的 MCP 用 Image 2.6 漫畫風格，畫出「Mermaid Editor 嵌入 Claude 的運用示意圖，使用 7 格 Q 版」，這就是教材裡那兩張七格圖的由來。因為是用 MCP 串接，費用從 Higgsfield 每月額度扣，比直接串 OpenAI 的 API 便宜。</p>
+</section>
+<section class="chapter" id="sec-mcp">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--blue))">119:00–128:00 · 144:00–145:00</span>
+  <h2 class="ct">16. Skill 還是 MCP：自己用選 Skill，要給別的工具共用才架 MCP</h2>
+<p class="cd">老師接著問 Claude：「這樣串接 Mermaid 算是 Skill，也算是 MCP 嗎？」Claude 說剛剛的做法是 Skill，不是 MCP：執行時是 Claude 讀 SKILL.md 照步驟做，在自己的雲端環境用 Python 與無畫面的 Chrome 跑他的程式，最後交出 PPTX，過程沒有另外啟動伺服器，也沒有透過 MCP 服務。</p>
+<div class="shotgrid"><figure class="shot"><img src="s4e5-img/19-skill-vs-mcp.jpg" alt="Claude 整理的 Skill 和 MCP 的差別" loading="lazy"><figcaption>Claude 整理的「Skill 和 MCP 的差別」表：是什麼、程式在哪裡跑、怎麼加入、Claude 怎麼用、能不能給別的 AI 用，五列對照。老師當場截圖給大家。［121:28］</figcaption></figure><figure class="shot"><img src="s4e5-img/20-pack-as-mcp.jpg" alt="Claude 回報已包成 MCP 服務" loading="lazy"><figcaption>問「如何包成 MCP 服務」之後，Claude 打包出 <code>mermaid-editor-mcp.zip</code>，並回報實測本機與遠端兩種模式：語法錯誤會指出第幾行、可產生 PowerPoint 能編輯的 PPTX、遠端的下載連結與權杖檢查正常。［122:31］</figcaption></figure></div>
+<div class="twrap"><table><tr><th style="width:140px">比較</th><th>Skill（你的 Mermaid）</th><th>MCP（例如 draw.io 官方）</th></tr>
+<tr><td>是什麼</td><td>說明書加腳本、檔案的打包</td><td>一個獨立運作的服務，提供工具給 Claude 呼叫</td></tr>
+<tr><td>程式在哪裡跑</td><td>Claude 的雲端工作環境</td><td>服務自己的伺服器（遠端）或你的電腦（本機）</td></tr>
+<tr><td>怎麼加入</td><td>Customize → Skills 上傳 zip</td><td>Customize → Connectors 填網址，或在桌面版設定檔加入</td></tr>
+<tr><td>Claude 怎麼用</td><td>讀說明、自己執行腳本</td><td>呼叫服務提供的工具，例如 create_diagram</td></tr>
+<tr><td>能不能給別的 AI 用</td><td>主要給 Claude 用</td><td>支援 MCP 的 AI 工具都能接</td></tr></table></div>
+<p class="cd">上表依畫面中 Claude 的整理改寫成本頁表格。</p>
+<h3>包成 MCP 之後，別的 AI 也拿得到</h3>
+<p>Claude 做好 MCP 後，順手把它加進 Codex 與 Antigravity 的設定。老師在 Codex 開新對話問「你有 Mermaid Editor MCP 嗎？」，Codex 回答已載入，提供三個工具：</p>
+<ul class="pt"><li><code>check_mermaid</code>：檢查 Mermaid 語法是否能正確渲染。</li><li><code>mermaid_preview</code>：渲染並回傳 PNG 預覽圖。</li><li><code>mermaid_to_pptx</code>：匯出可編輯的 PowerPoint，包含原生圖形、文字框與連線。</li></ul>
+<p>他也問過 Grok Bot 能不能串，答案是它屬於雲端版，比較適合走 REST API 這類雲端做法，和 Muse 的情況一樣。</p>
+<h3>實測：Skill 畫得比 MCP 精準</h3>
+<p>同一份資料，他發現透過 MCP 畫出來的圖比較精簡，Codex 也建議畫 Mermaid 圖就用原本的 Skill。他再拿親子餐廳企劃書請 Claude 用 Skill 產出 PPTX，Claude 自己判斷內容，畫出 SWOT、股本結構圓餅圖等十多頁圖表。</p>
+<figure class="shot"><img src="s4e5-img/21-swot-pie-pptx.jpg" alt="Claude 依企劃書畫出 SWOT 與圓餅圖" loading="lazy"><figcaption>左邊 Claude 列出它畫的 16 張圖（STP、SWOT、股本結構、月營業毛利預估等），還誠實回報企劃書裡幾組數字前後對不起來、它照原文呈現沒有修改；右邊 PPTX 第 11 頁是四格 SWOT 與股本結構圓餅圖。［127:01］</figcaption></figure>
+<div class="code">產生Mermaid的PPTX，但是根據不同的使用情境，輸出不同的Mermaid圖表。</div>
+<p>老師說提示詞加上後半句，AI 才會依內容換圖表類型，不然它永遠固定一種。他畫這麼多流程圖的理由是：解構一份文案或一支程式時，先有流程圖就能快速掌握整個 run down，不必讀完整本書才回頭畫。</p>
+<div class="twrap"><table><tr><th style="width:240px">你的情況</th><th>建議</th></tr>
+<tr><td>自己在 Claude 對話裡畫圖</td><td>用 Skill，不用另外架伺服器，圖也最精準</td></tr>
+<tr><td>要讓 Cursor、自己的程式或其他 AI 工具呼叫</td><td>包成 MCP 服務</td></tr>
+<tr><td>部門裡很多人都要用</td><td>架一台 MCP Server，大家都能叫用 Mermaid Editor</td></tr></table></div>
+<div class="golden"><div class="q">「但是我發現到後面Skill的部分會比MCP圖畫的還比較精準，會比較好。」</div><div class="a">［122:42］他實際比較兩種做法後的結論，Codex 的建議也相同。</div></div>
+<div class="note gold">📌 <div>老師提醒請大家更新到 <b>Mermaid Editor 2.3.2</b>：舊版有時按鈕會突然不見，這版已經修正。</div></div>
+</section>
+<section class="chapter" id="sec-tools">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--green))">128:00–140:00</span>
+  <h2 class="ct">17. 兩支自製工具：網頁資料擷取器與程式解析器</h2>
+<p class="cd">累過頭反而不累的老師，最後秀了兩支自己還在改的工具。它們目前都還沒送出，老師說還在改；課後精華短片預告 1 月會再分享。</p>
+<h3>網頁資料擷取器：向 Instant Data Scraper 致敬</h3>
+<aside class="note"><strong>操作紀錄</strong><p>在購物網站搜尋 RTX5090，工具面板浮在頁面上：選擇表格、多頁擷取、執行與匯出三區，可匯出 CSV、Excel、JSON；下方一列是抓到的商品圖。老師示範連「下一頁」是虛擬符號、不是真按鈕的頁面也能翻頁續抓。［134:06］</p></aside>
+<ul class="pt"><li>抓不到的欄位，手動指到那個位置就能抓。</li><li>會模擬捲動，留言底下的回覆也能往下抓，不用自己從頭捲到尾。</li><li>內建去識別化，可把使用者名稱換成 A、B、C、D，方便教學展示。</li><li>可一次抓好幾個網站互相比對、產生報表，也能排程固定抓某一頁。</li></ul>
+<p>他提到 Instant Data Scraper 現在抓不到那個購物網站的資料，因為對方改了寫法，這也是他自己動手改的原因。</p>
+<h3>程式解析器：取代以前的「程式反向工程」</h3>
+<figure class="shot"><img src="s4e5-img/23-code-flowchart.jpg" alt="程式解析器畫出的互動時序圖" loading="lazy"><figcaption>把 Mermaid Editor 2.3.2 丟進解析器，左側列出它畫好的五張圖：版面結構圖、事件互動流程圖、函式呼叫關係圖、初始化執行流程、互動時序圖；右邊是時序圖與可複製的 Mermaid 語法。［139:55］</figcaption></figure>
+<ul class="pt"><li>指到程式的哪一段，就解析那段寫法。</li><li>能把程式寫成一本解析手冊（不是操作手冊），也能轉成提示詞，拿到別處重新生成同一支程式，等於能換成其他程式語言。</li><li>可做改版前後的差異比對。</li></ul>
+<div class="note gold">🔒 <div>這兩支是老師尚未釋出的工具，本頁只記錄功能。自己抓取網頁或社群資料時，仍要遵守平台規範並處理個資。</div></div>
+</section>
+<section class="chapter" id="sec-roles">
+  <span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--purple))">140:00–148:00</span>
+  <h2 class="ct">18. 三家 AI 怎麼分工：Claude 寫程式、Antigravity 做影片、Codex 做分析</h2>
+<p class="cd">有學員問老師平常怎麼分配這些平台。他從自己的開發史講起：一開始用 Gemini 寫程式，去年寫股票投資專業版（總共三萬六千多行）時，寫到約 2800 行它就跑不動，才轉到 Claude。</p>
+<div class="twrap"><table><tr><th style="width:120px">平台</th><th>老師拿來做什麼</th><th>理由</th></tr>
+<tr><td>Claude</td><td>所有程式開發</td><td>在同一個平台累積了他餵過的 know-how，例如串 Ollama、Groq API、哪些舊模型不要再加，輸出比較快命中需求</td></tr>
+<tr><td>Antigravity</td><td>短片與影片製作</td><td>不串 Higgsfield 也做得漂亮，很懂怎麼串；Claude 的細節很好但圖很醜，還得重做一次</td></tr>
+<tr><td>Codex</td><td>臨時的資料分析</td><td>到單位或企業現場，拿到資料就能直接分析；什麼都做得出來，但不一定好看</td></tr></table></div>
+<figure class="shot"><img src="s4e5-img/24-codex-labor-stats.jpg" alt="Codex 做的勞動部資料統計分析器" loading="lazy"><figcaption>老師示範請 Codex 依勞動部統計連結做一個 HTML 查詢系統，加上圖表與樞紐分析：中間是 Codex 的完成回報（內建 110 到 114 年資料、支援查詢與匯出 CSV），右邊是成品。他說功能都有，但「只能用很醜來形容」。［145:01］</figcaption></figure>
+<p>他的補救方式是把 Codex 做出來的東西交給 Claude，並附上一個想要的樣式參考，Claude 就能做得很漂亮。反過來也一樣：他做 3D 模型時，先在 Codex 做出來，再把做法交給 Claude，Claude 就做得很好；一開始就叫 Claude 做，它不知道怎麼下手。</p>
+<div class="golden"><div class="q">「但是Claude就是一個我們叫做苦命的勞工。」</div><div class="a">［142:46］他的意思是：Claude 不像 Codex 什麼都能做、也不像 Gemini 創意那麼強，但你告訴它怎麼做，它就做得很細。</div></div>
+</section>
+<section class="chapter" id="sec-grading">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--blue))">146:00–156:00</span>
+  <h2 class="ct">19. 交叉評分：三個 AI 各評一份，再讓 Codex 比對差異</h2>
+<p class="cd">老師受邀擔任交通部民航局 AI 提案競賽的評審：團體組 18 組、個人組 6 組，共 24 組，評分表有作業效能、資安、創新、協作整合力等項目，分數必須填進指定的表格。</p>
+<div class="note gold">🔒 <div>競賽資料具機密性，老師在課堂上沒有展示提案內容，本頁也只記錄方法。最後的評審判斷仍由人負責。</div></div>
+<p>他的第一個念頭是：把分數套進既有表格，正是 AI Agent 擅長的事；要 AI 重新生成那份檔案反而不行。他給 Codex 的指令大意如下（依口述整理）：</p>
+<div class="code">請根據臺灣交通部民航局AI個人提案的資料夾、團體組的部分資料夾的檔案，提案中做嚴謹的審視評分，而評分的依據必須（依照）個人評分表的資料夾，還有所謂團體組的評分資料夾中的各評分的項目確實評比，並且將分數確實填入，並出兩份完整的AI提案，個人組跟團體組的部分的評分依據及建議事項。</div>
+<p>接著他問大家：讓 AI 評分可行嗎？有學員回答「會有偏差」，老師說沒錯，他是這樣處理的：</p>
+<ol class="st"><li>用同樣的資料，請 <b>Codex、Claude、Antigravity</b> 各評一份。</li><li>把 Claude 與 Antigravity 的結果交給 Codex：「按照你的評分標準，我這邊還有兩份評分，請你幫我做交叉比對，檢視你評的分數是不是跟他們有差異，並且選擇一個最合適的評分，幫我填入到評分表中。」</li><li>再請它找出兩組各自的前五名、寫出理由，並列出 Claude 與 Antigravity 各自選的前五名與理由。</li><li>人只針對三家意見不同的那幾組，自己再研究一次。</li></ol>
+<p>結果三份評分的前三名都一樣，只是排序互換，只有各自兩組有觀念上的差異。老師說 Codex 會在過程中自問自答、檢討自己漏掉的地方，也會堅持自己覺得比較好的判斷，並把所有差異列出來，他看起來就快多了。</p>
+<h3>套表的提醒</h3>
+<ul class="pt"><li>套表一定要用 AI Agent 做，因為它有迴圈：會反覆檢查是否正確填進表格，一般提示詞少了這一步。</li><li>Word 比較好處理；<b>Excel 要明確講是哪一個工作表、哪一欄哪一列</b>（例如 B3、A5），欄列一多就容易偏差。</li><li>Excel 的分析老師建議用 Microsoft 365 裡的 Copilot，比較不會錯；數字錯一個小數點很難發現，一定要 double check。</li></ul>
+<div class="golden"><div class="q">「套表你一定要用 AI Agent 來做，千萬不要用標準的提示詞來做，它一定做得不好」</div><div class="a">［152:20］他說原因是少了迴圈式的工程，也就是做完會回頭檢查的那一步。</div></div>
+<div class="golden"><div class="q">「多個平臺有個好處就是我可以拿給別的平臺來看他分析的到底有沒有問題，數字到底有沒有錯」</div><div class="a">［154:12］這是他建議「每個平台都訂基本方案」的理由：讓它們互評，就不用擔心誰講的有偏差。</div></div>
+</section>
+<section class="chapter" id="sec-real">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--green))">KEY LESSONS</span>
+  <h2 class="ct">20. 這堂課真正在教的事</h2>
+<h3>一、先分清楚你手上的是助理還是代理</h3><p>Muse 是雲端 AI 助理，擅長盯信箱、行事曆與社群訊息並主動回報；處理本機檔案、寫程式、套表，仍然交給桌面的 AI Agent。用錯角色，才會覺得它「有災情」。</p>
+<h3>二、能固定的就固定：程式 ＞ 提示詞 ＞ 盲問</h3><p>同一件事，盲問最飄，固定提示詞好一些，把程式綁進空間或 Skill 最精準。提示詞能重複利用的道理，就是公式不變、只換條件。</p>
+<h3>三、程式不必先翻成提示詞</h3><p>整支 HTML 程式交給 AI，它就能包成 Skill、嵌進空間，甚至改寫成能吃參數的版本；之後用一句話叫它、或排程讓它每天自己跑。</p>
+<h3>四、Skill 自己用，MCP 給大家用</h3><p>在 Claude 對話裡畫圖選 Skill，細節最好也不用架伺服器；要讓其他 AI 工具或整個部門共用，才包成 MCP 服務。</p>
+<h3>五、不要只信一個 AI</h3><p>平台各有強項，Claude 寫程式、Antigravity 做影片、Codex 做分析；重要判斷讓三家各做一份再交叉比對，人只處理意見不同的地方。</p>
+</section>
+<section class="chapter" id="sec-quotes">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--rose))">QUOTES</span>
+  <h2 class="ct">21. 老師金句</h2>
+<div class="golden"><div class="q">「以前的AI是根據我們一個命令一個動作。」</div><div class="a">［10:31］開場區分 Agentic AI 時，用來對照會主動找事做的助理。</div></div>
+<div class="golden"><div class="q">「他不是AI Agents，所以你不要把他想成他一定要都用MCP串接所有的軟體，他只是一個助理。」</div><div class="a">［14:30］Muse 的定位，整堂反覆回到這句。</div></div>
+<div class="golden"><div class="q">「我把一個程式變成一個Skill，直接跟所謂的Muse combine在一起。」</div><div class="a">［16:00］他連說三次「這句話很重要」。</div></div>
+<div class="golden"><div class="q">「把上傳程式直接嵌入使用，這段話，把它記下來，好不好？」</div><div class="a">［51:40］把台股儀表板嵌進空間的關鍵指令。</div></div>
+<div class="golden"><div class="q">「因為公式不變，Workflow不變，整個流程不變，但是我給它的條件是改變的。」</div><div class="a">［61:50］解釋提示詞為什麼能重複利用。</div></div>
+<div class="golden"><div class="q">「做完一個程式，combine在裡頭，會比你在裡頭要求他來做。成功率會比較高。」</div><div class="a">［79:34］建空間時，先寫好程式再嵌入的理由。</div></div>
+<div class="golden"><div class="q">「從笨的提問裡頭學到經驗也很好。」</div><div class="a">［91:23］攤開自己摸索 Muse 時問過的問題。</div></div>
+<div class="golden"><div class="q">「程式一定會比提示詞來得更加精準，而提示詞又會比所謂的盲問來得更加的好。」</div><div class="a">［100:31］整堂的判斷尺度。</div></div>
+<div class="golden"><div class="q">「平臺沒有絕對，也沒有哪一個比較好，就是你用習慣，他就是一個好的平臺」</div><div class="a">［106:00］回應平台怎麼選。</div></div>
+<div class="golden"><div class="q">「但是我發現到後面Skill的部分會比MCP圖畫的還比較精準，會比較好。」</div><div class="a">［122:42］Skill 與 MCP 實測後的結論。</div></div>
+<div class="golden"><div class="q">「但是Claude就是一個我們叫做苦命的勞工。」</div><div class="a">［142:46］說明他為什麼把程式開發全交給 Claude。</div></div>
+<div class="golden"><div class="q">「套表你一定要用 AI Agent 來做，千萬不要用標準的提示詞來做，它一定做得不好」</div><div class="a">［152:20］民航局評分案例的收尾提醒。</div></div>
+<div class="golden"><div class="q">「好的習慣可以造就你更多的能力，習慣讀書，習慣練習說話，習慣做分享」</div><div class="a">［162:29］下課前的叮嚀：他每天晚上 10:30 之後固定寫程式，多年沒間斷。</div></div>
+</section>
+<section class="chapter" id="sec-src">
+  <span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span>
+  <h2 class="ct">22. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th style="width:130px">來源</th><td>2026/12/12 單段課程錄影，全長 2 小時 45 分 32 秒；教材資料夾 6 份檔案與 2 支附件短片。</td></tr><tr><th>整理方式</th><td>全程本機處理：裁掉與會者欄與工作列後，以場景偵測擷取 209 張關鍵畫面，產生 1798 段逐字稿；再依逐字稿整理章節，公開版保留 18 張課堂畫面，另有 6 處以文字記錄操作。</td></tr><tr><th>隱私處理</th><td>209 張全部檢視：32 張因與會者畫面、帳號電子郵件或社群動態中的他人姓名與照片而整格替換；公開截圖另裁掉瀏覽器分頁列、書籤列與個人側邊欄。</td></tr><tr><th>時間戳</th><td>章節與圖說後方的［mm:ss］對應錄影播放器時間（分鐘數超過 60 時直接累加）。</td></tr><tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr></table></div>
+<h3>已知限制，請先看過再引用</h3><ul class="pt"><li>逐字稿是機器產生的，工具名大量聽錯。可由畫面或上下文確定的已修正（例如 Claude、Codex、MCP、Skill、Groq、FinMind、Higgsfield、Antigravity、ChatGPT、AI Agent、星命譜等），金句中的這些工具名也一併更正；不確定的不猜測補詞。</li><li>錄影中有數段語音辨識的重複幻覺（同一個字連續重複），整理時已捨棄，不會出現在本頁。</li><li>老師說的「Little Shot」本頁照脈絡理解為零樣本（zero-shot），未代老師改稱。</li><li>逐字稿中的學員稱呼、提問者與聊天內容一律隱去；老師的 API 金鑰、帳號與生辰資料不收錄。</li><li>「提示詞重複利用」的提出時間與白皮書內容，是老師在課堂上的說法，本頁未另行查證。</li><li>原始錄影與教材不公開；本頁不提供工具檔、程式或原始連結。引用作業、程式或數字前，請回原片再確認一次。</li></ul>
+<div class="note gold">🔒 <div><b>這是一份公開學習筆記，不是原始教材的公開版。</b>版權屬原作者；若課程方希望撤下，告知後即刻處理。</div></div>
+</section></article></div>
+<footer>
+  <p>📝 ECF 第四季第五堂 課堂筆記 · 生成式AI應用電台・ECF 第四季（益師傅）</p>
+  <p>依錄影關鍵畫面＋全程逐字稿整理 · <a href="s4e5-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="../radio/#ecf">🏠 回筆記館入口</a></p>
+</footer>
+</body></html>
