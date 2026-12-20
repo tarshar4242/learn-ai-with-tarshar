@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EP65 課堂筆記｜運用 OpenBot 打造 AI 辦公室：政府投標計畫撰寫實作</title>
+<meta name="description" content="生成式 AI 應用電台 EP65（2026/12/12 直播）：用 OpenBot 把 ChatGPT、Claude、Grok 接進同一個工作台，替每個 Bot 設好角色、記憶與技能，接 ToBid MCP 查政府標案、卡關時改用 Muse 從瀏覽器指揮 ChatGPT 與 Gemini 多工，再整理簡報中的人工監督、需求對照表、RAG、成本試算、交叉檢查、送件與評選簡報。依錄影 101 個關鍵畫面＋477 段逐字稿＋20 頁簡報整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#4f6b3a; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.iframe-wrap{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;margin:14px 0}
+.iframe-wrap iframe{display:block;width:100%;height:460px;border:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} .iframe-wrap iframe{height:320px} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" style="border-color:#c9d3c0" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a>
+  <b>📝 EP65 課堂筆記</b>
+  <div class="right">
+    <a class="btn" href="ep65-ai-skills.html">🗺️ 互動技能地圖</a>
+  </div>
+</div>
+
+<header class="hero">
+  <span class="ep">生成式 AI 應用電台 · EP65</span>
+  <h1>運用 OpenBot 打造 AI 辦公室：<span>政府投標計畫撰寫實作</span></h1>
+  <p class="lead">這堂一小時的晨間直播，把「寫一份政府標案服務建議書」拆成查標、試算、撰寫、檢核、送件幾個工作，交給不同的 AI 分頭做。<br>主線有兩條：一條是用 <b>OpenBot</b> 把 ChatGPT、Claude、Grok 等帳號接進同一個工作台，替每個 Bot 設好角色與技能；另一條是用瀏覽器側邊欄的 <b>Muse</b> 當指揮者，同時操作 ChatGPT 與 Gemini。查標用到政府電子採購網與 <b>ToBid MCP</b>，付款、核定與送件始終由人負責。<br>本頁依<b>直播錄影 101 個關鍵畫面＋全程逐字稿 477 段＋20 頁課程簡報</b>整理，重點段落附影片時間戳。</p>
+  <div class="meta">
+    <span>📅 2026/12/12（六）06:00 直播</span>
+    <span>📒 直播筆記</span>
+    <span>⏱️ 全長 52 分 9 秒（單段錄影）</span>
+    <span>🧩 主題：OpenBot × 多 AI 分工 × 政府標案</span>
+    <span>🔰 跟著做的實作課</span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="t">目 錄</div>
+  <a href="#sec-info">0. 課程資訊與教材</a>
+  <a href="#sec-overview">1. 一張圖看懂這堂</a>
+  <a href="#sec-flow">2. 先把投標拆成可以交接的工作</a>
+  <a href="#sec-install">3. 把各家 AI 帳號接進同一個工作台</a>
+  <a href="#sec-bots">4. 一個 Bot 一個職務：先建查標案的 Bot</a>
+  <a href="#sec-pcc">5. 人工查標的老路：政府電子採購網</a>
+  <a href="#sec-tobid">6. 接上 ToBid MCP：授權通過不等於查得到</a>
+  <a href="#sec-muse">7. 卡住就換路：改用 Muse 從瀏覽器接手</a>
+  <a href="#sec-skills">8. 替每個 Bot 寫好角色、記憶與技能</a>
+  <a href="#sec-multitask">9. 多工示範：一個指揮者同時派兩個 AI</a>
+  <a href="#sec-human">10. 付款與核定留給人，Skill 讓分工能重來</a>
+  <a href="#sec-onestop">11. 一條龍 Bot 與分工 Bot 怎麼選</a>
+  <a href="#sec-slides-a">12. 簡報補充一：人工監督與需求對照表</a>
+  <a href="#sec-slides-b">13. 簡報補充二：成本、檢核、送件與評選簡報</a>
+  <a href="#sec-real">14. 這堂課真正在教的事</a>
+  <a href="#sec-quotes">15. 老師金句</a>
+  <a href="#sec-src">16. 資料來源與整理說明</a>
+</nav>
+
+<article>
+
+<section class="chapter" id="sec-info">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--cyan))">COURSE INFO</span>
+  <h2 class="ct">0. 課程資訊與教材</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:110px">課程名稱</th><td>生成式 AI 應用電台 EP65｜運用 OpenBot 打造 AI 辦公室：政府投標計畫撰寫實作</td></tr>
+    <tr><th>直播日期</th><td>2026 年 12 月 12 日（六）上午 06:00–07:00，本段錄影全長 <b>52 分 9 秒</b></td></tr>
+    <tr><th>本堂主題</th><td>把投標工作拆給多個 AI 分工：OpenBot 工作台、ToBid MCP 查標、Muse 指揮多個 AI、Skill 讓流程可重來</td></tr>
+    <tr><th>課程定位</th><td>示範課。現場先做「個別分工」，一條龍的全自動流程留給學員課後自己試。</td></tr>
+    <tr><th>要先準備</th><td>OpenBot 桌面版；至少一個能用的 AI 帳號（ChatGPT、Claude 或 Grok 方案）；想跟做查標可另申請 ToBid 帳號；想試瀏覽器指揮可安裝 Muse 擴充功能</td></tr>
+  </table></div>
+
+  <div class="twrap"><table>
+    <tr><th style="width:150px">教材</th><th>本頁怎麼用它</th></tr>
+    <tr><td>直播錄影 1 段</td><td>記錄實際操作、卡關與換路的過程，時間戳對應錄影播放器。</td></tr>
+    <tr><td>課程簡報 20 頁</td><td>補足錄影沒時間示範的部分：人工監督、需求對照表、成本試算、交叉檢查、送件與評選簡報（第 12、13 章）。</td></tr>
+  </table></div>
+
+  <p style="margin-top:10px"><a href="ep65-downloads/ep65-handbook.pdf">下載課堂筆記 PDF</a> · <a href="ep65-downloads/ep65-handbook.docx">下載可編輯 Word</a> · <a href="ep65-downloads/ep65-notes-pack.zip">下載整包（PDF＋Word＋離線網頁）</a></p>
+
+  <div class="note gold">🔒 <div><b>本頁的截圖已去識別化。</b>原始錄影是線上會議的畫面分享，右側有與會者欄位，畫面裡也會出現帳號名稱、電子郵件、瀏覽器書籤與會議連結。整理時已裁掉與會者欄、工作列與瀏覽器上緣，含帳號或金鑰清單的畫面一律不收；逐字稿裡的學員稱呼也一併隱去。</div></div>
+  <div class="note steel">📖 <div>錄影、簡報原檔與逐字稿不在本頁公開。本頁只收整理後的筆記、選過的畫面與時間戳。</div></div>
+</section>
+
+<section class="chapter" id="sec-overview">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">OVERVIEW</span>
+  <h2 class="ct">1. 一張圖看懂這堂</h2>
+  <p class="cd">整堂在回答一個問題：一份要查資料、算錢、寫文件、做簡報的標案工作，怎麼讓幾個 AI 各做一段，而人只在關鍵處拍板？</p>
+
+  <div class="svgwrap">
+  <svg viewBox="0 0 640 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人定案件範圍，指揮台把工作派給三個 AI，產出回到人手上核定與送件">
+    <defs>
+      <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+        <path d="M0,0 L9,4.5 L0,9 z" fill="#9B9B9B"/>
+      </marker>
+    </defs>
+    <rect x="16" y="14" width="250" height="100" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/>
+    <text x="141" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">人：定範圍</text>
+    <text x="141" y="72" text-anchor="middle" font-size="12.5" fill="#5f5f5f">選哪一案、做到哪</text>
+    <text x="141" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">決定是否參與</text>
+
+    <rect x="324" y="14" width="300" height="100" rx="12" fill="#F4F3F0" stroke="#DBD9D5"/>
+    <text x="474" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#4f6b3a">指揮台</text>
+    <text x="474" y="72" text-anchor="middle" font-size="12.5" fill="#5f5f5f">OpenBot 的 Bot 與技能</text>
+    <text x="474" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">或 Muse 瀏覽器側邊欄</text>
+
+    <rect x="16" y="168" width="190" height="110" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/>
+    <text x="111" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">ChatGPT</text>
+    <text x="111" y="226" text-anchor="middle" font-size="12.5" fill="#5f5f5f">查標、試算</text>
+    <text x="111" y="248" text-anchor="middle" font-size="12.5" fill="#5f5f5f">交叉檢核</text>
+
+    <rect x="225" y="168" width="190" height="110" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/>
+    <text x="320" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">Claude</text>
+    <text x="320" y="226" text-anchor="middle" font-size="12.5" fill="#5f5f5f">服務建議書</text>
+    <text x="320" y="248" text-anchor="middle" font-size="12.5" fill="#5f5f5f">評選簡報</text>
+
+    <rect x="434" y="168" width="190" height="110" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/>
+    <text x="529" y="200" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">Grok／Gemini</text>
+    <text x="529" y="226" text-anchor="middle" font-size="12.5" fill="#5f5f5f">社群線索</text>
+    <text x="529" y="248" text-anchor="middle" font-size="12.5" fill="#5f5f5f">封面圖像</text>
+
+    <rect x="16" y="332" width="608" height="104" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/>
+    <text x="320" y="364" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">人：核定與送件</text>
+    <text x="320" y="390" text-anchor="middle" font-size="12.5" fill="#5f5f5f">付費領標、報價核定、用印</text>
+    <text x="320" y="412" text-anchor="middle" font-size="12.5" fill="#5f5f5f">缺件補齊才送出，評選簡報親自上台</text>
+
+    <line x1="266" y1="64" x2="318" y2="64" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="420" y1="114" x2="130" y2="162" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="474" y1="114" x2="330" y2="162" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="520" y1="114" x2="529" y2="162" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="111" y1="278" x2="200" y2="326" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="320" y1="278" x2="320" y2="326" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="529" y1="278" x2="440" y2="326" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+  </svg>
+  <figcaption>人先決定做哪一案，指揮台把查標、試算、撰寫、找線索分給不同 AI，所有產出回到人手上核定，付款、用印與送件不交給 AI。</figcaption>
+  </div>
+
+  <div class="note blue">💡 <div>如果只記得一句話，記這句：<b>先想清楚工作流，再讓每個 AI 帶著自己的技能各司其職，最後要有一個指揮的。</b>［45:04］</div></div>
+</section>
+
+<section class="chapter" id="sec-flow">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">00:00–05:00</span>
+  <h2 class="ct">2. 先把投標拆成可以交接的工作</h2>
+  <p class="cd">開場先回到「人工投標」本來怎麼做，因為要分工給 AI，得先知道工作可以在哪裡切開。</p>
+  <p>講者把傳統流程講了一遍：先到採購網站查原始標案文件、登入看有哪些案子；領標書要用自己的帳號登入，所以<b>叫 Agent 自己去領標目前不太順</b>，助理型的瀏覽器 Agent 或許可以代勞。接著決定要不要參與，投標前寫服務建議書、反覆核對附件，最後還有評選簡報。簡報第 7 頁把這條線整理成七步：</p>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">步驟</th><th>要做的事</th><th>誰適合做</th></tr>
+    <tr><td>1. 查標案、正式文件</td><td>找公告、取得完整招標文件</td><td>AI 搜尋，人回官方網站核對</td></tr>
+    <tr><td>2. 規格、資格與評審</td><td>拆需求、看資格、預算與期程</td><td>AI 拆解，人確認</td></tr>
+    <tr><td>3. 決定是否參與</td><td>資料不足時不要直接開寫</td><td><b>人</b></td></tr>
+    <tr><td>並行三線</td><td>資格與附件／成本估算與報價／內容搜尋與撰寫建議書</td><td>不同 AI 各做一線</td></tr>
+    <tr><td>4. 投標前交叉檢查</td><td>跨文件核對數量、金額、附件</td><td>另開對話讓 AI 反查</td></tr>
+    <tr><td>5. 核定、送印與封裝</td><td>內容與價格核定、印製</td><td><b>人</b></td></tr>
+    <tr><td>6. 截止前送達、留紀錄</td><td>寄出日不等於送達日</td><td><b>人</b></td></tr>
+    <tr><td>7. 服務建議書評選簡報</td><td>依送件定稿做簡報、練答詢</td><td>AI 做稿，人上台</td></tr>
+  </table></div>
+  <figure class="shot">
+    <img src="ep65-img/01-ai-division.jpg" alt="簡報第 8 頁：AI 分工流程與人工確認點" loading="lazy">
+    <figcaption>簡報第 8 頁「AI 分工流程與人工確認點」。最上面一條黑底寫 OpenBot 負責任務、版次與交接；下面三排是 ChatGPT 查標、試算與檢核，Grok 看社群，Claude 撰寫與做簡報，OpenBot 組包；右側兩格黑底是<b>人工確認點</b>：確認參與範圍，以及補件與最後核定。箭頭代表檔案交接，不是讓 AI 自行往下跑。［02:16］</figcaption>
+  </figure>
+  <p>講者的分工構想是：<b>GPT 找標案、試算公式</b>（服務建議書不只寫背景與內容，還要有財務安排與時程圖），<b>Grok 搜尋資料</b>，<b>Claude 寫內容</b>。做法有兩種，今天都示範：一種是 OpenBot 把各家 AI 串成一個工作台，另一種是用 Muse 當指揮者，一次控制好幾個 AI 的網頁。</p>
+</section>
+
+<section class="chapter" id="sec-install">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">05:00–14:30</span>
+  <h2 class="ct">3. 把各家 AI 帳號接進同一個工作台</h2>
+  <p class="cd">OpenBot 是第三方開源的桌面工作台，賣點是把你已經付費的各家 AI 方案集中在一個地方用。</p>
+  <ol class="st">
+    <li>到官方 GitHub（CopilotKit／OpenBot）的 README 找下載按鈕，Windows、Apple 晶片 Mac、Intel Mac 各有安裝檔，也有手機版。</li>
+    <li>安裝時選<b>在這台電腦上執行</b>，依精靈完成帳號登入、元件安裝、AI 設定、啟動四段。</li>
+    <li>到設定的 <b>AI providers</b> 逐一連線：ChatGPT 可直接用方案登入，Claude、Grok 同樣用帳號授權；Gemini 目前要另外填 API 金鑰（要額外付費）。</li>
+    <li>需要更多模型時，可加一組 <b>OpenRouter</b> 金鑰，一把金鑰就能選很多家的模型。</li>
+  </ol>
+  <figure class="shot">
+    <img src="ep65-img/02-openbot-download.jpg" alt="OpenBot GitHub README 的下載區" loading="lazy">
+    <figcaption>OpenBot 官方 GitHub 的 README 下載區，依作業系統選安裝檔；講者提醒用官方連結下載，不要找來路不明的版本。畫面上的版本號是 v1.2.18。［10:01］</figcaption>
+  </figure>
+  <figure class="shot">
+    <img src="ep65-img/03-ai-providers.jpg" alt="OpenBot 設定中的 AI providers 清單，紅框標出已連線的四個" loading="lazy">
+    <figcaption>OpenBot 設定裡的「Connect another AI」。講者用紅筆圈出已接上的四個：OpenAI（ChatGPT 方案）、Anthropic（Claude 方案）、Grok 帳號與 OpenRouter 金鑰；Gemini 那一列還要另填金鑰。看這頁就知道工作台能叫得動哪些 AI。［13:01］</figcaption>
+  </figure>
+  <div class="twrap"><table>
+    <tr><th style="width:120px">接法</th><th>適合的情況</th><th>要注意</th></tr>
+    <tr><td>帳號方案登入</td><td>已經有 ChatGPT、Claude、Grok 的付費方案</td><td>帳號授權給第三方工具，要自己衡量風險</td></tr>
+    <tr><td>API 金鑰</td><td>Gemini，或想用 OpenRouter 選更多模型</td><td>按用量計費；講者說現在要先儲值 5 美元才能用〔待確認：逐字稿此處聽成「OpenBuds」，依前後畫面判斷指 OpenRouter〕</td></tr>
+  </table></div>
+  <div class="note gold">⚠️ <div><b>帳號全部掛進同一個第三方工具，是這套做法的代價。</b>講者開場就說，安裝前要想清楚：GPT、Claude、Grok 的帳號都要接進來才能用；工具畢竟裝在別人的程式上，未來帳號會不會出狀況也說不準，只是目前看起來還算穩定。</div></div>
+  <div class="note gold">🔑 <div>建 API 金鑰時，講者的習慣是<b>設到期日（例如 30 天）並一定要設額度上限</b>，避免金鑰被盜刷。示範時貼上的金鑰事後也會刪掉。</div></div>
+  <p>為什麼要這麼麻煩？講者的理由很實際：平常主力用 Claude 或 Google，ChatGPT 的訂閱就閒在那邊；接進 OpenBot 之後可以「榨乾它每一滴的能量」，讓每一份訂閱費都不浪費。</p>
+  <div class="golden">
+    <div class="q">「我稍微給它一個到期的時間，比如說30天，然後一定要選上限」</div>
+    <div class="a">［10:14］在 OpenRouter 建金鑰時的提醒，到期日和額度上限是防止被刷爆的兩道保險。</div>
+  </div>
+</section>
+
+<section class="chapter" id="sec-bots">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">14:30–17:30</span>
+  <h2 class="ct">4. 一個 Bot 一個職務：先建查標案的 Bot</h2>
+  <p class="cd">接好模型之後，下一步是「建人」：每個 Bot 就是辦公室裡一個有專職的同事。</p>
+  <ol class="st">
+    <li>在 Bots 頁按 <b>New Bot</b>，填名稱與這個 Bot 要做什麼。</li>
+    <li>選預設模型。講者先保守選 GPT、推理強度 Medium；各家大同小異，之後隨時可換。</li>
+    <li><b>可見範圍選私人</b>，只有自己看得到，不必公開給組織裡的每個人。</li>
+    <li>按 Create 後，直接用語音告訴它要做什麼，例如每天幫你看有沒有新的標案。</li>
+  </ol>
+  <figure class="shot">
+    <img src="ep65-img/04-bot-settings.jpg" alt="OpenBot 中「標案彙整bot」的設定頁" loading="lazy">
+    <figcaption>新建好的「標案彙整bot」設定頁，從上到下是 Routines（排程）、Memory（記憶）、Skills（技能）、Apps（已連的工具，這裡有 5 個）、Computer、Approvals（核准規則）。一開始都是空的，後面幾章就是在把這些格子填滿。［17:07］</figcaption>
+  </figure>
+  <div class="twrap"><table>
+    <tr><th style="width:120px">設定</th><th>用途</th><th>本堂怎麼用</th></tr>
+    <tr><td>Memory</td><td>讓 Bot 記住做過的事與偏好</td><td>做過一次查標後，叫它寫成工作記憶</td></tr>
+    <tr><td>Skills</td><td>固定步驟與規則</td><td>下載簡報技能、寫查標與撰寫的規則</td></tr>
+    <tr><td>Apps</td><td>可呼叫的外部工具</td><td>接 ToBid MCP 查標案</td></tr>
+    <tr><td>Approvals</td><td>哪些動作要先問人</td><td>每次呼叫外部工具前跳出允許視窗</td></tr>
+  </table></div>
+  <div class="note blue">💡 <div>講者形容，替 Bot 灌記憶、灌技能，跟平常在 ChatGPT、Claude 裡用專案與技能的方式「一模一樣」，差別只在這裡可以讓好幾個不同家的 AI 各自帶著自己的設定。</div></div>
+  <div class="golden">
+    <div class="q">「那我建議大家你可以選你私人看得到就好。」</div>
+    <div class="a">［15:26］建 Bot 時的可見範圍。工作用的 Bot 可能碰到公司資料，預設不要公開。</div>
+  </div>
+</section>
+
+<section class="chapter" id="sec-pcc">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">17:30–20:00</span>
+  <h2 class="ct">5. 人工查標的老路：政府電子採購網</h2>
+  <p class="cd">在讓 AI 查標之前，講者先示範人平常怎麼找案子，讓大家知道要交給 AI 的到底是哪一段。</p>
+  <p>到政府電子採購網用「標案名稱」查「AI」，可以看到各機關與 AI 有關的招標公告；有勞務案，也有採購實體設備的案子。講者提到很多公司會固定派一個人，每天上網看有沒有新標案，這正是最適合交給 Bot 的重複工作。</p>
+  <figure class="shot">
+    <img src="ep65-img/05-pcc-search.jpg" alt="政府電子採購網的招標公告查詢結果" loading="lazy">
+    <figcaption>政府電子採購網依標案名稱查「AI」的結果：每列是機關、案號、標案名稱、公告日與截止投標日，有 AI 自動化應用、輔助程式開發軟體、資料庫升級，也有大學的 AI 電腦教室與工作站採購。光看名稱分不出勞務或財物，還要點「檢視」看細節。［19:01］</figcaption>
+  </figure>
+  <p>講者也分享觀察：今年 AI 相關標案特別多，而且<b>大量擠在年底</b>。他的解釋是今年預算凍結、支用保守，機關的預算很晚才執行，所以案子集中在後面出來。</p>
+  <div class="note steel">📖 <div>預算凍結造成年底案量集中，是講者在直播中的個人觀察，本頁照原話記錄，沒有另外查證。</div></div>
+  <div class="note blue">💡 <div>簡報第 12 頁把查標的交付寫得更具體：候選清單要有案名、機關、預算、截止時間，文件清冊要記檔名、版本與取得日期；<b>缺的欄位填「待查」，不要讓 AI 補造</b>，最後一定回官方公告核對案號與截止時間。</div></div>
+</section>
+
+<section class="chapter" id="sec-tobid">
+  <span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">20:00–23:40</span>
+  <h2 class="ct">6. 接上 ToBid MCP：授權通過不等於查得到</h2>
+  <p class="cd">ToBid 是近幾個月流行的標案查詢服務，提供 MCP 讓 AI 直接查標。這一段示範接上去，也照實呈現它沒有一次成功。</p>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">ToBid MCP 工具</th><th>做什麼</th></tr>
+    <tr><td><code>search_tenders</code></td><td>搜尋標案</td></tr>
+    <tr><td><code>get_tender</code></td><td>查看單一案件資料與檔案</td></tr>
+    <tr><td><code>price_analysis</code></td><td>歷史價格參考</td></tr>
+  </table></div>
+  <p>接法是在 OpenBot 的 Apps 新增自訂 MCP，填入 ToBid 的端點後，請 Bot「連線這個 MCP 並測試」。講者特別強調<b>一定要加「測試」</b>，不然只是加上去，不知道到底通了沒有。</p>
+  <div class="code">https://api.tobid.tw/mcp</div>
+  <figure class="shot">
+    <img src="ep65-img/06-tobid-permission.jpg" alt="OpenBot 呼叫 ToBid 前跳出的允許視窗" loading="lazy">
+    <figcaption>Bot 第一次要呼叫 ToBid 查「台電」時，OpenBot 先停下來問：只允許這一次、這段對話都允許、這個 Bot 永遠允許，或拒絕。講者按了「Allow once」。這就是把關鍵動作留給人按的設計。［21:26］</figcaption>
+  </figure>
+  <p>結果 Bot 回報：MCP 已加進 OpenBot，但 ToBid 要求帳號授權，<b>沒有回傳任何標案資料</b>。講者換成直接用網址查詢也一樣卡在授權。他的判斷是 ToBid 目前只開放給部分 AI 平台連線，OpenBot 這一端還沒有可用的授權入口。</p>
+  <figure class="shot">
+    <img src="ep65-img/08-mcp-fallback.jpg" alt="標案彙整bot 回報 MCP 有回應但要求帳號授權" loading="lazy">
+    <figcaption>「標案彙整bot」的回報：透過 ToBid 端點查詢時 MCP 有回應，但 ToBid 要求帳號授權，沒有回 AI 標案；並說明 OpenBot 目前沒有提供這個連線的登入入口，重新加入同一個網址也無法取代授權。AI 誠實回報「沒查到」，比編一份清單出來好得多。［28:01］</figcaption>
+  </figure>
+  <div class="note steel">🔧 <div>這段示範沒有在 OpenBot 裡完成 ToBid 查詢，本頁照實記錄。簡報第 10 頁的驗收標準也寫得保守：先看到工具清單、做一次只讀查詢、回傳可開啟的來源，才算接通。</div></div>
+  <div class="note gold">⚠️ <div>示範時有把金鑰貼進設定欄位，講者提醒大家<b>不要把金鑰貼在公開或分享中的畫面</b>，用完就刪。</div></div>
+</section>
+
+<section class="chapter" id="sec-muse">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">23:40–28:30</span>
+  <h2 class="ct">7. 卡住就換路：改用 Muse 從瀏覽器接手</h2>
+  <p class="cd">同一件事，講者改用 Meta 推出的瀏覽器助理 Muse 再做一次，順便比較兩種做法的差別。</p>
+  <p>Muse 是 Chrome 擴充功能，裝好後在瀏覽器側邊欄開啟。它可以操作旁邊的分頁，所以能同時控制 ChatGPT 與 Gemini 的網頁。講者說他「比較貪心」，想一次叫好幾個 AI 來幫忙，Muse 剛好適合。</p>
+  <div class="twrap"><table>
+    <tr><th style="width:110px">比較</th><th>OpenBot</th><th>Muse</th></tr>
+    <tr><td>帳號放哪</td><td>各家帳號授權進 OpenBot</td><td>帳號留在自己的瀏覽器裡</td></tr>
+    <tr><td>怎麼叫 AI</td><td>每個 Bot 綁一個模型，技能與記憶分開設</td><td>側邊欄直接操作已登入的 AI 網頁</td></tr>
+    <tr><td>適合</td><td>流程固定、要重複跑的分工</td><td>臨時多工、要看得到每一步</td></tr>
+  </table></div>
+  <figure class="shot">
+    <img src="ep65-img/07-muse-tobid.jpg" alt="Muse 側邊欄連線 ToBid MCP 的對話" loading="lazy">
+    <figcaption>Muse 側邊欄裡，講者貼上 ToBid 的 MCP 網址請它「連線並測試」。Muse 回覆 ToBid 要用 OAuth 登入、不需要複製金鑰，沒有帳號可以先免費註冊，並附上「連線」按鈕。比 OpenBot 多了一個可以直接點的授權入口。［26:49］</figcaption>
+  </figure>
+  <p>授權完成後，講者提醒 ToBid 免費帳號<b>一個月只能查 20 次</b>。OpenBot 那邊被擋住也沒關係：請它改用網頁模式，直接上政府電子採購網抓資料，速度慢一點，但一樣做得到。</p>
+  <div class="golden">
+    <div class="q">「沒事，看這個卡住的時候我們就換個模式。」</div>
+    <div class="a">［26:30］MCP 連不上時的態度：同一個目標換一條路，不在一個工具上卡死。</div>
+  </div>
+</section>
+
+<section class="chapter" id="sec-skills">
+  <span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">28:30–37:30</span>
+  <h2 class="ct">8. 替每個 Bot 寫好角色、記憶與技能</h2>
+  <p class="cd">查標 Bot 跑過一遍之後，講者讓它把剛才的經過寫下來，再依同樣方式建出寫建議書與做簡報的 Bot。</p>
+  <h3>讓 Bot 把走過的路留下痕跡</h3>
+  <p>講者請查標 Bot 把剛才做的事整理成自己的工作說明檔（agents.md）與 Skill，變成「它的任務」。用意是讓它<b>走過一遍、留下痕跡</b>，下次不用從頭再教，它就知道自己負責查標案。</p>
+  <h3>建出第二個、第三個同事</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:120px">Bot</th><th>模型</th><th>給它的角色</th></tr>
+    <tr><td>標案彙整bot</td><td>GPT</td><td>查標案、整理候選清單</td></tr>
+    <tr><td>服務建議書</td><td>Claude</td><td>熟悉中華民國政府採購服務建議書寫作規格的專家顧問，負責撰寫內容、評估、時程與預算相關段落</td></tr>
+    <tr><td>簡報</td><td>依需求選</td><td>依簡報技能把內容做成簡報</td></tr>
+  </table></div>
+  <p>建服務建議書 Bot 時，講者用語音口述人設：扮演專家角色，熟悉政府電子採購網的服務建議書寫作模式與規格，包含整體評估、經驗評估、財務、時程圖與預算計算，最後一樣請它寫成自己的 agents.md。</p>
+  <figure class="shot">
+    <img src="ep65-img/10-proposal-bot.jpg" alt="服務建議書 Bot 的首頁與第一個任務" loading="lazy">
+    <figcaption>「服務建議書」Bot 的首頁：上方是它的人設摘要（政府採購服務建議書專家顧問，熟悉招標作業），標示 Private。下方是講者交辦的第一件事，畫面顯示它用平行搜尋走了 11 個步驟，正在查 12/01–12/12 與 AI 導入教學相關的公告。［43:47］</figcaption>
+  </figure>
+  <div class="code">@服務建議書 找標案 要做 AI導入教學 12/01-12/12</div>
+  <h3>技能不用自己寫：先找現成的</h3>
+  <p>做簡報的技能，講者選擇直接下載，「比較快，都不用自己建」。他請 ChatGPT 到 GitHub 列出星星數最多的五個簡報製作技能，挑了一個後交給 OpenBot：<b>安裝並使用</b>。服務建議書 Bot 也一併搭配這個技能。</p>
+  <figure class="shot">
+    <img src="ep65-img/09-ppt-skill.jpg" alt="GitHub 上的 guizang-ppt-skill 專案頁" loading="lazy">
+    <figcaption>講者從 ChatGPT 的推薦清單點進 GitHub 上的 guizang-ppt-skill 專案（op7418 開發），右側可看到約 3.1 萬顆星。這種公開的技能可以直接交給 OpenBot 安裝，比自己從零寫快。［35:31］</figcaption>
+  </figure>
+  <div class="note gold">⚠️ <div>安裝別人寫的技能前，先看它包含哪些程式與會讀哪些資料。星星多代表受歡迎，不代表適合你的資料環境。</div></div>
+  <div class="note blue">💡 <div>簡報第 11 頁另外示範一個自訂技能「投標前檢核」：輸入規格、建議書、預算與附件，逐條核對後列出問題位置與修正責任，<b>缺件就列待補，不准填成已符合</b>。驗收標準是它能抓出案例中刻意缺的那份實績完成證明。</div></div>
+</section>
+
+<section class="chapter" id="sec-multitask">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">37:30–44:30</span>
+  <h2 class="ct">9. 多工示範：一個指揮者同時派兩個 AI</h2>
+  <p class="cd">這是整堂最熱鬧的一段：Muse 在側邊欄當指揮，左邊叫 ChatGPT 深入查案子，右邊叫 Gemini 做服務建議書封面。</p>
+  <ol class="st">
+    <li>先請 GPT 找一批標案，講者評估後挑了勞動部勞動力發展署轄下分署的 AI 人才培訓勞務案。</li>
+    <li>告訴 Muse「先深入查第 1 案」，它就切到 ChatGPT 分頁查案件細節。</li>
+    <li>同時用語音交代：「請在 Gemini A4 封面填入我的第一案標案名稱」，Muse 再切到 Gemini，用 Nano Banana 3 產生封面。</li>
+    <li>兩邊做完，Muse 把 GPT 的草稿與 Gemini 的封面收回來，組成一份 Word 初版。</li>
+  </ol>
+  <figure class="shot">
+    <img src="ep65-img/11-muse-multitask.jpg" alt="Muse 同時控制 ChatGPT 與 Gemini 兩個分頁" loading="lazy">
+    <figcaption>三欄並排：左邊 ChatGPT 列出第一案的案名、預算與機關，中間 Gemini 正被接手產生 A4 封面，右邊 Muse 側邊欄記著剛下的兩道指令「先深入查第 1 案」與「請在 Gemini A4 封面填入我的第一案標案名稱」。一個指揮者，兩個 AI 同時在做事。［41:31］</figcaption>
+  </figure>
+  <p>講者也讓 OpenBot 的服務建議書 Bot 平行查同一段期間的公告。它的回報很有參考價值：先<b>自己更正</b>前一輪的查詢範圍（已讀完 12/01–12/11 的公告，12/12 當天還沒有新公告），直說「仍沒有案名直接是 AI 導入教學／培訓的新案」，再補列三件可以評估的 AI 相關勞務案，各附機關、預算、公告與截止時間，並主動說明自己<b>只讀了公告、還沒讀招標文件</b>。</p>
+  <figure class="shot">
+    <img src="ep65-img/12-tender-shortlist.jpg" alt="服務建議書 Bot 更正範圍並列出候選標案" loading="lazy">
+    <figcaption>服務建議書 Bot 的回報以「Correction」開頭，先修正查詢日期範圍並說明結論不變，再列出三件候選案與各自的預算、截止時間與決標方式，同時交代「只讀了公告、未讀招標文件」。會更正自己、會說清楚讀到哪裡的 AI，才敢讓它接著寫。［48:37］</figcaption>
+  </figure>
+  <div class="note steel">📖 <div>畫面上的標案名稱、機關、預算與案號都是政府採購的公開公告資訊，僅作為示範紀錄；標案狀態會變動，引用前請回官方公告查最新內容。</div></div>
+</section>
+
+<section class="chapter" id="sec-human">
+  <span class="chip" style="background:linear-gradient(90deg,var(--pink),var(--accent))">42:30–48:30</span>
+  <h2 class="ct">10. 付款與核定留給人，Skill 讓分工能重來</h2>
+  <p class="cd">多工跑起來之後，講者停下來講兩件事：哪些事一定要人來做，以及怎麼讓這套分工下次能自動重跑。</p>
+  <h3>要錢的、要簽的，交回給人</h3>
+  <p>Muse 下載投標須知時，遇到要付費領標（講者說大約 20 元）。它可以代填付款，但講者喊停：<b>付款與領標由他自己處理</b>，Muse 繼續整合 GPT 的內容，先產出一份 Word 初版。Muse 也照做，回覆「付款和領標你處理」，並說明待確認的假設會在文件中保留標示。</p>
+  <div class="golden">
+    <div class="q">「我去處理。這個交給我。」</div>
+    <div class="a">［46:00］AI 準備替他付領標費時，講者把付款收回自己手上，其餘整合工作讓 AI 繼續。</div>
+  </div>
+  <p>他也提醒，AI 給的只是初版。真的想得標，要回頭對照案子的需求，把課程設計、時數、人數寫得很詳細；需求書裡還沒確定的數字，不能讓 AI 自己填。</p>
+  <h3>做一次，就讓它記得</h3>
+  <p>有人會問：這一串能不能變成自動化的 Skill？講者說當然可以。照「選標案、填報告」做一次之後，叫它寫成工作記憶，下次它就記得。他特別點出 OpenBot 的 Bot 有三層設定：<b>人格特質、專家靈魂、記憶</b>，「這個可能比較少人會跟大家講」。</p>
+  <div class="note steel">🔧 <div>三層設定在介面上的正式名稱，錄影中只有口頭帶過，本頁照講者原話記錄〔待確認：實際選單名稱〕。</div></div>
+  <h3>另一個指揮者：Cue</h3>
+  <p>講者也提到 Manus 推出的 Cue 桌面助理可以做類似的整合，而且<b>能連 LINE</b>；他說 Muse 目前只能連 WhatsApp。現場打開 Cue 時，Windows 防火牆跳出存取網路的確認視窗，也是要人按的。</p>
+  <div class="golden">
+    <div class="q">「然後可能要一個指揮的。這樣你會比較輕鬆。」</div>
+    <div class="a">［45:44］講者整理自己的設定順序：先想工作流，再讓每個 AI 搭配自己的技能，最後一定要有一個指揮者。</div>
+  </div>
+</section>
+
+<section class="chapter" id="sec-onestop">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">48:30–52:09</span>
+  <h2 class="ct">11. 一條龍 Bot 與分工 Bot 怎麼選</h2>
+  <p class="cd">收尾時講者比較兩種組法，並把這套方法推到投標以外的工作。</p>
+  <div class="twrap"><table>
+    <tr><th style="width:110px">組法</th><th>怎麼做</th><th>適合</th></tr>
+    <tr><td>分工 Bot（今天示範）</td><td>每個 Bot 一個職務，開新對話把需要的 Bot 一起叫進來，或由 Muse 指揮</td><td>還在摸索流程，想看清楚每一步誰做了什麼</td></tr>
+    <tr><td>一條龍 Bot</td><td>只建一個 Bot，把「誰查標、誰看資料、誰試算、誰撰寫、誰整合金額」整條流程寫進設定</td><td>流程已經固定，要一口氣跑完</td></tr>
+  </table></div>
+  <p>講者自己偏好用 Muse 指揮，因為「比較看得到」，而且有一個總指揮在，他不用一直守在旁邊；工作流都建好時，也可以全部交給 OpenBot 一口氣跑完。兩者還能互相搭配：OpenBot 可以當 Muse 底下的執行者。</p>
+  <div class="golden">
+    <div class="q">「就是可以把流程先寫好，你可以試一下一條龍可以做什麼。」</div>
+    <div class="a">［50:28］今天先示範個別分工，一條龍版本留給大家回去試。</div>
+  </div>
+  <p>最後他提醒：這套思考不一定只用在投標。寫計畫書也是同樣的問題，誰負責做什麼，依你的計畫需求重新分配就好。</p>
+</section>
+
+<section class="chapter" id="sec-slides-a">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">簡報第 6、9、13、15 頁</span>
+  <h2 class="ct">12. 簡報補充一：人工監督與需求對照表</h2>
+  <p class="cd">直播一小時只夠示範前半段。簡報另外準備了一個完全虛構的教學案例，把後半段的做法寫完整；以下整理其中最關鍵的觀念。</p>
+  <div class="note steel">📖 <div>簡報的練習案例（4 場、每場 3 小時、120 人次名額、12 週、含稅上限 60 萬元）與所有廠商資料都是<b>教學設定</b>，不是真實標案，也不是法規規定。</div></div>
+  <h3>人要怎麼「在場」：三種參與方式</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">參與方式</th><th>人怎麼參與</th><th>投標工作的安排</th></tr>
+    <tr><td>In the loop</td><td>指定的決策前，要人審核放行</td><td>報價、用印、送件，先由負責人核定</td></tr>
+    <tr><td>On the loop</td><td>AI 執行中，人監看、可暫停或改派</td><td>查標、摘錄、比對與初稿整理</td></tr>
+    <tr><td>Out of the loop</td><td>執行中沒有人能即時介入</td><td>本課的對外行動<b>不採</b>這種安排</td></tr>
+  </table></div>
+  <p>監督要做得到四件事：<b>看得到進度、留得下紀錄、停得下來、再核定一次</b>。遇到版本衝突、來源不明、超出預算或缺證明，就停下來回報，不讓 AI 自己往下走。只在事後收到通知、或看得到卻改不了，都不算有效監督。</p>
+  <h3>先建資料夾與交接單，AI 才接得住</h3>
+  <ul class="pt">
+    <li><b>五個資料夾</b>：原始文件、研究、草稿、核定、送件。原始資料不覆寫，分析與修訂放另一個資料夾。</li>
+    <li><b>每次交接都寫</b>：任務與接手角色、輸入檔名與版次、已核定條件、可引用的證據與還缺的資料、輸出格式與完成標準。</li>
+  </ul>
+  <h3>把規格拆成需求對照表，再請 Claude 寫</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">需求（教學案例）</th><th>建議書回應</th><th>完成證據</th></tr>
+    <tr><td>R01：4 場，每場 3 小時</td><td>課程與人力安排</td><td>場次表合計 12 小時</td></tr>
+    <tr><td>R04：教材於授課前 7 日交付</td><td>教材製作與交付期程</td><td>4 份教材原檔與 PDF</td></tr>
+    <tr><td>R07：至少 1 件實績證明</td><td>團隊經驗與資格附件</td><td>外部完成證明<b>目前待補</b></td></tr>
+  </table></div>
+  <p>每一列都要寫清楚來源條次、對應的評審項目與配分、建議書哪一章回應、要附什麼證明、目前狀態。R07 是刻意留的陷阱：公司只有實績摘要，沒有外部完成證明，<b>不能只憑摘要就打勾</b>。</p>
+  <h3>RAG：先找依據，再生成</h3>
+  <ol class="st">
+    <li>準備：原始文件保留案號與版次，切塊時保留條次與表格，建索引時記下來源位置。</li>
+    <li>提問：依問題檢索相關片段，必要時重新排序，再把「問題＋片段」交給模型生成，回答附上來源位置。</li>
+    <li>回查：例如問「每場教材何時提交？」，答案要能指回「授課前 7 日」的那一條，並核對有沒有其他條文衝突。</li>
+  </ol>
+  <div class="note gold">📌 <div>簡報特別強調：<b>把附件上傳給 AI，不等於已經做了 RAG</b>。沒有回查來源與版本，就不能說答案有依據。</div></div>
+  <h3>Grok 查社群：只當線索，不改規格</h3>
+  <p>簡報第 14 頁讓 Grok 查公開 X 貼文與網頁，蒐集公部門使用 AI 的學習痛點。每筆要留網址、日期、作者類型與主張，原始說法與 AI 分析分欄；找不到就寫資料不足。社群觀察只能拿來設計課程，<b>不能直接改寫招標規格</b>，也不能把貼文比例當成民意比例。</p>
+</section>
+
+<section class="chapter" id="sec-slides-b">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">簡報第 16–21 頁</span>
+  <h2 class="ct">13. 簡報補充二：成本、檢核、送件與評選簡報</h2>
+  <p class="cd">建議書寫完不是終點。簡報後半把「算錢、反查、送件、上台」四關都設了人工核定點。</p>
+  <h3>ChatGPT 建可覆算的成本模型</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:170px">計算項目（教學假設）</th><th>金額（元）</th></tr>
+    <tr><td>直接成本</td><td>400,000</td></tr>
+    <tr><td>管理費 10%</td><td>40,000</td></tr>
+    <tr><td>內部預備成本 5%</td><td>20,000</td></tr>
+    <tr><td>預計利潤</td><td>40,000</td></tr>
+    <tr><td>未稅報價</td><td>500,000</td></tr>
+    <tr><td>示範稅額 5%</td><td>25,000</td></tr>
+    <tr><td><b>含稅報價</b></td><td><b>525,000</b>（距含稅上限 600,000 尚餘 75,000）</td></tr>
+  </table></div>
+  <ul class="pt">
+    <li>小計與總額<b>都用公式</b>，改一個單價就能看到總計跟著變。</li>
+    <li>空白代表待估，<b>不能用 0 掩蓋缺資料</b>；機關已提供的場地、電腦與網路不能再編租金。</li>
+    <li>Claude 在建議書裡新增的承諾，都要回成本表檢查，沒有估價的不能默認免費。</li>
+  </ul>
+  <h3>Claude 逐章撰寫：先核定大綱</h3>
+  <p>上傳需求對照表、證據、公司資料與成本表後，第一輪只要大綱：每章標需求編號、證據、成果與缺件，<b>不要立即生成全文</b>。大綱核定後才逐章寫，每個段落都要回答四個問題：要解決什麼問題、誰在何時用什麼方法完成、交付什麼與怎麼確認、對應哪條需求與哪筆成本。</p>
+  <h3>另開對話做投標前交叉檢查</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:90px">檢查面向</th><th>示範錯誤</th><th>應如何處理</th></tr>
+    <tr><td>數量</td><td>草稿寫 5 場，規格要求 4 場</td><td>回到 R01，連動修正成本與期程</td></tr>
+    <tr><td>金額</td><td>草稿寫 510,000，試算是 525,000</td><td>指出差異與位置，由負責人核定同一個金額</td></tr>
+    <tr><td>證明</td><td>只有實績摘要，缺外部完成證明</td><td>保留待補狀態，不得直接判定符合</td></tr>
+  </table></div>
+  <p>檢核要<b>另開一個對話</b>，讓 AI 從原始要求讀起，而不是只讀撰稿者的摘要。正向檢查完再做逆向：逐條讀需求，找建議書沒回應的；逐項讀建議書承諾，找沒有成本、負責人或期限的。</p>
+  <h3>送件與評選簡報</h3>
+  <ul class="pt">
+    <li><b>紙本案件</b>：核定稿轉 PDF 逐頁試印，依規定份數裝訂封裝，核對附件、簽章與案號，截止前送達並留紀錄。<b>郵寄寄出日不等於送達日。</b></li>
+    <li><b>允許電子投標時</b>：先確認格式、簽章與大小限制，上傳後核對系統收件憑據；另須遞送的文件仍照規定辦。</li>
+    <li><b>評選簡報</b>：由 Claude 依核定稿整理成需求與方法、課程設計、團隊與實績、期程與品質、報價合理性、成果與驗收六個主題，ChatGPT 逐頁核對數字與承諾，主講人練習答詢，<b>答不出的問題交負責人回答</b>。</li>
+  </ul>
+  <div class="note gold">⚠️ <div>教學案例到最後都缺實績完成證明，所以簡報明說：只能整理一份「標有缺件」的教學印製包，<b>不能宣稱已正式送件</b>。正式案件一律依個案招標文件的規定辦理。</div></div>
+</section>
+
+<section class="chapter" id="sec-real">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">TAKEAWAYS</span>
+  <h2 class="ct">14. 這堂課真正在教的事</h2>
+  <h3>一、先畫工作流，再找 AI</h3>
+  <p>講者的設定順序是固定的：先想清楚工作怎麼走，再決定每一段交給誰。投標可以拆成查標、拆規格、試算、撰寫、檢核、送件、簡報，拆得出交接點，AI 才接得住。</p>
+  <h3>二、每個 AI 一個職務，帶著自己的技能</h3>
+  <p>Bot 就是辦公室裡的同事：一個查標、一個寫建議書、一個做簡報。讓它做過一遍再寫成記憶與技能，下次不用重教；現成的技能可以下載，但安裝前要看清楚它做什麼。</p>
+  <h3>三、工具會卡住，目標不變就換路</h3>
+  <p>ToBid 在 OpenBot 裡沒有授權入口，就改用 Muse，或讓 Bot 用網頁模式直接查採購網。AI 誠實回報「沒查到」，比交一份看起來完整的假清單有價值。</p>
+  <h3>四、一定要有一個指揮者</h3>
+  <p>不管是 Muse、OpenBot 的一條龍 Bot，還是你自己，總要有人掌握全局、分派任務、收回成果。指揮者存在，人才能放手讓 AI 並行。</p>
+  <h3>五、要錢、要簽、要對外的，留給人</h3>
+  <p>付費領標、報價核定、用印送件、評選答詢，都停在人手上。AI 可以替你準備到最後一步，但按下去的那一下由你負責。</p>
+</section>
+
+<section class="chapter" id="sec-quotes">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--rose))">QUOTES</span>
+  <h2 class="ct">15. 老師金句</h2>
+  <div class="golden"><div class="q">「但是它還是有一些風險存在。」</div><div class="a">［05:38］介紹 OpenBot 安裝前先講代價：各家帳號都要接進同一個第三方工具。</div></div>
+
+  <div class="golden"><div class="q">「我稍微給它一個到期的時間，比如說30天，然後一定要選上限」</div><div class="a">［10:14］建 API 金鑰的兩個習慣，防止金鑰被盜刷。</div></div>
+
+  <div class="golden"><div class="q">「那我建議大家你可以選你私人看得到就好。」</div><div class="a">［15:26］建 Bot 時的可見範圍設定。</div></div>
+
+  <div class="golden"><div class="q">「沒事，看這個卡住的時候我們就換個模式。」</div><div class="a">［26:30］ToBid 在 OpenBot 連不上時，改走另一條路完成同一個目標。</div></div>
+
+  <div class="golden"><div class="q">「他有一些限制，就是一個月20次。」</div><div class="a">［27:26］提醒 ToBid 免費帳號的查詢次數上限。</div></div>
+
+  <div class="golden"><div class="q">「做一次之後讓它記得。」</div><div class="a">［42:54］回答「能不能變成自動化 Skill」：跑過一遍，再叫它寫成工作記憶。</div></div>
+
+  <div class="golden"><div class="q">「先考慮我的工作流要怎麼做。」</div><div class="a">［45:04］講者設定多 AI 分工的第一步。</div></div>
+
+  <div class="golden"><div class="q">「我去處理。這個交給我。」</div><div class="a">［46:00］AI 要代付領標費時，講者把付款收回自己手上。</div></div>
+
+  <div class="golden"><div class="q">「記得你需要的是有一個指揮的人來協助這些事情。」</div><div class="a">［48:05］比較 Muse 與其他整合工具後的共同結論。</div></div>
+
+  <div class="golden"><div class="q">「可以用這個模式來思考一下，這些工具不一定要用在投標的。」</div><div class="a">［51:50］收尾時把方法推廣到寫計畫書等其他工作。</div></div>
+</section>
+
+<section class="chapter" id="sec-src">
+  <span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span>
+  <h2 class="ct">16. 資料來源與整理說明</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">來源</th><td>2026/12/12 直播錄影單段，全長 52 分 9 秒；配套課程簡報 20 頁</td></tr>
+    <tr><th>整理方式</th><td>全程本機處理：擷取 101 個關鍵畫面、產生 477 段逐字稿，再依逐字稿與簡報手寫章節目錄</td></tr>
+    <tr><th>時間戳</th><td>章節標籤與引文後方的［mm:ss］對應錄影播放器時間；第 12、13 章取自簡報，標的是簡報頁碼</td></tr>
+    <tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr>
+  </table></div>
+
+  <h3>已知限制，請先看過再引用</h3>
+  <ul class="pt">
+    <li><b>逐字稿是機器產生的</b>，人名與工具名會聽錯。有畫面或簡報可佐證的已修正（例如 Cloud→Claude、2B／TO BE→ToBid、MUSE／News→Muse、Cute→Cue、Jumera→Gemini、NALO BALA 3→Nano Banana 3，共 6 類）；<b>不確定的一律標〔待確認〕，沒有猜測補詞</b>。</li>
+    <li>錄影中有數段語音辨識產生的重複幻覺（連串的「再」字與無意義英文），整理時已整段捨棄，不會出現在本頁。</li>
+    <li>老師金句保留口語原話；畫面上的 AI 回覆與標案資訊取自錄影畫面，可能有截圖解析度造成的誤讀。</li>
+    <li>逐字稿中出現的學員與與會者稱呼，本頁一律隱去。</li>
+    <li>課堂截圖已裁掉線上會議的與會者欄、作業系統工作列與瀏覽器上緣；含帳號、電子郵件或金鑰清單的畫面不收錄。</li>
+    <li>直播中 ToBid 在 OpenBot 裡沒有完成查詢，本頁照實記錄；工具介面與收費會隨版本更新，操作前請以官方說明為準。</li>
+    <li>本堂沒有課後作業；簡報練習案例全為虛構，不可當成真實標案或法規依據。</li>
+    <li>引用到作業、貼文或簡報之前，請對照錄影原始段落再確認一次。</li>
+  </ul>
+  <div class="note gold">🔒 <div><b>原始錄影、簡報檔與逐字稿不放在這一頁。</b>版權屬原講者與課程方；若講者或課程方希望調整或撤下內容，來信告知即刻處理。</div></div>
+</section>
+
+</article>
+</div>
+
+<footer>
+  <p>📝 EP65 課堂筆記 · 生成式 AI 應用電台 · 竹貞整理</p>
+  <p>依錄影關鍵畫面＋全程逐字稿＋課程簡報整理 · <a href="ep65-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">🏠 回直播筆記</a></p>
+</footer>
+
+</body>
+</html>
