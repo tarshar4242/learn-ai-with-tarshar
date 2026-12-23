@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>原禎老師分享會課堂筆記｜訊息差與情緒價值：Muse AI 兩週使用心得</title>
+<meta name="description" content="2026/12/23 ECF 原禎老師分享會課堂筆記：從 Grok Bot 再出發，比較 Muse AI 兩週使用心得，談 Token 焦慮與 Token 自由、訊息差的三觀、CES 2027 資料轉化、作品總覽網站與自動日報、空間與代理互通、MQTT 與 3D 小島，以及自我揭露的反思。後段由益師傅補充 CES 長壽科技影片與空間應用。依 109 分鐘錄影、72 張關鍵畫面、328 格每 20 秒安全畫面與 1706 段逐字稿整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#5B4A8A; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="btn" href="../index.html" style="border-color:#cfc6de" onclick="if(history.length>1){history.back();return false}">← 回上一頁</a>
+  <b>📝 原禎老師分享會課堂筆記</b>
+  <div class="right"><a class="btn" href="s4-yuanzhen1223-ai-skills.html">🗺️ 互動技能地圖</a></div>
+</div>
+
+<header class="hero">
+  <span class="ep">ECF · 第四季 · 12 月 原禎老師分享會</span>
+  <h1>訊息差與情緒價值：用 Muse AI 兩週，<span>把歷程變成作品</span></h1>
+  <p class="lead">同一份公開資料，經過你的轉化就是訊息差；同一段 AI 對話，敢不敢外顯就是情緒價值。<br>張原禎老師從 Grok Bot 的 Token 焦慮講到 Muse AI 的 Token 自由，再把兩週歷程做成作品總覽、自動日報、Email 互通的代理與接上 MQTT 的 3D 小島；後段由益師傅補充 CES 2027 長壽科技影片與空間應用。<br>本頁依<b>109 分鐘錄影、72 張關鍵畫面、328 格每 20 秒安全畫面與 1706 段逐字稿</b>整理，重點段落附影片時間戳。</p>
+  <div class="meta">
+    <span>📅 2026/12/23（三）晚間錄影</span>
+    <span>👤 講師：張原禎（大學塾 · ET 趣味人）</span>
+    <span>⏱️ 全長 1 小時 49 分</span>
+    <span>🧩 主題：Muse AI × 訊息差 × 歷程外顯</span>
+    <span>🔰 已用過 Grok 或 Muse 的進階使用者</span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="t">目 錄</div>
+  <a href="#sec-info">0. 課程資訊與教材</a>
+  <a href="#sec-overview">1. 一張圖看懂這堂</a>
+  <a href="#sec-restart">2. 從 Grok Bot 再出發</a>
+  <a href="#sec-token">3. Token 焦慮與 Token 自由</a>
+  <a href="#sec-three">4. 訊息差的三觀</a>
+  <a href="#sec-ces">5. 從 CES 官網到試算表再到泡泡圖</a>
+  <a href="#sec-portfolio">6. 作品總覽與自動日報</a>
+  <a href="#sec-space">7. 空間、構想與網路</a>
+  <a href="#sec-mail">8. 兩個 Muse 用 Email 互通</a>
+  <a href="#sec-iot">9. 回到 IoT：MQTT 與 3D 小島</a>
+  <a href="#sec-gap">10. 訊息差、認知差、價值差</a>
+  <a href="#sec-disclosure">11. 自我揭露於 FB × Muse</a>
+  <a href="#sec-response">12. 益師傅回應與遊戲展示</a>
+  <a href="#sec-longevity">13. CES 2027 長壽科技影片</a>
+  <a href="#sec-objects">14. 空間當物件：儀表板與圖譜</a>
+  <a href="#sec-real">15. 這堂課真正在教的事</a>
+  <a href="#sec-quotes">16. 老師金句</a>
+  <a href="#sec-src">17. 資料來源與整理說明</a>
+</nav>
+
+<article>
+<section class="chapter" id="sec-info">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--cyan))">COURSE INFO</span>
+  <h2 class="ct">0. 課程資訊與教材</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:120px">課程名稱</th><td>ECF 12 月原禎老師分享會：訊息差與情緒價值，Muse AI 兩週使用心得（與 Grok Bot 比較）</td></tr>
+    <tr><th>錄影日期</th><td>2026/12/23，錄影全長 <b>01:49:20</b></td></tr>
+    <tr><th>分享講師</th><td>張原禎（大學塾、ET 趣味人）；後段由益師傅補充 CES 長壽科技影片、遊戲與空間應用</td></tr>
+    <tr><th>本堂主題</th><td>Grok Bot 與 Muse AI 額度比較、訊息差三觀、CES 2027 資料轉化、作品總覽網站、自動日報、代理互通、MQTT 與 3D 小島、自我揭露</td></tr>
+    <tr><th>課程型態</th><td>主題分享＋現場互動＋益師傅示範與贈送</td></tr>
+    <tr><th>閱讀方式</th><td>先讀第 1、3、10、15 章抓主線；想照做作品總覽與自動日報再看第 6、8 章</td></tr>
+  </table></div>
+  <h3>📁 這包有哪些材料</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:220px">材料</th><th>用途</th></tr>
+    <tr><td>正式課堂筆記 HTML</td><td>閱讀、列印與後續編修的主要版本</td></tr>
+    <tr><td>關鍵畫面逐幀附錄</td><td>用 72 張候選畫面對照重點段落與口述，正式頁收錄其中 37 張安全畫面</td></tr>
+    <tr><td>每 20 秒完整課堂版</td><td>用 328 格安全畫面沿時間軸細看，不取代正式筆記</td></tr>
+    <tr><td>互動技能地圖</td><td>把全課改成十項可自行勾選的能力</td></tr>
+  </table></div>
+  <div class="note gold">🔒 <div><b>筆記可公開，原始錄影仍為私人素材。</b>公開包不含影片、會議名單、聊天室、學員姓名、帳號信箱、檔案總管畫面、贈送連結與訂閱優惠資訊。</div></div>
+  <div class="note steel">🔧 <div>老師的簡報為兩份 PDF 與一份 Google 簡報；分享途中 Muse 網站曾轉圈圈無法載入，老師改用公開網址示範，本頁依實際播出畫面整理。</div></div>
+</section>
+
+<section class="chapter" id="sec-overview">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">OVERVIEW</span>
+  <h2 class="ct">1. 一張圖看懂這堂</h2>
+  <p class="cd">整堂主線不是「Muse 比 Grok 強」，而是一個退休教師怎麼在兩週內，把額度、資料、歷程與人脈一層層轉成自己的訊息差與情緒價值。</p>
+  <div class="svgwrap">
+  <svg viewBox="0 0 980 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="從額度觀察到自我揭露的五個階段">
+    <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9B9B9B"/></marker></defs>
+    <rect x="18" y="96" width="166" height="94" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/>
+    <text x="101" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">看懂額度</text><text x="101" y="153" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Grok 每週重置</text><text x="101" y="172" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Muse 週額度＋符元</text>
+    <line x1="184" y1="143" x2="218" y2="143" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <rect x="224" y="96" width="166" height="94" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/>
+    <text x="307" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">轉化公開資料</text><text x="307" y="153" text-anchor="middle" font-size="12.5" fill="#5f5f5f">官網 → 試算表</text><text x="307" y="172" text-anchor="middle" font-size="12.5" fill="#5f5f5f">→ 報告 → 泡泡圖</text>
+    <line x1="390" y1="143" x2="424" y2="143" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <rect x="430" y="96" width="166" height="94" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/>
+    <text x="513" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">讓歷程外顯</text><text x="513" y="153" text-anchor="middle" font-size="12.5" fill="#5f5f5f">作品總覽、週軌跡</text><text x="513" y="172" text-anchor="middle" font-size="12.5" fill="#5f5f5f">自動日報、電子報</text>
+    <line x1="596" y1="143" x2="630" y2="143" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <rect x="636" y="96" width="166" height="94" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/>
+    <text x="719" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">讓代理互通</text><text x="719" y="153" text-anchor="middle" font-size="12.5" fill="#5f5f5f">兩個 Muse 用 Mail</text><text x="719" y="172" text-anchor="middle" font-size="12.5" fill="#5f5f5f">MQTT 接軟硬體</text>
+    <line x1="802" y1="143" x2="836" y2="143" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <rect x="842" y="96" width="120" height="94" rx="12" fill="#F4F3F0" stroke="#DBD9D5"/>
+    <text x="902" y="127" text-anchor="middle" font-size="15" font-weight="700" fill="#5B4A8A">決定揭露</text><text x="902" y="153" text-anchor="middle" font-size="12.5" fill="#5f5f5f">敢不敢公開歷程</text><text x="902" y="172" text-anchor="middle" font-size="12.5" fill="#5f5f5f">去識別與邊界</text>
+  </svg>
+  <figcaption>從「觀察額度」到「決定揭露」，每一步都把客觀的工具變成主觀的體會，再累積成可以分享的融觀。</figcaption>
+  </div>
+  <div class="note blue">💡 <div>如果只記得一句話，記這句：<b>資料都是公開的，差別在你有沒有把它一直轉化下去；而每一次轉化，AI 回給你的不只是結果，還有情緒價值。</b>［25:49］</div></div>
+</section>
+
+<section class="chapter" id="sec-restart">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--teal))">00:00–08:30</span>
+  <h2 class="ct">2. 從 Grok Bot 再出發：為什麼要比較</h2>
+  <p class="cd">老師 11 月 4 日在益師傅課堂上聽到 Grok Bot，三天就把額度玩到爆；這次改用 Muse AI 兩週，拿原本付費平台做得到的影片品質去要求 Muse，先給一個結論：免費狀態下大概做到八成。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/01-title-slide.jpg" alt="分享會題目投影片：訊息差與情緒價值" loading="lazy"><figcaption>題目把「訊息差」與「情緒價值」並列；老師說這是用 Muse 兩週後，斗膽想把兩個觀念一起談。［08:17］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/03-grokbot-workflow.jpg" alt="以 Grok Bot 為核心、生成影片為專案目標的流程圖" loading="lazy"><figcaption>上一次的架構：Notion 資料庫放腳本與分鏡，Grok Bot 規劃協調，Google Colab 算片，成果回到專屬資料夾。［03:34］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/02-pbl-diagram.jpg" alt="Project-based Learning 多模態到 Vibe Flowing 的架構圖" loading="lazy"><figcaption>老師的 PBL 底圖：多模態素材進 Google、Notion、Grok 或 Muse，經 prompt、Gem、Skill、Agent，走到 Vibe Coding、Vibe Filming 與 Vibe Flowing。［10:35］</figcaption></figure>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/04-week-compare.jpg" alt="一週比較 Grok bot 和 Muse AI 的手寫筆記與三視角分析資訊圖表" loading="lazy"><figcaption>第一週結束時在深圳星巴克寫的筆記，交給 Gemini 畫成「三視角分析」：技術與工具生態、實踐與場域、AI 素養與人機共生。［05:08］</figcaption></figure>
+  <h3>老師看工具的三個角度</h3>
+  <ol class="st">
+    <li><b>工具的生態。</b>早期用 ChatGPT 做完事還得複製到別處；他後來偏好 Google 與 Notion，因為自己本來就活在那兩個生態系裡。［05:35］</li>
+    <li><b>拿 AI 做什麼。</b>退休後的分享、樂齡班講師、跟教授做產業導入，三種場景對工具的考量都不同。［06:18］</li>
+    <li><b>學習目標的三面向。</b>認知、技能、情意；Muse 綁在 Facebook 上，等於直接接上原有的社交網絡與 MQTT 社群的情感基礎。［07:10］</li>
+  </ol>
+  <div class="note steel">🔧 <div>老師主動說明本次分享的限制：他的 Muse <b>只通 FB</b>，沒有接 Google、Notion 或 Grok，因為一開始就踩死新聞安全性與購物下單的疑慮。有些事他沒做，請讀者自行補測。［14:33］</div></div>
+  <div class="golden"><div class="q">「只要不是對岸的平台，又有免費的點數，大家的 FB 又非常活絡，我都覺得 Muse 是進可攻退可守的一個機會。」</div><div class="a">［04:49］他用影片品質當標準來比較，結論是免費方案約八成，所以值得推廣者認真看待。</div></div>
+</section>
+
+<section class="chapter" id="sec-token">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--amber))">08:30–19:15</span>
+  <h2 class="ct">3. Token 焦慮與 Token 自由：兩週額度實錄</h2>
+  <p class="cd">付費的 Grok 讓人每週想把額度用到 100% 才甘願；Muse 的週額度加上推薦碼送的「億」級符元，反而讓人感覺 Token 自由。但第二週才三天就滿了，老師也把原因問清楚。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/05-grok-usage.jpg" alt="SuperGrok 與 Grok Bot 使用量畫面" loading="lazy"><figcaption>Grok 每週三 12:41 精準重置；老師在重置前五分鐘叫它做 10 支影片，結果做完時已跨過重置點，只用掉 21%。［09:25］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/07-week2-meta-usage.jpg" alt="Muse 第二週才三天就用滿週額度的畫面" loading="lazy"><figcaption>Muse 的免費方案每週額度在第二週第三天就 100%，要等 12/23 才解封；額外符元只用 1%。［15:47］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/08-100m-tokens.jpg" alt="12/23 中午終於用超過一億符元的畫面" loading="lazy"><figcaption>老師說「千辛萬苦終於花超過一億」：自動化很快就把週額度用完，但推薦碼累積的符元玩了兩週還只用掉一億多。［18:34］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">觀察</th><th>Grok Bot（付費）</th><th>Muse AI（免費方案）</th></tr>
+    <tr><td>額度節奏</td><td>每週固定時間重置，沒花光就覺得沒回本</td><td>每週額度加上推薦碼互送的額外符元</td></tr>
+    <tr><td>週額度用完後</td><td>等下週</td><td>可以繼續用額外符元，唯一差別是<b>不能生成影片</b>，要擴充付費才行</td></tr>
+    <tr><td>看簡報有語音的影片</td><td>照一般影片算</td><td>不算真人演出的高耗能影片，走額外符元就能做</td></tr>
+    <tr><td>Muse 的解釋</td><td>無</td><td>第二週已安排很多自動化工作，所以週額度很快被用完［17:37］</td></tr>
+  </table></div>
+  <div class="note gold">⚠️ <div>老師提到互送額度與推薦碼機制，本頁不收錄任何推薦碼；額度規則是 2026/12/23 的觀察，之後可能改變。</div></div>
+  <h3>一個讓全場安靜的問題</h3>
+  <p>老師請大家打 1 或 2：<b>1</b> 是你敢把所有 AI 對話歷程公開，當成自己的歷程檔案；<b>2</b> 是有些對話不該放出去。現場兩種答案都有，他接著說等一下會給大家看他「1 等於 2」的樣子。［11:25］</p>
+  <div class="golden"><div class="q">「你就會覺得你是那種 Token 自由的人生。」</div><div class="a">［10:14］同樣是額度，付費的讓人焦慮，免費的反而讓人願意放手做自動化。</div></div>
+</section>
+
+<section class="chapter" id="sec-three">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--pink))">19:15–21:10</span>
+  <h2 class="ct">4. 訊息差的三觀：客觀、主觀、融觀</h2>
+  <p class="cd">老師從深圳 APEC 前後的變化講起：他不是在說教，只是把看到的客觀工具，加上自己的情緒、動機與能力改變，隨時間滾成新的客觀與主觀。</p>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/09-three-views.jpg" alt="手寫筆記與 Gemini 畫成的訊息差三觀資訊圖表" loading="lazy"><figcaption>左邊是老師在深圳星巴克寫的手寫筆記，右邊是交給 Gemini 整理的資訊圖表；他習慣先手寫，再讓 AI 排版。［20:55］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:110px">視角</th><th>意思</th><th>課堂例子</th></tr>
+    <tr><td>客觀</td><td>工具就是工具，不是我說的，我只是看到</td><td>Muse 的功能、額度、CES 官網資料</td></tr>
+    <tr><td>主觀</td><td>看到之後，情緒、動機與能力上的改變</td><td>「這是張原禎怎麼用 Muse」，兩週後的演變</td></tr>
+    <tr><td>融觀</td><td>隨時間與科技組合，產生新的客觀與主觀</td><td>把歷程再丟給 AI 整理，自己有不同的期待</td></tr>
+  </table></div>
+  <div class="note blue">💡 <div>這三觀在第 10 章會再展開成「訊息差、認知差、價值差」的九宮格；先記住一件事：聽別人分享時，分清楚哪些是工具的客觀、哪些是講者的主觀。</div></div>
+</section>
+
+<section class="chapter" id="sec-ces">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--cyan))">21:10–29:50</span>
+  <h2 class="ct">5. 從 CES 官網到試算表再到泡泡圖：訊息差怎麼做出來</h2>
+  <p class="cd">CES 2027 下下週才開展，但官網的參展商目錄現在就看得到。老師示範把公開資料一路轉化：官網、試算表、專題報告、影片腳本，到 Vibe Coding 出來的互動泡泡圖。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/11-ces-sheet.jpg" alt="長壽 CES 2027 參展商 Google 試算表" loading="lazy"><figcaption>在官網 Exhibitor Directory 選 Longevity 類別，捲到底、全選複製、貼到 Google 試算表，一瞬間就有約 100 筆資料。［23:24］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/13-ces-bubble.jpg" alt="CES 18 大領域技能熱詞氣泡宇宙互動網頁" loading="lazy"><figcaption>把試算表餵給 AI 做 Vibe Coding，18 大領域變成氣泡圖；點一個領域就列出底下的廠商與原始資料。［28:13］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/14-dog-cpr.jpg" alt="犬隻 CPR 胸外按壓生物力學模擬器網頁" loading="lazy"><figcaption>同一套做法也能做別的題目：到元培科大寵物管理系分享後，做了一個犬隻 CPR 胸壓模擬網頁。［29:27］</figcaption></figure>
+  <h3>老師的轉化鏈</h3>
+  <ol class="st">
+    <li>官網目錄選類別、捲到底，整頁複製貼到 Google 試算表。［23:07］</li>
+    <li>要中文就讓 AI 翻譯；先放在 Notion 當資料。［25:05］</li>
+    <li>七月時用 Antigravity 與當時的 Spark 做成專題報告與趨勢分析。［25:19］</li>
+    <li>再變成產品影片腳本，或交給益師傅式的泡泡圖做 Vibe Coding。［25:35］</li>
+    <li>生成的 HTML 以前放 Google Sites，現在直接在 Muse 發布就是網站。［28:00］</li>
+  </ol>
+  <div class="note green">✅ <div>老師的提醒：同一份資料給企業老闆、AI 講師、研究股票的人，他們產生的興趣與價值感都不同，這就是<b>價值差</b>；訊息差不是獨家，是你肯不肯把公開資料持續轉化。</div></div>
+  <div class="golden"><div class="q">「不能算獨家，因為這些都是公開的，就是你有一個自己獨特的想法，把這些資料不斷地去轉化。」</div><div class="a">［25:49］從官網的條列資料到看得到趨勢的泡泡圖，模態轉變本身就是相對優勢。</div></div>
+</section>
+
+<section class="chapter" id="sec-portfolio">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--blue))">29:50–42:50</span>
+  <h2 class="ct">6. 作品總覽與自動日報：讓 Muse 替你記錄歷程</h2>
+  <p class="cd">老師開一個空間請 Muse 整理最近的操作，第一版出來後持續加需求，長成一個公開的作品總覽網站：一週軌跡、作品清單、Muse 創意應用日報、CES 長壽科技日報，還能訂閱電子報。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/12-site-list.jpg" alt="網站分享投影片，列出大學塾互動展示、CES、Muse 日報等連結" loading="lazy"><figcaption>老師整理給大家的網站清單：Sites 類的互動展示與 CES 頁，Muse 類的長壽科技日報、創意應用日報與塾長作品總覽。［29:52］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/06-week1-track.jpg" alt="第一週軌跡：從影片到生態系 12/10 到 12/16" loading="lazy"><figcaption>第一週軌跡由 Muse 自動爬出七天做了什麼：第一天就把 Grok 的影片指令搬過來，第三天做出一本使用手冊。［12:46］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/15-daily-report.jpg" alt="看日報和 Reel 聽 Podcast 頁面，含 Muse AI 創意應用日報與 CES 長壽科技日報" loading="lazy"><figcaption>兩份日報並排：左邊每天從 FB 與 YouTube 收集十則 Muse 創意應用並加上「我能拿來做什麼」，右邊收集世界各地的 CES 新聞。［34:21］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/16-daily-issues.jpg" alt="Muse AI 創意應用日報第 4 到 6 期總頁" loading="lazy"><figcaption>每天寄一封之後就有累積總頁，每一期都可收合；排版與使用方式都是 Muse 自己做的。［39:04］</figcaption></figure>
+  </div>
+  <h3>一個娘生一個孩子：需求是怎麼長出來的</h3>
+  <ol class="st">
+    <li><b>作品清單</b>：先請 Muse 整理最近的操作活動，可搜尋。［33:21］</li>
+    <li><b>自動發 FB</b>：因為在 FB 上，就請它每天收集資料、自動貼文，還能讓人用 Email 訂閱。［33:38］</li>
+    <li><b>Podcast 與 Reel</b>：Muse 隔天主動問要不要做成 Podcast；FB 不能只放 MP3，所以變成靜態圖加聲音的 Reel，不耗影片額度。［35:37］</li>
+    <li><b>兩份日報</b>：Muse 創意應用日報有電子報，CES 長壽科技日報沒加訂閱。［36:29］</li>
+    <li><b>每週軌跡</b>：第二週到了就要求以後一週一週累積，最新日期在上面。［37:35］</li>
+  </ol>
+  <div class="note gold">⚠️ <div><b>去識別化的實際經驗。</b>老師把 Google 相簿交給 Muse 寫文章沒問題，但做影片時曾寫到具名的人名，也被公開在作品頁上；他因此跟 Muse 約定以後遇到人名一律處理掉，有些研習成果也設定不公開。［41:28］</div></div>
+  <div class="golden"><div class="q">「如果你很乾淨地在 Muse 上面去經營你的 AI 歷程，也是一個自己成長的軌跡。」</div><div class="a">［42:24］過一段時間再反問 Muse 有沒有什麼想法，他第一次覺得 AI 是一個很棒的夥伴。</div></div>
+</section>
+
+<section class="chapter" id="sec-space">
+  <span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--purple))">42:50–47:05</span>
+  <h2 class="ct">7. 空間、構想與網路：Muse 介面裡的新概念</h2>
+  <p class="cd">空間是 Muse 真正有專有名詞與功能的位置；老師兩週做了約 30 個空間，也發現側邊欄的構想、目標與剛改名的「網路」各自是一個可以想像的空間。</p>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/17-muse-space-idea.jpg" alt="對 Muse AI 空間的想像空間投影片" loading="lazy"><figcaption>老師的整理：側邊欄本身就是空間（構想與目標、網路與連接器、資料庫與素材積累）；空間則讓想像即成場域，從海砂屋、大學塾到 3D 島、訂閱與 Agent mail。［47:20］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">介面位置</th><th>老師的觀察</th></tr>
+    <tr><td>空間列表</td><td>倒著排，新的在最上面；一開始以為新作品不見了。［43:15］</td></tr>
+    <tr><td>動態消息</td><td>很客觀，跟自己用 Muse 的過程沒有直接關聯。［44:20］</td></tr>
+    <tr><td>構想與目標</td><td>有些是別人或 Muse 推薦的主題，中間會穿插你做過的事，物以類聚。［44:36］</td></tr>
+    <tr><td>網路（原連接器）</td><td>這兩天才改成 Network；益師傅邀他連結，他還沒按，因為想先有自己的策略。［45:35］</td></tr>
+  </table></div>
+  <div class="note blue">💡 <div>Muse 這個詞本來就跟想像與博物館有關；老師把人生經歷、工作經驗與身心狀況也看成空間，再讓 Muse 幫忙發想。［46:30］</div></div>
+</section>
+
+<section class="chapter" id="sec-mail">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--orange))">47:05–50:10</span>
+  <h2 class="ct">8. 兩個 Muse 用 Email 互通：代理人還不能連線時的做法</h2>
+  <p class="cd">老師問 Muse 能不能讓他的「塾長」跟益師傅的代理人互聊，答案是還不行。於是他開了第二個 FB 帳號與第二個 Muse，讓兩個代理人用電子郵件來往。</p>
+  <ol class="st">
+    <li>第一個 Muse 每天發電子報；每個 Muse 都有自己的 Email 位址。［48:25］</li>
+    <li>第二個 Muse 訂閱那份電子報，收到信就把純文字內容做成資訊圖表，並發到第二個帳號的 FB。［49:05］</li>
+    <li>第二個 Muse 再寄一份回饋給原來的 Muse，形成來回。［49:49］</li>
+  </ol>
+  <div class="note steel">🔧 <div>老師強調這還在測試中。他的原則是：<b>如果不想讓兩個代理人直接對通，就用 Mail 這種大家都看得懂的介面來通。</b>這也是「網路」功能出現前就想到的替代方案。</div></div>
+  <div class="golden"><div class="q">「Agent 不能通，那能不能 Mail 來通？」</div><div class="a">［49:49］先用最老的通訊協定把流程走通，再等平台開放代理互聯。</div></div>
+</section>
+
+<section class="chapter" id="sec-iot">
+  <span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--green))">50:10–57:50</span>
+  <h2 class="ct">9. 回到 IoT：MQTT 接上 Muse 與 3D 小島</h2>
+  <p class="cd">Mail 通了之後，老師回到 MQTT 社團的本行：把以前用 Google 三寶（YouTube、簡報、試算表）加 Webbit IoT 的作品，請 Muse 升級成 Io3T × Agentic 版本，再把社團人脈做成一座 3D 小島。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/18-google-iot.jpg" alt="結合 Google 三寶玩 IoT 投影片" loading="lazy"><figcaption>舊作：用高雄慶奇 Webduino 的 MQTT server 控制 Google 簡報、YouTube 與試算表。［50:21］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/19-io3t-agentic.jpg" alt="Io3T × Agentic 升級版投影片" loading="lazy"><figcaption>Muse 幫忙升級的版本：從 Internet of Things、Interaction on Task 到 Intelligence over Think，物報狀態、事報進度、智報意義。［51:40］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/20-ebook-cover.jpg" alt="想，就像了：十來天我與塾長 Muse AI 的共創歷程 PDF 封面" loading="lazy"><figcaption>第十天時請 Muse 整理成分享簡報，PPTX 附逐字稿，再做成約八分鐘的有聲簡報影片；老師說聲音品質聽得習慣、錯漏字不多。［51:33］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/21-3d-island.jpg" alt="3D 實驗小島：塾長 × Muse 共創場域與 MQTT" loading="lazy"><figcaption>小島從書店與攝影棚開始，加入大學塾、IoT 與 MQTT 社團的想法；要求角色卡、平面圖、3D 實景與全螢幕檢視，真的做得出來。［56:31］</figcaption></figure>
+  </div>
+  <h3>為什麼要做小島</h3>
+  <ul class="pt">
+    <li><b>人脈圖已經存在。</b>FB 上的朋友是認識的人，MQTT 社團又有主持人把大家摳在一起，從社團層級推 Agent 互動比陌生推薦合理。［54:46］</li>
+    <li><b>影片平台給的靈感。</b>有些影片平台有一群代理人在片場跑來跑去，導演、攝影、燈光、演員各司其職。［56:08］</li>
+    <li><b>目標是串接。</b>如果這樣的串接真能連到未來的空間或作品，就值得期待。［57:27］</li>
+  </ul>
+  <div class="note green">✅ <div>有聲簡報影片走的是額外符元，不會占用需要真人演出與運鏡的影片額度；只要有幾個億應該很難用完。［53:28］</div></div>
+  <div class="golden"><div class="q">「只有你沒想到，不太可能大語言模型做不到。」</div><div class="a">［57:43］3D 小島做出來的那一刻，他說自己超級開心。</div></div>
+</section>
+
+<section class="chapter" id="sec-gap">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--blue))">57:50–60:10</span>
+  <h2 class="ct">10. 訊息差、認知差、價值差：老師的總結表</h2>
+  <p class="cd">倒數第二張投影片把三觀展開成九宮格：橫向是訊息差（Search）、認知差（Self）、價值差（Social Sync），縱向是客觀、主觀、融觀。</p>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/22-gap-table.jpg" alt="訊息差、認知差、價值差乘以客觀、主觀、融觀的九宮格" loading="lazy"><figcaption>老師自己慢慢歸納的表；客觀用 WH 問句或九宮格分析，主觀是跟你有關或你想像可以怎樣，融觀是時間與科技組合後的結果。［57:57］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:90px"></th><th>訊息差 Search</th><th>認知差 Self</th><th>價值差 Social Sync</th></tr>
+    <tr><td><b>客觀</b></td><td>What、Why、How</td><td>資源、工具、平台：你知道或不知道</td><td>問題解決</td></tr>
+    <tr><td><b>主觀</b></td><td>WIIFM、What If、Why Not</td><td>數據、流程、權責：拿不拿得到數據、在流程裡怎麼介入、扮演什麼角色</td><td>情緒滿足</td></tr>
+    <tr><td><b>融觀</b></td><td>Time、Technology</td><td>智能、複利、願景：放大與加速的效果</td><td>盈餘共創</td></tr>
+  </table></div>
+  <ul class="pt">
+    <li><b>認知差</b>就是你知不知道、會不會，差別已經很大。有生成式 AI 之後，不再只靠資源壁壘，而是看你拿不拿得到數據、在流程裡介入什麼角色。［58:33］</li>
+    <li><b>價值差</b>分問題解決與情緒滿足；如果解決的問題層次高，又讓你情緒滿足，就有影響力，走向盈餘共創。［59:43］</li>
+  </ul>
+  <div class="golden"><div class="q">「訊息差你也可以是一種認知差，就是你知道不知道、你會不會，差別就很大了。」</div><div class="a">［58:33］把焦慮換成分類：先搞清楚自己卡在資訊、認知還是價值哪一層。</div></div>
+</section>
+
+<section class="chapter" id="sec-disclosure">
+  <span class="chip" style="background:linear-gradient(90deg,var(--pink),var(--rose))">60:10–62:00</span>
+  <h2 class="ct">11. 自我揭露於 FB × Muse：既然如此，就好好用</h2>
+  <p class="cd">最後一張是前一天才寫的反思。跟朋友聊天沒多久 FB 就出現廣告，大家都有經驗；現在你問 Muse、叫 Muse 做的事，遠多於你貼在 FB 上的，它掌握你腦袋裡的東西只會更多。</p>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/23-self-disclosure.jpg" alt="自我揭露於 FB x Muse AI 手寫筆記與六格漫畫" loading="lazy"><figcaption>六格：共創發文揭露更全面、告別手機偷聽舊印象、GAI 探索全程展現、Muse 當然更懂你、當好友的 Muse 互通、虛處快門共創美好。［60:09］</figcaption></figure>
+  <h3>老師的兩條路</h3>
+  <ul class="pt">
+    <li><b>切斷</b>：用另一個 FB 帳號活在另一個世界。</li>
+    <li><b>接受並善用</b>：既然會這樣，就從 FB、MQTT 社團到 Muse，把空間與人脈做更好的時序整合；他自己目前 FB 不接 Google、LINE 與其他平台，算是甘願留在 FB 裡面。［61:19］</li>
+  </ul>
+  <div class="note gold">🔒 <div>這段不是在推銷揭露，而是提醒：<b>你對 AI 說的話，比你貼出去的更多。</b>決定公開多少歷程之前，先想清楚去識別化與邊界，再回頭看第 3 章那個 1 或 2 的問題。</div></div>
+</section>
+
+<section class="chapter" id="sec-response">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--purple))">62:00–74:00</span>
+  <h2 class="ct">12. 益師傅回應：細緻的 one shot 與遊戲展示</h2>
+  <p class="cd">益師傅說每次聽原禎老師分享都會沉思許久：大家用 AI 多半是丟一個連結或一句話讓它做，老師卻是熟讀、沉澱、寫心得，再把腦袋裡的東西與連結結合呈現。</p>
+  <ul class="pt">
+    <li><b>過程才是能學的東西。</b>益師傅線下教學也會把整段對話過程給學員看，因為怎麼問才是可以學到的；老師又更進一步，連思考都外顯。［63:29］</li>
+    <li><b>長期使用才有細節。</b>沒有經過長期測試使用，不會有這些體驗；這也是為什麼準備要花一週，關鍵是使用的歷程。［66:29］</li>
+    <li><b>老師開口要的禮物</b>是益師傅那本一千多頁的程式手冊，益師傅說承諾就要做到。［64:47］</li>
+  </ul>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/24-tank-game.jpg" alt="鐵甲守城戰車遊戲畫面" loading="lazy"><figcaption>益師傅展示的戰車遊戲：每一台都有破壞力、移動與填裝速度的差異，有背景音效，V 鍵切換視角。［70:04］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/25-city-game.jpg" alt="3D 城市迷宮遊戲畫面" loading="lazy"><figcaption>另一個 3D 城市場景；益師傅說換場景時可能卡牆，請學員截圖回報，也可以拿原始碼自己請 AI 改。［71:26］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/26-markdown-editor.jpg" alt="Markdown 編輯器 v2 介面" loading="lazy"><figcaption>Markdown 編輯器已到 v3：全部語法、文件與 Markdown 互轉、專案管理與版本歷史，資料存在瀏覽器的 IndexedDB。［71:48］</figcaption></figure>
+  <div class="note steel">🔧 <div>益師傅的飛喵戰記是放著也不會死的放置型小遊戲，有四種角色與特殊技；他說場景的 3D 光影質感是花很多時間溝通出來的。課堂以投票決定先贈送戰車，其餘留到下次。贈送連結僅限當場參加者，本頁不收錄。［68:05］</div></div>
+  <div class="golden"><div class="q">「雖然 AI 會幫你做，但是重點是你要有一個劇本給它。」</div><div class="a">［71:01］益師傅在展示戰車時的提醒：成品的品質來自需求與劇本，不是來自模型本身。</div></div>
+</section>
+
+<section class="chapter" id="sec-longevity">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--cyan))">74:00–89:00</span>
+  <h2 class="ct">13. CES 2027 長壽科技影片：Muse 與 Claude 各做一支</h2>
+  <p class="cd">益師傅聽老師分享的同時，拿 CES 2027 的資料請 Muse 與 Claude 各做一支五分鐘影片，Claude 這支串接 ElevenLabs 配音，並對應到台股產業輪動。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/27-ces-longevity-title.jpg" alt="CES 2027 長壽科技產業地圖影片片頭" loading="lazy"><figcaption>片頭：AI 代理 × 照護機器人 × 連續監測 × 智慧醫院，ECF 益師傅繁體中文旁白與字幕。［75:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/28-ces-agents.jpg" alt="AI 代理走上主舞台：數位員工、高通主題演講、長壽應用" loading="lazy"><figcaption>第一條主線：代理式 AI 從 CES Foundry 走上主舞台，數位員工自己規劃、呼叫工具、完成任務。［76:00］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/29-ces-robots.jpg" alt="機器人從展示走向商業化：355 家、50,000 平方英尺專區" loading="lazy"><figcaption>機器人相關廠商約 355 家，多於汽車與移動類；市場要看的是安全、成本、維修與能不能進工廠、倉儲和醫院。［76:26］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/30-ces-154.jpg" alt="4,459 家參展商中有 154 家歸類長壽" loading="lazy"><figcaption>依 2026/12/23 查詢的官方參展商名錄，4,459 家中有 154 家把自己歸在 Longevity 分類。［78:40］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/31-ces-stocks.jpg" alt="長壽科技與台股對應表" loading="lazy"><figcaption>影片把長壽科技題材對應到台股族群，並標明「題材對應，不代表公司參展；非投資建議」。［80:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/32-bubble-2026.jpg" alt="長壽科技族群泡泡圖 2026/11" loading="lazy"><figcaption>族群泡泡圖從 CES 2023 展前推到 2027 展前：四年累計只有穿戴晶片的漲幅贏過大盤。［82:00］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-yuanzhen1223-img/33-three-points.jpg" alt="影片結尾三個重點" loading="lazy"><figcaption>三個重點：長壽是大趨勢但股價很挑人；離消費者最近的族群四年反而跌三成以上；13 個族群裡 8 個日均成交不到 1 億元，要留意流動性。［82:12］</figcaption></figure>
+  <h3>益師傅的兩支影片比較</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">面向</th><th>Muse</th><th>Claude ＋ ElevenLabs</th></tr>
+    <tr><td>專注度</td><td>給它一個方向與資訊，會很專注在那裡，可以做得很好</td><td>會自己做細節探索，像 Data Mining 一樣挖相關運用</td></tr>
+    <tr><td>學習曲線</td><td>直接可用</td><td>非得教它一次；教了會給更多，不教可能比其他平台差</td></tr>
+    <tr><td>配音</td><td>目前串 ElevenLabs 只能走 API，成本過高，所以沒串，比較不公平</td><td>串 ElevenLabs 後像自己出的旁白大片</td></tr>
+  </table></div>
+  <div class="note gold">⚠️ <div>影片中的個股、漲幅與對應族群是 AI 依公開資料整理，<b>不構成投資建議</b>；益師傅也說「買的是未來式而不是現在式」只是個人心得，不一定準確。本頁不收錄贈送連結、下載期限與訂閱優惠。</div></div>
+  <div class="golden"><div class="q">「做一個影片最重要的目的就是讓你想把它看完。」</div><div class="a">［86:34］益師傅做的是商業性質的影片，不是唯美劇情片；評量標準是觀眾有沒有看完的衝動。</div></div>
+  <div class="golden"><div class="q">「題材不等於獲利，記得回頭看營收、法規認證和訂單。」</div><div class="a">［82:40］影片旁白的結語；長壽科技需求真實，台灣也已進入超高齡社會，但股價挑人。</div></div>
+</section>
+
+<section class="chapter" id="sec-objects">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--teal))">89:00–102:20</span>
+  <h2 class="ct">14. 空間當物件：台股儀表板、資金泡泡圖與星脈圖譜</h2>
+  <p class="cd">益師傅把台股 AI 儀表板、動態產業輪動與雲端硬碟應用放進 Muse 空間，用「空間就是一個物件」解釋為什麼透過程式抓資料再讓 AI 寫結語，比直接問 AI 更可控。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/34-stock-dashboard.jpg" alt="台股 AI 主力行為判讀系統儀表板" loading="lazy"><figcaption>台股 AI 儀表板輸入代號就抓近 60 個交易日資料，產生 18 張報表；資料來自 TWSE 與 FinMind 等公開來源。［89:13］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/35-stock-bubble.jpg" alt="法人資金泡泡圖，可逐日播放" loading="lazy"><figcaption>動態版產業輪動：可以逐日播放，看某個族群是否一直穩在同一區，判斷主題是否還在。［90:49］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-yuanzhen1223-img/36-cloud-app.jpg" alt="雲端硬碟管理應用，含虛擬資料夾與匯入按鈕" loading="lazy"><figcaption>金屬質感的雲端硬碟應用：依任務、格式或日期建立虛擬資料夾；Muse 其實是扁平空間，資料夾只是管理方式。［96:33］</figcaption></figure>
+    <figure class="shot"><img src="s4-yuanzhen1223-img/37-star-atlas.jpg" alt="星脈圖譜 Nexus Atlas 知識圖譜畫面" loading="lazy"><figcaption>星脈圖譜的華麗版：兩種格式呈現、可逐層展開，益師傅說這有 Data Mining 的概念，會在課程裡再談。［101:35］</figcaption></figure>
+  </div>
+  <ul class="pt">
+    <li><b>空間就是物件。</b>以後只要告訴它每天早上幫我找某檔股票的收盤價與三大法人，Muse 會到空間裡把資訊帶進去，做完再回傳。［92:14］</li>
+    <li><b>駕馭工程。</b>益師傅用「限制它只能根據這個程式回應」來說明：數據透過 FinMind 抓回來基本上正確，再由 AI 寫結語，比直接用提示詞問準確。［92:44］</li>
+    <li><b>截圖當版型。</b>提示詞做出來還是會有小差異，先把畫面截圖給 AI 說「風格請參考這個版型」，再做下半部。［97:39］</li>
+    <li><b>收集不是截取。</b>把 YouTube 頻道的影片列在空間裡，點進去仍連回原頻道，是收集與導流，不是拿別人的內容。［96:50］</li>
+  </ul>
+  <div class="note steel">🔧 <div>益師傅也預告：想把以前 Arduino 線上燒錄的工具直接搬進空間，照顧物聯網時代的夥伴；手機剪片的銀髮族市場他也很看好。［88:38］</div></div>
+  <div class="golden"><div class="q">「空間它就是一個物件。」</div><div class="a">［92:14］把程式放進空間，Muse 就能拿它當工具，定時執行、回傳結果。</div></div>
+</section>
+
+<section class="chapter" id="sec-real">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">TAKEAWAYS</span>
+  <h2 class="ct">15. 這堂課真正在教的事</h2>
+  <h3>一、額度不是數字，是你的使用節奏</h3><p>付費額度讓人趕著用完，免費符元讓人放手做自動化；先看清楚哪些工作耗高額度（真人演出影片），哪些可以走便宜路線（有聲簡報、Reel）。</p>
+  <h3>二、訊息差來自轉化，不來自獨家</h3><p>CES 官網人人看得到，差別是誰把它貼成試算表、做成報告、畫成泡泡圖，再分送給不同需要的人。</p>
+  <h3>三、歷程本身就是作品</h3><p>讓 Muse 整理一週軌跡、作品清單與自動日報，兩週後你就有一個會自己更新的作品總覽；但要先決定公開多少，並處理人名。</p>
+  <h3>四、平台還沒開放的功能，用老方法先走通</h3><p>兩個代理人不能直接對話，就用 Email；軟硬體要互通，就回到 MQTT。先走通，再等平台補上。</p>
+  <h3>五、把心法分層：訊息、認知、價值</h3><p>卡住時先問自己：是不知道有這個工具（訊息差），是不會用或拿不到數據（認知差），還是做出來沒人覺得有價值（價值差）。</p>
+  <h3>六、空間是物件，程式是工具</h3><p>益師傅的補充：把程式放進空間，讓 AI 透過程式抓資料再寫結語，可控性比純提示詞高；劇本與需求仍然要由人給。</p>
+  <div class="golden"><div class="q">「所有的對話歷程，你敢不敢就成為你的歷程檔案的展現？」</div><div class="a">［11:31］這堂課真正的分水嶺不是工具，而是你願意把多少過程外顯出來。</div></div>
+</section>
+
+<section class="chapter" id="sec-quotes">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--rose))">QUOTES</span>
+  <h2 class="ct">16. 老師金句</h2>
+  <div class="golden"><div class="q">「只要不是對岸的平台，又有免費的點數，大家的 FB 又非常活絡，我都覺得 Muse 是進可攻退可守的一個機會。」</div><div class="a">［04:49］張原禎，用影片品質當標準比較後的結論。</div></div>
+  <div class="golden"><div class="q">「你就會覺得你是那種 Token 自由的人生。」</div><div class="a">［10:14］張原禎，對比付費 Grok 的 Token 焦慮。</div></div>
+  <div class="golden"><div class="q">「所有的對話歷程，你敢不敢就成為你的歷程檔案的展現？」</div><div class="a">［11:31］張原禎，請全場打 1 或 2 的問題。</div></div>
+  <div class="golden"><div class="q">「不能算獨家，因為這些都是公開的，就是你有一個自己獨特的想法，把這些資料不斷地去轉化。」</div><div class="a">［25:49］張原禎，訊息差的定義。</div></div>
+  <div class="golden"><div class="q">「如果你很乾淨地在 Muse 上面去經營你的 AI 歷程，也是一個自己成長的軌跡。」</div><div class="a">［42:24］張原禎，第一次覺得 AI 是很棒的夥伴。</div></div>
+  <div class="golden"><div class="q">「Agent 不能通，那能不能 Mail 來通？」</div><div class="a">［49:49］張原禎，兩個 Muse 互通的起點。</div></div>
+  <div class="golden"><div class="q">「只有你沒想到，不太可能大語言模型做不到。」</div><div class="a">［57:43］張原禎，3D 小島做出來之後的感想。</div></div>
+  <div class="golden"><div class="q">「訊息差你也可以是一種認知差，就是你知道不知道、你會不會，差別就很大了。」</div><div class="a">［58:33］張原禎，九宮格的核心。</div></div>
+  <div class="golden"><div class="q">「雖然 AI 會幫你做，但是重點是你要有一個劇本給它。」</div><div class="a">［71:01］益師傅，展示戰車遊戲時。</div></div>
+  <div class="golden"><div class="q">「你教他，他可以給你更多；但是你不教他，他可能會表現比其他平台來得差。」</div><div class="a">［83:42］益師傅，比較 Muse 與 Claude 的差異。</div></div>
+  <div class="golden"><div class="q">「空間它就是一個物件。」</div><div class="a">［92:14］益師傅，把程式放進空間的理由。</div></div>
+</section>
+
+<section class="chapter" id="sec-src">
+  <span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span>
+  <h2 class="ct">17. 資料來源與整理說明</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">來源</th><td>2026/12/23 原禎老師分享會錄影一段，全長 1 小時 49 分 20 秒</td></tr>
+    <tr><th>整理方式</th><td>全程本機處理：擷取 328 格每 20 秒畫面、72 張關鍵畫面候選、產生 1706 段逐字稿，再依推展底稿手寫章節；正式頁收錄 37 張裁切後的安全畫面</td></tr>
+    <tr><th>時間戳</th><td>章節與引文後方的［mm:ss］對應錄影播放器時間；少數畫面時間依每 20 秒序列標示</td></tr>
+    <tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr>
+  </table></div>
+  <h3>已知限制，請先看過再引用</h3>
+  <ul class="pt">
+    <li><b>逐字稿為機器辨識</b>，人名、平台名與產品名可能聽錯（例如 Grok、Colab、Webduino、ElevenLabs、Claude）；可由畫面或上下文確認者才修正，不確定處未猜測補詞。</li>
+    <li>錄影 77 分 30 秒到 82 分之間為 CES 影片播放段，逐字稿出現重複字幕，正式頁依影片畫面字幕整理，不引用該段機器辨識結果。</li>
+    <li>Muse、Grok 的方案、額度、符元與介面名稱都在變動；本頁記錄的是 2026/12/23 課堂當下說法，不代表目前仍有效。</li>
+    <li>逐字稿中的學員稱呼、提問者身分、聊天室內容、推薦碼、贈送連結、下載期限與訂閱優惠都不收入正式頁。</li>
+    <li>所有輸出畫面已逐格處理會議名單、講者視訊、帳號列、檔案總管、聊天欄與含信箱的側欄；未處理原圖不在專案內。</li>
+    <li>涉及個股、漲幅與產業輪動的內容為課堂展示，不構成投資建議。</li>
+    <li>引用課堂說法、平台政策或操作步驟前，請回原始錄影與官方文件再次確認。</li>
+  </ul>
+  <div class="note gold">🔒 <div><b>版權屬原作者與課程方。</b>筆記頁可公開分享，但原始錄影不公開；若原作者或課程方希望撤下，請告知後移除。</div></div>
+</section>
+</article>
+</div>
+
+<footer>
+  <p>📝 原禎老師分享會課堂筆記 · ECF 第四季（張原禎／大學塾 ET 趣味人）</p>
+  <p>依錄影關鍵畫面＋每 20 秒安全畫面＋全程逐字稿整理 · <a href="s4-yuanzhen1223-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="../index.html">🏠 回筆記包入口</a></p>
+</footer>
+</body>
+</html>
