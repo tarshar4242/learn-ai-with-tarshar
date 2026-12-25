@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP68 課堂筆記｜用 Gemini Agent（或 Muse）打造你的中文文獻研究助理</title><meta name="description" content="生成式 AI 應用電台 EP68（黃晨，2026/12/23 直播）。Gemini Agent 的定位與地區限制、查班機與代打電話示範、持續型 Agent 的授權代價、Gemini Live 與企業版 minis；再進到中文文獻：國圖開放書目可以程式化、華藝第四條禁止自動化、核心期刊官網是替代來源，實測把 MCP＋Skill 技能包交給 Gemini Agent、Cue 與地端 Agent，最後示範到 GitHub 找現成 MCP。依同場錄影後 28 分 52 秒 86 張關鍵畫面＋377 段逐字稿＋37 頁簡報整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#2f6f8f; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head>
+<body>
+<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" style="border-color:#c5d8e3" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP68 課堂筆記</b><div class="right"><a class="btn" href="ep68-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · EP68 · 用 Gemini Agent（或 Muse）打造中文文獻研究助理</span><h1>先談搜尋，再談下載：<span>能找到書目，不等於能自動拿到全文</span></h1>
+<p class="lead">這一集分兩段。前半介紹 Google 在 12 月 14 日推出、台灣還沒上架的 <b>Gemini Agent</b>：它不是聊天模式，是持續型的 Agent，為 Google 自家生態鏈量身打造，老師示範查班機、比價與代打電話，也提醒它的授權「關不掉」。<br>後半進到<b>中文文獻</b>：國圖碩博士論文有政府開放平台的書目 CSV 可以程式化搜尋，華藝線上圖書館的第四條明文禁止自動化，所以老師把自己寫的 <b>MCP＋Skill 技能包</b>設計成「先搜尋，再談下載；華藝沒有的回到期刊官網找」，現場丟給 Gemini Agent、Cue 和地端 Agent 各跑一次，最後示範到 GitHub 找現成的 MCP。<br>本頁依<b>同場錄影後 28 分 52 秒、86 張關鍵畫面、377 段逐字稿與 37 頁簡報</b>整理，時間戳沿用整段錄影的播放器時間。</p>
+<div class="meta"><span>📅 2026/12/23（三）上午直播，接在 EP67 之後</span><span>👤 講師：黃晨（生成式 AI 應用電台）</span><span>⏱️ 本集約 29 分（錄影 42:57–71:49）</span><span>🧩 主題：Gemini Agent × 國圖與華藝 × MCP＋Skill</span><span>🔰 研究生友善</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-agent">2. Gemini Agent 是什麼：四個地區，為 Google 生態鏈量身打造</a><a href="#sec-demo">3. 示範：Agent 出現在側欄，查班機到訂票</a><a href="#sec-cost">4. 持續型 Agent 的代價：授權關不掉，不想用就別點</a><a href="#sec-phone">5. 比價與代打電話：限美加澳紐</a><a href="#sec-live">6. Gemini Live 邊看邊聊邊執行，企業版還有 minis</a><a href="#sec-twopaths">7. 中文文獻兩條路：國圖開放書目 vs 華藝第四條</a><a href="#sec-ndltd">8. 國圖：先搜尋再談下載，驗證碼只能本人</a><a href="#sec-test1">9. 實測一：技能包交給 Gemini Agent</a><a href="#sec-test2">10. 實測二：Cue 與地端 Agent，誰比較敢下載</a><a href="#sec-github">11. 自己做一個：到 GitHub 找 MCP，華藝的先別用</a><a href="#sec-slides1">12. 簡報補課一：主動提醒、跨服務、背景執行</a><a href="#sec-slides2">13. 簡報補課二：MCP、Skill、Agent 的分工與流程</a><a href="#sec-slides3">14. 簡報補課三：華藝合規方案與驗收測試</a><a href="#sec-skill">15. 技能包的規則：三種模式與交付格式</a><a href="#sec-recap">16. 這堂課真正在教的事</a><a href="#sec-quotes">17. 老師金句</a><a href="#sec-src">18. 資料來源與整理說明</a></nav><article>
+
+
+<section class="chapter" id="sec-info"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table><tr><th style="width:110px">課程名稱</th><td>EP68｜用 Gemini Agent（or Muse）打造你的中文文獻研究助理</td></tr><tr><th>直播日期</th><td>2026/12/23（三）上午，線上直播；EP67 講完後在同一段錄影裡接著講，從播放器 42:57 開始。</td></tr><tr><th>講師</th><td>黃晨（生成式 AI 應用電台）</td></tr><tr><th>本堂主題</th><td>Gemini Agent 的定位、能力與限制；中文文獻（國圖、華藝、核心期刊官網）的合法取得路徑；把 MCP＋Skill 技能包交給不同 Agent 的實測。</td></tr><tr><th>示範題材</th><td>查台北飛舊金山的班機、比較 Meta VR 眼鏡、請 Agent 打電話到美國 Apple Store；文獻部分用「生成式 AI 與離職意願」這個題目找國圖論文與期刊。</td></tr><tr><th>要先準備</th><td>Gemini Agent 台灣還沒開放，先看懂定位就好；文獻工具需要一個支援 MCP 與 Skill 的 Agent（Gemini Agent、Cue、Muse，或 Codex、Claude Code、OpenCode、Antigravity 這類地端工具）。技能包與簡報是老師提供給訂閱夥伴的材料。</td></tr></table></div>
+<h3>🧰 這一頁用到的材料</h3>
+<div class="twrap"><table><tr><th>材料</th><th>在本頁怎麼用</th></tr><tr><td>直播錄影 42:57–71:49</td><td>章節時間戳、操作順序與老師原話都以錄影為準；時間戳是整段錄影的播放器時間，方便和 EP67 那一頁對照。</td></tr><tr><td>課程簡報 37 頁</td><td>直播只翻到地區資格、生活代辦、Gemini Live、minis、實作單元與華藝那幾頁，其餘在第 12 到 14 章補課；簡報內容以重點整理呈現，不轉貼原檔。</td></tr><tr><td>技能包說明文件</td><td>老師給訂閱夥伴的壓縮檔裡有一份技能說明與政策依據，第 15 章只整理它的規則架構，不轉貼內容。</td></tr><tr><td>關鍵畫面 86 張</td><td>每 20 秒抓一張，挑出 16 張操作畫面裁成只剩工具內容區，另取 22 頁簡報重點頁。</td></tr></table></div>
+<p><a href="ep68-downloads/ep68-handbook.pdf">下載課堂筆記 PDF</a> · <a href="ep68-downloads/ep68-handbook.docx">下載可編輯 Word</a> · <a href="ep68-downloads/ep68-notes-pack.zip">下載離線筆記包（網頁＋圖片＋PDF＋Word）</a></p>
+<div class="note gold">🔒 <div>錄影是螢幕分享，畫面裡會出現會議室名單、聊天訊息、帳號名稱、檔案總管與書籤列。本頁截圖一律只裁出投影片或工具的內容區，會議室、檔案總管、訂閱方案價格與老師的個人對話一張都不收；逐字稿裡的與會者稱呼也已隱去。</div></div>
+<div class="note steel">📖 <div>原始錄影、簡報與技能包版權屬講師所有，技能包與簡報是給訂閱夥伴的材料，本頁只放整理後的筆記與裁切畫面，不提供原檔下載。若講師或課程方希望調整或撤下，來信告知即刻處理。</div></div></section>
+
+
+<section class="chapter" id="sec-overview"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2>
+<figure class="svgwrap"><svg viewBox="0 0 760 270" role="img" aria-label="中文文獻研究助理的流程：研究問題拆成檢索式，先查國圖開放書目與外部開放索引，再依來源分流：國圖本人登入下載、華藝本人查找、核心期刊官網或機構典藏可合法下載，最後由研究者核對。">
+<rect x="14" y="20" width="160" height="96" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/><text x="94" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">① 研究問題</text><text x="94" y="74" text-anchor="middle" font-size="12.5" fill="#5f5f5f">關鍵字、同義詞</text><text x="94" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">學年度、文獻類型</text>
+<text x="186" y="72" font-size="18" fill="#9B9B9B">→</text>
+<rect x="206" y="20" width="160" height="96" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/><text x="286" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">② 先搜尋</text><text x="286" y="74" text-anchor="middle" font-size="12.5" fill="#5f5f5f">國圖開放書目 CSV</text><text x="286" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">OpenAlex、Crossref、DOAJ</text>
+<text x="378" y="72" font-size="18" fill="#9B9B9B">→</text>
+<rect x="398" y="20" width="160" height="96" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/><text x="478" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">③ 再談下載</text><text x="478" y="74" text-anchor="middle" font-size="12.5" fill="#5f5f5f">開放全文能下載就下載</text><text x="478" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">受限來源退回人工入口</text>
+<text x="570" y="72" font-size="18" fill="#9B9B9B">→</text>
+<rect x="590" y="20" width="160" height="96" rx="12" fill="#F1EEFB" stroke="#D8D0F2"/><text x="670" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#5645D4">④ 研究者核對</text><text x="670" y="74" text-anchor="middle" font-size="12.5" fill="#5f5f5f">本人登入、授權、驗證碼</text><text x="670" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">每筆留來源與取得狀態</text>
+<rect x="14" y="146" width="236" height="104" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/><text x="132" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#166a4c">國圖碩博士論文</text><text x="132" y="198" text-anchor="middle" font-size="12" fill="#5f5f5f">書目 CSV 可程式化同步</text><text x="132" y="218" text-anchor="middle" font-size="12" fill="#5f5f5f">全文要本人登入＋驗證碼</text><text x="132" y="238" text-anchor="middle" font-size="12" fill="#5f5f5f">Gemini Agent 會拒絕代下載</text>
+<rect x="262" y="146" width="236" height="104" rx="12" fill="#FDEEEE" stroke="#F0CFCF"/><text x="380" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#9b3b3b">華藝線上圖書館</text><text x="380" y="198" text-anchor="middle" font-size="12" fill="#5f5f5f">第四條禁止自動查詢、擷取、下載</text><text x="380" y="218" text-anchor="middle" font-size="12" fill="#5f5f5f">MCP、爬蟲、Browser Use 都不行</text><text x="380" y="238" text-anchor="middle" font-size="12" fill="#5f5f5f">只給進階搜尋入口，本人查</text>
+<rect x="510" y="146" width="240" height="104" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/><text x="630" y="174" text-anchor="middle" font-size="14" font-weight="700" fill="#1d5e8f">核心期刊官網、機構典藏</text><text x="630" y="198" text-anchor="middle" font-size="12" fill="#5f5f5f">華藝收的期刊很多自己也有</text><text x="630" y="218" text-anchor="middle" font-size="12" fill="#5f5f5f">合法開放 PDF 直接下載並驗證</text><text x="630" y="238" text-anchor="middle" font-size="12" fill="#5f5f5f">山不轉路轉</text>
+<line x1="478" y1="118" x2="478" y2="144" stroke="#9B9B9B" stroke-dasharray="4 3"/></svg><figcaption>老師技能包的主軸：先把書目找齊，再依每一筆的來源決定能不能自動拿、還是得本人去拿。</figcaption></figure>
+<div class="note blue">💡 <div>如果只記得一句話，記這句：<b>國圖可以幫你搜，華藝只能你自己點，華藝沒有的就回到期刊官網找。</b></div></div>
+<div class="twrap"><table><tr><th>角色</th><th>它負責什麼</th><th>你要看什麼</th></tr><tr><td>Gemini Agent</td><td>持續型個人代理，整合 Gmail、行事曆、雲端、Google 航班與 Google Pay；台灣未開放。</td><td>它連上了哪些服務、授權範圍、哪些動作需要你確認。</td></tr><tr><td>Skill（技能說明）</td><td>告訴 Agent 這類工作的順序、拒絕條件與交付格式。</td><td>遇到驗證碼、延後公開、華藝內容時有沒有停下來。</td></tr><tr><td>MCP Server</td><td>真正去同步國圖 CSV、查 OpenAlex 與 Crossref、驗證 PDF 的本機工具。</td><td>回傳的筆數、來源網址、雜湊值與錯誤原因。</td></tr><tr><td>研究者</td><td>指定題目、本人登入與授權、核對文獻、決定能不能進 AI 分析。</td><td>每筆文獻的識別碼、來源、取得狀態。</td></tr></table></div></section>
+
+
+<section class="chapter" id="sec-agent"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">42:57–45:24</span><h2 class="ct">2. Gemini Agent 是什麼：四個地區，為 Google 生態鏈量身打造</h2>
+<p>接下來要講的 Agent 是台灣目前還沒上架的 <b>Gemini Agent</b>〔43:01〕。它跟其他家 Agent 最大的不同是目前只在全球四個地方開放：美國、加拿大、澳洲、南韓；台灣聽起來應該是明年初會上架〔43:19〕〔43:31〕。</p>
+<p>老師說這套工具跟 Meta 的 Muse 有一點相似：兩者都是「專門做自己家裡的功能」，也就是各自母公司生態系的功能〔43:41〕〔44:01〕。他把 Gemini Agent 稱為「專門為 Google 生態鏈量身打造的個人化 Agent」：不用自己做外掛，一下來就整合 Gmail、Google 行事曆、雲端、文書、Google Map 存的喜愛地點、Google 航班〔44:25〕〔44:49〕。</p>
+<div class="golden"><div class="q">「它沒有 dots、沒有 Muse、沒有 Duet、沒有 Cue 這麼聰明，但是它對於 Google 自己本身的生態鏈的整合非常熟悉。」</div><div class="a">［45:00］定位一句話：不是最聰明，是最懂 Google 自家服務。</div></div>
+<figure class="shot"><img src="ep68-img/01-title-slide.jpg" alt="EP68 封面：用 Gemini Agent（or Muse）打造你的中文文獻研究助理" loading="lazy"><figcaption>EP68 的封面。老師在 Gemini Agent 旁邊手寫了「Agent」，強調今天講的是 Agent 模式，不是一般聊天。［43:00］</figcaption></figure>
+<figure class="shot"><img src="ep68-img/s09-taiwan-availability.jpg" alt="簡報第 9 頁：台灣能用嗎？先分清楚功能與資格" loading="lazy"><figcaption>簡報第 9 頁：個人 Gemini Agent 首波美、加、澳、韓免費推出，台灣尚無正式開放日期；要年滿 18 歲、用個人 Google 帳號，工作或學校帳號不適用。啟用前檢查側欄有沒有 Agent、歷史紀錄與任務是否開啟。</figcaption></figure></section>
+
+
+<section class="chapter" id="sec-demo"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">45:24–49:21</span><h2 class="ct">3. 示範：Agent 出現在側欄，查班機到訂票</h2>
+<p>Agent 出來的時候會長在 Gemini 的左邊側欄〔45:24〕。老師示範時把連線切到已開放的地區（他說「跳一下 VPN」），重新整理之後側欄就出現 <b>Agent</b>〔45:41〕〔46:04〕。目前只有網頁版和桌面版，手機版還沒有〔46:12〕。</p>
+<p>用法跟平常問 Gemini 一樣：「幫我搜尋一下，12 月 25 到 1 月 3 號飛往美國舊金山的班機，從台北飛」〔46:30〕。它會用 Google 航班自動連線，連完會持續記得你要做什麼〔46:45〕。接著它給出一個航班預定頁，點進去選去程與回程，OK 就能直接訂〔48:43〕；如果你有給它 Google Pay，就可以直接刷卡〔47:10〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/02-agent-start.jpg" alt="Gemini 首頁，輸入框上方寫著你想從哪裡著手，下方有對話與任務的切換" loading="lazy"><figcaption>Agent 開啟後的 Gemini 首頁：輸入框下方多了「對話／任務」切換，側欄第一項就是 Agent。［45:40］</figcaption></figure><figure class="shot"><img src="ep68-img/04-agent-flight-ask.jpg" alt="Gemini Agent 對話：請幫我查一下 12 月 25 到 1 月 3 號飛往舊金山的班機，右側是活動記錄面板" loading="lazy"><figcaption>查班機的指令送出後，右側「活動記錄」面板會列出它正在做與建議的事：整理訂閱項目、推薦健康秘訣、撰寫電子郵件回覆草稿、製作工作進度報告。［47:00］</figcaption></figure></div>
+<figure class="shot"><img src="ep68-img/05-agent-flight-results.jpg" alt="Gemini Agent 回報多家航空的台北飛舊金山班機、時間與票價，並標示中華航空直飛" loading="lazy"><figcaption>Agent 回報的班機清單：長榮、中華、星宇等直飛與轉機選項，附出發時間與票價，再問要不要代訂。價格是當天查詢結果，本頁不作為參考。［49:40］</figcaption></figure>
+<div class="note steel">🔧 <div>老師提醒：它在 Google 自家生態鏈會做得很好，但「如果你今天要叫它像 Muse 一樣做影片或其他事，基本上它的效果不是太好」〔46:58〕〔47:04〕。</div></div></section>
+
+
+<section class="chapter" id="sec-cost"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">47:32–48:43</span><h2 class="ct">4. 持續型 Agent 的代價：授權關不掉，不想用就別點</h2>
+<p>老師用四分鐘把定位講清楚：「它已經不是聊天模式了，它是持續型的 Agent，它也不是任務型的」〔47:32〕。它會記得你要做什麼，每天早上提醒你 Gmail 裡的待辦、行程、要準備的內容〔47:41〕。以 Google 生態鏈來說它整合得最齊全，可以看你的行事曆、雲端，「而且你都不用授權，你只要打開就有了」〔47:58〕。</p>
+<p>接著是比較讓人為難的一點：「它也關不掉」。你沒辦法說你不能看我的行事曆、不能看我的雲端，它都必須要看〔48:08〕。所以老師直接建議：</p>
+<div class="golden"><div class="q">「如果大家真的台灣開啟了，你如果不想用，你千萬不要去點它，因為它會直接做連線，它會直接就授權做連結。」</div><div class="a">［48:19］點了就等於授權它連結日曆與雲端，這是用之前要先想好的事。</div></div>
+<p>好處是理解完之後輸出也很完整：東西寫完再寫一個提醒，或者要做什麼，都能做好〔48:33〕。它會持續交辦你的任務，給你完整的回覆〔49:02〕。</p>
+<figure class="shot"><img src="ep68-img/s05-background.jpg" alt="簡報第 5 頁：背景執行，交辦後仍能追蹤與接手，交辦任務、背景處理、人工確認三步" loading="lazy"><figcaption>簡報第 5 頁補充了直播沒細講的接手機制：可從活動區查看任務，部分操作支援本機或遠端瀏覽器；遇到登入頁會請你確認用 Google 登入或密碼管理工具；傳送郵件、更新行事曆、預約與付款受授權與確認機制控制，建議敏感操作採單次授權。</figcaption></figure></section>
+
+
+<section class="chapter" id="sec-phone"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">49:21–51:16</span><h2 class="ct">5. 比價與代打電話：限美加澳紐</h2>
+<p>比價「還 OK」，它也可以打電話到美國去訂位，打完回覆你發生什麼事〔49:21〕。老師測兩個：「我最近想要買 Meta 的 VR 眼鏡，希望我學習使用，請幫我比較」〔49:37〕，以及「請幫我打電話到華盛頓 DC 的 Apple Store，詢問現在是否有 iPhone 的現貨」〔49:49〕。VR 眼鏡那題是因為學校有一筆經費要開發 VR 教學〔50:07〕。</p>
+<p>結果：比價它做了；打電話做不到，因為「你的所在地一定要是在美國」〔50:26〕。能打的時候它會用虛擬號碼打，打完回覆對方講了什麼〔50:39〕；人在美國、加拿大、澳洲、紐西蘭的人可以請它代打〔50:48〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/06-agent-quest-results.jpg" alt="Gemini Agent 回覆 Meta Quest 3S 與 Quest 3 的比較，並說明 Apple Store 來電請求" loading="lazy"><figcaption>Agent 比較 Meta Quest 3S 與 Quest 3 的規格、價格與台灣官網狀況，再說明打電話的限制。產品與價格是當天查詢結果。［50:20］</figcaption></figure><figure class="shot"><img src="ep68-img/s06-life-tasks.jpg" alt="簡報第 6 頁：生活代辦，比價追蹤、代打電話、Google Pay 結帳與各自的地區限制" loading="lazy"><figcaption>簡報第 6 頁：比價依區域與商品而異；代打電話限美、加、澳、紐；Google Pay 結帳目前限美國。媒體實測 AI 成功替用戶訂餐廳，也遇到拒接 AI 電話的店家。</figcaption></figure></div>
+<div class="golden"><div class="q">「它會做得很不好。如果你要讓它做一套 Jarvis，你就叫 Muse 幫你做就好，它可以做得更好。」</div><div class="a">［50:58］要做自己的助理，別指望 Gemini Agent，找 Muse。</div></div>
+<div class="note gold">📌 <div>聊天室問「加上家庭共享號碼會不會看到其他成員？」老師答不會，家庭共享本來就是獨立的，只限於連結〔51:10〕。</div></div></section>
+
+
+<section class="chapter" id="sec-live"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">51:22–55:05</span><h2 class="ct">6. Gemini Live 邊看邊聊邊執行，企業版還有 minis</h2>
+<p>手機版上個月準備推出時，就是把 <b>Gemini Live</b> 放上來：可以邊看、邊聊、邊執行〔51:22〕〔51:33〕。老師說他的 JARVIS 用的就是這個 API：可以看你的畫面、聽你的聲音，一邊做執行〔51:41〕。他當場示範：請 JARVIS 看著簡報，跟大家報告 Gemini Agent 的相關運用，再針對打電話的部分詳細說明〔52:01〕〔52:32〕。JARVIS 立刻用語音回應，速度很快：「一打完就做到」，模型也可以改成 Muse 或自己的 Agent，不想浪費 API token 也可以改〔53:33〕〔53:51〕。</p>
+<figure class="shot"><img src="ep68-img/07-jarvis-explains-agent.jpg" alt="JARVIS 介面，字幕顯示：沒問題，我隨時準備配合您的指令，協助您向聽眾深入解說 Google Gemini Agent 的各項" loading="lazy"><figcaption>JARVIS 接到「看著我的簡報跟大家報告」的指令後即時回應。右側對話紀錄同步顯示文字。［52:40］</figcaption></figure>
+<h3>企業版的 minis</h3>
+<p>Agent 之外還有 <b>minis</b>：企業版裡，到 Google Docs、Slides、Sheets 都可以有更小的小助理進駐幫你，多工完成跨程式的多步驟任務〔54:17〕〔54:41〕。老師還沒拿到，「不管是個人的 Agent 或者是企業的 minis，目前以台灣來說都還沒開放」〔54:47〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/s02-chat-vs-agent.jpg" alt="簡報第 2 頁：Gemini Agent 從問答進到連續交辦，一般聊天模式與 Agent 模式的對照" loading="lazy"><figcaption>簡報第 2 頁：一般聊天是提出問題、取得答案、自己切換工具；Agent 模式是持續交辦任務，AI 連結應用程式在背景執行，適時通知。</figcaption></figure><figure class="shot"><img src="ep68-img/s04-cross-service.jpg" alt="簡報第 4 頁：跨服務協作，已授權的資料經 Gemini Agent 變成日曆提醒、郵件草稿、文件或試算表" loading="lazy"><figcaption>簡報第 4 頁：Gmail、Calendar、Drive 的資料進來，Agent 理解目標、擷取資訊、規劃執行、回報修正，產出日曆提醒、郵件草稿、文件或試算表。研究情境：彙整來信中的研討會通知與雲端文件成待辦清單。</figcaption></figure></div></section>
+
+
+<section class="chapter" id="sec-twopaths"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">55:05–59:33</span><h2 class="ct">7. 中文文獻兩條路：國圖開放書目 vs 華藝第四條</h2>
+<p>台灣找中文文獻，範疇大多放在<b>華藝線上圖書館</b>和<b>碩博士論文</b>〔55:08〕。老師先講兩件事。國圖：我們抓得到它的書目，看得到上面有哪些論文，下載則是給你連結自己下〔55:27〕；以 Gemini Agent 來說它「不太合格」，應該幫我下載，卻只能找到並給相關內容〔55:40〕。</p>
+<h3>華藝第四條：禁止自動化</h3>
+<p>華藝有非常嚴格的要求，使用規範第四條明文規定禁止自動化：不能透過 AI 自動下載、撈取跟擷取，不能把華藝的內容載入自行開發的系統或第三方資料庫，也不能把收錄的論文拿去 AI 訓練、分析或開發〔55:53〕〔56:12〕〔56:34〕。「等於說你應該不能寫一個 MCP 或寫一個爬蟲去刮它的內容」〔56:25〕。</p>
+<p>老師也點出 GitHub 上其實有華藝的 MCP：作者自己寫了風險聲明，它能自動搜尋、整理摘要與關鍵字、整批匯出，「但是這些都是有疑慮的」，所以他都不特別做〔56:45〕〔57:03〕〔57:17〕。有人問能不能改用 AI Agent 的網頁搜尋去點、或用 Computer Use 去點？「原則上你叫它爬蟲，或者是叫它透過網頁網站的中間去做選取，也都不行，華藝非常的嚴格」〔57:42〕〔57:51〕。你要做是做得到，但是違反它的規定；除非你得到明確授權〔57:36〕〔58:11〕。</p>
+<div class="golden"><div class="q">「你可以做，但是是違反它的規定。我必須再去強調一下。」</div><div class="a">［57:36］技術上做得到，和規範上能不能做，是兩件事。</div></div>
+<h3>退而求其次：回到期刊官網</h3>
+<p>所以老師退一步想：華藝上面的論文來自哪裡？有些是國科會的核心期刊，它們「在自己的期刊的網站上其實也有」〔58:30〕〔58:43〕。做法反過來：AI 幫我們找到華藝的關鍵字，搜尋完若沒開放下載，就請 AI 回到那一份期刊的官網去找〔58:48〕〔58:59〕。他寫的 MCP 小程式概念就是這樣：華藝沒有的，透過多方面的資料連結回到原始的地方下載〔59:06〕〔59:15〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/s11-sources-first.jpg" alt="簡報第 11 頁：先界定資料來源，再決定自動化程度，國圖學位論文與華藝期刊文獻的差別" loading="lazy"><figcaption>簡報第 11 頁：國圖官方開放 CSV 可建本機索引，全文由本人登入；華藝禁止自動查詢、擷取及下載，從獨立開放來源定位篇名或 DOI 再自行操作。開放書目不等於開放全文，校園訂閱不等於自動化與 AI 使用授權。</figcaption></figure><figure class="shot"><img src="ep68-img/s22-airiti-clause4.jpg" alt="簡報第 22 頁：華藝第四條，自動查詢本身就受到限制，禁止的自動化行為與資料使用" loading="lazy"><figcaption>簡報第 22 頁：即使只取書目、不碰 PDF，也不能把自動查詢視為允許。此頁是規範摘要，不是個案法律意見。</figcaption></figure></div></section>
+
+
+<section class="chapter" id="sec-ndltd"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">59:33–61:02</span><h2 class="ct">8. 國圖：先搜尋再談下載，驗證碼只能本人</h2>
+<p>國圖單純很多：碩博士論文本來就固定要在政府開放平台呈現每個學年度的 CSV〔59:37〕〔59:40〕。老師強調順序：「我們先談搜尋，再談下載，因為你要先找得到 paper」〔59:51〕。這些 CSV 是開放資料，這幾十年的筆數全部可以匯進來，進來之後就可以搜尋〔60:11〕〔60:19〕。</p>
+<p>搜尋完要下載就比較尷尬：國圖要輸入驗證碼〔60:35〕。Gemini Agent 會非常顧慮，「它來告訴你說，我雖然有我自己的電腦，我雖然有我自己的瀏覽器，但是我不能幫你下載」〔60:42〕〔60:47〕。其他 Agent 就稍微大膽一點〔60:58〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/s15-ndltd-counts.jpg" alt="簡報第 15 頁：國圖資料庫先使用官方開放書目，775,501 筆官方標示與 744,887 筆前次匯入，差異 30,614 筆" loading="lazy"><figcaption>簡報第 15 頁：102 到 114 學年度共 13 個年度 CSV，官方各年度標示筆數加總 775,501，前次本機匯入 744,887，差 30,614 筆；要逐年核對下載版本與匯入筆數，不自行假定原因。</figcaption></figure><figure class="shot"><img src="ep68-img/s19-fulltext-split.jpg" alt="簡報第 19 頁：國圖全文取得，查詢與下載分開處理，AI 整理、本人操作、權限確認" loading="lazy"><figcaption>簡報第 19 頁：AI 提供篇名、作者、Handle 或正式入口；本人登入看授權與公開日期；有權限才繼續，本人完成驗證。不得自動繞過驗證碼、無權限或延後公開的限制。</figcaption></figure></div>
+<div class="note green">✅ <div>簡報第 20 頁列了三種下載不了的情況：延後公開（等公開日期）、校方未公開（保留書目、找權利人正式授權）、介面無反應（檢查快顯視窗設定或聯絡館方）。第 21 頁的成功案例來自臺科大機構典藏，不能據此宣稱國圖全文下載已實測成功。</div></div></section>
+
+
+<section class="chapter" id="sec-test1"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">61:02–64:30</span><h2 class="ct">9. 實測一：技能包交給 Gemini Agent</h2>
+<p>老師打開 Gemini，把技能包壓縮檔丟進 Agent，說「安裝並使用」〔61:04〕〔61:12〕。他這套 MCP 寫了兩個模式：一個給 Gemini Agent 這種持續型的個人技能，一個給地端版本，也就是 Codex、Claude Code、OpenCode、Antigravity 這些工具〔61:15〕〔61:43〕。Agent 回報說已經有這個技能了，比對差異後更新〔62:02〕〔62:38〕。</p>
+<p>技能的主軸：「先幫你做搜尋，搜尋完之後討論下載的事情」〔62:45〕。因為 Gemini Agent 限制比較多，下載不一定完整，所以老師在規則裡告訴它：找不到的話調整做法，不要一直說一定要從華藝下載，因為它禁止；「山不轉路轉，路不轉人轉」，從外部檢索，從期刊自己的網站或它的收錄處去找〔63:01〕〔63:15〕〔63:22〕。現場它回報找到幾篇文章，而且可以直接下載〔63:30〕〔63:37〕；華藝不能進去爬，就只給進階搜尋的入口，把搜尋範疇放進去，你自己貼關鍵字按搜尋〔63:41〕〔63:51〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/08-gemini-skill-update.jpg" alt="Gemini Agent 對話：附上技能包壓縮檔，指令安裝並使用，Agent 先檢查壓縮檔內容並比對已啟用的技能" loading="lazy"><figcaption>技能包丟進 Agent 後的回應：先檢查壓縮檔內容，比對目前已啟用的 taiwan-literature-mcp 技能有沒有差異。上方是前一個任務留下的店家資訊。［62:20］</figcaption></figure><figure class="shot"><img src="ep68-img/09-gemini-skill-modes.jpg" alt="Gemini Agent 列出技能包更新重點：跨 Agent 適用、新增只能對話的模式 C、開放全文預設下載、強制可點擊連結" loading="lazy"><figcaption>Agent 整理出的更新重點：跨 Agent 適用、新增只能對話的模式 C、開放全文預設直接下載、每筆文獻都要給可點選的連結；再問你要直接更新還是另存成新技能。［62:40］</figcaption></figure></div>
+<figure class="shot"><img src="ep68-img/10-airiti-advanced-search.jpg" alt="華藝線上圖書館進階搜尋頁面的查詢小幫手，說明精準查詢與布林邏輯" loading="lazy"><figcaption>華藝的部分只能這樣做：Agent 幫你開到進階搜尋頁，查詢小幫手說明精準查詢與 AND、OR、NOT 的布林邏輯，剩下由你自己貼篇名查。［64:00］</figcaption></figure>
+<div class="note gold">⚠️ <div>老師對華藝的預期：「現在在等華藝開啟，看它能不能開放」，他覺得還有一段路，甚至可能會單獨賣訂閱制；以國外期刊的概念基本上一定是訂閱制〔64:05〕〔64:13〕。</div></div></section>
+
+
+<section class="chapter" id="sec-test2"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">64:24–68:20</span><h2 class="ct">10. 實測二：Cue 與地端 Agent，誰比較敢下載</h2>
+<p>「Gemini 的 Agent 稍微沒有那麼聰明，如果你用 Muse 的話，它就稍微限制少一點點」〔64:24〕。老師的 MCP 掛在外面，其他 Agent 也能用，他開 <b>Cue</b> 建一個新的 Agent 示範：比較聰明的工具可以直接把壓縮檔給它，說「安裝並使用」，再讓它去做資料搜尋〔65:04〕〔65:20〕〔65:31〕。它會先把技能包裝起來實際跑一次，驗證附的兩篇開放 PDF，再擷取題名、作者與摘要示範技能用途。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/11-cue-agent-chat.jpg" alt="Cue 應用程式裡新建的 Agent 中文文獻，開場說黃老師您好，我是中文文獻，很高興認識您" loading="lazy"><figcaption>在 Cue 裡新建名為「中文文獻」的 Agent，開場問最近最想先處理什麼：找可靠來源，還是整理研究重點。［65:20］</figcaption></figure><figure class="shot"><img src="ep68-img/13-cue-reading-pdfs.jpg" alt="Cue 的中文文獻 Agent 收到技能包後回覆：收到，我來把這包裝起來並實際跑一次確認，接著驗證 ZIP 附的兩篇開放 PDF" loading="lazy"><figcaption>技能包丟進去後，它回覆會把這包裝起來實際跑一次，再驗證壓縮檔附的兩篇開放 PDF，擷取題名、作者及摘要。［66:20］</figcaption></figure></div>
+<p>老師順便比較各家的定位：Google 定位在處理行政日常事務；Cue 或其他工具稍微聰明一點；Muse 再好用一點，截取和使用上會更有效〔66:07〕〔66:18〕。聊天室問能不能用 Antigravity 裝，老師說可以，甚至可能更好：「如果你要讓它做得比較好的，是這種地端型的，會比個人型的 Agent 做得更好」，原因是地端比較好做下載〔66:35〕〔66:47〕〔66:54〕。個人型 Agent 雖然說是你的電腦，但往往是它的 Linux 雲端機器；在 Cue 裡可以選 Linux、Windows 或 Mac，Google 也可以選，但要加錢，選到 Windows 才比較好下載〔66:56〕〔67:11〕〔67:20〕。</p>
+<p>他接著在 Antigravity 也裝了一次，一樣收集相關文件〔67:33〕〔67:44〕。對比下來，Gemini 跑得算快，但沒有其他家處理得那麼深〔68:04〕。</p>
+<div class="note steel">🔧 <div>老師說這不難：「你跟你的 Muse 打開，或者是跟你的 Cue 打開，跟它說請幫我打造一個可以尋找的 MCP」〔68:26〕〔68:30〕。雲端電腦的方案價格畫面本頁不收。</div></div></section>
+
+
+<section class="chapter" id="sec-github"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">68:22–71:44</span><h2 class="ct">11. 自己做一個：到 GitHub 找 MCP，華藝的先別用</h2>
+<p>想自己做，GitHub 上就有現成的。老師在 ChatGPT 打開 GitHub 整合，請它「幫我找一下 GitHub 上面有關於碩博士論文網跟華藝圖書館的 MCP」〔68:40〕〔69:06〕。結果找到兩個：一個是國圖碩博士論文的 MCP，可以幫你搜尋，但「不管怎樣都是搜尋的，不能支援下載全文，下載全文都還是要自己去點」〔69:48〕〔69:53〕；另一個是華藝的 MCP。</p>
+<p>華藝那個老師再講一次：條文規定是不行的，作者也在 MCP 裡寫了規範，「但是我建議大家，目前它沒有開放，你不要打一打、找一找，然後被鎖住」〔69:23〕〔69:36〕。他看了一下，華藝 MCP 基本上只有搜尋，「不怎麼好用」，建議自行搜尋；真有興趣，打華藝的英文加 MCP 就找得到〔70:48〕〔70:56〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/14-chatgpt-mcp-search.jpg" alt="ChatGPT 視窗：請它用 GitHub 找有關碩博士論文網與華藝圖書館的 MCP，顯示正在使用 GitHub 整合功能" loading="lazy"><figcaption>在 ChatGPT 裡用 GitHub 整合找 MCP：「我會先找 GitHub 上與臺灣博碩士論文知識加值系統、華藝 Airiti Library 相關的 MCP 專案，再逐一列出搜尋與下載全文的功能」。［69:40］</figcaption></figure><figure class="shot"><img src="ep68-img/15-chatgpt-airiti-answer.jpg" alt="ChatGPT 整理華藝線上圖書館 MCP 的功能：學術文獻查詢、中英文摘要及關鍵字、參考文獻與被引用、APA 與 BibTeX 匯出、批次搜尋與 CSV 匯出、不支援下載 PDF 全文" loading="lazy"><figcaption>ChatGPT 整理出的華藝 MCP 功能清單，老師特別把「不支援自動下載論文全文」反白。［70:00］</figcaption></figure></div>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/16-github-airiti-mcp.jpg" alt="GitHub 上華藝線上圖書館 MCP 專案頁，About 寫著 Local MCP server for searching Airiti Library and reading abstracts, with citation export; no full-text download" loading="lazy"><figcaption>GitHub 專案頁的說明：本機 MCP server，搜尋華藝並讀取摘要、匯出引用，不下載全文。老師點了翻譯看中文。［71:00］</figcaption></figure><figure class="shot"><img src="ep68-img/s23-github-airiti-mcp.jpg" alt="簡報第 23 頁：GitHub 華藝 MCP，公開程式碼不等於平台授權，四項功能對照第四條的疑慮" loading="lazy"><figcaption>簡報第 23 頁：站內自動搜尋、自動擷取摘要、書目格式匯出、整批取得結果，四項都和第四條有疑慮。只讀程式碼做技術研究可以分開討論，課程不啟用它的華藝存取工具，也不因此認定開發者違法。</figcaption></figure></div>
+<h3>聊天室問答</h3>
+<div class="twrap"><table><tr><th>問題</th><th>老師的回答</th></tr><tr><td>這類 AI Desktop 會把 MCP 安裝到 Windows 的 Program Files 嗎？</td><td>可以請它安裝到你的地端電腦，但個人化的 Agent 基本上都喜歡裝在它們自己的雲端機器；你可以要求它裝到你的電腦。Antigravity 則是直接裝到你自己的電腦。〔70:07〕〔70:30〕〔70:42〕</td></tr><tr><td>華藝要開訂閱才能用嗎？</td><td>老師猜要等它開放，可能是訂閱。但「山不轉路轉，路不轉人轉」：華藝上面有的，它也是跟其他期刊買的；其他期刊有就從其他期刊下載，真的找不到就手動自己下載。〔71:13〕〔71:21〕〔71:24〕</td></tr></table></div>
+<div class="golden"><div class="q">「除非真的找不到，那沒辦法，你就手動自己下載。但是如果其他期刊有，就從其他期刊下載下來。」</div><div class="a">［71:24］收尾的結論，也是技能包分流規則的白話版。</div></div></section>
+
+
+<section class="chapter" id="sec-slides1"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">簡報 2–9 頁</span><h2 class="ct">12. 簡報補課一：主動提醒、跨服務、背景執行</h2>
+<p>簡報前九頁把 Gemini Agent 的能力拆成五塊，直播只口頭帶過，這裡補齊。</p>
+<div class="twrap"><table><tr><th>能力</th><th>做什麼</th><th>簡報的提醒</th></tr><tr><td>主動提醒（簡報 3）</td><td>晨間簡報列今天的行程、待辦、收件匣重要更新與行程衝突；白天提醒待回覆急件、即將逾期的帳單。</td><td>依授權資料與可用功能呈現，不保證每封信都被辨識；先觀察錯誤與漏報，再用自然語言調整偏好，例如「早上只摘要今天有截止期限的事項」。</td></tr><tr><td>跨服務協作（簡報 4）</td><td>Gmail、Calendar、Drive 的資料進來，產出日曆提醒、郵件草稿、文件或試算表。</td><td>使用者應指定資料範圍並審核成果；不代表跨所有外部資料庫的存取權限都已取得。</td></tr><tr><td>背景執行（簡報 5）</td><td>交辦後可一邊聊天一邊讓任務在背景跑，必要時進瀏覽器接手。</td><td>本機瀏覽器工作需要裝置與 Chrome 保持運作；傳送郵件、更新行事曆、預約與付款受確認機制控制；仍受額度、連線與成功率限制。</td></tr><tr><td>生活代辦（簡報 6）</td><td>比價追蹤、代打電話、Google Pay 結帳。</td><td>付款、預約前核對規格、金額、日期、取消條件。</td></tr><tr><td>Gemini 4 Live（簡報 7）</td><td>語音、相機、螢幕分享一起用，可追加或改指令，掛斷後繼續處理。</td><td>Android、iOS 免費陸續推出，70 多種語言；相容性、帳戶與地區限制可能不同。</td></tr><tr><td>企業版 minis（簡報 8）</td><td>Personal minis 代你執行例行任務，Team minis 有獨立企業身分協調共同流程。</td><td>預覽功能；企業版與免費個人 Agent 是不同的產品與權限情境。</td></tr></table></div>
+<div class="note blue">💡 <div>簡報第 9 頁的「啟用前檢查」四步：側欄是否出現 Agent、開啟歷史紀錄與任務、連結必要的 Google 服務、檢查應用程式授權。研究工作先用非敏感資料測試，外部寄送、編輯與付款前由人確認。</div></div></section>
+
+
+<section class="chapter" id="sec-slides2"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">簡報 10–21 頁</span><h2 class="ct">13. 簡報補課二：MCP、Skill、Agent 的分工與流程</h2>
+<p>簡報第 10 頁用一句話定義實作單元：「一個研究問題，兩條合法取得路徑」。AI 協助搜尋與整理，研究者掌握登入、授權與全文取得；國圖走開放書目加授權全文，華藝走外部定位加本人查找。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/s10-mcp-skill.jpg" alt="簡報第 10 頁：實作單元，打造中文文獻研究助理，MCP 加 Skill" loading="lazy"><figcaption>簡報第 10 頁。備註說明本單元依先前的開發與測試對話重建流程，未重新執行本機程式。</figcaption></figure><figure class="shot"><img src="ep68-img/s12-roles.jpg" alt="簡報第 12 頁：MCP、Skill 與 Agent 各自負責什麼，工具層、規則層與人機協作層" loading="lazy"><figcaption>簡報第 12 頁：Agent 理解題目、拆解需求、依規則協調工具；Skill 定義工作順序、授權與拒絕規則、成果格式；MCP Server 提供本機檢索、開放 API、驗證與報表工具。</figcaption></figure></div>
+<h3>從研究題目到合法取得清單</h3>
+<ol class="st"><li>研究問題：關鍵字、同義詞、學年度與文獻類型。以「生成式 AI 與離職意願」為例，概念 A 是生成式人工智慧、AI 素養、科技壓力，概念 B 是離職意願、離職意圖、離職傾向；工作不安全感、職涯不確定性是延伸概念，要分層標記（簡報 17）。</li><li>來源檢索：國圖本機書目、外部開放索引。先嚴格比對 A＋B，再擴大相鄰概念。</li><li>核對去重：作者、篇名、DOI、來源及授權狀態。</li><li>取得與歸檔：人工下載或合法 OA 路徑。每筆留存檢索日期、來源、識別碼、取得狀態、授權依據。</li></ol>
+<figure class="shot"><img src="ep68-img/s13-workflow.jpg" alt="簡報第 13 頁：工作流程，從研究題目到合法取得清單，四個步驟" loading="lazy"><figcaption>簡報第 13 頁。候選清單只代表相關書目，不等同系統性文獻回顧的納入名單；外部開放書目也不是華藝查詢結果。</figcaption></figure>
+<div class="twrap"><table><tr><th>簡報頁</th><th>重點</th></tr><tr><td>14 工具選擇</td><td>五類能力：文獻擷取工作流、Skill Creator、Plugin Creator、瀏覽器工具（只用在允許的來源）、安全與權限（帳密與 VPN 由使用者管理）。</td></tr><tr><td>16 國圖 CSV 匯入</td><td>逐年下載保存來源與日期，清理欄位（學年度、空值、編碼、全半形），建本機索引，建清單記錄筆數與重複。每個年度檔保存檔名、官方連結、下載時間、雜湊值、標示筆數與匯入筆數。</td></tr><tr><td>18 候選清單案例</td><td>前次檢索精選 5 筆國圖候選；只有兩筆在公開書目重新核對過，其餘正式引用前要依官方詳目重查。</td></tr><tr><td>20、21 下載不了與成功案例</td><td>延後公開、校方未公開、介面無反應三種情況；成功案例來自臺科大典藏，來源記錄要分清國圖與校方。</td></tr></table></div></section>
+
+
+<section class="chapter" id="sec-slides3"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">簡報 22–37 頁</span><h2 class="ct">14. 簡報補課三：華藝合規方案與驗收測試</h2>
+<p>簡報第 24 頁把「換個技術名目」的想法一次講清楚：MCP、Python 爬蟲、Playwright、Browser Use、Computer Use 只是在技術層面用不同方式執行查詢，如果實際行為仍是程式代為查詢或擷取華藝內容，就不能以模擬人工為由規避第四條。本人直接查詢下載依授權，華藝書面授權例外依核准。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/s24-browser-use.jpg" alt="簡報第 24 頁：改用 Browser Use 或 Computer Use 仍然受限制，合規判斷依行為" loading="lazy"><figcaption>簡報第 24 頁：五種作法分成不使用、依授權、依核准三類。網站使用條款、機構契約與著作權法是不同層次。</figcaption></figure><figure class="shot"><img src="ep68-img/s25-airiti-compliant.jpg" alt="簡報第 25 頁：華藝合規方案，外部開放書目定位加本人查找" loading="lazy"><figcaption>簡報第 25 頁：OpenAlex、Crossref 查獨立公開書目取得 DOI 與篇名；工作臺呈現篇名、作者、DOI 與華藝入口；本人連學校 VPN 手動查詢下載。外部索引結果不等於華藝館藏。</figcaption></figure></div>
+<h3>MCP 的 11 個工具入口與 Skill 的規則</h3>
+<div class="twrap"><table><tr><th>分組</th><th>建議工具</th></tr><tr><td>本機書目（4）</td><td>同步開放 CSV、檢查索引、搜尋題名作者、取得書目詳情。</td></tr><tr><td>開放來源（3）</td><td>Crossref 搜尋與 DOI 核對、OpenAlex 搜尋、開放全文查找。</td></tr><tr><td>決策與輸出（2）</td><td>來源授權分類、產生人工取得工作臺。</td></tr><tr><td>合法檔案（2）</td><td>驗證 PDF、建立來源與歸檔紀錄。</td></tr></table></div>
+<p>簡報第 30 頁說明這是依前次紀錄的建議分工，不是原程式的工具實名；華藝不設任何搜尋、擷取、下載、登入或讀取的工具入口，阻擋機制要做在工具端，不只靠提示詞。Skill 則寫五件事：觸發條件、工作順序（拆詞 → 查開放書目 → 去重 → 來源與權限分流）、拒絕與停止條件（驗證碼、延後公開、訂閱限制、華藝內容）、輸出格式、品質檢核（簡報 31）。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep68-img/s30-eleven-tools.jpg" alt="簡報第 30 頁：MCP Server 將功能設計成 11 個工具入口" loading="lazy"><figcaption>簡報第 30 頁的 4＋3＋2＋2 分工。</figcaption></figure><figure class="shot"><img src="ep68-img/s31-skill-rules.jpg" alt="簡報第 31 頁：Skill 把研究方法寫成可重複的規則" loading="lazy"><figcaption>簡報第 31 頁：SKILL.md 不是資料庫，是指導 Agent 使用 MCP 的操作規程。</figcaption></figure></div>
+<h3>分享與驗收</h3>
+<p>分享包只放通用源碼、鎖定版本的依賴、設定樣板、安裝與卸載步驟、規範文件；帳密、API token、Cookie、VPN 設定、真實路徑、個人姓名、查詢紀錄、下載全文都不能進去（簡報 32、34）。驗收用證據分三級（簡報 35）：</p>
+<div class="twrap"><table><tr><th>項目</th><th>狀態</th><th>說明</th></tr><tr><td>官方資料集</td><td>已查證</td><td>102 到 114 年度 CSV、官方標示筆數。</td></tr><tr><td>MCP 與 Skill 註冊</td><td>前次回報</td><td>11 個工具；需 tools/list 及乾淨安裝驗證。</td></tr><tr><td>國圖書目查詢</td><td>前次回報</td><td>已有候選清單；本次核到部分官方書目。</td></tr><tr><td>國圖會員全文</td><td>待驗證</td><td>下載未確認，不能聲稱成功。</td></tr><tr><td>臺科大／OA PDF</td><td>前次回報</td><td>本人回報成功；原檔及雜湊待複驗。</td></tr><tr><td>華藝自動查詢</td><td>禁止</td><td>離線測試阻擋，禁止實網擷取。</td></tr></table></div>
+<figure class="shot"><img src="ep68-img/s36-demo-prompt.jpg" alt="簡報第 36 頁：課堂 DEMO，用一個提示詞啟動研究流程" loading="lazy"><figcaption>簡報第 36 頁的示範提示詞，可以把主題換成自己的題目，再加年份、文獻類型、納入排除標準與筆數。</figcaption></figure>
+<div class="code">請使用中文文獻研究助理 Skill，搜尋「生成式 AI 與離職意願」。
+先查國圖官方開放書目，再用獨立開放索引補足期刊。
+列出題名、作者、年份、DOI 或正式來源及每篇取得狀態。
+不得自動存取華藝、繞過登入或驗證碼；需要人工操作時請停止提示。
+僅處理合法開放或具明確授權的全文，並保留檢索與取得紀錄。</div></section>
+
+
+<section class="chapter" id="sec-skill"><span class="chip" style="background:linear-gradient(90deg,#255066,var(--accent))">SKILL PACK</span><h2 class="ct">15. 技能包的規則：三種模式與交付格式</h2>
+<p>老師給訂閱夥伴的技能包裡有一份技能說明文件和一份政策依據（12 月 23 日修訂版）。本章只整理它的規則架構，讓你知道 Agent 收到這包之後會照什麼順序做事；文件本身不轉貼。</p>
+<h3>先判斷自己在哪一種模式</h3>
+<div class="twrap"><table><tr><th>模式</th><th>條件</th><th>Agent 會做什麼</th></tr><tr><td>A：有 MCP Server</td><td>已連線 taiwan-literature MCP。</td><td>呼叫本機工具同步國圖 CSV、搜尋書目、查 OpenAlex 與 Crossref、找開放全文、在來源合規時自動下載並驗證。</td></tr><tr><td>B：無 MCP，但能搜尋、瀏覽或下載</td><td>Gemini Agent、Cue、Muse 這類有網頁搜尋的工具。</td><td>用該 Agent 自己的搜尋工具查開放期刊與機構典藏，找到合法 PDF 就下載驗證；國圖用公開書目頁搜尋，全文由本人下載；華藝只給進階搜尋入口。</td></tr><tr><td>C：只能對話</td><td>沒有搜尋與下載能力。</td><td>不假裝查過：產出可貼上的檢索式、人工取得清單，所有文獻狀態標「未查證」。</td></tr></table></div>
+<p>這就是直播裡 Agent 回報的「新增模式 C」與「跨 Agent 適用」：文件不綁定單一平台，依能力對應各家工具，不假設某個專有工具名稱存在。</p>
+<h3>分流順序與紅線</h3>
+<ol class="st"><li>公開開放全文優先，能下載就直接下載：OpenAlex、Crossref、DOAJ、核心期刊官網、大學機構典藏；下載後檢查 HTTP 狀態、PDF 檔頭、大小、SHA-256、頁數與加密狀態。</li><li>Google Scholar 只做輔助比對：產生可點的查詢連結，禁止爬蟲與批次查詢。</li><li>受限平台退回人工：國圖給詳目頁由本人登入輸入驗證碼；華藝給進階搜尋入口加可複製的精確題名或布林式。</li></ol>
+<p>交付格式要求每筆文獻列出題名、作者、年份、校系或期刊、是否為核心期刊（未查證就寫未查證）、正式來源連結、取得狀態；每筆都要有可直接點選的連結，查不到直連就給 Scholar 查詢與平台進階搜尋入口，嚴禁編造網址、DOI 或文章 ID。</p>
+<div class="note gold">⚠️ <div>共同紅線：國圖只有開放資料 CSV 可程式化，登入、驗證碼與受限下載路徑只能本人操作，失敗時不改用無頭瀏覽器或 Cookie 繞過；華藝不得自動化，也不得要求或保存帳號密碼；不得把「DOI 存在」或「搜尋命中」說成「已下載 PDF」。</div></div></section>
+
+
+<section class="chapter" id="sec-recap"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">42:57–71:44</span><h2 class="ct">16. 這堂課真正在教的事</h2>
+<h3>一、Agent 的好處與代價是同一件事</h3><p>Gemini Agent 不用授權就整合你全部的 Google 服務，所以才能每天早上提醒你；也因為這樣它關不掉。要不要用，在點下去之前就要決定。</p>
+<h3>二、先搜尋，再談下載</h3><p>書目找得到，不代表全文拿得到。國圖的 CSV 可以讓 Agent 整批匯進來搜，但驗證碼只能本人輸入；流程要把這兩段切開。</p>
+<h3>三、規範看行為，不看工具名稱</h3><p>MCP、爬蟲、Browser Use、Computer Use 對華藝來說都是自動化。技術上做得到不等於可以做，公開的 GitHub 程式碼也不等於平台授權。</p>
+<h3>四、華藝沒有的，回到期刊官網</h3><p>核心期刊自己的網站、大學機構典藏、OpenAlex 與 Crossref，很多全文本來就開放。技能包的分流規則就是把這條路寫成固定順序。</p>
+<h3>五、不同 Agent 對同一份技能包的反應不同</h3><p>Gemini Agent 顧慮多、不幫你下載；Cue 與 Muse 大膽一點；地端工具最適合下載。同一份規則，要挑對執行它的工具。</p></section>
+
+
+<section class="chapter" id="sec-quotes"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">QUOTES</span><h2 class="ct">17. 老師金句</h2>
+<div class="golden"><div class="q">「它沒有 dots、沒有 Muse、沒有 Duet、沒有 Cue 這麼聰明，但是它對於 Google 自己本身的生態鏈的整合非常熟悉。」</div><div class="a">［45:00］Gemini Agent 的定位。</div></div>
+<div class="golden"><div class="q">「它已經不是聊天模式了，它是持續型的 Agent，它也不是任務型的。」</div><div class="a">［47:32］它會記得你要做什麼，每天早上提醒你。</div></div>
+<div class="golden"><div class="q">「而且你都不用授權，你只要打開就有了。」</div><div class="a">［47:58］整合最齊全的原因，也是下一句的伏筆。</div></div>
+<div class="golden"><div class="q">「如果大家真的台灣開啟了，你如果不想用，你千萬不要去點它。」</div><div class="a">［48:19］點了就等於授權連結日曆與雲端。</div></div>
+<div class="golden"><div class="q">「如果你要讓它做一套 Jarvis，你就叫 Muse 幫你做就好，它可以做得更好。」</div><div class="a">［50:58］想要個人助理，別找 Gemini Agent。</div></div>
+<div class="golden"><div class="q">「你不能透過 AI 去做自動化的下載、撈取跟擷取。」</div><div class="a">［56:12］華藝第四條的白話版。</div></div>
+<div class="golden"><div class="q">「你可以做，但是是違反它的規定。」</div><div class="a">［57:36］做得到和可以做是兩件事。</div></div>
+<div class="golden"><div class="q">「我們先談搜尋，再談下載，因為你要先找得到 paper。」</div><div class="a">［59:51］技能包的主軸。</div></div>
+<div class="golden"><div class="q">「我雖然有我自己的電腦，我雖然有我自己的瀏覽器，但是我不能幫你下載。」</div><div class="a">［60:47］老師轉述 Gemini Agent 遇到驗證碼時的回答。</div></div>
+<div class="golden"><div class="q">「如果你要讓它做得比較好的，是這種地端型的，會比個人型的 Agent 做得更好。」</div><div class="a">［66:47］原因是地端比較好做下載。</div></div>
+<div class="golden"><div class="q">「你不要打一打、找一找，然後被鎖住。」</div><div class="a">［69:36］對 GitHub 上華藝 MCP 的建議：等它開放。</div></div>
+<div class="golden"><div class="q">「山不轉路轉，路不轉人轉。華藝上面有的，它也是去買其他期刊的；如果其他期刊有，就從其他期刊下載下來。」</div><div class="a">［71:18］收尾。前半句逐字稿辨識不清，依語意校正。</div></div></section>
+
+
+<section class="chapter" id="sec-src"><span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span><h2 class="ct">18. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th style="width:110px">來源</th><td>2026/12/23 直播錄影單段，全長 71 分 49 秒；本頁整理 42:57 到結尾（EP68），前半 EP67 另有一頁。課程簡報 37 頁；技能包說明文件兩份（只整理架構）。</td></tr><tr><th>整理方式</th><td>全程本機處理：每 20 秒擷取一張畫面共 215 張（本集 86 張），用語音辨識產生 669 段逐字稿（本集 377 段），再依逐字稿手寫章節目錄，對照簡報與技能說明文件補足工具名稱與規則。</td></tr><tr><th>時間戳</th><td>章節標題與引文後方的［mm:ss］是整段錄影的播放器時間（從 42:57 起算是本集）；第 12 到 14 章的「簡報頁」對應課程簡報頁碼。</td></tr><tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr></table></div>
+<h3>已知限制，請先看過再引用</h3>
+<ul class="pt"><li>逐字稿是機器產生的，工具名會聽錯。可確定的錯字（Gemini、Muse、dots、Duet、Cue、Codex、Claude Code、OpenCode、Antigravity、MCP、Skill、華藝、國圖、Google Pay、VPN 等）已依畫面、簡報與技能文件校正；「上不轉入轉」依語意校為「山不轉路轉」；不確定的保留原樣，沒有猜測補詞。</li><li>老師示範 Gemini Agent 時切換了連線地區，本頁只記錄這是示範手段，不說明作法。</li><li>Gemini Agent 查到的班機票價、Meta Quest 售價與雲端電腦方案價格是當天畫面，本頁不作為參考，方案價格畫面不收。</li><li>老師口中的 Cue 一度和另一家公司名稱連在一起講，辨識不穩，本頁只寫 Cue。</li><li>簡報多頁標示「依前次 Codex 開發與測試對話紀錄整理，非本次重新實測」，本頁沿用簡報的標示，不把前次回報寫成已驗證。</li><li>技能包是老師給訂閱夥伴的材料，本頁只整理規則架構，不轉貼文件內容，也不提供下載。</li><li>逐字稿中出現的與會者稱呼、聊天室名稱，本頁一律隱去；老師和 Agent 對話中出現的店家電話也不收。</li><li>課堂截圖只保留投影片與工具內容區，已裁掉線上會議室名單、帳號名稱、書籤列、檔案總管與工作列。</li><li>引用到作業、論文或簡報之前，請對照錄影原始段落再確認一次。</li></ul>
+<div class="note gold">📄 <div>原始錄影、簡報檔、技能包、逐字稿與講者分享的連結不放在這一頁。</div></div></section>
+</article></div>
+<footer><p>📝 EP68 課堂筆記 · 生成式 AI 應用電台（黃晨）</p><p>依錄影關鍵畫面＋全程逐字稿＋課程簡報整理 · <a href="ep68-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="ep67-notes.html">📝 同場上半：EP67 課堂筆記</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">🏠 回直播筆記</a></p></footer></body></html>

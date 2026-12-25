@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP68 互動技能地圖｜先談搜尋，再談下載：能找到書目，不等於能自動拿到全文</title>
+<meta name="description" content="EP68 用 Gemini Agent（或 Muse）打造中文文獻研究助理的課後練習地圖：看懂 Agent 的授權代價、把題目拆成檢索式、國圖開放書目搜尋、華藝只走人工入口、回到期刊官網找開放全文、把技能包交給不同 Agent 測試、每筆文獻留來源與取得狀態，每完成一項就打勾。">
+<style>
+body{margin:0;background:#f1f5f8;color:#1f2d36;font:1rem/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:auto;padding:1.2rem}
+a{color:#2f6f8f}
+h1{line-height:1.3;font-size:1.6rem;margin:.6rem 0}
+.lead{color:#46606e}
+.bar{position:sticky;top:0;background:#f1f5f8;padding:.6rem 0;z-index:5}
+progress{width:100%;height:12px;accent-color:#2f6f8f}
+#status{margin:.2rem 0;font-weight:600;color:#2f6f8f}
+section{margin:1rem 0;padding:1rem 1.25rem;background:#fff;border:1px solid #cfdde6;border-radius:12px}
+section.done{border-color:#9fc4ad;background:#f6fbf8}
+h2{font-size:1.1rem;margin:0 0 .3rem}
+.tag{display:inline-block;font-size:.75rem;color:#fff;background:#2f6f8f;border-radius:999px;padding:.05rem .6rem;margin-right:.4rem;vertical-align:middle}
+.why{font-size:.92rem;color:#51697a;margin:.2rem 0 .5rem}
+label{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;cursor:pointer}
+input{accent-color:#2f6f8f;margin-top:.35rem;flex:none;width:18px;height:18px}
+.back{font-size:.9rem}
+.tip{font-size:.88rem;background:#e9f2f7;border:1px solid #c5dbe6;border-radius:8px;padding:.5rem .8rem;margin:.5rem 0;color:#245066}
+code{background:#e8eff4;border-radius:4px;padding:0 .3rem;font-size:.9em}
+button{font:inherit;border:1px solid #bfd0da;background:#fff;border-radius:8px;padding:.35rem .9rem;color:#46606e;cursor:pointer}
+footer{padding:1rem 0 2rem;color:#5f7886;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<a href="ep68-notes.html">← 回 EP68 課堂筆記</a>
+<h1>先談搜尋，再談下載：能找到書目，不等於能自動拿到全文</h1>
+<p class="lead">照著這堂課的順序，用你自己的研究題目練一遍。每完成一項就打勾，進度只記在這個瀏覽器，不會上傳。</p>
+<div class="bar"><progress aria-label="技能練習進度" id="progress"></progress><p id="status" aria-live="polite"></p></div>
+
+<section data-stage="0"><h2><span class="tag">認識</span>看懂 Agent 的好處與代價</h2><p class="why">Gemini Agent 台灣還沒開放；它不用授權就整合全部 Google 服務，所以也關不掉。</p>
+<label><input id="s0-0" type="checkbox">寫下你希望 Agent 每天早上幫你看的三件事（信件、行程、截止日），以及你不希望它看的資料。</label>
+<label><input id="s0-1" type="checkbox">分清楚三種東西：個人 Gemini Agent（美加澳韓）、Gemini Live（手機 App）、企業版 minis（預覽）。</label>
+<label><input id="s0-2" type="checkbox">決定如果台灣開放了，你會不會點下去；想清楚再點，點了就等於授權連結日曆與雲端。</label>
+<a class="back" href="ep68-notes.html#sec-agent">回看課堂段落：定位 ›</a> · <a class="back" href="ep68-notes.html#sec-cost">授權代價 ›</a></section>
+
+<section data-stage="1"><h2><span class="tag">題目</span>把研究題目拆成檢索式</h2><p class="why">先嚴格比對兩個概念，再擴大相鄰概念；核心與延伸文獻分層標記。</p>
+<label><input id="s1-0" type="checkbox">把題目拆成概念 A 與概念 B，各列 3 到 5 個同義詞（記得臺／台異體字）。</label>
+<label><input id="s1-1" type="checkbox">寫成 <code>(A1 OR A2 OR A3) AND (B1 OR B2)</code> 的布林式，標明哪些是延伸概念。</label>
+<label><input id="s1-2" type="checkbox">決定學年度範圍與文獻類型（學位論文、期刊、預印本）。</label>
+<a class="back" href="ep68-notes.html#sec-slides2">回看課堂段落 ›</a></section>
+
+<section data-stage="2"><h2><span class="tag">搜尋</span>國圖開放書目先搜，全文本人拿</h2><p class="why">國圖的學年度 CSV 是開放資料可以程式化，驗證碼與下載只能本人操作。</p>
+<label><input id="s2-0" type="checkbox">到政府資料開放平臺找國圖碩博士論文資料集，確認最新的學年度 CSV 與標示筆數。</label>
+<label><input id="s2-1" type="checkbox">請 Agent（或自己用試算表）用檢索式在書目裡找出候選，記下題名、作者、校系、學年度、論文網址。</label>
+<label><input id="s2-2" type="checkbox">挑一筆自己登入國圖看授權與公開日期，有權限才下載；延後公開的標上日期。</label>
+<p class="tip">🎯 Gemini Agent 會說「我不能幫你下載」，這是正常的；這一段本來就該由你自己做。</p>
+<a class="back" href="ep68-notes.html#sec-ndltd">回看課堂段落 ›</a></section>
+
+<section data-stage="3"><h2><span class="tag">華藝</span>只走人工入口，回到期刊官網找</h2><p class="why">第四條禁止自動查詢、擷取、下載；MCP、爬蟲、Browser Use、Computer Use 都算自動化。</p>
+<label><input id="s3-0" type="checkbox">用 OpenAlex 或 Crossref 先找到期刊文章的篇名與 DOI，不對華藝送任何自動查詢。</label>
+<label><input id="s3-1" type="checkbox">自己打開華藝進階搜尋，貼上精確題名或布林式，連學校 VPN 核對訂閱權限後手動下載。</label>
+<label><input id="s3-2" type="checkbox">華藝沒開放的那篇，去核心期刊官網或作者學校的機構典藏找，看有沒有正式開放的 PDF。</label>
+<label><input id="s3-3" type="checkbox">看到 GitHub 上的華藝 MCP 先不要裝；讀程式碼可以，實網查詢不行。</label>
+<a class="back" href="ep68-notes.html#sec-twopaths">回看課堂段落 ›</a> · <a class="back" href="ep68-notes.html#sec-github">GitHub 上的 MCP ›</a></section>
+
+<section data-stage="4"><h2><span class="tag">實測</span>同一份規則，交給不同 Agent</h2><p class="why">Gemini Agent 顧慮多；Cue、Muse 大膽一點；地端工具最適合下載。</p>
+<label><input id="s4-0" type="checkbox">把你的規則寫成一份技能說明：觸發條件、工作順序、停止條件、輸出格式、品質檢核。</label>
+<label><input id="s4-1" type="checkbox">丟給一個有搜尋能力的 Agent 說「安裝並使用」，看它先搜尋還是先想下載。</label>
+<label><input id="s4-2" type="checkbox">再丟給一個地端工具（Antigravity、Codex、Claude Code 之類），比較哪一個真的把開放 PDF 下載並驗證。</label>
+<label><input id="s4-3" type="checkbox">遇到驗證碼、延後公開、華藝內容時，確認 Agent 有停下來請你接手，而不是硬闖。</label>
+<p class="tip">💡 想自己做搜尋用的 MCP，直接對 Muse 或 Cue 說「請幫我打造一個可以尋找碩博士論文的 MCP」，老師說不難。</p>
+<a class="back" href="ep68-notes.html#sec-test1">回看課堂段落 ›</a> · <a class="back" href="ep68-notes.html#sec-test2">Cue 與地端 ›</a> · <a class="back" href="ep68-notes.html#sec-skill">技能包規則 ›</a></section>
+
+<section data-stage="5"><h2><span class="tag">交付</span>每筆文獻都可追溯</h2><p class="why">書目自動化、授權分流、人工接手、來源可追溯，四句話就是整套流程。</p>
+<label><input id="s5-0" type="checkbox">每筆列出題名、作者、年份、校系或期刊、正式來源連結、取得狀態；查不到的寫「未查證」，不編造 DOI 或網址。</label>
+<label><input id="s5-1" type="checkbox">下載到的開放 PDF 記下來源網址、下載日期、大小、頁數與 SHA-256；加密或受保護的保留原檔不解除。</label>
+<label><input id="s5-2" type="checkbox">★ 最重要：分清楚「有權下載」和「可以丟進 AI 分析」是兩件事，讀過個別授權再決定。</label>
+<a class="back" href="ep68-notes.html#sec-slides3">回看課堂段落 ›</a> · <a class="back" href="ep68-notes.html#sec-recap">這堂課真正在教的事 ›</a></section>
+
+<p><button id="reset" type="button">清除我的打勾紀錄</button></p>
+<footer>EP68 課堂筆記延伸練習 · 逐幀筆記整理：竹貞 · <a href="ep68-notes.html">回課堂筆記</a></footer>
+</main>
+<script>
+const key = 'tarshar-ep68-skills';
+const checks = [...document.querySelectorAll('input[type="checkbox"]')];
+const progress = document.querySelector('#progress');
+const status = document.querySelector('#status');
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+for (const check of checks) check.checked = Array.isArray(saved) && saved.includes(check.id);
+function update() {
+  const completed = checks.filter(c => c.checked).map(c => c.id);
+  progress.max = checks.length;
+  progress.value = completed.length;
+  status.textContent = completed.length === checks.length ? `全部完成 ${checks.length}／${checks.length} 項，可以拿自己的研究題目正式上場了` : `已完成 ${completed.length}／${checks.length} 項`;
+  for (const sec of document.querySelectorAll('section[data-stage]')) {
+    const boxes = [...sec.querySelectorAll('input')];
+    sec.classList.toggle('done', boxes.length > 0 && boxes.every(b => b.checked));
+  }
+  try { localStorage.setItem(key, JSON.stringify(completed)); } catch (e) {}
+}
+for (const check of checks) check.addEventListener('change', update);
+document.querySelector('#reset').addEventListener('click', () => { for (const c of checks) c.checked = false; update(); });
+update();
+</script>
+</body>
+</html>

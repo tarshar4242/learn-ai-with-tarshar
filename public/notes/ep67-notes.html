@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP67 課堂筆記｜Nano Banana 3：AI 圖像生成與實務應用</title><meta name="description" content="生成式 AI 應用電台 EP67（黃晨，2026/12/23 直播）。Nano Banana 3 在 Gemini 與 Google Flow 的實作：自訂樣式用 @ 叫出固定風格、局部修圖的選取與改字、2K／GIF／SVG 輸出並在 PowerPoint 解開向量圖、Google Flow 範本裡的 Image Extract 圖層擷取、SVG 編輯器與視差海報，加上 JARVIS 個人 AI 助理的示範。依錄影前 43 分鐘 129 張關鍵畫面＋292 段逐字稿＋41 頁簡報整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#9a6b12; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head>
+<body>
+<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" style="border-color:#e6d9b8" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP67 課堂筆記</b><div class="right"><a class="btn" href="ep67-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · EP67 · Nano Banana 3 圖像生成與實務應用</span><h1>Nano Banana 3 好用的功能都藏著，<span>真正強的那一段在 Google Flow</span></h1>
+<p class="lead">這一集講 Google 在 2026 年 12 月 8 日推出的圖像模型 <b>Nano Banana 3</b>。老師先在 Gemini 示範三件事：用 <b>@ 自訂樣式</b>把風格固定下來、用<b>選取</b>做局部修圖和改字、把結果輸出成 <b>2K、GIF 與可編輯的 SVG</b>；接著進到 <b>Google Flow</b> 的範本工具，示範 <b>Image Extract 圖層擷取</b>把一張圖拆成杯子歸杯子、油條歸油條，再看 SVG 編輯器與視差海報。<br>課程開頭和問答時段還露出老師自己做的個人 AI 助理 <b>JARVIS</b>，能聽課做筆記、開程式、報天氣。<br>本頁依<b>直播錄影前 42 分 57 秒、129 張關鍵畫面、292 段逐字稿與 41 頁簡報</b>整理，重點段落附影片時間戳；簡報裡直播沒講到的練習題另闢四章補課。</p>
+<div class="meta"><span>📅 2026/12/23（三）上午 06:30 前後直播</span><span>👤 講師：黃晨（生成式 AI 應用電台）</span><span>⏱️ 本集約 43 分（與 EP68 同一段錄影）</span><span>🧩 主題：自訂樣式 × 局部修圖 × 圖層擷取</span><span>🔰 教學者與行政人員友善</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-jarvis">2. 開場：JARVIS 先進來幫老師做筆記</a><a href="#sec-style">3. 自訂樣式：把風格存成 @ 名稱，每次只換主題</a><a href="#sec-edit">4. 局部修圖：選取、風格、改字、調整大小、清除</a><a href="#sec-output">5. 輸出格式：2K、GIF、SVG，統計圖一律要向量</a><a href="#sec-flow">6. Google Flow：真正的功能藏在範本裡</a><a href="#sec-extract">7. Image Extract：杯子歸杯子，油條單獨去背下載</a><a href="#sec-templates">8. SVG 編輯器與視差海報，額度趁早用</a><a href="#sec-qa">9. 問答：圖片要不要搬來搬去，JARVIS 是怎麼做的</a><a href="#sec-prompt">10. 簡報補課一：生圖提示詞五要素</a><a href="#sec-retouch">11. 簡報補課二：局部修圖的保留條件</a><a href="#sec-deliver">12. 簡報補課三：交稿格式與 Flow 九個工具</a><a href="#sec-check">13. 簡報補課四：教材驗收、思考程度與下載尺寸</a><a href="#sec-recap">14. 這堂課真正在教的事</a><a href="#sec-quotes">15. 老師金句</a><a href="#sec-src">16. 資料來源與整理說明</a></nav><article>
+
+
+<section class="chapter" id="sec-info"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table><tr><th style="width:110px">課程名稱</th><td>EP67｜Nano Banana 3：AI 圖像生成與實務應用</td></tr><tr><th>直播日期</th><td>2026/12/23（三）上午 06:30 前後開播，線上直播；本集講完約 43 分鐘後直接接著講 EP68，兩集在同一段錄影裡。</td></tr><tr><th>講師</th><td>黃晨（生成式 AI 應用電台）</td></tr><tr><th>本堂主題</th><td>Nano Banana 3 在 Gemini 裡藏起來的三個技巧（自訂樣式、選取修圖、多格式輸出），以及 Google Flow 範本工具裡的圖層擷取、SVG 編輯器與視差海報。</td></tr><tr><th>示範題材</th><td>一場咖啡講座要用的主圖：先生一張霧面白瓷杯的商品照，存成樣式，再延伸出台式早餐、改字、直式版、折線圖與拆圖層。</td></tr><tr><th>要先準備</th><td>能用 Nano Banana 3 的 Gemini 帳號（老師說大家應該都拿到了）；Google Flow 的圖層擷取與 SVG 編輯器需要付費方案，免費帳號點數較少但還是能進去看。</td></tr></table></div>
+<h3>🧰 這一頁用到的材料</h3>
+<div class="twrap"><table><tr><th>材料</th><th>在本頁怎麼用</th></tr><tr><td>直播錄影前 42 分 57 秒</td><td>章節時間戳、操作順序與老師原話都以錄影為準；42:57 之後是 EP68，另立一頁。</td></tr><tr><td>課程簡報 41 頁</td><td>直播只用到封面與自訂樣式那幾頁，其餘提示詞範例、保留條件、交稿格式與驗收題在第 10 到 13 章補課；簡報內容以重點整理呈現，不轉貼原檔。</td></tr><tr><td>關鍵畫面 129 張</td><td>每 20 秒抓一張，挑出 20 張操作畫面裁成只剩工具內容區，另取 16 頁簡報重點頁。</td></tr></table></div>
+<p><a href="ep67-downloads/ep67-handbook.pdf">下載課堂筆記 PDF</a> · <a href="ep67-downloads/ep67-handbook.docx">下載可編輯 Word</a> · <a href="ep67-downloads/ep67-notes-pack.zip">下載離線筆記包（網頁＋圖片＋PDF＋Word）</a></p>
+<div class="note gold">🔒 <div>錄影是螢幕分享，畫面裡會出現會議室名單、聊天訊息、帳號名稱、書籤列與工作列。本頁截圖一律只裁出投影片或工具的內容區，會議室與檔案總管畫面一張都不收；逐字稿裡的與會者稱呼也已隱去。</div></div>
+<div class="note steel">📖 <div>原始錄影與簡報版權屬講師所有，課堂簡報與練習包是老師提供給訂閱夥伴的材料，本頁只放整理後的筆記與裁切畫面，不提供原檔下載。若講師或課程方希望調整或撤下，來信告知即刻處理。</div></div></section>
+
+
+<section class="chapter" id="sec-overview"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2>
+<figure class="svgwrap"><svg viewBox="0 0 760 262" role="img" aria-label="Nano Banana 3 的工作順序：在 Gemini 生圖與固定樣式、局部修圖、選輸出格式，再到 Google Flow 拆圖層與交稿，最後由人驗收。">
+<rect x="14" y="20" width="160" height="104" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/><text x="94" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">① 生圖＋固定樣式</text><text x="94" y="74" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Gemini 圖片模式</text><text x="94" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">存成 @樣式，只換主題</text><text x="94" y="112" text-anchor="middle" font-size="11.5" fill="#9B9B9B">06:50–12:13</text>
+<text x="186" y="76" font-size="18" fill="#9B9B9B">→</text>
+<rect x="206" y="20" width="160" height="104" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/><text x="286" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">② 局部修圖</text><text x="286" y="74" text-anchor="middle" font-size="12.5" fill="#5f5f5f">選取、風格、改字</text><text x="286" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">調整大小、清除</text><text x="286" y="112" text-anchor="middle" font-size="11.5" fill="#9B9B9B">12:21–19:56</text>
+<text x="378" y="76" font-size="18" fill="#9B9B9B">→</text>
+<rect x="398" y="20" width="160" height="104" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/><text x="478" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">③ 輸出格式</text><text x="478" y="74" text-anchor="middle" font-size="12.5" fill="#5f5f5f">2K、GIF、SVG</text><text x="478" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">向量圖到 PowerPoint 解開</text><text x="478" y="112" text-anchor="middle" font-size="11.5" fill="#9B9B9B">20:08–24:35</text>
+<text x="570" y="76" font-size="18" fill="#9B9B9B">→</text>
+<rect x="590" y="20" width="160" height="104" rx="12" fill="#F1EEFB" stroke="#D8D0F2"/><text x="670" y="50" text-anchor="middle" font-size="15" font-weight="700" fill="#5645D4">④ Google Flow</text><text x="670" y="74" text-anchor="middle" font-size="12.5" fill="#5f5f5f">範本：圖層擷取、SVG</text><text x="670" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">視差海報、單層去背下載</text><text x="670" y="112" text-anchor="middle" font-size="11.5" fill="#9B9B9B">24:38–36:10</text>
+<rect x="14" y="152" width="736" height="94" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/><text x="382" y="184" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">交稿前想清楚對方要改哪一部分：只貼海報給 JPG，要改字給分層 SVG，要移物件給透明 PNG</text><text x="382" y="210" text-anchor="middle" font-size="12.5" fill="#5f5f5f">改稿時先列出「不能動的地方」；做教材時字對了還要核對數字、角度與標線（簡報補課）</text><text x="382" y="232" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Flow 的圖層與 SVG 工具要付費方案；影片扣點數，做圖目前還沒限制</text>
+<line x1="382" y1="126" x2="382" y2="150" stroke="#9B9B9B" stroke-dasharray="4 3"/></svg><figcaption>這堂課的主線：Gemini 裡把基本功做順（樣式、修圖、格式），真正的拆圖層與可編輯檔案在 Google Flow 的範本工具裡。</figcaption></figure>
+<div class="note blue">💡 <div>如果只記得一句話，記這句：<b>風格固定下來用 @ 叫，圖要給同事改就去 Flow 拆圖層，統計圖一律輸出向量。</b></div></div>
+<div class="twrap"><table><tr><th>工具</th><th>它負責什麼</th><th>這堂課用它做了什麼</th></tr><tr><td>Gemini 圖片模式</td><td>從文字或照片生圖、選取物件改色改字、筆刷清除、調整比例、套風格。</td><td>咖啡商品照、@coffee 樣式延伸台式早餐、加字「電台早餐店」、改成直式、生成 GIF 與 SVG 折線圖。</td></tr><tr><td>Google Flow</td><td>把圖像拆成可用素材：範本裡有圖層擷取、SVG 編輯器、視差海報、貼紙、拼貼等工具。</td><td>把早餐圖拆成四層加背景、單獨下載去背的油條、生成一張有遠中近景深的露營海報。</td></tr><tr><td>Gemini API（簡報）</td><td>用程式控制輸出：遮罩、思考程度、輸出格式，適合批次。</td><td>直播沒示範，簡報第 40 頁說明何時該調高 thinkingLevel。</td></tr><tr><td>JARVIS（老師自製）</td><td>個人 AI 助理：聽課做筆記、開程式、控制視窗、設提醒、報新聞與天氣。</td><td>開場記錄課程、問答時段示範語音開 Cue 與說明運作方式。</td></tr></table></div></section>
+
+
+<section class="chapter" id="sec-jarvis"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--accent))">02:44–06:42</span><h2 class="ct">2. 開場：JARVIS 先進來幫老師做筆記</h2>
+<p>老師開場先說今天的主題是 Google 最新推出的 Nano Banana 3 模型：剛出來時評價很高，大家終於等到 Gemini 這邊有一個能跟 ChatGPT 圖像功能相互抗衡的東西〔02:44〕。接著說大家應該都已經拿到這個功能了，但「有一些東西藏住了，或者是有些技巧是不見了」，今天就是把這幾個技巧分享出來〔03:37〕。</p>
+<p>正式開始前，老師先開了自己做的個人 AI 助理 <b>JARVIS</b>：「你等等幫我聽我上課，然後幫我做筆記」〔04:38〕，再用語音請它打開 Google Chrome 和 Gemini〔05:02〕。JARVIS 會隨時監控老師的電腦，老師說如果哪天不想講，叫它講也可以唸〔06:07〕。因為老師用筆電沒接主機，JARVIS 會吃網路資源，所以示範完就先關掉，回答聊天室提問時又補了一句：它是一個程式，可以把自己的 AI Agent 架接進去，也能操控 AI Agent〔08:24〕。</p>
+<figure class="shot"><img src="ep67-img/01-jarvis-morning.jpg" alt="JARVIS 個人 AI 系統介面：中央是線框頭像，左側是 CPU 與記憶體儀表，右側是對話紀錄與指令框" loading="lazy"><figcaption>JARVIS 的介面：中央是會變色的線框頭像（聽的時候藍色、靜音時紅色），左邊是系統資源與可開啟的程式（Chrome、PowerPoint、Line），右邊是對話紀錄。老師早上開機時它會先報新聞。［04:40］</figcaption></figure>
+<div class="note steel">🔧 <div>JARVIS 的做法老師留到第 9 章問答才講：它看得到整台電腦、有記憶、吃 Google 的 Gemini Live API；有顯卡的人可以改接地端模型。想自己做的話，老師建議直接叫 Muse 幫你做一套。</div></div></section>
+
+
+<section class="chapter" id="sec-style"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">06:50–12:13</span><h2 class="ct">3. 自訂樣式：把風格存成 @ 名稱，每次只換主題</h2>
+<p>老師先提醒一件事：Nano Banana 3 更新後看起來有很多炫的功能，但「其實有增加一些有趣簡單的功能，但是都藏著」〔07:16〕。它同時跟 <b>Google Flow</b> 一起推出，很多比較好用的功能其實放在 Flow 上，所以常有人覺得 Gemini 裡的 Nano Banana 改得沒那麼好〔07:24〕。</p>
+<h3>先生一張咖啡商品照</h3>
+<p>老師在 Gemini 側欄切到圖片模式，貼上生圖需求：16:9 橫式商品照、霧面白瓷杯帶細金邊、熱氣從濃縮咖啡升起、石灰華檯面、清晨窗光從左側照入、低角度近拍、杯子靠左右半邊留白〔08:01〕。這是基本功，一下就出來。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/02-gemini-image-home.jpg" alt="Gemini 圖片模式首頁，提示提出想法或上傳相片，用 Nano Banana 3 創作" loading="lazy"><figcaption>Gemini 的圖片模式入口：上方有精選、節慶、重設樣式、設計、圖像化等分類，中間寫著「提出想法或上傳相片，用 Nano Banana 3 創作」。［07:20］</figcaption></figure><figure class="shot"><img src="ep67-img/04-coffee-result.jpg" alt="Gemini 生成的霧面白瓷咖啡杯商品照，杯子靠左，右半邊留白" loading="lazy"><figcaption>第一張成品：杯子在左側三分之一，右邊留白給之後的標題，窗光從左邊進來。［09:40］</figcaption></figure></div>
+<h3>把風格固定下來：小老鼠 @</h3>
+<p>重點在這裡：「大家有想過固定你的格式嗎？」〔09:01〕只要告訴 Gemini 把剛才的風格存成<b>自訂樣式</b>，之後不管做什麼，風格都會長成這個模樣，它會自動變成一個固定的提示詞〔10:06〕。老師開一個新對話，打 <b>@</b>（老師叫它「小老鼠」）就能把這個樣式叫出來〔10:23〕；接著輸入「@coffee 台式飯糰及一碗熱豆漿」，出來的早餐圖和剛才的咖啡是同一個調子：陽光灑過、大理石桌面〔11:24〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/05-nano-banana-generating.jpg" alt="新對話裡輸入 @coffee 台式飯糰及一碗熱豆漿，畫面顯示正在使用 Nano Banana 3 生成圖片" loading="lazy"><figcaption>新對話裡用 @coffee 叫出樣式，只換主題：台式飯糰及一碗熱豆漿。下方顯示「正在使用 Nano Banana 3 生成圖片」。［11:20］</figcaption></figure><figure class="shot"><img src="ep67-img/06-breakfast-result.jpg" alt="以 @coffee 樣式生成的台式飯糰與熱豆漿早餐圖，與咖啡圖同樣的窗光與石材桌面" loading="lazy">
+<figcaption>成品跟咖啡圖是同一套光線與桌面。Gemini 回覆「為您以 @coffee 生成了台式飯糰與熱豆漿的早餐畫面」。［11:40］</figcaption></figure></div>
+<p>老師的比喻：這很像 ChatGPT 的快捷指令，也像用斜線叫出來的 Skill，只是這裡用的是 @〔11:15〕。「你已經不用把提示詞都記下來，你直接叫它叫出來」〔11:05〕；要換風格、換主題，就只換後面那段話。</p>
+<div class="code">@coffee 台式飯糰及一碗熱豆漿</div>
+<div class="note green">✅ <div>簡報第 9 頁的版本：先上傳一張自有圖示當風格參考，取名 CoffeeClass，條件寫「黑色粗線條、圓角、局部香蕉黃，背景透明」，之後用「@CoffeeClass 畫一台正面相機，鏡頭是唯一黃色的部分」。沒有自訂樣式入口的帳號，就每次附同一張參考圖並明定線條、背景與可用色。</div></div></section>
+
+
+<section class="chapter" id="sec-edit"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">12:21–19:56</span><h2 class="ct">4. 局部修圖：選取、風格、改字、調整大小、清除</h2>
+<p>第二個技巧是局部修圖。點進生成的圖，右上有<b>編輯</b>，左邊會出現工具列。老師先說一個變化：以前有幾支筆可以畫、可以寫字，現在那個功能拿掉了，要加東西得用描述的〔12:30〕；他輸入「在右側增加一條油條」，圖就多了油條〔12:49〕。如果真的想圈起來指定位置，只能用 Windows 或 Mac 內建的截圖工具圈好，再重新丟一張圖告訴它〔13:17〕。</p>
+<div class="twrap"><table><tr><th style="width:110px">工具</th><th>老師怎麼說</th><th>示範</th></tr><tr><td>描述</td><td>一般功能都可以直接用講的告訴它。</td><td>「右側增加一條油條」。</td></tr><tr><td>風格</td><td>有點像範本直接套，特別針對人像與影像的範本多了很多，是 ChatGPT 沒有的。</td><td>點開風格面板看選項。［14:20］</td></tr><tr><td>選取</td><td>對照 Canva 的魔法塗層，但沒有那麼自由：只能在它偵測到的亮點上改，只改你點的那一個局部。</td><td>點飯糰，改成「切成兩半、內餡有油條、滷蛋和酸菜」。［15:13］</td></tr><tr><td>改字</td><td>上面可以壓字，字也可以改；選取字之後它會重新幫你上。</td><td>加「電台早餐店」，再改成「AI 應用電台」。［16:39］［17:45］</td></tr><tr><td>調整大小</td><td>16:9 改 9:16 或 4:3 不是單純裁切，會把東西縮進來重新安排。</td><td>橫式變直式，字和物件都縮進畫面。［18:36］</td></tr><tr><td>清除</td><td>把要拿掉的地方畫起來按清除，它會把那一塊清乾淨。</td><td>刮掉油條旁多出來的字。［19:03］</td></tr></table></div>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/07-lighting-edit.jpg" alt="Gemini 編輯器中的早餐圖，正在局部調整光線" loading="lazy"><figcaption>進入編輯模式後，左側是工具列，畫面會標出可以點選的亮點。這一步正在調整光線與加油條。［13:00］</figcaption></figure><figure class="shot"><img src="ep67-img/08-restyle-panel.jpg" alt="選取飯糰後輸入修圖指示，右側顯示重新著色與輸入修圖指示的面板" loading="lazy"><figcaption>選取飯糰後的面板：可以重新著色，或用文字描述「切成兩半的飯糰，內餡有油條、滷蛋和酸菜」。右邊同時多了油條。［15:20］</figcaption></figure></div>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/09-title-added.jpg" alt="早餐圖右上角加上電台早餐店字樣，畫面顯示正在分析圖片" loading="lazy"><figcaption>壓上「電台早餐店」四個字。老師說字目前做得比較固定、單調，還是 ChatGPT 的字做得好一點。［17:40］</figcaption></figure><figure class="shot"><img src="ep67-img/10-vertical-resize.jpg" alt="同一張圖改成 9:16 直式，標題改為 AI 應用電台，物件被縮進畫面" loading="lazy"><figcaption>調整大小改成 9:16：不是裁切，所有物件和字都縮進直式畫面。標題已改成「AI 應用電台」。［19:00］</figcaption></figure></div>
+<div class="golden"><div class="q">「它其實很像 Canva 的魔法塗層，但是我要再講一次，它沒有它那麼強。」</div><div class="a">［17:39］選取功能只能在它偵測到的亮點上改，不能像塗層一樣自由畫。</div></div>
+<div class="note gold">⚠️ <div>老師兩度提醒 Gemini 這邊的選取「少過亮點的地方才能使用」。選不到的物件，簡報第 15 頁給了替代作法：用清除筆刷塗過盆器邊緣與底部陰影，或改用位置描述。</div></div></section>
+
+
+<section class="chapter" id="sec-output"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">20:08–24:35</span><h2 class="ct">5. 輸出格式：2K、GIF、SVG，統計圖一律要向量</h2>
+<p>生成框下方可以選格式。先講解析度：「不是說可以到 8K 嗎？8K 要到它的 Google Flow 才有，這邊最多就是 2K」〔20:08〕。再來是 <b>GIF</b>：有些人需要會動的圖，選 GIF 它就會以會動的圖片為主，可以直接放進 PowerPoint〔20:25〕。老師示範生成「地球，填上天空的衛星圖」的 GIF〔20:37〕，也補了一句 ChatGPT 做得到同樣的事〔22:27〕。</p>
+<h3>SVG：向量圖進 PowerPoint 可以整個解開</h3>
+<p>真正的小技巧在 <b>SVG</b>。老師請它「生成 12 月 10 號到 23 號的台北氣溫折線圖」，格式選 .svg 下載〔21:16〕〔22:39〕。把檔案拉進 PowerPoint，點兩下、圖形格式裡選「轉換成圖形」，整張圖的所有東西就解開了：想把 26 度那個數字放大、最高溫最低溫各自調、連折線都可以拉走，字也都能改〔22:58〕〔23:15〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/11-aspect-menu.jpg" alt="Gemini 生成框下方的比例選單，輸入框寫著生成 12/10 到 12/23 的台北氣溫折線圖 .svg" loading="lazy"><figcaption>格式與比例選單就在生成框下方：這裡可以選 GIF、調比例，並在指令末尾要求輸出 .svg。［22:00］</figcaption></figure><figure class="shot"><img src="ep67-img/12-temp-chart-ppt.jpg" alt="PowerPoint 裡已轉換成圖形的台北氣溫折線圖，最高溫與最低溫兩條線與各點數值都可個別選取" loading="lazy"><figcaption>SVG 拉進 PowerPoint 轉換成圖形後，每個點、每個數字、每條線都是獨立物件，可以個別放大或移動。［23:20］</figcaption></figure></div>
+<div class="golden"><div class="q">「通常我在統計圖表的時候，一律都會把它生成向量圖，這樣在使用的時候，你能夠改的空間就非常大。」</div><div class="a">［23:48］老師說這個小技巧送給大家：統計圖不要要 PNG，要 SVG。</div></div>
+<div class="note blue">💡 <div>到這裡老師做了個小結：固定樣式、局部修圖、生成 PNG／GIF／SVG，這些都算基本功，ChatGPT 好像也做得到，Gemini 只是多了幾個可調的模式。「它真正強的地方在這裡」，接著就切到 Google Flow〔24:38〕〔24:52〕。</div></div></section>
+
+
+<section class="chapter" id="sec-flow"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">24:38–29:31</span><h2 class="ct">6. Google Flow：真正的功能藏在範本裡</h2>
+<p>Google Flow 是 Google 做影片與圖片編輯的工具，老師之前介紹過。進去之後開新專案，可以直接創作圖像，用法和 Gemini 一樣〔25:46〕。付費使用者能用到比較多功能；沒付費點數比較低，但都還是可以用〔25:29〕。</p>
+<p>老師把剛才的早餐圖貼到 Flow，點兩下進入編輯，在圖上點一個物件再說「移動」，它會自己掃描物件、把它移過去、補好背景〔26:31〕〔27:24〕。除了這些，它可以把圖變成動畫或影片，但「比較重要的功能它是藏在這裡」：左側<b>工具</b>裡的<b>範本</b>〔27:50〕〔28:06〕。範本裡有影像擷取器、圖層擷取器等一整排工具，「在你的 Gemini 的 Nano Banana 是找不到，但是在 Google Flow 這邊是找得到」〔29:24〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/13-flow-edit-ask.jpg" alt="Google Flow 編輯畫面，早餐圖下方出現你想更改哪些內容的輸入框，標示奈米香蕉 3" loading="lazy"><figcaption>圖貼進 Flow 後點兩下編輯，下方出現「你想更改哪些內容？」，引擎標示奈米香蕉 3（Nano Banana 3）。［27:00］</figcaption></figure><figure class="shot"><img src="ep67-img/14-flow-extract-result.jpg" alt="Flow 把早餐圖處理後的結果，右側列出擷取出的版本" loading="lazy"><figcaption>說「移動」之後 Flow 自己掃描物件並補背景，右側堆著處理後的各個版本。［27:40］</figcaption></figure></div>
+<div class="note gold">📌 <div>老師中途把介面語言切回繁中花了半分鐘：「大家看到那個中文應該不會那麼害怕」〔32:30〕。截圖裡部分畫面是韓文介面，是切換前的狀態，功能位置一樣。</div></div></section>
+
+
+<section class="chapter" id="sec-extract"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--accent))">29:02–31:40</span><h2 class="ct">7. Image Extract：杯子歸杯子，油條單獨去背下載</h2>
+<p>範本裡的<b>圖層擷取器（Image Extract）</b>可以把一張圖的圖層全部拆開〔29:02〕。老師上傳早餐圖，Flow 把它拆成 Layer 1 到 Layer 4 加一個 Background，每一層都可以單獨選取、移動，「杯子歸杯子，然後圖案歸圖案」〔29:39〕。他形容這跟 Canva 的魔法圖層很像，學過 Illustrator 或 Photoshop 的人會覺得就是圖層的概念〔30:04〕。</p>
+<p>每一層可以單獨下載：「比如說這一份油條，我要單獨下載，它就是單獨下載油條的部分，而且是去背的」〔30:37〕。剛才在編輯模式移動過的油條，也會以擷取好的圖層出現在這裡〔31:25〕。</p>
+<figure class="shot"><img src="ep67-img/15-image-extract-layers.jpg" alt="Google Flow 的 Image Extract 工具：左側列出 Layer 4 到 Layer 1 與 Background 五層，右側早餐圖上框選了其中一層" loading="lazy"><figcaption>Image Extract 的結果：左側五層（四個物件加背景）各有尺寸，右側可以點選任一層移動；下方有 Depth 滑桿與 Explode、2D View 切換。［30:00］</figcaption></figure>
+<div class="twrap"><table><tr><th>要做的事</th><th>在 Flow 怎麼做</th><th>要檢查什麼</th></tr><tr><td>拆圖層</td><td>工具 → 範本 → Image Extract，上傳圖片，指定要分開的物件。</td><td>隱藏某一層，看背景補畫的桌紋有沒有中斷、原位有沒有留著陰影。</td></tr><tr><td>單獨下載一件物品</td><td>點該圖層的下載，得到透明 PNG。</td><td>放到深色底上看邊緣有沒有白邊、杯把內孔有沒有透。</td></tr><tr><td>重組版面</td><td>各層放回同尺寸畫布，對齊後和原圖比較。</td><td>逐層開關確認沒有漏件。</td></tr></table></div>
+<div class="note steel">🔧 <div>簡報第 24 頁補充：Image Extract 最多拆成 6 個透明 PNG 圖層，需要 Google AI Plus、Pro 或 Ultra；前景移走後補上的紋理是模型推測，不能據此認定原本有什麼字或物件。</div></div></section>
+
+
+<section class="chapter" id="sec-templates"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">31:40–36:10</span><h2 class="ct">8. SVG 編輯器與視差海報，額度趁早用</h2>
+<p>範本裡其他工具老師不一一講，挑兩個他覺得最有用的：<b>SVG 編輯器</b>把圖變成可以拆開的向量圖形〔32:46〕；<b>視差海報（Parallax Poster）</b>讓平面海報有遠中近的景深，「讓你的平面海報做出來很像它動起來」〔33:08〕。老師輸入「從台中高美濕地看到玉山主峰」，Flow 先畫草圖，再拆成不同景深的圖層〔33:23〕〔33:39〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/16-svg-editor-template.jpg" alt="Flow 工具探索頁的範本分頁，顯示 SVG Editor 範本：Your image, as vectors" loading="lazy"><figcaption>工具 → 範本裡的 SVG Editor：「Your image, as vectors」，把圖轉成可以編輯的 SVG 圖層。［32:40］</figcaption></figure><figure class="shot"><img src="ep67-img/17-parallax-generate.jpg" alt="Parallax Poster 工具的生成面板，輸入從台中高美濕地看到玉山主峰，比例選 3:4，右側顯示正在畫草圖" loading="lazy"><figcaption>Parallax Poster 的生成面板：輸入海報描述、選比例，右側顯示 Sketching the layout，接著會把海報拆成可動的圖層。［33:40］</figcaption></figure></div>
+<figure class="shot"><img src="ep67-img/18-parallax-layers.jpg" alt="Parallax Poster 生成結果：左側是直式風景海報與播放時間軸，右側是 Layers 與 Motion 面板" loading="lazy"><figcaption>生成後可以切 Front 與 Exploded 檢視，右側 Layers 面板列出各層，Motion 可調移動方向與幅度；下方時間軸能播放 6 秒的視差動畫。［35:00］</figcaption></figure>
+<h3>額度：做圖目前沒限制</h3>
+<p>Flow 做影片要扣點數，「目前它做圖都還沒有任何的限制」〔34:32〕〔34:38〕。對照 Canva 的魔法工具免費版一個月 20 次，Flow 現在沒有限制，「Google 大概都是這樣，一開始推出的時候不太會有限制」〔34:45〕〔34:57〕。老師說介紹這個的影片中文大概只有五六部、英文二三十部，建議大家找時間來用〔35:01〕。貼紙、拼貼、草圖生圖等其他工具他覺得還好，最重要的是 <b>SVG 編輯器和圖片擷取</b>這兩個〔35:44〕。</p>
+<div class="golden"><div class="q">「你可以讓它的圖直接都拉開，你可以杯子歸杯子，然後換圖案歸圖案。」</div><div class="a">［29:39］Flow 範本工具的價值一句話：一張圖變成可以各自搬動的素材。</div></div></section>
+
+
+<section class="chapter" id="sec-qa"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--accent))">38:35–42:55</span><h2 class="ct">9. 問答：圖片要不要搬來搬去，JARVIS 是怎麼做的</h2>
+<p>轉場三分鐘老師放了鋼琴音樂，回來先請 JARVIS 跟線上的聽眾打招呼〔38:35〕，再回答聊天室的問題。</p>
+<div class="twrap"><table><tr><th>問題</th><th>老師的回答</th></tr><tr><td>圖片要不要在 Gemini 和 Flow 之間抓來抓去？</td><td>應該不用。能連在一起的地方可以透過 Google 雲端上傳再從雲端叫下來，但「我自己是 Ctrl C、Ctrl V」，通常自己按比較快。〔39:05〕</td></tr><tr><td>JARVIS 的聲音聽不到</td><td>聲音被 Google Meet 截斷了，是分享畫面時的聲音設定；至少大家看得到字幕。〔39:46〕〔40:27〕</td></tr><tr><td>JARVIS 怎麼做的？</td><td>它看得到老師整台電腦，有記憶；電腦有 GPU 就不用吃 Google 的 Gemini Live API。可以控制視窗、打開電腦裡任何東西、設定每天早上開機的提醒，也能裝插件去開其他 AI 工具。〔40:49〕〔41:17〕</td></tr><tr><td>模型能換嗎？</td><td>現在吃 Google 的 API；有落地端模型可以改接 Ollama 或 Muse，Muse 也出了地端模型。人像也可以改成自己喜歡的。〔42:11〕</td></tr></table></div>
+<p>老師現場示範「Hi JARVIS，幫我打開我的 Cue」，JARVIS 先聽成 Q，道歉後修正為開啟 Cue 應用程式〔41:43〕〔42:01〕。他還提到前一天上課時學生說「老師，這個太可怕了」，因為人像在螢幕裡看得到〔42:31〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/19-jarvis-stop-music.jpg" alt="JARVIS 介面顯示已為您停止音樂播放，右側對話紀錄列出剛才的語音指令" loading="lazy"><figcaption>轉場結束，JARVIS 回報「已為您停止音樂播放」。右側對話紀錄可以看到麥克風靜音、開啟 ChatGPT 等指令都有紀錄。［38:40］</figcaption></figure><figure class="shot"><img src="ep67-img/20-jarvis-weather.jpg" alt="JARVIS 聆聽中的介面，對話紀錄顯示它說明能控制視窗、執行程式與設定例行提醒" loading="lazy"><figcaption>老師請 JARVIS 聽完做總結，它回答「我能精準操控視窗、執行程式與設定例行提醒」。下方波形是即時收音。［41:40］</figcaption></figure></div>
+<div class="golden"><div class="q">「如果你剛好電腦有 GPU，就是有顯卡，你就不用吃 Google 的 API。」</div><div class="a">［41:01］JARVIS 的模型可以換成地端的 Ollama 或 Muse。</div></div></section>
+
+
+<section class="chapter" id="sec-prompt"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">簡報 2–9 頁</span><h2 class="ct">10. 簡報補課一：生圖提示詞五要素</h2>
+<p>簡報把整堂課包成一個情境：下一場咖啡講座改到 12 月 28 日，主辦單位想沿用海報，但手上只剩一張合併好的 JPG。要換日期，就得先補出日期下方的畫面再加字；如果一開始留著可編輯的檔案，這次就不用重做〔簡報 2〕。接著把一場講座要用的圖拆成四件事：生圖提示詞、局部修圖、圖層與交稿、教材驗收〔簡報 3〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/s02-only-a-jpg.jpg" alt="簡報第 2 頁：只剩一張 JPG，還能換活動日期嗎？晨光咖啡講座 12 月 21 日的海報" loading="lazy"><figcaption>簡報第 2 頁的開場問題：只剩一張 JPG 還能換日期嗎？這一頁用獨立文字框加透明圖片做，可以直接在簡報裡改日期、移杯子。</figcaption></figure><figure class="shot"><img src="ep67-img/s04-gemini-flow-api.jpg" alt="簡報第 4 頁：Gemini、Flow 和 API 怎麼選，三個工具各自的定位" loading="lazy"><figcaption>簡報第 4 頁：Gemini 從文字或照片開始，Flow 把圖像拆成可用素材，API 用程式控制輸出。Gemini 用 Nano Banana 3 須年滿 18 歲。</figcaption></figure></div>
+<h3>五個要素：把形容詞寫成看得見的細節</h3>
+<div class="twrap"><table><tr><th style="width:90px">要素</th><th>問自己</th><th>咖啡講座主圖的寫法</th></tr><tr><td>主體</td><td>畫面裡有什麼？</td><td>霧面白瓷濃縮咖啡杯，杯緣鑲細金邊。</td></tr><tr><td>動作</td><td>正在發生什麼事？</td><td>熱氣從咖啡表面緩緩升起。</td></tr><tr><td>情境</td><td>物件放在哪裡？</td><td>杯子與杯碟放在淺色石灰華檯面上。</td></tr><tr><td>構圖</td><td>要從哪裡拍？</td><td>低角度近拍，杯子靠左，右半邊留白。</td></tr><tr><td>風格</td><td>光線和質感如何？</td><td>清晨窗光從左側照入，寫實質感。</td></tr></table></div>
+<p>簡報第 7 頁給了完整指令，和老師直播貼的那段相同，可以直接拿去用：</p>
+<div class="code">請生成一張 16:9 橫式商品照。霧面白瓷杯的杯緣有一圈細金邊，熱氣從濃縮咖啡表面升起。
+杯子與杯碟放在石灰華檯面上，清晨窗光從左側照入。低角度近拍，杯子在左側三分之一，右半邊留白。
+保留乾淨的背景，稍後再用簡報文字框加上標題。</div>
+<figure class="shot"><img src="ep67-img/s06-five-elements.jpg" alt="簡報第 6 頁：生圖提示詞的五個要素，主體、動作、情境、構圖、風格" loading="lazy"><figcaption>簡報第 6 頁。講師備註建議全班先試「一杯好看的咖啡」，再和這段比較：哪一張有地方排標題？</figcaption></figure>
+<div class="note blue">💡 <div>先決定哪裡要放字，再指示杯子的大小與位置。字會改的話，圖片只要保留乾淨的空間就好。Gemini 一次最多生 4 張，Google AI Pro 和 Ultra 最多 10 張；比稿時一次只改一項構圖條件。</div></div></section>
+
+
+<section class="chapter" id="sec-retouch"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">簡報 10–17 頁</span><h2 class="ct">11. 簡報補課二：局部修圖的保留條件</h2>
+<p>直播示範了選取、改字、清除，簡報多講了一層：改稿前先列出<b>不能動的地方</b>，把保留條件放在指令末尾。以「白杯換成黃杯」為例，要先請學員預測杯把、杯碟、桌面和影子是否都應保持原色〔簡報 10〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/s11-edit-scope.jpg" alt="簡報第 11 頁：在 Gemini 選對要改的範圍，描述、選取、清除、調整比例、變換風格五個功能" loading="lazy"><figcaption>簡報第 11 頁把編輯器的五個功能排好：描述說位置、選取點物件、清除用筆刷、調整比例、變換風格。按鈕名稱依版本與語言略有差別。</figcaption></figure><figure class="shot"><img src="ep67-img/s13-text-circle-mask.jpg" alt="簡報第 13 頁：文字、圈選、遮罩各適合什麼情況" loading="lazy"><figcaption>簡報第 13 頁：文字能指認唯一物件、位置難說清楚用圈選、邊界必須精準用遮罩；移除物件記得把舊陰影和倒影一起納入選區。</figcaption></figure></div>
+<div class="twrap"><table><tr><th>任務</th><th>要一起變的</th><th>要留著的</th></tr><tr><td>把冰美式倒進玻璃杯</td><td>鏡中也要看得到咖啡，透過杯子看到的字形會改變。</td><td>杯子的位置與桌上字卡。</td></tr><tr><td>把檯燈從左邊移到右邊</td><td>光源換邊後，桌面陰影與壺身亮點要一起移動。</td><td>杯子、書和鋼壺留在原位。</td></tr><tr><td>移除盆栽、在空位加一隻戴眼鏡的橘貓</td><td>貓身高約占畫面三分之一，眼鏡清晰可見。</td><td>木紋要連續，先看擦掉盆栽後的窗臺。</td></tr><tr><td>戒指虛擬試戴</td><td>舉起左手時戒面方向隨手勢改變。</td><td>戒圈粗細、寶石形狀和臉部特徵一致，戒指不能穿過手指或多出一枚。</td></tr></table></div>
+<figure class="shot"><img src="ep67-img/s14-move-lamp.jpg" alt="簡報第 14 頁：移動檯燈後，哪些地方也該跟著變？比較兩個改稿任務" loading="lazy"><figcaption>簡報第 14 頁。講師備註點出一個陷阱：「保留所有陰影」這句話不適合移動光源的任務，指令裡的物理條件會互相衝突。</figcaption></figure>
+<div class="code">將桌燈移到書本右側。杯子、鋼壺、相機角度與構圖保持原樣，請依新光源重算高光與陰影。</div>
+<div class="note gold">⚠️ <div>簡報第 17 頁的對照練習：指定改動是移椅、加貓，但成品裡茶几相對掛畫的位置偏移了、沙發右側寬度也變了。連續改稿會累積這種沒要求的改動，所以第 18 頁建議留一份不再覆寫的母圖，橫版、直版都從母圖另存，每個版本先改 1 到 2 輪，走樣就回母圖重做。</div></div></section>
+
+
+<section class="chapter" id="sec-deliver"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">簡報 18–36 頁</span><h2 class="ct">12. 簡報補課三：交稿格式與 Flow 九個工具</h2>
+<p>回到開場的問題：同事只要拿走杯子，還是下週也要自己改字？答案決定你要交什麼檔〔簡報 19〕。</p>
+<div class="twrap"><table><tr><th>對方要做的事</th><th>交什麼</th><th>怎麼驗收</th></tr><tr><td>只要發布海報</td><td>JPG 或 PNG</td><td>依發布尺寸檢查裁切、字形與日期。</td></tr><tr><td>只取出杯子</td><td>透明 PNG</td><td>放到深淺兩種底色，確認杯把透空。</td></tr><tr><td>重新排列物件</td><td>多張透明 PNG</td><td>對齊畫布，逐層開關，確認沒有漏件。</td></tr><tr><td>下週還要改字</td><td>分層 SVG</td><td>試改日期後重開，確認文字仍可編輯。</td></tr></table></div>
+<p>如果同事只用 PowerPoint，就把標題和日期放在獨立文字框。SVG 裡的文字能不能繼續編輯，取決於產出結構、匯入方式與編輯軟體；中間有人把它轉成外框或整張點陣圖，就改不了字〔簡報 26〕。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/s26-deliverables.jpg" alt="簡報第 26 頁：交稿時，對方需要改哪一部分？四種交付格式" loading="lazy"><figcaption>簡報第 26 頁的交付對照表。</figcaption></figure><figure class="shot"><img src="ep67-img/s25-svg-editor.jpg" alt="簡報第 25 頁：實作四，讓同事下週自己改日期，分層 SVG 提示詞" loading="lazy"><figcaption>簡報第 25 頁：在 Flow 的 SVG 編輯器把海報轉成分層 SVG，標題與日期各保留為可編輯文字；要確認實際拿到 .svg，不是壓平的 PNG 預覽。</figcaption></figure></div>
+<div class="code">請把海報轉成分層 SVG。將「晨光咖啡講座」與「12 月 21 日」各保留為可編輯文字。杯子和背景分層，維持原本的相對位置。</div>
+<h3>Flow 範本裡的九個工具</h3>
+<p>簡報第 27 到 36 頁把範本工具整理成九個。直播示範了前三個，其他六個老師說「這邊就可以讓大家自行去用了」。</p>
+<div class="twrap"><table><tr><th>工具</th><th>做什麼</th><th>驗收重點</th></tr><tr><td>SVG Editor 編輯器</td><td>文字和圖片分開，選文字層改內容、字型與位置。</td><td>交稿前重開 SVG，游標能放進日期裡直接改數字。</td></tr><tr><td>Image Extract 圖片擷取</td><td>把要單獨移動的物件拆成不同圖層，補畫被遮住的地方。</td><td>關掉杯子圖層看桌紋有沒有中斷。</td></tr><tr><td>Parallax Poster 視差海報</td><td>拆成遠中近景，近景移得多、遠景移得少。</td><td>看前景邊緣，前景移開後後方景物要完整。</td></tr><tr><td>Sticker Maker 貼紙</td><td>挑出主角、調輪廓與白邊，匯出透明 PNG。</td><td>放到深色底上確認白邊沿著角色走、四角透明。</td></tr><tr><td>Collage 拼貼</td><td>從不同圖片取物件，決定大小、位置與遮擋順序。</td><td>先縮小看輪廓，再放大檢查接縫。</td></tr><tr><td>Blueprint Editor 平面圖</td><td>從室內照推估平面配置，移動、旋轉家具再預覽。</td><td>照片推估的尺寸可能有誤，施工前要現場丈量。</td></tr><tr><td>Shot Explorer 鏡位探索</td><td>同一場景換拍攝方向或拉近拉遠。</td><td>原圖看不到的背面是模型推測。</td></tr><tr><td>Simple Sketch 草圖生圖</td><td>線條交代位置，文字補顏色、材質與光線。</td><td>草圖與成品並排，確認方向與留白沒變。</td></tr><tr><td>Transition Machine 影片轉場</td><td>放入前後兩段短片，生成中間的過渡。</td><td>連播確認沒有閃白、跳動或多出物件；這是影片工具，可能扣影片額度。</td></tr></table></div>
+<figure class="shot"><img src="ep67-img/s27-flow-nine-tools.jpg" alt="簡報第 27 頁：Google Flow 的 9 個實用工具" loading="lazy"><figcaption>簡報第 27 頁：進入專案後在 Tools 的 Templates 裡依任務選工具；可用工具依帳戶、訂閱方案與介面版本而定，建議在電腦瀏覽器示範。</figcaption></figure></section>
+
+
+<section class="chapter" id="sec-check"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--accent))">簡報 37–41 頁</span><h2 class="ct">13. 簡報補課四：教材驗收、思考程度與下載尺寸</h2>
+<p>把圖片當教材時，除了錯別字還要驗證數字、空間關係和標線終點。簡報第 38 頁的練習：先讀附件 PDF 第 1 頁的表 1，分列三年的報名與實到人數，空格標「未提供」；核對完數字再用試算表畫長條圖，插圖另外請 AI 做並留右半邊放圖表。重點是<b>解讀數據和設計畫面分成兩次操作</b>。</p>
+<div class="shotgrid"><figure class="shot"><img src="ep67-img/s38-pdf-numbers.jpg" alt="簡報第 38 頁：用 PDF 做教材，先把數字抄對，兩個步驟" loading="lazy"><figcaption>簡報第 38 頁。備註裡的模擬資料：三年報名 48、62、75 人，實到 44 人、未提供、69 人；要確認學員沒把「未提供」當成零。</figcaption></figure><figure class="shot"><img src="ep67-img/s39-three-wrong.jpg" alt="簡報第 39 頁：三張看似正確的圖，錯在哪裡？手錶指針、三角形、細胞構造" loading="lazy"><figcaption>簡報第 39 頁的三個反例：錶殼改成橘色但指針沒指到 4:20；標籤寫 60° 但角度和邊長沒更新；八個名詞都對卻漏標植物細胞膜。</figcaption></figure></div>
+<h3>API 的思考程度與 Flow 的下載尺寸</h3>
+<div class="twrap"><table><tr><th>thinkingLevel</th><th>適合</th><th>例子</th></tr><tr><td>MINIMAL</td><td>快速試稿</td><td>只試杯子的擺位，或把杯身改成黃色。</td></tr><tr><td>MEDIUM（預設）</td><td>一般編輯</td><td>製作活動主圖，搭配光線、材質和留白。</td></tr><tr><td>HIGH</td><td>複雜版面</td><td>密集文字、精細圖案或多圖層對齊。</td></tr></table></div>
+<p>這是 API 參數，不要要求一般 Gemini 介面的學員去找這個選項；提高思考程度會增加等候時間和成本，仍要檢查錯字與圖層位置〔簡報 40〕。下載尺寸則呼應老師直播說的 2K 與 8K：Nano Banana 3 原生生成 1K 或 2K，用 1K 試構圖，需要 8K 就先用原生 2K 定稿，再從 Flow 相片庫的「更多」選下載解析度；4K 和 8K 放大限 Ultra，8K 只支援網頁版與原生 2K 圖，放大也只適用在 Flow 生成的圖〔簡報 41〕。</p>
+<div class="note gold">📌 <div>簡報備註提到有人在 Gemini 用文字要求放大，下載後大小沒變；這和用專門的放大選單不同。請學生記錄放大前後的像素，不要只看預覽。</div></div></section>
+
+
+<section class="chapter" id="sec-recap"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--accent))">06:50–36:10</span><h2 class="ct">14. 這堂課真正在教的事</h2>
+<h3>一、風格是可以存起來的東西</h3><p>提示詞不用背，把光線、桌面、鏡頭這些固定條件存成 @ 樣式，之後每次只換主題。一系列的圖要維持一致，靠的是這個，不是靠記性。</p>
+<h3>二、修圖先說不能動的地方</h3><p>Gemini 的選取只能改它偵測到的亮點，所以指令裡要把保留條件講清楚：杯把、杯碟、陰影、桌上的字卡。移光源時陰影要跟著動，「保留所有陰影」反而會打架。</p>
+<h3>三、格式決定後面能不能改</h3><p>統計圖要 SVG，進 PowerPoint 轉換成圖形就能逐點修改；要動的圖要 GIF；要給同事改日期要分層 SVG；要搬物件要透明 PNG。先想對方要改什麼，再決定輸出什麼。</p>
+<h3>四、拆圖層的功能在 Flow 的範本裡</h3><p>Gemini 裡找不到的圖層擷取、SVG 編輯器、視差海報，都在 Google Flow 的工具 → 範本。這些要付費方案，但做圖目前不扣點數，老師建議趁早用。</p>
+<h3>五、圖對了不代表教材對了</h3><p>字寫對、顏色對，指針、角度、標線可能都錯。數據請分開核對，幾何圖依條件重畫，構造圖逐項對照教材。</p></section>
+
+
+<section class="chapter" id="sec-quotes"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">QUOTES</span><h2 class="ct">15. 老師金句</h2>
+<div class="golden"><div class="q">「它其實有增加一些有趣簡單的功能，但是都藏著。」</div><div class="a">［07:16］這堂課的出發點：Nano Banana 3 好用的地方要自己翻出來。</div></div>
+<div class="golden"><div class="q">「你已經不用把提示詞都記下來，你直接叫它叫出來。」</div><div class="a">［11:05］自訂樣式存好之後，用 @ 叫出來就好。</div></div>
+<div class="golden"><div class="q">「你只要換風格，你只要換你的主題，就可以打到同樣的一個模式。」</div><div class="a">［11:55］固定條件交給樣式，變動的只有主題。</div></div>
+<div class="golden"><div class="q">「它其實很像 Canva 的魔法塗層，但是我要再講一次，它沒有它那麼強。」</div><div class="a">［17:39］對 Gemini 選取功能的誠實評價。</div></div>
+<div class="golden"><div class="q">「不是說可以到 8K 嗎？8K 要到它的 Google Flow 才有，這邊最多就是 2K。」</div><div class="a">［20:08］解析度上限要看你在哪個工具裡。</div></div>
+<div class="golden"><div class="q">「通常我在統計圖表的時候，一律都會把它生成向量圖。」</div><div class="a">［23:48］SVG 進 PowerPoint 解開後，每個數字和線條都能改。</div></div>
+<div class="golden"><div class="q">「它真正強的地方在這裡。」</div><div class="a">［24:52］基本功講完，切到 Google Flow。</div></div>
+<div class="golden"><div class="q">「在你的 Gemini 的 Nano Banana 是找不到，但是在 Google Flow 這邊是找得到。」</div><div class="a">［29:24］範本工具是 Flow 限定。</div></div>
+<div class="golden"><div class="q">「你可以讓它的圖直接都拉開，杯子歸杯子，然後圖案歸圖案。」</div><div class="a">［29:39］Image Extract 一句話。</div></div>
+<div class="golden"><div class="q">「Google 大概都是這樣，一開始推出的時候不太會有限制。」</div><div class="a">［34:57］做圖現在不扣點數，要用趁早。</div></div>
+<div class="golden"><div class="q">「我自己是 Ctrl C、Ctrl V，通常可以連在一起的地方就是透過 Google 雲端上傳，直接從那邊叫雲端下來是可以的。」</div><div class="a">［39:19］工具之間搬圖，不用想太複雜。</div></div>
+<div class="golden"><div class="q">「如果你剛好電腦有 GPU，就是有顯卡，你就不用吃 Google 的 API。」</div><div class="a">［41:01］JARVIS 可以改接地端模型。</div></div></section>
+
+
+<section class="chapter" id="sec-src"><span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span><h2 class="ct">16. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th style="width:110px">來源</th><td>2026/12/23 直播錄影單段，全長 71 分 49 秒；本頁只整理前 42 分 57 秒（EP67），42:57 之後的 EP68 另有一頁。課程簡報 41 頁。</td></tr><tr><th>整理方式</th><td>全程本機處理：每 20 秒擷取一張畫面共 215 張（本集 129 張），用語音辨識產生 669 段逐字稿（本集 292 段），再依逐字稿手寫章節目錄，對照簡報補足工具名稱與練習題。</td></tr><tr><th>時間戳</th><td>章節標題與引文後方的［mm:ss］對應錄影播放器時間；第 10 到 13 章的「簡報頁」對應課程簡報頁碼。</td></tr><tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr></table></div>
+<h3>已知限制，請先看過再引用</h3>
+<ul class="pt"><li>逐字稿是機器產生的，工具名會聽錯。可確定的錯字（Gemini、Google Flow、Nano Banana 3、Canva、Ollama、Muse、Cue、SVG、GIF、Ctrl C／Ctrl V 等）已依畫面與簡報校正；「它真正搶的地方」依語意校為「強」；不確定的保留原樣，沒有猜測補詞。</li><li>錄影前兩分半是麥克風測試與等待，沒有內容；36:12 到 38:35 是轉場音樂，本頁略過。</li><li>老師在 Flow 示範時介面一度是韓文，中途切回繁中；本頁截圖兩種都有，功能位置相同。</li><li>老師多次把 ChatGPT 的圖像功能拿來對照，逐字稿裡的名稱辨識不穩，本頁統一寫 ChatGPT。</li><li>JARVIS 是老師自製的個人助理，本頁只記錄老師口頭說明的架構，沒有安裝方式；老師說訂閱後或下週再講。</li><li>逐字稿中出現的與會者稱呼、聊天室名稱，本頁一律隱去。</li><li>課堂截圖只保留投影片與工具內容區，已裁掉線上會議室名單、帳號名稱、書籤列與工作列。</li><li>引用到作業、教材或簡報之前，請對照錄影原始段落再確認一次。</li></ul>
+<div class="note gold">📄 <div>原始錄影、簡報檔、練習包、逐字稿與講者分享的連結不放在這一頁。</div></div></section>
+</article></div>
+<footer><p>📝 EP67 課堂筆記 · 生成式 AI 應用電台（黃晨）</p><p>依錄影關鍵畫面＋全程逐字稿＋課程簡報整理 · <a href="ep67-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="ep68-notes.html">📝 同場下半：EP68 課堂筆記</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">🏠 回直播筆記</a></p></footer></body></html>
