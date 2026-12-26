@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECF 2026 訂閱制最終場課堂筆記｜六支程式、三場禮物：工具會用，比懂底層更重要</title>
+<meta name="description" content="2026/12/25 ECF 2026 訂閱制最終場課堂筆記：從 CPU 與 GPU 短片談復刻與風格，接著走過 DISC 職缺適配分析台、晶幕 Lumen 擴充功能、Note Bridge 串接 Gemini Notebook 額度、ElevenLabs 與 Muse 的 MCP 與 API 差異、Muse 空間與 Notebook 網站的沙盒界線、雲端硬碟空間三種風格與圖表大師新版。依上下半場 159 分鐘錄影、3 分鐘課程介紹影片、150 張關鍵畫面、475 格每 20 秒安全畫面與 2509 段逐字稿整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#9A3F3F; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="btn" href="../index.html" style="border-color:#e3cfcf" onclick="if(history.length>1){history.back();return false}">← 回上一頁</a>
+  <b>📝 ECF 2026 訂閱制最終場課堂筆記</b>
+  <div class="right"><a class="btn" href="s4-final1225-ai-skills.html">🗺️ 互動技能地圖</a></div>
+</div>
+
+<header class="hero">
+  <span class="ep">ECF · 2026 訂閱制 · 第四季第六堂 · 年度最終場</span>
+  <h1>六支程式、三場禮物：<span>工具會用，比懂底層更重要</span></h1>
+  <p class="lead">年度最後一堂，益師傅先用一支 CPU 與 GPU 的比賽短片談「復刻」與「走出自己的風格」，再一口氣交出六個主題：DISC 職缺適配分析台、晶幕 Lumen、Note Bridge、ElevenLabs × Muse、Muse 空間對 Gemini Notebook 網站，以及圖表大師新版。<br>本頁依<b>上下半場 159 分鐘錄影、3 分鐘課程介紹影片、150 張關鍵畫面、475 格每 20 秒安全畫面與 2509 段逐字稿</b>整理，重點段落附影片時間戳，上半場標「上」，下半場標「下」。</p>
+  <div class="meta">
+    <span>📅 2026/12/25（四）晚間直播</span>
+    <span>👤 講師：益師傅（ECF）</span>
+    <span>⏱️ 上半場 1 小時 18 分 ＋ 下半場 1 小時 20 分</span>
+    <span>🧩 主題：六支自製程式 × 借用平台額度 × 空間當物件</span>
+    <span>🔰 上過 ECF 第四季、用過 Muse 與 Gemini Notebook 的學員</span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="t">目 錄</div>
+  <a href="#sec-info">0. 課程資訊與教材</a>
+  <a href="#sec-overview">1. 一張圖看懂這堂</a>
+  <a href="#sec-open">2. 開場：復刻與風格</a>
+  <a href="#sec-gift1">3. 早場禮物：企鵝海戰隊</a>
+  <a href="#sec-disc">4. 主題一 DISC 職缺適配分析台</a>
+  <a href="#sec-lumen">5. 主題二 晶幕 Lumen</a>
+  <a href="#sec-bridge">6. 主題三 Note Bridge</a>
+  <a href="#sec-gift2">7. 中場禮物：圖表大師新版</a>
+  <a href="#sec-eleven">8. 主題四 ElevenLabs × Muse</a>
+  <a href="#sec-space">9. 主題五 Muse 空間對 Notebook 網站</a>
+  <a href="#sec-drive">10. 雲端硬碟空間：三種風格</a>
+  <a href="#sec-music">11. 網路、播放器與飛喵戰記</a>
+  <a href="#sec-chart">12. 主題六 圖表大師</a>
+  <a href="#sec-close">13. 結語：2027 見</a>
+  <a href="#sec-real">14. 這堂課真正在教的事</a>
+  <a href="#sec-quotes">15. 老師金句</a>
+  <a href="#sec-src">16. 資料來源與整理說明</a>
+</nav>
+
+<article>
+<section class="chapter" id="sec-info">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--cyan))">COURSE INFO</span>
+  <h2 class="ct">0. 課程資訊與教材</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:120px">課程名稱</th><td>ECF 2026 訂閱制最終場（第四季第六堂）：年度總整理與六支程式贈送</td></tr>
+    <tr><th>錄影日期</th><td>2026/12/25，錄影分上下兩段：上半場 <b>01:18:27</b>、下半場 <b>01:20:05</b>；另有益師傅事後用 Muse 製作的 3 分鐘課程介紹影片</td></tr>
+    <tr><th>講師</th><td>益師傅（ECF 訂閱制課程主講）</td></tr>
+    <tr><th>本堂主題</th><td>復刻與風格、DISC 職缺適配分析台、晶幕 Lumen、Note Bridge、ElevenLabs × Muse、Muse 空間與 Gemini Notebook 網站、雲端硬碟空間三風格、圖表大師新版</td></tr>
+    <tr><th>課程型態</th><td>線上直播示範＋學員同步安裝＋分三場贈送程式</td></tr>
+    <tr><th>閱讀方式</th><td>想抓主線先讀第 1、6、9、14 章；想照著安裝再看第 5、6 章；做數據圖表的人直接跳第 12 章</td></tr>
+  </table></div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/00-intro-title.jpg" alt="課程介紹影片片頭：ECF 2026 訂閱制最終場 課程內容介紹" loading="lazy"><figcaption>益師傅事後用 Muse 做的 3 分鐘課程介紹影片片頭，本頁的章節順序與這支影片的六大主題一致。［介紹 00:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/00-intro-six-topics.jpg" alt="六大主題與三場禮物的總覽畫面" loading="lazy"><figcaption>六大主題加三場禮物：早場企鵝海戰隊、中場圖表大師新版、尾場飛喵戰記。［介紹 00:06］</figcaption></figure>
+  </div>
+  <h3>📁 這堂課發下來的材料</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:220px">材料</th><th>內容與用途</th></tr>
+    <tr><td>DISC 職缺適配分析台（單一 HTML）</td><td>載入職缺與多份履歷，用 Groq API 做適配排名、雷達圖、象限與個別面試建議；內含 DISC 行為風格問卷與計分鍵</td></tr>
+    <tr><td>晶幕 Lumen（Chrome 擴充功能 1.7.0 壓縮檔）</td><td>幫 claude.ai 換桌布、玻璃面板、像素寵物與專注提醒；需以開發人員模式載入</td></tr>
+    <tr><td>Note Bridge（Python 本機伺服器壓縮檔）</td><td>在自己電腦上執行，登入 Google 後串接 Gemini Notebook 的專案與創作額度，附使用說明</td></tr>
+    <tr><td>雲端硬碟空間完整提示詞 v16</td><td>在 Muse 空間建立金屬、木紋、積木三種風格可切換的雲端硬碟程式，含上傳、搜尋、預覽、標籤與匯入</td></tr>
+    <tr><td>三支示範短片</td><td>Note Bridge、筆匯 NoteHub 與 Lumen 的操作示範影片，忘記步驟時先看影片</td></tr>
+    <tr><td>三場禮物與加碼</td><td>企鵝海戰隊、圖表大師新版、飛喵戰記遊戲程式，另加碼贈送偽數據分析課程錄影與古裝人物圖庫；僅限當場參加者下載</td></tr>
+  </table></div>
+  <div class="note gold">🔒 <div><b>筆記可公開，原始錄影與教材仍為訂閱學員素材。</b>公開頁只收錄去識別化的程式畫面與方法整理，不含錄影、程式原始檔、提示詞全文、會議名單、聊天室內容、學員姓名、帳號信箱、API 金鑰頁面、檔案總管、贈送連結、下載期限與任何訂閱優惠資訊。</div></div>
+  <div class="note steel">🔧 <div>這堂課的錄影在中場休息處切成上下兩段，下半場開頭接著修 Note Bridge 的小問題；本頁把 Note Bridge 的內容合併在第 6 章，時間戳同時標出上下半場。</div></div>
+</section>
+
+<section class="chapter" id="sec-overview">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">OVERVIEW</span>
+  <h2 class="ct">1. 一張圖看懂這堂</h2>
+  <p class="cd">六支程式看似各自獨立，其實都在講同一件事：把別人平台已經給你的能力（額度、模型、瀏覽器、空間）借過來，用自己的程式包成貼近工作的工具，再把需求交給 AI 改成你專屬的版本。</p>
+  <div class="svgwrap">
+  <svg viewBox="0 0 980 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="六個主題分成三層：看懂 AI 的推論、借用平台的能力、把程式放進空間">
+    <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9B9B9B"/></marker></defs>
+    <rect x="18" y="26" width="300" height="118" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/>
+    <text x="168" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">一、讓 AI 做推論，人做決定</text>
+    <text x="168" y="84" text-anchor="middle" font-size="12.5" fill="#5f5f5f">DISC 職缺適配分析台</text>
+    <text x="168" y="104" text-anchor="middle" font-size="12.5" fill="#5f5f5f">職缺＋多份履歷 → 排名、雷達、象限</text>
+    <text x="168" y="124" text-anchor="middle" font-size="12.5" fill="#5f5f5f">最後仍要面對面談</text>
+    <rect x="340" y="26" width="300" height="118" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/>
+    <text x="490" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">二、借用平台已有的能力</text>
+    <text x="490" y="84" text-anchor="middle" font-size="12.5" fill="#5f5f5f">晶幕 Lumen：改瀏覽器裡的 Claude</text>
+    <text x="490" y="104" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Note Bridge：借 Gemini Notebook 額度</text>
+    <text x="490" y="124" text-anchor="middle" font-size="12.5" fill="#5f5f5f">ElevenLabs：MCP 用點數、API 另計費</text>
+    <rect x="662" y="26" width="300" height="118" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/>
+    <text x="812" y="56" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">三、把程式放進空間當物件</text>
+    <text x="812" y="84" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Muse 空間可穿沙盒、讀雲端硬碟</text>
+    <text x="812" y="104" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Notebook 網站被 CORS 攔住</text>
+    <text x="812" y="124" text-anchor="middle" font-size="12.5" fill="#5f5f5f">圖表大師：匯入 CSV 就出圖</text>
+    <line x1="168" y1="144" x2="168" y2="196" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="490" y1="144" x2="490" y2="196" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="812" y1="144" x2="812" y2="196" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <rect x="18" y="204" width="944" height="100" rx="12" fill="#F4F3F0" stroke="#DBD9D5"/>
+    <text x="490" y="236" text-anchor="middle" font-size="15" font-weight="700" fill="#9A3F3F">共同心法：工具會用，比懂底層更重要</text>
+    <text x="490" y="262" text-anchor="middle" font-size="12.5" fill="#5f5f5f">參考別人的做法沒有不好，重點是加上自己的觀點、案例與聲音；程式拿到手就丟給 AI，改成自己職場要的版本</text>
+    <text x="490" y="284" text-anchor="middle" font-size="12.5" fill="#5f5f5f">如果因此獲益，記得把原始出處分享出去</text>
+  </svg>
+  <figcaption>六個主題分成三層：先看懂 AI 推論的邊界，再借用平台已有的能力，最後把程式放進空間變成隨時可呼叫的物件。</figcaption>
+  </div>
+  <div class="note blue">💡 <div>如果只記得一句話，記這句：<b>別人做好的 Skill、提示詞、程式，只要你能在職場上用得順，它就是好工具；不用在乎是不是原創，也不用在乎是否理解底層。</b>［下 53:07］</div></div>
+</section>
+
+<section class="chapter" id="sec-open">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--teal))">上 00:00–10:00</span>
+  <h2 class="ct">2. 開場：復刻與風格，CPU 與 GPU 誰先畫完</h2>
+  <p class="cd">益師傅從一個創作者的兩難開場：作品展示太少別人不知道，展示太多又怕被複製。接著他誠實承認自己也「復刻」了一支短片，再用它說明復刻與走出風格的差別。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-cpu-gpu-round1.jpg" alt="短片第一回合：CPU 與 GPU 同一張照片誰先畫完" loading="lazy"><figcaption>第一回合畫照片：照片切成 84 格，GPU 成千上萬顆小核心一瞬間畫完，CPU 一次只能畫 4 格。［上 06:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-cpu-gpu-rocket.jpg" alt="短片第二回合：發射火箭，八個步驟必須照順序" loading="lazy"><figcaption>第二回合發射火箭：八個步驟一定要照順序，小核心再多也幫不上忙，CPU 單核速度快直接衝上太空。［上 07:10］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-cpu-gpu-colorize.jpg" alt="短片案例：AI 照片上色，CPU 讀檔、GPU 同時上色、CPU 存檔" loading="lazy"><figcaption>實際運用一：AI 照片上色。CPU 讀取與安排工作，GPU 84 格同時上色，CPU 再把成品存檔。［上 07:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-cpu-gpu-racing.jpg" alt="短片案例：3D 賽車遊戲，CPU 判斷、GPU 每秒重畫 60 次" loading="lazy"><figcaption>實際運用二：3D 賽車。CPU 判斷轉向、碰撞與得分，GPU 同時畫出上百萬個像素，每秒重畫 60 次。［上 07:50］</figcaption></figure>
+  </div>
+  <h3>益師傅對「復刻」的三句話</h3>
+  <ol class="st">
+    <li><b>復刻我都會承認。</b>這支短片原本是國外作品，他把馬斯克的臉拿掉、加上自己的聲音、兩個實際案例與中文解釋，所以不放進今天的下載資料夾。［上 05:55］</li>
+    <li><b>復刻沒有問題，問題是有沒有走出自己的風格。</b>包含自己的聲音、自己的運用、自己的觀點。［上 08:28］</li>
+    <li><b>程式自己寫，影片還在學。</b>程式從以前到現在都自己慢慢做，所以不太可能跟人重複；影音的部分會參考別人的做法再慢慢改。［上 04:59］</li>
+  </ol>
+  <div class="note steel">🔧 <div>這段也預告了全年的觀察：生成式工具讓後進者可以很快復刻別人的題材做成短片，字幕剪片都不再是門檻；靠流量的人會更緊張，而講師要走出差異，最後比的可能是「敢不敢真人露臉」。這個想法在第 4 章 DISC 結尾會再出現。［上 03:52］</div></div>
+  <div class="golden"><div class="q">「復刻沒有說有問題，而是要走出自己的風格，包含自己的聲音或是自己的運用。」</div><div class="a">［上 08:28］益師傅看完自己改過的 CPU 與 GPU 短片後的小結。</div></div>
+</section>
+
+<section class="chapter" id="sec-gift1">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--green))">上 10:00–16:20</span>
+  <h2 class="ct">3. 早場禮物：企鵝海戰隊，放著也不會死的放置型遊戲</h2>
+  <p class="cd">今年度最後一堂，益師傅照慣例分三次送小禮物，鼓勵大家準時到場。早場送的是當天凌晨 12 點 33 分才完成的最新作品：企鵝海戰隊。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-penguin-title.jpg" alt="企鵝海戰隊遊戲標題畫面" loading="lazy"><figcaption>企鵝海戰隊標題畫面：從自己先前的飛喵戰記改出來，益師傅說這一支「沒有復刻別人，純粹復刻我自己」。［上 12:30］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-penguin-play.jpg" alt="企鵝海戰隊海上戰鬥畫面" loading="lazy"><figcaption>海上場景：按 F 有特殊功能，撞到冰山會受影響，選單可隨時換海底場景，還有水龍捲特效與背景音樂。［上 12:40］</figcaption></figure>
+  </div>
+  <ul class="pt">
+    <li><b>為什麼叫放置型。</b>不用一直按發射，去忙別的事它還是會自己戰鬥，回來還活著；覺得太容易過關就把程式丟給 AI，請它把難度加高。［上 14:11］</li>
+    <li><b>贈送規則。</b>早場禮物在中場前關閉連結，中場再送下一個；益師傅說這是在「逼」大家養成參加的習慣，因為一旦開始缺席就會覺得跟不上、越來越不想來。［上 71:19］</li>
+  </ul>
+  <figure class="shot"><img src="s4-final1225-img/00-intro-three-gifts.jpg" alt="課程介紹影片中的三場禮物畫面" loading="lazy"><figcaption>介紹影片回顧當天三場禮物：早場企鵝海戰隊、中場圖表大師新版、尾場飛喵戰記。［介紹 02:31］</figcaption></figure>
+  <div class="note gold">🔒 <div>贈送連結、下載期限與加碼內容只提供當場參加的學員；本頁不收錄任何連結。</div></div>
+</section>
+
+<section class="chapter" id="sec-disc">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--amber))">上 16:20–31:00</span>
+  <h2 class="ct">4. 主題一 DISC 職缺適配分析台：讓 AI 先篩，人再面談</h2>
+  <p class="cd">從以前的 DISC 人格特質分析強化而來：把一個職缺的條件和一份或多份履歷放進去，AI 幫你排出適配名次、畫雷達圖與象限，再給個別面試建議。益師傅反覆強調，這是 AI 的推論，最後還是要面對面談。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-overview.jpg" alt="DISC 職缺適配分析台首頁，載入職缺與多份履歷" loading="lazy"><figcaption>分析台首頁：左側載入職缺文案（內建餐飲門市店長、B2B SaaS 業務經理等範例），再把多份履歷拉進來。［上 17:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-job-scores.jpg" alt="職缺需求分數：B2B SaaS 業務經理的 DISC 各向度分數" loading="lazy"><figcaption>先算出這個職缺本身需要什麼樣的人：各個 DISC 向度的分數與「要勇敢果決」之類的說明。［上 17:40］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-rank-store.jpg" alt="餐飲門市店長的適配排名" loading="lazy"><figcaption>適配排名：每份履歷被判定成 S、SC、D 等型態，並標出誰最適合這個職務。履歷為示範用的模擬資料。［上 18:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-heatmap.jpg" alt="向度落差熱力圖" loading="lazy"><figcaption>向度落差熱力圖：一眼看出每個人和職缺需求差在哪幾個向度。［上 19:40］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-radar8.jpg" alt="多人雷達圖比較" loading="lazy"><figcaption>益師傅最喜歡的雷達圖比較：均衡發展的人五個分數都高，但如果你要的是證照多的人，就看另一條線。［上 20:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-3d.jpg" alt="3D 柱狀視覺化" loading="lazy"><figcaption>3D 柱狀呈現：炫是炫，益師傅自己說這反而不容易看，看你的需求。［上 21:20］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-quadrant.jpg" alt="DISC 四象限落點" loading="lazy"><figcaption>四象限：每個人落在哪一區，例如謹慎型的人適合需要小心的工作；這是從人物型態看，而不是從職務需求面看。［上 21:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-individual.jpg" alt="個別分析與面試建議" loading="lazy"><figcaption>個別分析與面試：針對每一個人的細節給更明確的分析與提問方向，益師傅說對 HR 非常方便。［上 22:20］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-quiz.jpg" alt="DISC 測驗作答畫面，每題選最像與最不像" loading="lazy"><figcaption>DISC 測驗：每題四個敘述要選「最像」與「最不像」，可線上作答，也能下載列印後再匯入 CSV。［上 22:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-disc-answer-summary.jpg" alt="作答總覽" loading="lazy"><figcaption>作答總覽：把填好的題目拉回來，就能做職能職務分析；題目目前固定，未來可自行修改。［上 23:20］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-final1225-img/p1-disc-radar-job5.jpg" alt="職能五向度雷達圖" loading="lazy"><figcaption>職能五向度雷達：對應職缺要求的五個面向，一眼看出每個人偏向哪個領域。［上 24:40］</figcaption></figure>
+  <h3>使用前要先做的事</h3>
+  <ol class="st">
+    <li><b>填自己的 Groq API 金鑰。</b>程式內建的示範金鑰大家都會重複使用，請到設定改成自訂，測試連線成功再開始分析。［上 19:50］</li>
+    <li><b>把職缺改成自己公司的。</b>內建 104 風格的範例可能不夠，不會改程式就把整支程式丟給 Claude、Codex、ChatGPT 或 Antigravity，請它把你們常見職缺固定成展示案例。［上 25:21］</li>
+    <li><b>多人一次比對。</b>職缺讀進來後再把多份履歷一併讀進來交叉分析，HR 最頭痛的初篩可以先省下一輪。［上 26:17］</li>
+  </ol>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/00-intro-disc-rank.jpg" alt="介紹影片：職缺條件與多份履歷放進去，AI 排出適配名次" loading="lazy"><figcaption>介紹影片的一句話版本：把職缺條件和多份履歷放進去，AI 就會排出適配名次。［介紹 00:37］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/00-intro-disc-radar.jpg" alt="介紹影片：雷達圖、四象限、線上 DISC 測驗、最後仍要面對面談" loading="lazy"><figcaption>四個重點：雷達圖與四象限看特質、線上 DISC 測驗，以及「不過這是 AI 的推論，最後還是要靠面對面談」。［介紹 00:42］</figcaption></figure>
+  </div>
+  <div class="note gold">⚠️ <div><b>測驗會假，履歷也會假。</b>有 AI 協助後，履歷可以做假，測驗題也能模擬出高分，所以程式只是幫你「初篩」，面談仍然不可少。益師傅由此推到講師這一行：技術會被 AI 學走、運用會被復刻，最後比的是真人露臉與真實感。［上 29:00］</div></div>
+  <div class="golden"><div class="q">「這是 AI 的推論，但是少了什麼呢？少了人跟人之間的面談。」</div><div class="a">［上 19:32］分析台的定位：幫 HR 與主管省下初篩時間，不是取代面試。</div></div>
+</section>
+
+<section class="chapter" id="sec-lumen">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--pink))">上 31:00–50:50</span>
+  <h2 class="ct">5. 主題二 晶幕 Lumen：幫瀏覽器裡的 Claude 換裝，還能跟寵物對談</h2>
+  <p class="cd">晶幕 Lumen 是益師傅做的 Chrome 擴充功能，讓 claude.ai 換桌布、變玻璃質感，還有會陪你工作的像素寵物。這段課堂全員同步安裝，也示範了寵物對談這個「不小心丟出去的最新功能」。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-lumen-video-pets.jpg" alt="Lumen 介紹影片：像素寵物站在輸入框上" loading="lazy"><figcaption>益師傅先播自己在 FB 發表的介紹影片：寵物分頁有 14 種角色，最多帶 6 隻出門，會走路、睡覺，站在輸入框上。［上 32:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-lumen-wallpaper.jpg" alt="Lumen 桌布面板：八款內建桌布" loading="lazy"><figcaption>內建八款桌布，其中光譜流光是動態的；深色桌布會自動切成淺色字，也能匯入自己的圖片或影片。［上 32:20］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-final1225-img/p1-lumen-pet-picker.jpg" alt="Lumen 寵物選擇畫面" loading="lazy"><figcaption>寵物選擇：Claude 工作時牠們會打開小筆電一起忙，完成了跳起來歡呼；還能上傳自己的像素頭像，自動去背變成專屬分身。［上 32:40］</figcaption></figure>
+  <h3>安裝四步驟（全班同步做）</h3>
+  <ol class="st">
+    <li>把 Lumen 壓縮檔解壓縮到記得住的位置，例如桌面；解開後只有兩層結構。［上 34:12］</li>
+    <li>在 Chrome 網址列輸入 chrome://extensions 進到擴充功能頁，打開右上角開發人員模式。［上 35:28］</li>
+    <li>按「載入未封裝項目」，選到解壓縮後的 Lumen 資料夾那一層，不要再點進去。［上 36:57］</li>
+    <li>看到 Lumen 1.7.0 出現就完成；重新整理 claude.ai，桌布與寵物就會進來。如果出現錯誤訊息，截圖請 AI 幫你修。［上 37:25］</li>
+  </ol>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-lumen-install-4steps.jpg" alt="益師傅整理的安裝晶幕 Lumen 四步驟說明" loading="lazy"><figcaption>益師傅的安裝說明頁：解壓縮、擴充功能頁、開發人員模式、載入資料夾。沒進到開發者頁面的同學，被提醒改用乾淨的無痕視窗試。［上 45:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/00-intro-lumen-install.jpg" alt="介紹影片：解壓縮、開發人員模式、載入資料夾三步驟" loading="lazy"><figcaption>介紹影片的三步驟版：解壓縮，開啟開發人員模式，載入資料夾，就完成了。［介紹 00:59］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-lumen-claude-snow.jpg" alt="裝上 Lumen 的 claude.ai 畫面，請 Claude 下雪" loading="lazy"><figcaption>裝好之後的 claude.ai：玻璃質感的對話區、輸入框外一圈漸層光環，Claude 回覆時光環會跟著旋轉。［上 42:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-lumen-panel-pets.jpg" alt="Lumen 面板的寵物分頁" loading="lazy"><figcaption>按 Alt＋Shift＋S 叫出面板：寵物分頁可選角色、上傳自己的人像，也可以填 Groq API 金鑰讓寵物能對談與朗讀。［上 45:40］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-final1225-img/p1-lumen-panel-focus.jpg" alt="Lumen 面板的專注分頁，含番茄鐘與喝水提醒" loading="lazy"><figcaption>專注分頁：開始專注、休息、定時提醒喝水，寵物會用表情和朗讀告訴你現在該做什麼。［上 46:20］</figcaption></figure>
+  <h3>這個版本多了什麼</h3>
+  <ul class="pt">
+    <li><b>寵物可以對談。</b>點一下寵物就能問問題，而且會帶入本頁的內容；底層走 Groq API，跟直接在 Claude 輸入框問是兩條不同的路。益師傅說這是不小心丟出去的太新版本。［上 42:07］</li>
+    <li><b>目前只支援網頁版。</b>claude.ai、ce2.ai 與 Mindy Meetings 可用，桌面版 Claude、Antigravity 都不行；想加 ChatGPT 或 Gemini，把程式丟給你慣用的 AI 說一聲就能改。［上 40:20］</li>
+    <li><b>摔下來會暈。</b>把寵物拖起來放手，牠會暈頭轉向；寵物固定在原位不會走來走去，但 Muse 傳資料過來時會有表情。［上 41:24］</li>
+    <li><b>未來的 Muse 小寵物。</b>同樣概念但可跨網頁，在 FB 或任何地方都能把本頁內容丟到 Muse 處理，結果再回傳到寵物身上；益師傅說有了這支程式，自己改成跨網頁也做得到。［上 42:35］</li>
+    <li><b>放誰的照片？</b>益師傅的建議是放主管，平常被叫做事，這時候換你命令牠。［上 47:35］</li>
+  </ul>
+  <div class="note steel">🔧 <div><b>關於來源與致謝。</b>Lumen 的點子來自 GitHub 上一個給 Codex 用的小寵物分享；益師傅把它改到 Claude、加上對話、表情與自訂圖像。他說用別人的 Library 沒有不好，Arduino 時代也用別人的元件庫，重點是做成自己的需求；但如果真的因此大發利市，應該把原始出處分享給大家看見。［上 48:09］</div></div>
+  <div class="golden"><div class="q">「別人已經寫好的，就如同一個 Library 的概念；你可以花時間去了解，但你可以善加運用，把它用得好，那才是重點。」</div><div class="a">［上 49:26］回答「你都沒有講解這程式怎麼寫」的提問。</div></div>
+</section>
+
+<section class="chapter" id="sec-bridge">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--cyan))">上 50:50–70:30 · 下 00:00–08:50</span>
+  <h2 class="ct">6. 主題三 Note Bridge：在自己的程式裡借用 Gemini Notebook 的額度</h2>
+  <p class="cd">益師傅說這是今年最後一堂的「大絕」，也是他覺得最有創意的一支：一個在自己電腦上跑的本機伺服器，登入 Google 後直接串接 Gemini Notebook，不用 API 金鑰、不另外付費，就能在自己的程式裡呼叫 Notebook 的圖像、語音摘要、簡報與影片生成能力。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-notebridge-studio.jpg" alt="Note Bridge 創作工作台首頁" loading="lazy"><figcaption>Note Bridge 創作工作台：左側是從 Gemini Notebook 同步過來的專案與資料來源，右側是圖像、語音、簡報、影片等創作功能。帳號資訊已遮蔽。［上 54:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/00-intro-notebridge-points.jpg" alt="介紹影片：Note Bridge 的四個重點" loading="lazy"><figcaption>介紹影片的四個重點：在自己的電腦上執行、用帳號原有額度產生圖片語音簡報影片、不必另付 API 費用、學會做法寫進自己的程式。［介紹 01:17］</figcaption></figure>
+  </div>
+  <h3>它怎麼運作</h3>
+  <ol class="st">
+    <li><b>解壓縮後點「啟動」。</b>第一次會安裝 Python 套件，要等一下；之後每次直接執行即可，已裝好的套件不會重裝。它是本機伺服器，連接埠 8766，黑色視窗絕對不能關，就像 ComfyUI 之類的本地服務一樣。［上 52:27、69:45］</li>
+    <li><b>按「登入 Google」。</b>它會連到你的 Gemini Notebook，之後專案、資料來源兩邊同步；點台中市政府專案，裡面的來源就是 Notebook 裡的那些。［上 53:43］</li>
+    <li><b>直接呼叫功能。</b>以前畫圖得進 Notebook、勾資料來源才能生成；現在在這裡給一段提示詞（例如「一個可愛小男孩走在鄉間小路上」）就能畫，用的是 Notebook 本身的額度，有訂閱 25 張、沒訂閱 3 張。［上 56:48］</li>
+    <li><b>成果會回到 Notebook。</b>畫出來的圖在工作室裡，預設同步回 Gemini Notebook，也能本機下載；等於借 Notebook 的空間與額度做自己的事。［上 66:52］</li>
+  </ol>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-notebridge-taichung-poster.jpg" alt="Note Bridge 產生的臺中施政成果資訊圖表" loading="lazy"><figcaption>課堂上從台中市政府專案產生的資訊圖表：這是 Notebook 原本就有的能力，只是改由 Note Bridge 呼叫。［上 59:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-notebridge-taichung-7points.jpg" alt="臺中市政府施政成績單七大核心焦點的圖表" loading="lazy"><figcaption>另一張施政成績單資訊圖：同一份來源，不同版型。［上 62:40］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-notebridge-country-road.jpg" alt="Note Bridge 以提示詞畫出走在鄉間小路上的插圖" loading="lazy"><figcaption>「走在鄉間小路上」的插圖：益師傅示範不勾任何資料來源也能畫，但第一次畫出來還是帶著台中元素，當場發現要修。［上 63:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p1-notebridge-dashboard.jpg" alt="下半場更新後的 Note Bridge 介面，多了獨立創作選項" loading="lazy"><figcaption>中場休息十分鐘改好的版本：多了「獨立創作」勾選，產生的內容可以跟專案資料來源無關。［下 03:00］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-final1225-img/00-intro-notebridge-country.jpg" alt="介紹影片中 Note Bridge 的鄉間小路資訊圖表" loading="lazy"><figcaption>介紹影片用同一個鄉間小路例子說明：重點不是取代 Notebook，而是學會這個做法，寫進自己的程式。［介紹 01:13］</figcaption></figure>
+  <h3>課堂上實際碰到的問題與修法</h3>
+  <ul class="pt">
+    <li><b>每次都帶到台中。</b>因為程式設計時預設掛在目前專案，所以提示詞畫出來老是跟台中有關；益師傅利用中場休息請 Claude 加上「獨立創作」排除選項，下半場回來重新解壓縮執行就好。［上 63:14、下 00:27］</li>
+    <li><b>主題欄與提示詞欄重複。</b>重新測試時又發現素材描述、主題與提示詞三個地方會讓人搞混，他當場說這是 UX 沒做好，要改成只填一個地方，之後再更新給大家。［下 05:54］</li>
+    <li><b>還想加的功能。</b>語音輸入提示詞；丟一張參考圖讓 Groq 的視覺模型先解析再畫；學員問到 Flow 或 Veo，目前沒有做，他會研究。［下 01:11、03:29、上 69:22］</li>
+    <li><b>設定比原本多。</b>Podcast 仍是兩人對談但可要求更多項目；簡報可指定頁數、每頁都有圖表與圖示，常用風格提示詞已寫在程式裡。［上 68:32］</li>
+  </ul>
+  <div class="note gold">⚠️ <div><b>安全提醒。</b>這支程式會用你的 Google 帳號登入，益師傅說擔心的人看他示範就好、不要裝；程式碼是明碼可以自行檢視。它走的是非官方的 Notebook 連接方式，額度與介面都可能隨 Google 政策改變，本頁不收錄程式檔與登入畫面。［上 53:29］</div></div>
+  <div class="note green">✅ <div><b>真正要學的是做法。</b>益師傅反覆說：不是要大家一定用他這支程式，而是當你自己開發程式時，可以用本機伺服器的概念去串接已經付費或已有額度的平台，「裡頭有滿滿的額度，為什麼放著不用」。這就是借用別的平台資源來做自己想做的事。［上 65:21］</div></div>
+  <div class="golden"><div class="q">「我不用 API 也可以串接，可以去使用 Gemini Notebook 的額度。」</div><div class="a">［上 65:37］Note Bridge 的核心主張：借用額度，而不是另外付費。</div></div>
+  <div class="golden"><div class="q">「很像是借用別的平台的資源，來做我想要做的事情。」</div><div class="a">［上 77:28］中場休息前，益師傅對 Note Bridge 的一句話總結。</div></div>
+</section>
+
+<section class="chapter" id="sec-gift2">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--orange))">上 70:30–78:27</span>
+  <h2 class="ct">7. 中場禮物：圖表大師新版與偽數據分析</h2>
+  <p class="cd">早場連結關閉後換中場禮物：當天中午才改好的圖表大師新版，加碼送兩小時的偽數據分析課程錄影。益師傅說圖表大師是他在企業場最常用、也最常拿來「相親」的作品。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p1-chart-master-taiwan-map.jpg" alt="圖表大師新版的動態臺灣地圖：65 歲以上人口比例" loading="lazy"><figcaption>新版的台灣動態地圖：資料格式符合縣市欄位，就能做逐年變化的動態呈現，Open Data 裡很多區域型 CSV 都能直接丟。［上 75:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/00-intro-chart-master.jpg" alt="介紹影片：圖表大師匯入 CSV 就出圖" loading="lazy"><figcaption>介紹影片的一句話：匯入 CSV，就能選柱狀圖、瀑布圖、熱力圖，還有逐年變化的動態台灣地圖。［介紹 02:14］</figcaption></figure>
+  </div>
+  <ul class="pt">
+    <li><b>新版改了什麼。</b>可匯出 PowerPoint 圖表、新增台灣地圖、關鍵資料分析，以及品牌版本：把 logo 與品牌資料丟上去，圖表會一鍵套用。［上 72:55］</li>
+    <li><b>目標是取代 Flourish。</b>益師傅說慢慢有可能了，欄列對調等概念就是跟 Flourish 學的。［上 75:12］</li>
+    <li><b>偽數據分析。</b>兩小時的舊課程錄影加簡報與範例數據，講 Flourish 與數據正規化；原本只有雙季訂閱者有，這次補送給第四季與後來加入的夥伴。［上 75:38］</li>
+  </ul>
+  <div class="note gold">🔒 <div>圖表大師的完整操作在下半場第 12 章；中場休息十分鐘，益師傅利用這段時間修 Note Bridge 的程式。贈送內容僅限當場參加者。</div></div>
+</section>
+
+<section class="chapter" id="sec-eleven">
+  <span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--purple))">下 07:20–31:00</span>
+  <h2 class="ct">8. 主題四 ElevenLabs × Muse：MCP 用點數，API 另計費</h2>
+  <p class="cd">下半場先播一支 Muse 做的 ECF 2027 課程宣傳影片，接著解開大家最想知道的：Muse 怎麼串 ElevenLabs。重點有三個：分清 MCP 與 API 的計費、一定要指定 V4、做影片要看嘴型與重音。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-ecf2027-video.jpg" alt="Muse 製作的 ECF 2027 訂閱制課程宣傳影片片頭" loading="lazy"><figcaption>Muse 做的 ECF 2027 訂閱制課程宣傳片，旁白來自 ElevenLabs；益師傅接著拿它跟 Claude 加 Higgsfield 做的版本比較。［下 11:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-ecf2027-tools.jpg" alt="宣傳影片：近一年把想法做成真的工具" loading="lazy"><figcaption>影片回顧這一年做成的工具：雲端硬碟、Mermaid 編輯器、台股 AI 儀表板、AI 出題空間。［下 12:20］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-ecf2027-more-tools.jpg" alt="宣傳影片：更多產業運用軟體" loading="lazy"><figcaption>更多產業運用軟體：星命譜、音樂播放、PDF 章節切割、Mermaid 轉可編輯簡報、Muse 小寵物、行銷 Podcast 文案。［下 12:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-ecf2027-schedule.jpg" alt="宣傳影片：上課方式與時間" loading="lazy"><figcaption>2027 的上課方式：每月兩次、雙週五晚上 8 點到 10 點線上即時視訊，課程都有錄影，另有不定期補充課。［下 13:00］</figcaption></figure>
+  </div>
+  <h3>串接 ElevenLabs 的步驟</h3>
+  <ol class="st">
+    <li><b>先分清 MCP 與 API。</b>MCP 是用帳號密碼登入、花帳號本來就有的點數，像 Canva 一樣；API 大多另外計費，只有 ElevenLabs 每月送一點免費 API 額度。Muse 是瀏覽器端，過去只能走 API，這堂課測試發現它已經可以用 MCP 串了。［下 09:40、17:52］</li>
+    <li><b>挑音色並複製 Voice ID。</b>不複製自己的聲音也行，裡面的外國音色講繁體中文也很自然；把聲音 ID 貼到記事本備用。［下 13:21］</li>
+    <li><b>（走 API 時）建立金鑰。</b>在 ElevenLabs 建立 API 密鑰時，每個權限都要改成「存取」或「撰寫」，不然測試會失敗；額度不用設太高。［下 15:48］</li>
+    <li><b>一定要指定 V4。</b>告訴 Muse 要串 ElevenLabs 的 V4 版本，否則預設可能用 V2 或 V3，音調會怪；V4 才有情緒起伏，免費方案也能用。［下 12:21、13:32］</li>
+    <li><b>串一次就好。</b>把 Voice ID 和金鑰給 Muse，成功一次後每次提到語音它就直接做。［下 17:18］</li>
+  </ol>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-elevenlabs-producer.jpg" alt="ElevenLabs Producer 畫面" loading="lazy"><figcaption>ElevenLabs 的介面：用 Google 登入即可，頁面會提示用 MCP 連接可省一半點數。［下 09:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-elevenlabs-voices.jpg" alt="ElevenLabs 音色列表" loading="lazy"><figcaption>音色列表：每個音色旁有複製 ID 的按鈕，這就是要給 Muse 的 Voice ID。［下 14:10］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-final1225-img/p2-muse-elevenlabs-mcp-test.jpg" alt="Muse 對話中透過 ElevenLabs MCP 產生試音" loading="lazy"><figcaption>在 Muse 裡請它直接用 ElevenLabs MCP 試音，播出來的句子是「現在我直接在 Muse 裡面串接 ElevenLabs 的 MCP，用我的聲音跟你說話」。［下 19:29］</figcaption></figure>
+  <figure class="shot"><img src="s4-final1225-img/00-intro-elevenlabs-muse.jpg" alt="介紹影片：ElevenLabs 串接 Muse 的四個重點" loading="lazy"><figcaption>介紹影片的四個重點：MCP 扣帳號點數、API 可能另外計費、指定 V4 語氣更自然、嘴型對得上與動作踩重音。［介紹 01:34］</figcaption></figure>
+  <h3>兩支宣傳片的比較：為什麼要看嘴型</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">面向</th><th>Muse 版</th><th>Claude ＋ Higgsfield ＋ ElevenLabs 版</th></tr>
+    <tr><td>整體感覺</td><td>規規矩矩，比較正規</td><td>同一組提示詞，但有電影大片的磅礡氣勢</td></tr>
+    <tr><td>嘴型</td><td>「隆重登場」的 O 型嘴有對上，但開頭有一點沒對上</td><td>每個字的嘴型較一致</td></tr>
+    <tr><td>定點與重音</td><td>要求動作踩在音樂重音上，Muse 做得不是那麼好</td><td>強烈要求每個動作定到位置，踢出去或轉身都跟重音一致</td></tr>
+    <tr><td>背景音效</td><td colspan="2">兩支的背景音樂都是 ElevenLabs 做的，它不只文字轉語音，連背景音都能處理，費用也相對便宜</td></tr>
+  </table></div>
+  <figure class="shot"><img src="s4-final1225-img/p2-ecf2027-reel.jpg" alt="益師傅在 FB 發表的 2027 別只看著 AI 短片畫面" loading="lazy"><figcaption>另一支 FB 短片「2027 別只看著 AI」：開頭戴口罩、最後拿下口罩，是益師傅刻意設計的記憶點，像摘下太陽眼鏡的那一瞬間。［下 21:20］</figcaption></figure>
+  <div class="note blue">💡 <div>益師傅的工作流：Muse 做簡單影片；要有氣勢就用 Claude 加 Higgsfield，當 Higgsfield 點數超過額度，自動切換成 ElevenLabs 來生成圖像與影片，兩個額度互補。他也說自己在做影片這件事上「算是幼兒園」，專業的還是學員裡那幾位影片高手，之後想請他們來分享。［下 20:41、29:12］</div></div>
+  <div class="golden"><div class="q">「有時候影片要看細節，不是只是要聽聲音：他的嘴型是不是都一樣？」</div><div class="a">［下 24:19］比較兩支宣傳片時，益師傅請大家回放看嘴型與定點。</div></div>
+</section>
+
+<section class="chapter" id="sec-space">
+  <span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--blue))">下 31:00–44:40</span>
+  <h2 class="ct">9. 主題五 Muse 空間對 Gemini Notebook 網站：沙盒的界線</h2>
+  <p class="cd">同一支 Mermaid Editor，放進 Muse 空間與做成 Gemini Notebook 的網站，會得到兩種完全不同的能力。益師傅用 CORS 與沙盒解釋：Notebook 網站連不出去，Muse 空間卻能穿過去抓資料、讀雲端硬碟。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-muse-open-space.jpg" alt="在 Muse 聊天室輸入請打開 Mermaid Editor 的空間" loading="lazy"><figcaption>空間列表有時會「不見」，但物件其實還在：到聊天室跟它說「請打開 Mermaid Editor 的空間」就叫得出來。［下 32:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-mermaid-editor.jpg" alt="放在 Muse 空間裡的 Mermaid Editor v2.0" loading="lazy"><figcaption>最新版的 Mermaid Editor 放在 Muse 空間裡執行；放進去的程式就是一個物件，也是一個可以被呼叫的參數。［下 33:20］</figcaption></figure>
+  </div>
+  <h3>把程式做成 Notebook 網站的方法</h3>
+  <ol class="st">
+    <li>HTML 程式拉不進 Gemini Notebook，所以用記事本開啟程式，從「檔案」列印成 PDF；幾百頁也沒關係，不會超過上限。［下 35:50］</li>
+    <li>把 PDF 拉進 Notebook 當來源，到「網站」功能跟它說「將程式轉換成 Mermaid Editor 網站」，一句話就好。［下 36:47］</li>
+    <li>反過來，空間裡的程式拿不出來時，也可以請 Muse「將空間的某某運用轉換成 HTML 程式給我」。［下 33:49］</li>
+  </ol>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-notebook-custom-site.jpg" alt="Gemini Notebook 自訂網站的提示詞對話框" loading="lazy"><figcaption>Notebook 的自訂網站對話框：以前沒有網站功能時就是用提示詞要求做成網站，現在直接勾來源再講一句話。［下 35:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-mermaid-html-code.jpg" alt="Mermaid Editor 的 HTML 原始碼" loading="lazy"><figcaption>用記事本看 HTML 原始碼，再列印成 PDF，這是把程式送進 Notebook 唯一的路。［下 36:40］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-notebook-mermaid-site.jpg" alt="Gemini Notebook 做出的 Mermaid Editor 互動網站" loading="lazy"><figcaption>Notebook 做出來的 Mermaid Editor 互動網站：畫面一樣，但不能連外網、不能呼叫 Groq API，也讀不到 Gemini 的 AI 能力。［下 37:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-notebook-mermaid-sources.jpg" alt="互動網站的筆記來源選擇面板" loading="lazy"><figcaption>網站的「筆記來源」：益師傅希望它能讀筆記資料再動態生成流程圖，但有時讀得到、有時讀不到，課堂上剛好又讀不到。［下 39:20］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-stock-dashboard.jpg" alt="放在 Muse 空間裡的台股 AI 儀表板，查詢 2471" loading="lazy"><figcaption>放在 Muse 空間裡的台股 AI 儀表板：輸入 2471 就透過 FinMind 與 Groq API 抓到真實資料，證明空間可以穿過沙盒。［下 41:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-stock-dashboard-2.jpg" alt="台股 AI 儀表板的圖表頁" loading="lazy"><figcaption>同一支程式若做成 Notebook 網站，畫面一模一樣，但抓資料的那一刻就會被 CORS 攔截。［下 42:00］</figcaption></figure>
+  </div>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">能力</th><th>Muse 空間</th><th>Gemini Notebook 網站</th></tr>
+    <tr><td>連外網抓資料</td><td>可以，模擬個人虛擬空間，允許穿過沙盒做 API 串接</td><td>不行，網站對網站的存取會被 CORS 攔截</td></tr>
+    <tr><td>呼叫 AI</td><td>可以，程式裡能用 Groq API 等</td><td>目前無法呼叫 Gemini 的 AI 能力來回答問題</td></tr>
+    <tr><td>讀自己的資料</td><td>可以讀 Muse 雲端硬碟裡的檔案</td><td>讀筆記來源時好時壞</td></tr>
+    <tr><td>適合放什麼</td><td>需要連線、排程與資料的工具</td><td>不需要外部資料、以總結為主的互動網頁或遊戲</td></tr>
+    <tr><td>已知缺點</td><td>空間列表偶爾消失，要用聊天叫出來</td><td>只能放靜態邏輯，益師傅認為意義不大，期待未來開放</td></tr>
+  </table></div>
+  <figure class="shot"><img src="s4-final1225-img/00-intro-space-vs-notebook.jpg" alt="介紹影片：Muse 空間與 Notebook 網站的差別" loading="lazy"><figcaption>介紹影片的總結：程式放進空間就變成隨時能呼叫的物件，可以讀雲端硬碟也能抓外部資料；放進 Notebook 網站會受沙盒限制。［介紹 01:54］</figcaption></figure>
+  <h3>空間是物件：讓程式讀 Muse 雲端硬碟</h3>
+  <figure class="shot"><img src="s4-final1225-img/p2-muse-drive-search.jpg" alt="Mermaid Editor 中從 Muse 雲端硬碟搜尋檔案的對話框" loading="lazy"><figcaption>益師傅在 Mermaid Editor 加了「從雲端硬碟找資料放進空間」的功能：資料來源是 Muse 裡上傳過的檔案，人在外面不用帶資料也能用。［下 33:00］</figcaption></figure>
+  <ul class="pt">
+    <li><b>程式導進空間就是物件。</b>可以用排程或聊天跟它講「從雲端硬碟幫我找資料放到這個空間」，速度較慢，但全部都在雲端。［下 42:34］</li>
+    <li><b>可以這樣跟它說。</b>「你的空間裡有個程式可以讀雲端硬碟」，基本上就讀得到；課堂上第二次執行讀不到文字，益師傅說要再檢查。［下 44:15］</li>
+    <li><b>袁禎老師那天的分享是同一條線。</b>上次分享會做了很多空間的運用，這堂課補上益師傅自己的用法。［下 42:02］</li>
+  </ul>
+  <div class="golden"><div class="q">「Muse 裡頭它的空間是可以允許你穿過沙盒的運用。」</div><div class="a">［下 40:17］同一支程式，兩個平台，差別全在這一句。</div></div>
+</section>
+
+<section class="chapter" id="sec-drive">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--teal))">下 44:40–54:30</span>
+  <h2 class="ct">10. 雲端硬碟空間：虛擬資料夾、預覽、標籤，三種風格一次送</h2>
+  <p class="cd">益師傅用 Muse 空間做的「雲端硬碟」，起點是參考一位老師在 FB 分享的提示詞，後來改成自己的用法：依格式、專案或日期建立虛擬資料夾，直接預覽圖片、PDF 與程式，再加標籤與全文檢索。這堂課把金屬、木紋、積木三種風格的 v16 提示詞統一送給所有訂閱學員。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-drive-space-metal.jpg" alt="金屬風格的雲端硬碟空間，顯示剩餘容量與檔案列表" loading="lazy"><figcaption>原本的金屬質感版：顯示可用容量、虛擬資料夾與檔案清單，點檔名就能預覽。［下 50:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-drive-space-wood.jpg" alt="木紋風格的雲端硬碟空間" loading="lazy"><figcaption>木紋版：有人覺得比較耐看。益師傅建議想做得一模一樣就截他的畫面給 AI 當版型，提示詞再怎麼寫都會有小差異。［下 50:40］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-drive-space-lego.jpg" alt="積木風格的雲端硬碟空間" loading="lazy"><figcaption>積木版：給喜歡可愛風的人。第四種大理石風格被益師傅自己嫌醜，所以只送三種。［下 51:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-drive-space-infographic.jpg" alt="在雲端硬碟空間預覽一張生成式 AI 能產出什麼的資訊圖" loading="lazy"><figcaption>圖片預覽：人在外面只看檔名不確定內容時，直接在 Muse 上看，不用下載。［下 46:20］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-drive-space-pdf.jpg" alt="雲端硬碟空間中的 PDF 摘要預覽" loading="lazy"><figcaption>PDF 預覽與摘要：程式也能直接執行預覽，等於把 Google 雲端硬碟不能預覽的那些格式補起來。［下 47:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-drive-space-youtube.jpg" alt="雲端硬碟空間的 YouTube 匯入，列出頻道最近影片連結" loading="lazy"><figcaption>YouTube 匯入只是把頻道最近的影片連結收進來，點下去仍連回原頻道，不是下載別人的內容。［下 53:20］</figcaption></figure>
+  </div>
+  <h3>v16 提示詞做得出什麼</h3>
+  <ul class="pt">
+    <li><b>虛擬資料夾。</b>雲端上所有檔案本來就是扁平的，資料夾只是你灌給它的標記，所以能同時依格式、依專案、依日期找到同一個檔案。［下 45:41］</li>
+    <li><b>標籤與全文檢索。</b>上傳時給每個檔案一個臨時標籤，之後用標籤或全文檢索找回來。［下 47:02］</li>
+    <li><b>匯入授權。</b>FB、Google 相簿、IG、Threads、YouTube 匯入都要先授權；Google 相簿不是整批搬進來，而是只匯入你允許分享的那本相簿。［下 51:20］</li>
+    <li><b>不一定一次成功。</b>拿到提示詞也不保證串接得起來，背後的連線很花時間；三種風格要做得像，記得把截圖一起給 AI，跟它說「依上傳的三種版型及配色製作」。［下 50:43］</li>
+  </ul>
+  <div class="note gold">🔒 <div>v16 提示詞是訂閱學員教材，本頁只描述功能，不公開提示詞內容；課堂提到的空間分享限制是 2026/12/25 當下的狀況，之後可能改變。</div></div>
+  <div class="golden"><div class="q">「虛擬資料夾只是我灌輸給它一個標記，它把這些東西集合在一起，但實際上它是一個扁平的。」</div><div class="a">［下 45:41］看懂這句，就懂為什麼同一個檔案可以出現在好幾個資料夾。</div></div>
+</section>
+
+<section class="chapter" id="sec-music">
+  <span class="chip" style="background:linear-gradient(90deg,var(--pink),var(--rose))">下 54:30–65:30</span>
+  <h2 class="ct">11. 網路、音樂播放器與尾場禮物飛喵戰記</h2>
+  <p class="cd">Muse 新改名的「網路」目前是協同創作，益師傅期待它能跟雲端硬碟空間結合。接著回顧上次做的 MP3 播放器，用一句話請 Muse 找十首新年歌塞進去，順便示範空間物件在聊天與排程裡怎麼被呼叫。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-music-player.jpg" alt="放在 Muse 空間的音樂播放器" loading="lazy"><figcaption>上次課堂做的 MP3 播放器空間：跟 Notebook 網站一樣可以用提示詞生成，差別在它能連外網。［下 56:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-muse-mcp-music-chat.jpg" alt="Muse 對話：請幫我找十首跟新年快樂有關的 MP3 放進播放器空間" loading="lazy"><figcaption>不要直接給歌名，因為它會說有版權問題；改說「找十首跟新年快樂有關、合法可下載的 MP3，放進音樂播放的空間」。［下 59:00］</figcaption></figure>
+  </div>
+  <ul class="pt">
+    <li><b>空間物件可被排程呼叫。</b>台股空間就能跟它講「每天幾點幫我找 2471 與 2330，用這支程式整理分析結果告訴我」，它會套用空間裡的程式，而不是去網路上亂找。［下 58:11］</li>
+    <li><b>目前的坑。</b>MP3 播放要求定時播放時，它一定得開啟那個空間才會播；找進來的歌有時格式不對會播放失敗，Muse 很方便但細節度還差一點。［下 57:33、59:49］</li>
+    <li><b>不要太多許願。</b>課程不是一言堂，歡迎在群組分享試出來的做法，但益師傅半開玩笑說一天只能許願一次。［下 60:36］</li>
+  </ul>
+  <h3>尾場禮物：飛喵戰記</h3>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-flycat-title.jpg" alt="飛喵戰記標題畫面，五隻角色" loading="lazy"><figcaption>飛喵戰記是企鵝海戰隊的前身，益師傅說第一個版本花最多時間改，現在有五隻角色可選。［下 61:45］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-flycat-play.jpg" alt="飛喵戰記遊戲畫面" loading="lazy"><figcaption>一樣是放置型：按 F 有特殊功能，可隨時換冰原等場景；小孩玩一玩跑去別的地方再回來，角色還活著。［下 62:00］</figcaption></figure>
+  </div>
+  <div class="note steel">🔧 <div>益師傅說今天送的作品都在「玩特效」：程式寫久了，有時要做一些有特效、有記憶點的東西，這本身就是一種行銷。尾場禮物限時下載，本頁不收錄連結。［下 64:44］</div></div>
+</section>
+
+<section class="chapter" id="sec-chart">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--green))">下 65:30–75:40</span>
+  <h2 class="ct">12. 主題六 圖表大師：匯入 CSV 就出圖，欄列可對調</h2>
+  <p class="cd">圖表大師是益師傅在企業場最常用的作品。匯入符合「欄與列」規範的 CSV，就能在多種圖表間切換、用自然語言篩選、匯出 PNG 與 SVG，再貼進 PowerPoint；若資料機密，還能改接本地端模型。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-chart-master-design.jpg" alt="圖表大師的圖表設計頁與範例資料" loading="lazy"><figcaption>首頁的範例與格式說明：資料要是純粹的欄與列，不要合併儲存格或請款單那種版面，才做得成統計圖表。［下 66:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-flourish-data.jpg" alt="Flourish 的資料頁，欄列對調的概念來源" loading="lazy"><figcaption>欄與列對調的概念是從 Flourish 學來的：動態進走圖的時間軸必須放在正確的軸上，才會產生跳動效果。［下 68:00］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-chart-master-ctr.jpg" alt="圖表大師以餐廳商品排行榜資料畫出的圖表" loading="lazy"><figcaption>把高檔餐廳的商品排行榜 CSV 拉進來：沒有時間欄位就不適合進走圖，改看一般分析報表。［下 67:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-chart-master-ctr-2.jpg" alt="切換不同圖表類型的畫面" loading="lazy"><figcaption>太多筆資料時曲線圖看不出來，要挑適合的圖表；漏斗圖、樂曆圖都不適合多筆資料，分類欄位反而有機會。［下 70:00］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-chart-master-bubble.jpg" alt="泡泡散佈圖" loading="lazy"><figcaption>泡泡散佈圖：圖表可調大調小，並匯出 PNG。［下 71:00］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-chart-master-pptx.jpg" alt="圖表複製貼到 PowerPoint 的畫面" loading="lazy"><figcaption>SVG 貼進 PowerPoint 後要取消群組才能改；益師傅當場決定要補一個「匯出可編輯 PPTX」的功能。［下 72:20］</figcaption></figure>
+  </div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/p2-chart-master-dashboard.jpg" alt="圖表大師儀表板模式" loading="lazy"><figcaption>儀表板模式：多張圖表同頁呈現，顏色與整個版型配色都能改，找淺色比較好讀。［下 73:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/p2-chart-master-dark.jpg" alt="圖表大師深色主題" loading="lazy"><figcaption>深色主題版本。［下 73:40］</figcaption></figure>
+  </div>
+  <h3>操作重點</h3>
+  <ol class="st">
+    <li><b>先填 Groq API 金鑰，或改接本地端模型。</b>有機密文案不想上雲端，可以串接自己電腦上的模型。［下 66:05］</li>
+    <li><b>資料要符合欄列規範。</b>進走圖需要時間軸（月、日或小時）；欄列相反時用對調功能。［下 67:26］</li>
+    <li><b>用自然語言篩選。</b>在 AI 洞察區問「北區只看用餐」之類的話，它幫你篩資料；也可以個別欄位篩選、新增列或清空欄位。［下 69:16］</li>
+    <li><b>匯出。</b>PNG、SVG 可下載，SVG 貼進 PowerPoint 可編輯；可編輯 PPTX 匯出正在補。［下 71:10］</li>
+  </ol>
+  <div class="note blue">💡 <div>有學員許願「存活率圖」。益師傅說一句話叫 AI 加功能很快，但他得先研究那種圖表的特性，也需要一份去識別化的範例資料；有真實需求就寫下來，這兩天有空就試。［下 74:05］</div></div>
+  <div class="golden"><div class="q">「你要適合的圖表來做運用分析，而不是隨便把一個東西拿進來。」</div><div class="a">［下 70:10］圖表大師能切很多種圖，但選圖仍然是人的判斷。</div></div>
+</section>
+
+<section class="chapter" id="sec-close">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--amber))">下 75:40–80:05</span>
+  <h2 class="ct">13. 結語：2026 謝謝大家，2027 年 1 月 8 日見</h2>
+  <p class="cd">最後益師傅照慣例露臉道別：感謝 2026 一整年的支持，今天教的一定要動手練習，尤其是 Note Bridge 這個創意發想，相信大家能把它做得更好。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-final1225-img/00-intro-tools-first.jpg" alt="介紹影片結語：工具，會用，比懂底層更重要" loading="lazy"><figcaption>介紹影片最後送的一句話：工具，會用，比懂底層更重要。［介紹 02:42］</figcaption></figure>
+    <figure class="shot"><img src="s4-final1225-img/00-intro-see-you-2027.jpg" alt="介紹影片結尾：2027 年 1 月 8 日課堂上見" loading="lazy"><figcaption>2027 年 1 月 8 日（五）課堂上見；因為 1 月 1 日是週五，第一堂很快就到。［介紹 02:48］</figcaption></figure>
+  </div>
+  <ul class="pt">
+    <li><b>2027 的節奏。</b>每月兩次、雙週五晚上八點到十點，課程都有錄影；年底前益師傅會再找幾位老師來分享一次。［下 77:48、79:09］</li>
+    <li><b>錄影分上下集。</b>當天的錄影在中場切開，分成上下兩段提供給學員。［下 79:01］</li>
+  </ul>
+  <div class="note gold">🔒 <div>這段同時提到了 2027 訂閱的報名方式與期限；本頁不收錄任何價格、優惠與期限資訊。</div></div>
+  <div class="golden"><div class="q">「今天所教的部分你一定要練習，一定要下去試。」</div><div class="a">［下 78:21］年度最後一句叮嚀。</div></div>
+</section>
+
+<section class="chapter" id="sec-real">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">TAKEAWAYS</span>
+  <h2 class="ct">14. 這堂課真正在教的事</h2>
+  <h3>一、復刻是起點，風格才是終點</h3><p>參考別人的點子沒有不好，但要加上自己的觀點、案例與聲音；程式自己寫、影片慢慢改，承認來源，也在獲益時把出處分享出去。</p>
+  <h3>二、AI 推論只做初篩，決定仍在人</h3><p>DISC 分析台能排名、畫圖、給面試建議，但履歷與測驗都可能造假；它省下的是初篩時間，不是面談。</p>
+  <h3>三、借用平台已經給你的能力</h3><p>Lumen 借瀏覽器裡的 Claude，Note Bridge 借 Gemini Notebook 的額度，ElevenLabs 走 MCP 用帳號點數；先問「哪裡已經有額度」，再問「要不要付 API 費」。</p>
+  <h3>四、空間是物件，沙盒是界線</h3><p>程式放進 Muse 空間就能被聊天與排程呼叫、穿過沙盒抓資料、讀雲端硬碟；同一支程式做成 Notebook 網站就只能做靜態邏輯。選平台前先想清楚程式要不要連外。</p>
+  <h3>五、做出記憶點，才有人想看完</h3><p>嘴型對上、動作踩重音、戴口罩再摘下，都是為了讓人記住；放置型遊戲與特效也是同一件事：有記憶點，本身就是行銷。</p>
+  <h3>六、工具會用，比懂底層更重要</h3><p>生成式 AI 變化太快，不可能在一堂課理解所有底層；能把別人做好的 Skill、提示詞、程式在職場上用得順，就是好的做法。拿到程式就丟給 AI，改成自己的版本。</p>
+  <div class="golden"><div class="q">「現在就是比創意、比運用、比快速，現在這年頭不就是這樣子。」</div><div class="a">［下 53:59］益師傅對「底層架構不夠怎麼辦」的回答。</div></div>
+</section>
+
+<section class="chapter" id="sec-quotes">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--rose))">QUOTES</span>
+  <h2 class="ct">15. 老師金句</h2>
+  <div class="golden"><div class="q">「展現的太少別人不曉得，展現的太多又怕被人家複製。」</div><div class="a">［上 00:43］益師傅，開場談創作者的兩難。</div></div>
+  <div class="golden"><div class="q">「我習慣程式都自己來做，所以不太有可能我跟人家重複，是別人會跟我重複。」</div><div class="a">［上 04:59］益師傅，談走出自己的風格。</div></div>
+  <div class="golden"><div class="q">「復刻沒有說有問題，而是要走出自己的風格，包含自己的聲音或是自己的運用。」</div><div class="a">［上 08:28］益師傅，看完改過的 CPU 與 GPU 短片。</div></div>
+  <div class="golden"><div class="q">「這是 AI 的推論，但是少了什麼呢？少了人跟人之間的面談。」</div><div class="a">［上 19:32］益師傅，DISC 職缺適配分析台的定位。</div></div>
+  <div class="golden"><div class="q">「運用會被復刻，技術 AI 也會學，變成什麼？變成要直接露臉了。」</div><div class="a">［上 29:36］益師傅，講師這一行未來比什麼。</div></div>
+  <div class="golden"><div class="q">「別人已經寫好的，就如同一個 Library 的概念；你可以善加運用，把它用得好，那才是重點。」</div><div class="a">［上 49:26］益師傅，回答為什麼不講解 Lumen 的程式碼。</div></div>
+  <div class="golden"><div class="q">「裡頭有滿滿的額度可以使用，那你為什麼要放著不去用它呢？」</div><div class="a">［上 65:31］益師傅，Note Bridge 借用 Gemini Notebook 額度的理由。</div></div>
+  <div class="golden"><div class="q">「很像是借用別的平台的資源，來做我想要做的事情。」</div><div class="a">［上 77:28］益師傅，中場休息前對 Note Bridge 的總結。</div></div>
+  <div class="golden"><div class="q">「有時候影片要看細節，不是只是要聽聲音：他的嘴型是不是都一樣？」</div><div class="a">［下 24:19］益師傅，比較兩支宣傳片。</div></div>
+  <div class="golden"><div class="q">「Muse 裡頭它的空間是可以允許你穿過沙盒的運用。」</div><div class="a">［下 40:17］益師傅，Muse 空間與 Notebook 網站的差別。</div></div>
+  <div class="golden"><div class="q">「會用工具，會比深入理解還重要。」</div><div class="a">［下 52:54］益師傅，給自稱小白的學員。</div></div>
+  <div class="golden"><div class="q">「你用咖啡機、磨豆機，你真的去了解它裡頭機械原理結構嗎？你只要會用不就好了嗎？」</div><div class="a">［下 53:27］益師傅，用生活比喻解釋為什麼不必先懂底層。</div></div>
+</section>
+
+<section class="chapter" id="sec-src">
+  <span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span>
+  <h2 class="ct">16. 資料來源與整理說明</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">來源</th><td>2026/12/25 ECF 2026 訂閱制最終場錄影兩段：上半場 1 小時 18 分 27 秒、下半場 1 小時 20 分 05 秒；另加益師傅提供的 3 分鐘課程介紹影片</td></tr>
+    <tr><th>整理方式</th><td>全程本機處理：擷取 475 格每 20 秒畫面、150 張關鍵畫面候選、產生 2509 段逐字稿，再依推展底稿手寫章節；正式頁收錄 80 張裁切後的安全畫面</td></tr>
+    <tr><th>時間戳</th><td>［上 mm:ss］對應上半場錄影、［下 mm:ss］對應下半場錄影、［介紹 mm:ss］對應課程介紹影片；少數畫面時間依每 20 秒序列標示</td></tr>
+    <tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr>
+  </table></div>
+  <h3>已知限制，請先看過再引用</h3>
+  <ul class="pt">
+    <li><b>逐字稿為機器辨識</b>，人名、平台名與產品名可能聽錯（例如 Groq、Claude、ElevenLabs、Higgsfield、Flourish、Antigravity）；可由畫面或上下文確認者才修正，不確定處未猜測補詞。</li>
+    <li>上半場 06:27 到 08:00、31:50 到 33:18，以及下半場 11:23 到 13:00、19:29、21:24 到 22:10 為影片播放段，逐字稿是影片旁白，本頁依影片畫面與字幕整理。</li>
+    <li>Muse、Gemini Notebook、ElevenLabs 的方案、額度、MCP 支援與介面名稱都在變動；本頁記錄的是 2026/12/25 課堂當下說法，不代表目前仍有效。</li>
+    <li>Note Bridge 使用非官方方式連接 Gemini Notebook，功能可能隨平台調整失效；安裝與否請自行評估帳號風險。</li>
+    <li>逐字稿中的學員稱呼、提問者身分、聊天室內容、贈送連結、下載期限、2027 訂閱價格與優惠都不收入正式頁。</li>
+    <li>所有輸出畫面已逐格處理會議名單、講者視訊、瀏覽器分頁與網址列、工作列、帳號列、側邊欄、檔案總管、API 金鑰頁與含信箱的標題列；DISC 分析台畫面中的履歷為程式內建的模擬資料。未處理原圖不在專案內。</li>
+    <li>涉及台股個股代號的畫面為程式示範，不構成投資建議。</li>
+    <li>引用課堂說法、平台政策或操作步驟前，請回原始錄影與官方文件再次確認。</li>
+  </ul>
+  <div class="note gold">🔒 <div><b>版權屬原作者與課程方。</b>筆記頁可公開分享，但原始錄影、程式與提示詞教材不公開；若原作者或課程方希望撤下，請告知後移除。</div></div>
+</section>
+</article>
+</div>
+
+<footer>
+  <p>📝 ECF 2026 訂閱制最終場課堂筆記 · 第四季第六堂（益師傅）</p>
+  <p>依錄影關鍵畫面＋每 20 秒安全畫面＋全程逐字稿整理 · <a href="s4-final1225-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="../index.html">🏠 回筆記包入口</a></p>
+</footer>
+</body>
+</html>
