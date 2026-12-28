@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECF 影音製作分享會課堂筆記｜Muse AI 影音製作起手式：給素材、講清楚、選聲音、加觀點</title>
+<meta name="description" content="2026/12/27 ECF 影音製作分享會課堂筆記：開場由張原禎老師示範用 Gemini、Grok 與 Muse 三個代理人做學測數學解題陪跑員，接著益師傅示範把雲端課程錄影交給 Muse 做 Q 版摘要影片、用 VoAI 與 ElevenLabs 解決大陸腔、在 Muse 串接 ElevenLabs MCP 與 Voice ID、比較 Claude 串接 Higgsfield 與 Muse 的成品差異、用 Antigravity 做有操作畫面的教學短片，最後用公開資料分享空間讓 Muse 控制 Google Drive，並談復刻時代如何做出記憶點。本頁依 84 分鐘錄影、90 張關鍵畫面、821 段逐字稿整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#2F6F73; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <a class="btn" href="../index.html" style="border-color:#c6dcdd" onclick="if(history.length>1){history.back();return false}">← 回上一頁</a>
+  <b>📝 ECF 影音製作分享會課堂筆記</b>
+  <div class="right"><a class="btn" href="s4-media1227-ai-skills.html">🗺️ 互動技能地圖</a></div>
+</div>
+
+<header class="hero">
+  <span class="ep">ECF · 2026 訂閱制 · 年末分享會 · 影音製作起手式</span>
+  <h1>一堂兩小時的課，怎麼變成幾分鐘的摘要影片：<span>給素材、講清楚、選聲音、加觀點</span></h1>
+  <p class="lead">年度最終場後兩天的週日晚間分享會，先由<b>張原禎老師</b>用十分鐘示範同一份考題交給 Gemini、Grok 與 Muse 三個代理人各做一版「解題陪跑員」，再由<b>益師傅</b>接手示範課程錄影變摘要影片。<br>主線是六招：<b>雲端錄影連結交給 Muse、提示詞講清楚 Q 版與嘴型、用 VoAI 或 ElevenLabs 解決大陸腔、在 Muse 串 ElevenLabs MCP 並換 Voice ID、比較 Claude 串 Higgsfield 與 Muse 的差別、用公開資料分享空間讓 Muse 控制 Google Drive</b>，最後談人人都能復刻的年代，怎麼做出自己的記憶點。<br>本頁依 84 分鐘錄影、90 張關鍵畫面、821 段逐字稿整理，並以益師傅事後製作的 2 分 46 秒介紹短片當章節骨架，重點段落附影片時間戳。</p>
+  <div class="meta">
+    <span>📅 2026/12/27（日）晚間直播</span>
+    <span>👤 講師：益師傅（ECF）・開場分享：張原禎老師</span>
+    <span>⏱️ 全長 1 小時 24 分 25 秒（單段錄影）</span>
+    <span>🎬 主題：課程摘要影片 × 聲音串接 × 公開分享</span>
+    <span>🔰 用過 Muse、想把課程錄影變短片的學員</span>
+  </div>
+</header>
+
+<div class="layout">
+<nav class="toc">
+  <div class="t">目 錄</div>
+  <a href="#sec-info">0. 課程資訊與教材</a>
+  <a href="#sec-overview">1. 一張圖看懂這堂</a>
+  <a href="#sec-yuanzhen">2. 原禎老師：三個代理人做解題陪跑員</a>
+  <a href="#sec-shareq">3. 追問：做好的工具怎麼給人用</a>
+  <a href="#sec-step1">4. 第一招：錄影連結交給 Muse</a>
+  <a href="#sec-check">5. 驗收：長句一講就露出口音</a>
+  <a href="#sec-step2">6. 第二招：VoAI 與 ElevenLabs 怎麼選</a>
+  <a href="#sec-step3">7. 第三招：在 Muse 串 ElevenLabs MCP</a>
+  <a href="#sec-step4">8. 第四招：Claude＋Higgsfield 對上 Muse</a>
+  <a href="#sec-voiceid">9. 換成你挑的聲音：Voice ID</a>
+  <a href="#sec-antigravity">10. 教學短片要有操作畫面</a>
+  <a href="#sec-budget">11. 錢花在哪：選模型、請 AI 算點數</a>
+  <a href="#sec-drive">12. 第五招之一：雲端硬碟空間預覽</a>
+  <a href="#sec-share">13. 第五招之二：公開資料分享</a>
+  <a href="#sec-memory">14. 第六招：做出自己的記憶點</a>
+  <a href="#sec-close">15. 結語：先月繳試、不急著年繳</a>
+  <a href="#sec-real">16. 這堂課真正在教的事</a>
+  <a href="#sec-quotes">17. 老師金句</a>
+  <a href="#sec-src">18. 資料來源與整理說明</a>
+</nav>
+
+<article>
+<section class="chapter" id="sec-info">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--cyan))">COURSE INFO</span>
+  <h2 class="ct">0. 課程資訊與教材</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:120px">課程名稱</th><td>ECF 2026 訂閱制年末分享會：製作課程影片摘要（益師傅在介紹短片裡稱為「Muse AI 影音製作起手式」）</td></tr>
+    <tr><th>錄影日期</th><td>2026/12/27 晚間線上分享，單段錄影 <b>01:24:25</b>；另有益師傅事後製作的 <b>2 分 46 秒</b>介紹短片</td></tr>
+    <tr><th>講師</th><td>開場約 10 分鐘由張原禎老師分享；其餘由益師傅（ECF 訂閱制課程主講）示範</td></tr>
+    <tr><th>本堂主題</th><td>三個代理人做解題陪跑員、雲端錄影變 Q 版摘要影片、VoAI 與 ElevenLabs 選聲音、ElevenLabs MCP 與 Voice ID、Claude 串 Higgsfield 對照 Muse、Antigravity 教學短片、雲端硬碟空間與公開資料分享、復刻與記憶點</td></tr>
+    <tr><th>課程型態</th><td>線上直播示範與提問互動；益師傅開場就說明「不教基礎操作，直接動手」</td></tr>
+    <tr><th>閱讀方式</th><td>想直接動手做第一支影片：讀第 4、6、7、9 章；想比較工具與花費：讀第 8、10、11 章；想把影片分享給別人：讀第 13 章</td></tr>
+  </table></div>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-media1227-img/00-intro-title.jpg" alt="介紹短片片頭：Muse AI 影音製作起手式" loading="lazy"><figcaption>益師傅事後用 AI 做的介紹短片片頭「Muse AI 影音製作起手式」，主角是他的嘻哈風卡通形象。本頁章節順序與短片的六招一致。［00:02 介紹短片］</figcaption></figure>
+    <figure class="shot"><img src="s4-media1227-img/01-intro-question.jpg" alt="介紹短片提問：一堂兩個多小時的課怎麼變成幾分鐘的摘要影片" loading="lazy"><figcaption>短片一開始就拋出整場要回答的問題：一堂兩個多小時的課，怎麼變成一支幾分鐘的摘要影片？［00:09 介紹短片］</figcaption></figure>
+  </div>
+  <h3>📁 這包有哪些材料</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:200px">材料</th><th>內容</th><th style="width:150px">公開與否</th></tr>
+    <tr><td>課堂筆記頁（本頁）</td><td>19 章整理，含 27 張去識別化畫面、介紹短片對照表與已知限制</td><td>公開</td></tr>
+    <tr><td>互動技能地圖</td><td>十項能力，可分類篩選、逐項打勾，進度存在自己的裝置</td><td>公開</td></tr>
+    <tr><td>原始錄影（84 分 25 秒）</td><td>Google Meet 螢幕分享錄影，含與會者名單與聊天室</td><td>不公開（訂閱學員素材）</td></tr>
+    <tr><td>介紹短片（2 分 46 秒）</td><td>益師傅事後製作的六招重點短片，本頁只引用畫面與字幕對照</td><td>不公開原檔</td></tr>
+    <tr><td>公開資料分享完整提示詞</td><td>益師傅課後放進課程資料夾的建置提示詞（2026-12-27 版）</td><td>不公開，本頁第 13 章只摘重點</td></tr>
+    <tr><td>課堂筆記手冊 PDF 與 Word、關鍵畫面逐幀素材、手機版 PDF</td><td>由本頁與原始素材轉出的附件</td><td>整理者本機保存</td></tr>
+  </table></div>
+  <div class="note gold">🔒 <div><b>本頁為整理者個人學習筆記，原始錄影與教材仍為訂閱學員素材。</b>公開頁只收錄去識別化的畫面與方法整理，不含錄影、公開資料分享的建置提示詞全文與課堂提示詞原文（本頁只寫要點）、與會者名單、聊天室內容、學員姓名、帳號信箱、瀏覽器分頁與網址列、書籤列、檔案總管、個人專案清單、雲端連結、價格與優惠資訊。示範時上傳的人物照片與由照片轉成的 Q 版人物圖，因涉及真人肖像一律不收錄。</div></div>
+  <div class="note steel">🔧 <div>本頁分兩層寫：一般段落與金句是<b>講者原意</b>（改寫自錄影，金句逐字保留）；標「🧩 整理補充」的框是整理者為了好操作而補的表格或拆解，不是講者原話。錄影聽不清楚或未實測的地方標〔待確認〕。</div></div>
+</section>
+
+<section class="chapter" id="sec-overview">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">OVERVIEW</span>
+  <h2 class="ct">1. 一張圖看懂這堂</h2>
+  <p class="cd">益師傅在介紹短片最後把整場濃縮成一句口訣：給素材、講清楚、選聲音、加觀點。錄影裡的六招，剛好沿著這條線走一遍，再多一步把成品分享出去。</p>
+  <div class="svgwrap">
+  <svg viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="起手式口訣：給素材、講清楚、選聲音、加觀點，最後分享出去">
+    <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#9B9B9B"/></marker></defs>
+    <rect x="14" y="24" width="220" height="150" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/>
+    <text x="124" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">一、給素材</text>
+    <text x="124" y="82" text-anchor="middle" font-size="12.5" fill="#5f5f5f">錄影放雲端硬碟</text>
+    <text x="124" y="102" text-anchor="middle" font-size="12.5" fill="#5f5f5f">複製連結貼進 Muse</text>
+    <text x="124" y="122" text-anchor="middle" font-size="12.5" fill="#5f5f5f">附一張人物圖</text>
+    <text x="124" y="150" text-anchor="middle" font-size="12.5" fill="#5f5f5f">第一招</text>
+    <rect x="256" y="24" width="220" height="150" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/>
+    <text x="366" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">二、講清楚</text>
+    <text x="366" y="82" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Q 版在右下角、嘴型一致</text>
+    <text x="366" y="102" text-anchor="middle" font-size="12.5" fill="#5f5f5f">表情動作、繁中字幕</text>
+    <text x="366" y="122" text-anchor="middle" font-size="12.5" fill="#5f5f5f">教學片要求操作畫面</text>
+    <text x="366" y="150" text-anchor="middle" font-size="12.5" fill="#5f5f5f">第一招・第四招</text>
+    <rect x="498" y="24" width="220" height="150" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/>
+    <text x="608" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">三、選聲音</text>
+    <text x="608" y="82" text-anchor="middle" font-size="12.5" fill="#5f5f5f">內建聲音長句有口音</text>
+    <text x="608" y="102" text-anchor="middle" font-size="12.5" fill="#5f5f5f">VoAI 或 ElevenLabs MCP</text>
+    <text x="608" y="122" text-anchor="middle" font-size="12.5" fill="#5f5f5f">複製 Voice ID 換聲音</text>
+    <text x="608" y="150" text-anchor="middle" font-size="12.5" fill="#5f5f5f">第二招・第三招</text>
+    <rect x="740" y="24" width="226" height="150" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/>
+    <text x="853" y="54" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">四、加觀點</text>
+    <text x="853" y="82" text-anchor="middle" font-size="12.5" fill="#5f5f5f">人人都能快速復刻</text>
+    <text x="853" y="102" text-anchor="middle" font-size="12.5" fill="#5f5f5f">版型可以學</text>
+    <text x="853" y="122" text-anchor="middle" font-size="12.5" fill="#5f5f5f">觀點要自己加</text>
+    <text x="853" y="150" text-anchor="middle" font-size="12.5" fill="#5f5f5f">第六招</text>
+    <line x1="234" y1="99" x2="252" y2="99" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="476" y1="99" x2="494" y2="99" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="718" y1="99" x2="736" y2="99" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <line x1="490" y1="174" x2="490" y2="214" stroke="#9B9B9B" stroke-width="1.6" marker-end="url(#ar)"/>
+    <rect x="14" y="222" width="952" height="112" rx="12" fill="#F4F3F0" stroke="#DBD9D5"/>
+    <text x="490" y="254" text-anchor="middle" font-size="15" font-weight="700" fill="#2F6F73">分享出去：第五招，讓 Muse 控制 Google Drive</text>
+    <text x="490" y="280" text-anchor="middle" font-size="12.5" fill="#5f5f5f">Muse 空間管理、預覽與開關分享；按下分享就同步一份到 Google 雲端硬碟，拿到連結的人不用登入也能看</text>
+    <text x="490" y="304" text-anchor="middle" font-size="12.5" fill="#5f5f5f">花錢原則：先問哪裡已經有額度，MCP 通常比 API 划算；常做短片的人，該花的錢要花</text>
+  </svg>
+  <figcaption>四個步驟由左到右是製作，底下一條是分享與花費原則；第 4 到 15 章依這條線展開。</figcaption>
+  </div>
+  <h3>🎬 介紹短片六招 × 錄影章節對照</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:110px">介紹短片</th><th>短片上的一句話</th><th style="width:250px">錄影裡對應的段落</th></tr>
+    <tr><td>第一招［00:15 介紹短片］</td><td>先把錄影放上雲端硬碟，複製連結貼進 Muse；提示詞要講清楚 Q 版人物放右下角、嘴型和講話要一致</td><td>第 4 章（13:30–20:00）、第 5 章（20:00–22:20）</td></tr>
+    <tr><td>第二招［00:38 介紹短片］</td><td>Muse 內建的聲音，句子一長就容易聽出大陸腔；解法是串接外部語音平台</td><td>第 5 章、第 6 章（22:20–31:00）</td></tr>
+    <tr><td>第三招［01:02 介紹短片］</td><td>請 Muse 串接 ElevenLabs 的 MCP；用 MCP 會比用 API 划算；喜歡哪個音色就複製 Voice ID</td><td>第 7 章（31:00–38:00）、第 9 章（44:00–48:30）</td></tr>
+    <tr><td>第四招［01:27 介紹短片］</td><td>同樣主題兩個版本，Claude 串 Higgsfield 的動漫模型對上 Muse 直接做的，震撼感差很多</td><td>第 8 章（38:00–44:00）、第 10 章、第 11 章（48:30–58:30）</td></tr>
+    <tr><td>第五招［01:52 介紹短片］</td><td>Muse 的空間不一定能順利分享，所以做了一個公開資料分享，同步到 Google 雲端硬碟</td><td>第 12 章（58:30–61:40）、第 13 章（61:40–68:30）</td></tr>
+    <tr><td>第六招［02:15 介紹短片］</td><td>現在人人都能快速復刻；版型可以學，觀點要自己加</td><td>第 14 章（68:30–80:00）、第 15 章（80:00–84:25）</td></tr>
+  </table></div>
+  <div class="note blue">💡 <div>如果只記得一句話，記這句：<b>給素材、講清楚、選聲音、加觀點。</b>［02:32 介紹短片］錄影裡益師傅也用自己的話講過同一件事：學人家的版型可以，但要加上自己的觀點。［79:23］</div></div>
+</section>
+
+<section class="chapter" id="sec-yuanzhen">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--teal))">00:00–10:40</span>
+  <h2 class="ct">2. 原禎老師：同一份考題，三個代理人各做一版「解題陪跑員」</h2>
+  <p class="cd">益師傅開場先請張原禎老師分享。原禎老師的點子是：AI 不是等學生來問，而是事先準備好、陪著學生一步一步解題。她把同一份考題送進三個平台，做出三個版本。</p>
+  <figure class="shot"><img src="s4-media1227-img/02-infographic.jpg" alt="解題陪跑員資訊圖表" loading="lazy"><figcaption>代理人依原禎老師的構想生成的「解題陪跑員」資訊圖表：從一題考題出發，經過分析題目、注意重點、組合條件、多步驟行動、得出結果五步，再分成鷹架審題、程式演示、變體實戰三階互動。［03:00］</figcaption></figure>
+  <div class="note steel">🧩 <div><b>整理補充：交給三個平台的指令要點。</b>同一段指令分別交給 Gemini 的 Task、Grok 的 Bot 與 Muse，內容只有兩件事：先參考附上的文件畫一張「解題全流程的人機協作資訊圖表」，再利用考題設計一個互動網頁；附件是構想文件與考題 PDF，先做 115 年 A 卷，成功後再上傳 111 到 115 年 A、B 卷。［03:40］</div></div>
+  <h3>她怎麼做</h3>
+  <ol class="st">
+    <li><b>構想先行。</b>先把「陪跑」的想法寫成文件，請代理人照構想畫成資訊圖表。［02:00］</li>
+    <li><b>同一指令，三個平台。</b>Gemini 要選 Task、Grok 要選 Bot 才有代理功能；Muse 不用另外選，直接就能做。［03:18］</li>
+    <li><b>先做一份，再擴大。</b>先用 115 年學測數學 A 卷試，成功後把五年 A、B 卷共 10 份放進去，三個平台都整合得起來。［04:00］</li>
+    <li><b>彙整上架。</b>三份成品都是單一 HTML，她把三個版本放在同一個 Google Sites 上切換。［05:10］</li>
+  </ol>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-media1227-img/03-google-site-mindmap.jpg" alt="Google Sites 上的五年心智圖版本" loading="lazy"><figcaption>彙整在 Google Sites 的版本：六大主題放射心智圖，點節點展開同主題的題目，標題旁直接註明「題目無附圖」。［04:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-media1227-img/04-muse-learning-path.jpg" alt="Muse 版依單元排出的學習路徑" loading="lazy"><figcaption>Muse 版：把五年來同一單元的題目（例如機率與條件機率 14 題）由簡到難排成學習路徑，寫出先做哪題、卡住看哪層、跨年差異。［07:00］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-media1227-img/05-muse-keyword-scaffold.jpg" alt="Muse 版的題目卡與解題引導區" loading="lazy"><figcaption>這是她筆記裡最想看到的樣子：題目照原卷呈現，下面的解題引導區分成鷹架審題、程式演示、變體實戰；點題目裡亮起的關鍵詞，就會說明為什麼它重要，也能連回原卷 PDF。［08:00］</figcaption></figure>
+  <h3>三個版本怎麼比</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:120px">版本</th><th>原禎老師的評語</th></tr>
+    <tr><td>Grok Bot</td><td>資訊圖表畫得最完整；「一題要用到哪些定理原則」放在題目旁邊，這部分做得很棒</td></tr>
+    <tr><td>Gemini Task</td><td>概念圖與輔助定理的角度，和 Grok 各有千秋</td></tr>
+    <tr><td>Muse</td><td>心智圖最難看，但她最喜歡：依單元由簡到難排題、關鍵詞亮起可點、能記錄做過哪些題</td></tr>
+  </table></div>
+  <div class="note gold">⚠️ <div>題目有附圖的（幾何、立體圖形），三個版本<b>都沒有把圖做出來</b>。真的要給考生用，手邊仍要有原卷 PDF 或參考書。［04:00］</div></div>
+  <div class="golden"><div class="q">「我覺得 Agent 的時代真的很有一個可以開啟的機會這樣。」</div><div class="a">［09:00］原禎老師說，把考卷 PDF 送上去，很快就完成三個版本。</div></div>
+</section>
+
+<section class="chapter" id="sec-shareq">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--green))">10:00–13:30</span>
+  <h2 class="ct">3. 追問：做好的工具放在空間裡，要怎麼給別人用</h2>
+  <p class="cd">原禎老師講完，益師傅追問一個關鍵：網站做好了，關鍵是怎麼給別人用？這個問題正好是後半場第五招的伏筆。</p>
+  <figure class="shot"><img src="s4-media1227-img/06-muse-html-snapshot.jpg" alt="Muse 對話中請它做單一 HTML 快照版" loading="lazy"><figcaption>原禎老師在 Muse 裡問「這個空間連結可以是單一 HTML 下載嗎？」，Muse 回答空間是有後台的版本，另做一份 HTML 快照版就能雙擊開啟、直接傳給別人；右邊是陪跑員的鷹架審題畫面。畫面已裁掉 Muse 左側功能欄與對話對象頭像。［10:00］</figcaption></figure>
+  <ul class="pt">
+    <li><b>空間會記錄學習歷程。</b>Muse 空間能記住哪些題目看過，但網址給很多人玩，紀錄會疊在一起；可以改成每人登入各自記錄，只是會用到空間擁有者的額度，她還在想怎麼處理。［09:28–10:00］</li>
+    <li><b>原禎老師的做法。</b>一開始直接分享空間，後來請 Muse 另外匯出單一 HTML 檔，兩者其實是不同的東西。［11:55］</li>
+    <li><b>益師傅的習慣。</b>空間歸空間，HTML 就放 Google Sites；但 Muse 裡的雲端硬碟一直沒辦法分享，他當天剛好找到一個方法，留到後面講。［12:19–13:11］</li>
+  </ul>
+  <div class="golden"><div class="q">「所以我通常都是空間歸空間，HTML我就放Google site。」</div><div class="a">［12:19］益師傅對「做好的工具怎麼給別人用」的固定做法。</div></div>
+</section>
+
+<section class="chapter" id="sec-step1">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--amber))">13:30–20:00</span>
+  <h2 class="ct">4. 第一招：把雲端錄影連結交給 Muse，提示詞講清楚</h2>
+  <p class="cd">益師傅先說明今天不教基礎操作、直接動手。因為現場有非訂閱學員，他不用訂閱課的內容，改拿之前的「偽數據分析大師」課程錄影示範（錄影、講義 PDF 與幾份統計資料表放在同一個雲端資料夾，這個資料夾連結就是要交給 Muse 的素材）：兩個多小時的課，時間久了會忘，用一支短片就能快速想起來在講什麼。</p>
+  <h3>為什麼這一步用 Muse</h3>
+  <ul class="pt">
+    <li><b>錄影本來就在雲端。</b>改用 Antigravity 或 Codex 也行，但通常要先下載到自己電腦處理比較方便。［15:20］</li>
+    <li><b>大家都有 Muse 的點數。</b>既然有，就善用它。［15:35］</li>
+    <li><b>Muse 單檔上傳上限 50MB。</b>錄影直接上傳放不進去，所以改給 Google 雲端硬碟的連結；自己的 YouTube 影片也可以比照處理。［15:42–16:00］</li>
+  </ul>
+  <h3>操作步驟</h3>
+  <ol class="st">
+    <li>在雲端硬碟的錄影或資料夾上按右鍵，<b>複製連結</b>。［16:52］</li>
+    <li>在 Muse <b>開一個副聊天室</b>。［17:01］</li>
+    <li>貼上提示詞，並<b>上傳一張要轉成 Q 版的人物圖</b>；用真人樣貌出現 Muse 會說不行，所以做 Q 版。［17:07］</li>
+    <li>送出後讓它跑，<b>大約十幾分鐘</b>，它會一步一步把影片做出來。［19:33］</li>
+  </ol>
+  <div class="note steel">🧩 <div><b>整理補充：提示詞要點。</b>益師傅現場貼的提示詞（介紹短片也整理成一張卡）依序寫了七件事：用上傳圖像做 Q 版人物、指定聲音（他寫甜美女生聲音，想換男生就改掉）、嘴型與講話一致、16:9 的課程摘要說明影片、Q 版放右下角且不宜過大、要有表情與動作且每段手勢不同、要有繁體中文字幕，最後附上課程資料的雲端連結。「每段手勢不同」是他試過之後才加的：一開始只寫表情動作，人物只會固定搖頭晃動。［17:17–17:59、19:33］</div></div>
+  <div class="twrap"><table>
+    <tr><th style="width:140px">提示詞要素</th><th>寫法</th><th>益師傅的理由</th></tr>
+    <tr><td>人物</td><td>上傳圖像轉成 Q 版</td><td>真人樣貌 Muse 不做；Q 版放右下角、不宜過大，才不會擋住內容</td></tr>
+    <tr><td>嘴型</td><td>嘴型與講話必須一致</td><td>不同步看起來就很假；目前仍有小瑕疵，但不用錢做到這樣可以接受</td></tr>
+    <tr><td>動作</td><td>表情與動作，每段手勢不同</td><td>沒寫清楚只會重複同一個動作</td></tr>
+    <tr><td>字幕與規格</td><td>16:9、繁體中文字幕</td><td>課程摘要要能看字幕、放上投影或網站</td></tr>
+    <tr><td>素材</td><td>雲端硬碟連結</td><td>錄影超過 Muse 上傳上限，用連結讓它自己讀</td></tr>
+  </table></div>
+  <div class="note blue">💡 <div>Muse 會主動發現你以前做過類似影片，問你要不要沿用上次的聲音或人物圖。人物或聲音要換，就明確告訴它換掉。［18:30］</div></div>
+  <div class="note gold">🔒 <div>示範時貼出的雲端資料夾連結，益師傅說「課程連結我刪掉，你們自己貼」；本頁同樣不收錄任何雲端連結，也不收錄示範用的人物照片與它的 Q 版圖。［18:00］</div></div>
+  <div class="golden"><div class="q">「嘴型跟講話，有時候你不同步看起來就是很假，對不對？」</div><div class="a">［17:27］為什麼提示詞裡一定要寫「嘴型與講話必須一致」。</div></div>
+</section>
+
+<section class="chapter" id="sec-check">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--orange))">20:00–22:20</span>
+  <h2 class="ct">5. 驗收：短句聽不出來，長句一講就露出口音</h2>
+  <p class="cd">影片做好了，Q 版在右下角、有表情與字幕，看起來不錯。但益師傅一播出來就指出問題：聲音很像大陸腔。</p>
+  <figure class="shot"><img src="s4-media1227-img/07-muse-disc-summary-video.jpg" alt="Muse 做的 ECF 最終場摘要影片畫面" loading="lazy"><figcaption>另一支用同樣方法做的成品：12/25 最終場課程摘要，畫面是「主題 1/6 DISC 職缺適配分析台」三個重點，右下角是益師傅的 Q 版人物，底部有繁中字幕。版面很完整，問題出在聲音。［22:20］</figcaption></figure>
+  <ul class="pt">
+    <li><b>長句才會露餡。</b>只講短短幾個字聽不出來；課程說明一定是長句，捲舌音就會出現。他現場請大家回報自己做的會不會，答案是一樣會。［20:41］</li>
+    <li><b>換一支片也一樣。</b>12/25 最終場的摘要影片同樣是大陸腔，他笑說是抽盲盒剛好都抽中。［22:00］</li>
+    <li><b>驗收看三件事。</b>嘴型是否一致、動作是否落在定點、舉手投足跟背景音樂能否融合；只要讓人物開口講話，就看得出問題在哪。［19:16］</li>
+  </ul>
+  <div class="note steel">🧩 <div><b>整理補充：</b>益師傅說自己的影音程度是「幼稚園」，著重細節呈現而不是大片效果；這一章的三個驗收點，可以當成你做完第一支片後的自我檢查表。</div></div>
+  <div class="golden"><div class="q">「你會發現又是一樣是大陸腔，可能我剛好抽盲盒都被我抽中了」</div><div class="a">［22:00］Muse 內建聲音的限制，引出下一章的解法。</div></div>
+</section>
+
+<section class="chapter" id="sec-step2">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--rose))">22:20–31:00</span>
+  <h2 class="ct">6. 第二招：換聲音，VoAI 與 ElevenLabs 怎麼選</h2>
+  <p class="cd">解法是串接不同的語音平台。益師傅不用自己研究怎麼串：在 Muse 裡直接說要串哪一個，它會幫你做。他比較了兩家，也說明另一家影片平台為什麼不在 Muse 裡串。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-media1227-img/08-voai-home.jpg" alt="VoAI 絕好聲創首頁" loading="lazy"><figcaption>VoAI 絕好聲創首頁：主打超擬真台灣口音 AI 影音服務，有免費試用，也有 API 服務。［22:30］</figcaption></figure>
+    <figure class="shot"><img src="s4-media1227-img/09-voai-voice-models.jpg" alt="VoAI 四種聲音模型比較" loading="lazy"><figcaption>VoAI 的四種聲音模型：Mosa 主打台語配音與台英夾雜、Sota＋適合中英夾雜旁白、Neo 適合 Podcast 與廣告、Classic 適合長文大量生成。［23:40］</figcaption></figure>
+  </div>
+  <h3>VoAI：台灣口音、能講台語，免費測試有聲音浮水印</h3>
+  <ul class="pt">
+    <li>他在 Muse 裡說要串 VoAI，再給一張人物圖，做出一段有動作的虛擬人物影片；動作偏靜態，和後面的高級串接不太一樣。［24:37］</li>
+    <li>免費測試時背景會一直念「VoAI、絕好聲創」，這就是<b>聲音浮水印</b>，聽起來像雜音。［25:04］</li>
+    <li>訂閱分兩段：網頁上生成的訂閱費，和 API 服務的費用；要在 Muse 串接使用，應該走 API 服務。［23:15］</li>
+    <li>有台語需求可以試；另有一家做台語的公司「意傳〔待確認〕」也提供 API 串接。［24:06］</li>
+  </ul>
+  <h3>ElevenLabs：聲音之外，還能做背景音樂、圖像與影片</h3>
+  <figure class="shot"><img src="s4-media1227-img/10-intro-elevenlabs-voices.jpg" alt="介紹短片第二招：ElevenLabs 除了聲音還能做背景音樂" loading="lazy"><figcaption>介紹短片第二招整理的三個重點：內建聲音長句易有大陸腔、VoAI 有台灣口音也能講台語、免費測試有聲音浮水印；畫面是 ElevenLabs 的音色清單。［00:57 介紹短片］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:110px">比較</th><th>VoAI</th><th>ElevenLabs</th><th>Higgsfield</th></tr>
+    <tr><td>強項</td><td>台灣口音、台語</td><td>聲音、背景音樂、圖像、影片一條龍；背後可接 Seedance、可靈等影片模型</td><td>影片模型選擇多，動漫效果強</td></tr>
+    <tr><td>在 Muse 裡串</td><td>可串，免費測試有浮水印</td><td>可用 MCP 串接</td><td>當時只能走 API，Muse 沒有 MCP</td></tr>
+    <tr><td>益師傅問 AI 的建議</td><td>要字正腔圓的台灣國語或台語，選它</td><td>只是聲音加上一些圖像需求，選它比較便宜</td><td>走 API 會多花約一倍點數，他改用 Claude 串</td></tr>
+  </table></div>
+  <div class="note steel">🔧 <div>逐字稿把 Higgsfield 聽成多種寫法，畫面上的網站確認是 Higgsfield；把 MCP 聽成「NCP」，依上下文一律改回 MCP。ElevenLabs 訂閱可複製 10 個聲音，是益師傅記得的方案內容，他自己也說「不曉得後來有沒有改變」〔待確認〕。［29:47］</div></div>
+  <div class="golden"><div class="q">「那 API 的話我就要多花一倍的點數，所以我就不想了」</div><div class="a">［30:37］為什麼 Higgsfield 他不在 Muse 裡串，而是改用 Claude。</div></div>
+</section>
+
+<section class="chapter" id="sec-step3">
+  <span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--purple))">31:00–38:00</span>
+  <h2 class="ct">7. 第三招：在 Muse 串 ElevenLabs MCP，每次寫入都會問你允不允許</h2>
+  <p class="cd">串接本身很簡單，一句話就能開始；真正的麻煩在後面：每次要生成聲音，Muse 都會停下來問你允不允許。</p>
+  <h3>操作步驟</h3>
+  <ol class="st">
+    <li>在副聊天室直接說：<b>「請幫我串接 ElevenLabs 的 MCP 運用」</b>。［32:12］</li>
+    <li>它會開一個虛擬瀏覽器，請你<b>登入 ElevenLabs 帳號</b>（益師傅用 Google 帳號登入）。［34:30］</li>
+    <li>登入完成就串好；之後到 <b>設定 → 連接器</b> 可以看到 ElevenLabs 與它的每一項權限。［33:20］</li>
+  </ol>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-media1227-img/11-muse-connector-permission.jpg" alt="Muse 設定中 ElevenLabs 連接器的權限" loading="lazy"><figcaption>Muse 設定 → 連接器裡的 ElevenLabs 權限：讀取類可以設「允許」，但下方「寫入權限」只能選詢問或拒絕，所以每次生成都會跳出詢問。［33:40］</figcaption></figure>
+    <figure class="shot"><img src="s4-media1227-img/12-elevenlabs-mcp-connect.jpg" alt="ElevenLabs 連接應用程式或 AI 代理視窗" loading="lazy"><figcaption>ElevenLabs 的「連接應用程式或 AI 代理」：MCP 分頁可直接加到 Claude、ChatGPT、Claude Code、Codex、Grok Build，右邊是三步驟說明與 MCP 伺服器網址。［37:30］</figcaption></figure>
+  </div>
+  <figure class="shot"><img src="s4-media1227-img/13-elevenlabs-connected-apps.jpg" alt="ElevenLabs 已連接的應用程式：Muse 與 Claude" loading="lazy"><figcaption>MCP 與 API 頁面的「已連接的應用程式」：Muse 與 Claude 都在清單上，代表同一個 ElevenLabs 帳號可以同時給兩邊用。［38:40］</figcaption></figure>
+  <figure class="shot"><img src="s4-media1227-img/14-intro-mcp-connect.jpg" alt="介紹短片第三招：在 Muse 串接 ElevenLabs" loading="lazy"><figcaption>介紹短片第三招：一句話請它串接 MCP，記得用 MCP 比用 API 划算；畫面是 ElevenLabs 的連接應用程式視窗。［01:16 介紹短片］</figcaption></figure>
+  <h3>免費額度與訂閱</h3>
+  <div class="twrap"><table>
+    <tr><th style="width:140px">項目</th><th>益師傅當天的說法</th></tr>
+    <tr><td>文字轉語音</td><td>沒訂閱每月約 1 萬字〔以官方為準〕</td></tr>
+    <tr><td>圖像</td><td>每月 3 張免費；只靠 3 張做影片不夠，可以讓 Muse 幫靜態圖動起來</td></tr>
+    <tr><td>影片</td><td>要用 ElevenLabs 生成影片一定要訂閱</td></tr>
+    <tr><td>他的選擇</td><td>先訂入門方案，後來發現用 ElevenLabs 生成影片比 Higgsfield 便宜，就升級較高方案；理由是能幫訂閱學員做課程短片，這筆錢值得</td></tr>
+  </table></div>
+  <div class="note gold">⚠️ <div>就算在 Muse 裡勾選「一律不問」，ElevenLabs 的寫入仍會詢問；做一支影片可能被問四到六次，每次都停在那邊等你按。益師傅問過 Muse，答覆是目前串接 ElevenLabs MCP 就是這樣。［33:04–34:07］</div></div>
+  <div class="golden"><div class="q">「但是MCP會比較便宜，你要記得用MCP的串接方式一定會比較便宜。」</div><div class="a">［37:39］在 Claude、Antigravity、Codex 或 Muse 裡串 ElevenLabs 都可以，API 也行，但他建議走 MCP。</div></div>
+</section>
+
+<section class="chapter" id="sec-step4">
+  <span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--blue))">38:00–44:00</span>
+  <h2 class="ct">8. 第四招：同一份提示詞，Claude 串 Higgsfield 對上 Muse 直接做</h2>
+  <p class="cd">為了看懂效果差在哪，益師傅把同一份提示詞、同一批資料分別交給兩邊：一邊是 Claude 串接 Higgsfield 的新動漫模型 Anime Studio，一邊是 Muse 直接做。他甚至把 Claude 版的成品丟給 Muse 學。</p>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-media1227-img/15-claude-higgsfield-anime.jpg" alt="Claude 串 Higgsfield 做的動漫短片畫面" loading="lazy"><figcaption>Claude 串接 Higgsfield 做的直式動漫短劇：月底報表堆成巨大怪獸，主角一抓就把散亂資料「變成表格了！」，表情、動作與鏡頭都有張力。［40:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-media1227-img/16-muse-anime.jpg" alt="Muse 直接做的同主題短片畫面" loading="lazy"><figcaption>Muse 拿到一模一樣的提示詞與資料做的版本：畫風溫和可愛，結尾字幕「原來不是我不努力，是少了對的工具」；益師傅說它做得太可愛，抓的動作不夠震撼。［42:20］</figcaption></figure>
+  </div>
+  <ul class="pt">
+    <li><b>Anime Studio 直接做成漫畫。</b>串了 Higgsfield 之後有這個新模型，益師傅說非常好用。［39:16–39:22］</li>
+    <li><b>Claude 版這次沒用 ElevenLabs。</b>因為沒有用他自己的聲音；後面一段才換成他的聲音。［39:43–39:52］</li>
+    <li><b>差異在「震撼感」。</b>他沒特別形容，Claude 那邊就把月底報表做成巨大怪獸、把「一抓」做成放大絕的感覺；Muse 版連聲音都用錯成他的聲音。［41:36、43:02–43:12］</li>
+    <li><b>不苛責 Muse。</b>也許是他提示詞下得不好；Muse 不用錢，會越來越好。［43:19–43:40］</li>
+  </ul>
+  <figure class="shot"><img src="s4-media1227-img/17-intro-compare.jpg" alt="介紹短片第四招：看懂效果的差別" loading="lazy"><figcaption>介紹短片第四招把兩個版本並排：左邊是 Claude 串 Higgsfield 的動漫模型，右邊是 Muse 直接做的；短片的結論是 Muse 適合入門，常常要做短片再考慮付費工具。［01:35 介紹短片］</figcaption></figure>
+  <div class="note gold">🔒 <div>兩支示範短片的片尾都含 2027 訂閱制的報名宣傳與期限，本頁不收錄任何價格、優惠與期限資訊。</div></div>
+  <div class="golden"><div class="q">「假若那個要花更多的錢，我寧可花更多的錢。因為震撼的效果就差異太大了」</div><div class="a">［42:54］看完兩個版本並排後，益師傅的判斷。</div></div>
+</section>
+
+<section class="chapter" id="sec-voiceid">
+  <span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--cyan))">44:00–48:30</span>
+  <h2 class="ct">9. 換成你挑的聲音：從 ElevenLabs 複製 Voice ID 交給 Muse</h2>
+  <p class="cd">有學員問：免費的 1 萬字不夠，可以換不同帳號嗎？益師傅說有不同 Google 帳號當然可以，接著示範怎麼把喜歡的音色換進 Muse 的影片。</p>
+  <figure class="shot"><img src="s4-media1227-img/18-elevenlabs-copy-voice-id.jpg" alt="ElevenLabs 音色庫的複製聲音 ID 選單" loading="lazy"><figcaption>ElevenLabs 的「音色」頁：在熱門音色找一個喜歡的，按右邊三個點，選「複製聲音 ID」；下方播放列可以先試聽。［48:00］</figcaption></figure>
+  <ol class="st">
+    <li>到 ElevenLabs 的<b>音色</b>頁，先試聽幾個聲音。［44:10–44:41］</li>
+    <li>選定後按三個點，<b>複製聲音 ID</b>。［47:46］</li>
+    <li>回到 Muse 原本那段對話，說<b>「聲音改為這個 Voice ID」</b>，貼上 ID。［46:34–46:55］</li>
+    <li>想連人物一起換，就加一句<b>「主角改為男生」</b>，有圖就附上，例如改成 ECF 人物。［46:57］</li>
+  </ol>
+  <ul class="pt">
+    <li><b>外國音色講繁中，反而比較自然。</b>只有尾音有一點點小差異，比內建聲音的大陸腔好。［47:40］</li>
+    <li><b>額度快用完會提醒。</b>Muse 會告訴你額度即將用完，問你要不要換回原本的聲音。［48:09–48:15］</li>
+  </ul>
+  <div class="note steel">🔧 <div>現場想找女生音色時，挑到的不是英語就是日語，講繁體中文反而口音明顯，最後隨便選一個男生音色示範。挑音色時先切語言篩選再試聽，比較省時間。［45:05–46:22］</div></div>
+</section>
+
+<section class="chapter" id="sec-antigravity">
+  <span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--green))">48:30–54:30</span>
+  <h2 class="ct">10. 教學短片要有操作畫面：Antigravity 的做法與「講清楚」</h2>
+  <p class="cd">益師傅再示範用 Antigravity 串 Higgsfield 與 ElevenLabs 做一支教學短片，主題就是「如何把課程錄影做成摘要短片」。重點不是工具，而是第一次就把要求講清楚。</p>
+  <figure class="shot"><img src="s4-media1227-img/19-antigravity-summary-video.jpg" alt="Antigravity 對話與生成的教學短片" loading="lazy"><figcaption>左邊是 Antigravity 的對話：補上兩幕實作設定（第 03 幕在 Antigravity 開 MCP Servers 設定 Higgsfield、第 04 幕到 ElevenLabs 複製 Voice ID）；右邊是成品「課程錄影一鍵變摘要短片」，畫面裡真的嵌入了設定視窗的截圖。［51:40］</figcaption></figure>
+  <h3>他怎麼下提示詞</h3>
+  <ol class="st">
+    <li><b>先給風格。</b>拿自己之前做的一支影片當參考：真實情境的畫面，底部有他的卡通人物在講解。［49:18–49:25］</li>
+    <li><b>再說主題與分工。</b>做一支短片介紹如何製作課程摘要短影片，由 ECF 卡通人物說明怎麼在 Antigravity 串 Higgsfield 做影片、用 ElevenLabs 輸出聲音。［49:30–49:51］</li>
+    <li><b>發現不夠細就補。</b>第一版只有簡短說明，少了「怎麼設定 MCP」「怎麼找 Voice ID」；補上後，Antigravity 會開虛擬視窗模擬操作、截圖，嵌進影片框架裡。［51:07–51:35］</li>
+    <li><b>同一風格就留在同一對話。</b>它記得你的版型與素材；風格完全不同才開新對話。［52:13］</li>
+  </ol>
+  <div class="note blue">💡 <div>30 秒講一個概念，簡短說明就夠；但教學影片要讓剛接觸的人看得懂，一定要有操作畫面。所以提示詞裡要明講「請幫我做出操作畫面」。［51:23–51:57］</div></div>
+  <ul class="pt">
+    <li><b>扣點比較。</b>同樣串影音，他發現 Antigravity 扣的點數比 Claude 便宜得多；他把 Gemini 方案降級後，一週做一支影片仍然夠用。［50:29］</li>
+    <li><b>常做短片就付費。</b>每週要出兩三支短片的人，建議付費，細節會好很多；Muse 也能做，但細節度不同。［53:05–53:17］</li>
+  </ul>
+  <figure class="shot"><img src="s4-media1227-img/20-hiphop-ecf.jpg" alt="Claude 串 Higgsfield 與 ElevenLabs 做的嘻哈風短片畫面" loading="lazy"><figcaption>用 Claude 串接 Higgsfield 與 ElevenLabs 做的嘻哈風短片「我們動」：黑白漫畫風的 ECF 人物，配上 ElevenLabs 生成的背景音樂。益師傅說 VoAI 做不到這種震撼的背景音效。［53:40］</figcaption></figure>
+  <div class="golden"><div class="q">「所以麻煩你像我一樣講清楚，一開始的時候跟他講清楚，他這個地方就會做。」</div><div class="a">［52:00］整場最常重複的提醒：介紹短片也把它列為口訣的第二項。</div></div>
+</section>
+
+<section class="chapter" id="sec-budget">
+  <span class="chip" style="background:linear-gradient(90deg,var(--green),var(--teal))">54:30–58:30</span>
+  <h2 class="ct">11. 錢花在哪裡：在 Higgsfield 選模型，請 AI 幫你算點數</h2>
+  <p class="cd">益師傅坦白說自己沒有時間研究很多提示詞技巧，寧可把錢花在效果最明顯的地方。這一段是他怎麼決定花在哪。</p>
+  <figure class="shot"><img src="s4-media1227-img/21-higgsfield-home.jpg" alt="Higgsfield 首頁與 Anime Studio" loading="lazy"><figcaption>Higgsfield 首頁：上方選單有圖像、影片、音訊、MCP、代理；第一張卡就是前面用到的 Anime Studio。當時頁面還有節慶折扣橫幅，已裁掉。［56:40］</figcaption></figure>
+  <div class="twrap"><table>
+    <tr><th style="width:150px">決定</th><th>益師傅的做法</th></tr>
+    <tr><td>為什麼用 Higgsfield</td><td>可以選可靈、Seedance 等不同影片模型；他覺得可靈效果不錯、費用又比較低［55:40］</td></tr>
+    <tr><td>哪一條最便宜</td><td>他試過 Claude 串 Higgsfield 再加 ElevenLabs，也試過直接串 ElevenLabs，後者便宜一些［54:59–55:27］</td></tr>
+    <tr><td>不會串怎麼辦</td><td>在 Claude 裡說要串 Higgsfield 或 ElevenLabs，它只會問你原本訂閱的帳號密碼［56:00］</td></tr>
+    <tr><td>怎麼分配點數</td><td>直接問 Antigravity 或 Claude「我用怎樣的方法可以最省錢」，它會估這支影片要多少點、哪一段用哪個平台［57:09–57:27］</td></tr>
+  </table></div>
+  <ul class="pt">
+    <li><b>為什麼要投資。</b>他打算把常用的課程都做成短片給訂閱學員；有學員回饋，短片放進資料夾，點一下就知道這個單元在講什麼。［57:45–58:14］</li>
+  </ul>
+  <div class="note gold">⚠️ <div>串接時 AI 會問你平台帳號密碼，這是授權登入的一步；請在官方登入頁輸入，不要把密碼直接貼在對話裡。這一句是整理者提醒，不是講者原話。</div></div>
+  <div class="golden"><div class="q">「我用怎樣的方法可以最省錢。因為 AI 群最大的好處是他可以去幫你計算。」</div><div class="a">［57:09］與其自己研究方案，不如讓 AI 依你剩下的點數幫你分配。</div></div>
+</section>
+
+<section class="chapter" id="sec-drive">
+  <span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--amber))">58:30–61:40</span>
+  <h2 class="ct">12. 第五招之一：把影片放進雲端硬碟空間，直接預覽</h2>
+  <p class="cd">做好的短片放哪裡？益師傅先示範之前做過的 Muse 雲端硬碟空間：上傳、分類、加標籤，現在還能直接放大播放。</p>
+  <figure class="shot"><img src="s4-media1227-img/22-muse-drive-preview.jpg" alt="Muse 雲端硬碟空間的預覽播放" loading="lazy"><figcaption>Muse 雲端硬碟空間的內容區：上方是剛上傳的三支影片（含檔名、大小、時長與標籤），下方預覽區直接播放「課程摘要影片」，右上角有黃色「最大化」按鈕。左側的分類欄已裁掉。［60:40］</figcaption></figure>
+  <ol class="st">
+    <li><b>上傳影片。</b>單檔 50MB 限制，大約兩分鐘左右的短片放得進去。［58:54–59:02］</li>
+    <li><b>選任務（專案），加標籤。</b>例如放進「AI 影片」並標「AI 影片」，以後全文檢索比較方便。［59:37–59:57］</li>
+    <li><b>點選預覽，按最大化。</b>不用下載，直接在空間裡播放；他覺得比在 Google 雲端硬碟播放順。［60:53–61:19］</li>
+  </ol>
+  <div class="note steel">🔧 <div>益師傅說這個雲端硬碟空間是之前某位老師分享過的做法，逐字稿的老師名稱聽不清楚〔待確認〕。介面不一定要長這樣，任何介面都可以。［58:29］</div></div>
+</section>
+
+<section class="chapter" id="sec-share">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--orange))">61:40–68:30</span>
+  <h2 class="ct">13. 第五招之二：公開資料分享，讓 Muse 控制 Google Drive</h2>
+  <p class="cd">問題是：Muse 的雲端硬碟空間只有自己看得到。益師傅原本請 Muse 做分享空間，但分享時好時壞；他改成在 Google 雲端硬碟同步一份，讓真正給別人看的是 Drive。</p>
+  <h3>為什麼 Muse 空間分享不穩</h3>
+  <ul class="pt">
+    <li>有時分享出去，Muse 會說內容牽涉個人資料，例如出現 ECF 字樣就不允許分享。［62:12］</li>
+    <li>它把空間當沙盒：其他程式可以去讀別人的資料，但別人要來拿你的資料就會被擋下。［62:30–62:39］</li>
+  </ul>
+  <div class="shotgrid">
+    <figure class="shot"><img src="s4-media1227-img/23-public-share-space.jpg" alt="公開資料分享空間的積木風格介面" loading="lazy"><figcaption>「公開資料分享」空間的內容區：積木風格，影片區每張卡片都有分享中徽章、複製連結、開啟檢查與同步狀態，上方是平時摺疊的上傳面板。左欄的容量與選單已裁掉。［63:20］</figcaption></figure>
+    <figure class="shot"><img src="s4-media1227-img/24-share-sync-off.jpg" alt="關閉分享後顯示正在移出 Drive 主資料夾" loading="lazy"><figcaption>按下中間那支的「關閉分享」：上方提示已關閉分享、正在把 Drive 副本移出主資料夾，卡片狀態改成「不分享」。［64:40］</figcaption></figure>
+  </div>
+  <h3>示範流程</h3>
+  <ol class="st">
+    <li>把影片傳進公開資料分享空間，<b>新項目預設不分享</b>。［63:43］</li>
+    <li>在卡片上按<b>打開分享</b>，它就把檔案同步一份到 Google 雲端硬碟對應的類別資料夾。［64:30］</li>
+    <li>複製分享連結，<b>用無痕視窗貼上</b>，確認別人不用登入也能看。［64:59］</li>
+    <li>要收回就按關閉分享，Drive 那份會移出主資料夾。［64:40］</li>
+  </ol>
+  <div class="note blue">💡 <div>空間左欄另有「Drive 主連結」面板，主連結與影片區、音樂區、檔案區的類別連結都有複製與開啟鈕；某一區沒有項目時會顯示「目前沒有音樂」這類空狀態。介紹短片第五招把整件事濃縮成四點：Muse 空間不一定能分享、同步到 Google 雲端硬碟、一個按鈕切換分享、拿到連結的人不用登入也能看。［68:40、02:02 介紹短片］</div></div>
+  <h3>益師傅的補充與保留</h3>
+  <ul class="pt">
+    <li><b>一句話講完。</b>聊天室有學員說「等於 Google Drive 用 Muse 來做控制」，他說答對。［66:00］</li>
+    <li><b>要先授權。</b>一開始要授權 Google 雲端硬碟，Muse 才能控制；刪除等異動要同步後才會反映。［66:04–66:14］</li>
+    <li><b>目前只做分享開關。</b>編輯等功能他還在研究；這是當天傍晚才做出來的。［66:20–66:30］</li>
+    <li><b>兩邊都有一份。</b>Muse 自己也存一份，可以當異地備份或異地快速查詢；Muse 說分享空間另有獨立的 150G，他不太相信〔待確認〕。［67:16–67:49］</li>
+    <li><b>同步的概念。</b>他說要做一個「鏡像」，逐字稿聽成「近色」，依上下文判斷是鏡像同步〔待確認〕。［63:31–63:41］</li>
+  </ul>
+  <h3>完整建置提示詞的重點（訂閱教材摘要）</h3>
+  <p>益師傅課後把建置這個空間的完整提示詞放進課程資料夾。原文是訂閱教材，本頁不轉載，只整理它要求了哪些事，方便你自己用一句話跟 Muse 描述時不漏項。</p>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">面向</th><th>提示詞要求的重點</th></tr>
+    <tr><td>分工</td><td>空間是管理台（上傳、分類、預覽、逐項開關分享）；真正給別人看的是 Google Drive 的主資料夾、三個類別資料夾與個別檔案連結</td></tr>
+    <tr><td>版型與外觀</td><td>左右版型、左欄順序固定；積木風格要有厚度與陰影；影片、音樂、檔案三區固定配色；手機版不可水平溢出</td></tr>
+    <tr><td>分享預設</td><td>新項目一律預設不分享；按打開分享才同步到 Drive 並設成知道連結的人可檢視；關閉分享就移出主資料夾</td></tr>
+    <tr><td>容量與上傳</td><td>總容量配額 150GB、單檔 50MB，超過 2MB 分段上傳並顯示進度，失敗要顯示真實原因、不留半成品</td></tr>
+    <tr><td>權限</td><td>只有擁有者能管理，伺服器端也要擋下管理動作；不分享的項目訪客看不到、播不了、下載不了</td></tr>
+    <tr><td>播放與預覽</td><td>影片有黃色最大化鈕；音訊有頻譜播放器；PDF、圖片、文字檔可預覽，其他檔案提供下載</td></tr>
+    <tr><td>誠實交付</td><td>交付前逐項實測並回報哪些沒驗到；沒有擁有者身分時，Drive 同步要明說「待本人實測」，不可宣稱已驗證</td></tr>
+  </table></div>
+  <div class="note steel">🧩 <div><b>整理補充：</b>提示詞備註寫明「空間公開連結曾被內容檢閱擋下，因此對外分享一律走 Drive 連結」，也承認 150GB 只是程式配額、平台實際能否存滿未驗證。這和錄影裡益師傅的說法一致。</div></div>
+  <div class="golden"><div class="q">「等於Google Drive用 Muse 來做控制，您答對，簡單就是講這句話。」</div><div class="a">［66:00］回應聊天室學員對公開資料分享的一句話總結。</div></div>
+</section>
+
+<section class="chapter" id="sec-memory">
+  <span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--pink))">68:30–80:00</span>
+  <h2 class="ct">14. 第六招：人人都能快速復刻，所以要做出自己的記憶點</h2>
+  <p class="cd">示範結束後，益師傅花了十分鐘談他對這波工具的觀察。這段沒有操作畫面，但是整場的結論。</p>
+  <figure class="shot"><img src="s4-media1227-img/25-intro-memory-point.jpg" alt="介紹短片第六招：做出自己的記憶點" loading="lazy"><figcaption>介紹短片第六招：三張不同風格的嘻哈角色圖，配上「人人都能快速復刻」；接著的結論是版型可以學，觀點要自己加。［02:25 介紹短片］</figcaption></figure>
+  <h3>他觀察到的四件事</h3>
+  <ol class="st">
+    <li><b>門檻消失。</b>他自評現在能做到專業影片創作者 40 到 50 分的程度；Muse 免費又給大量額度，做影片、圖像、文案、程式的人都受影響。［69:40–70:47］</li>
+    <li><b>一講話就破功。</b>很多人用 Muse 做的影片只有背景音效、不講話；要差異化，就去串不同平台。［72:44–72:53］</li>
+    <li><b>比誰口袋深。</b>願意花錢換時間的人，能很快做出別人做不到的特效。［73:12–73:42］</li>
+    <li><b>復刻太快。</b>拿別人的版型、結構、背景聲音，加上自己的聲音，十幾分鐘就復刻完；所以大家不太敢 PO 完整作品，短片流量也因風格雷同而下滑，觀眾看到一樣的封面就滑過去。［77:04–78:58］</li>
+  </ol>
+  <div class="note blue">💡 <div>聊天室有學員問：有沒有設定可以不要一直跳出「允許」？益師傅說他也講過一律允許、都不要再彈出來，只要是 ElevenLabs 的串接它還是會問，目前沒辦法；其他平台就沒有這個問題。［72:00–72:10］</div></div>
+  <ul class="pt">
+    <li><b>他也承認自己在復刻。</b>那支嘻哈風短片，是給 AI 一張知名歌手 GD 的照片當風格〔待確認〕，再指定幾個定點動作做出來的；服裝不同，但神秘感很像。［79:25–79:52］</li>
+    <li><b>他的建議。</b>學習可以從復刻開始，但要加上自己的觀點；版型、呈現方式都能學。［79:13–79:23］</li>
+  </ul>
+  <div class="note steel">🔧 <div>這段益師傅點名了幾位在 FB 分享 Muse 作品的老師，逐字稿人名辨識不確定，本頁不列名。他提到「每個人都有 300 億的 Token」，是當天口頭說法，未查證〔待確認〕。［69:06–70:42］</div></div>
+  <div class="golden"><div class="q">「你可以學人家的版型，學人家的呈現方式。」</div><div class="a">［79:23］前一句是「有時候學習是從復刻的方式來做，我認同」，後面接的是要加上自己的觀點。</div></div>
+</section>
+
+<section class="chapter" id="sec-close">
+  <span class="chip" style="background:linear-gradient(90deg,var(--pink),var(--purple))">80:00–84:25</span>
+  <h2 class="ct">15. 結語：工具讓 AI 幫你串，訂閱先月繳試、不要急著年繳</h2>
+  <p class="cd">益師傅說今天講得快是因為能講的有限，下次會帶大家一步一步做；之後也想找專門做影音的老師來分享。</p>
+  <figure class="shot"><img src="s4-media1227-img/26-intro-formula.jpg" alt="介紹短片的起手式口訣" loading="lazy"><figcaption>介紹短片的收尾「起手式口訣」：給素材、講清楚、選聲音、加觀點；也是本頁第 1 章那張圖的四個方塊。［02:35 介紹短片］</figcaption></figure>
+  <ul class="pt">
+    <li><b>不用學平台。</b>網路上教學很多，但不必自己學；讓 Claude、Antigravity 或 Codex 去學、去串，你只要說要哪個模型，例如 Seedance 2.6 或 Nano Banana。［80:42–80:56］</li>
+    <li><b>全自動是抽盲盒。</b>Anime Studio 能從頭到尾連劇情都幫你做，但他建議先把場景想好，穩扎穩打，細節會比較好。［81:09］</li>
+    <li><b>訂閱不要年繳。</b>就算年繳比較便宜也別考慮；月繳隨時能停，先試一個月，真的常用再說。他自己就有一套軟體年繳後很後悔。［83:00–83:29］</li>
+    <li><b>課後資料。</b>錄影與公開資料分享的提示詞，晚一點放進課程資料夾；週三另有兩位老師的分享。［81:46–84:00］</li>
+  </ul>
+  <div class="note steel">🔧 <div>逐字稿把「年繳」聽成「黏腳」，依「被迫用一年」「繳了」等上下文修正。週三兩位分享老師的名稱辨識不確定，本頁不列名。</div></div>
+  <div class="golden"><div class="q">「這年頭都沒有人在年繳了。」</div><div class="a">［83:00］給想訂閱影音平台的學員：先月繳試，不要被年約綁住。</div></div>
+</section>
+
+<section class="chapter" id="sec-real">
+  <span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--purple))">TAKEAWAYS</span>
+  <h2 class="ct">16. 這堂課真正在教的事</h2>
+  <h3>一、素材交出去，不必自己先整理</h3><p>課程錄影已經在雲端，就把連結直接交給 AI；原禎老師也是把構想文件和十份考卷交出去，讓代理人做第一版。先做一份成功，再擴大。</p>
+  <h3>二、講清楚，是整場最便宜的升級</h3><p>Q 版放哪、嘴型要一致、手勢要不同、教學片要有操作畫面，這些一句話就能寫進提示詞；漏寫的部分 AI 只會給你最普通的版本。</p>
+  <h3>三、聲音是摘要影片的破綻，也是差異化的地方</h3><p>短句聽不出問題，長句就露出口音；換 VoAI 或 ElevenLabs、換一個 Voice ID，影片的質感立刻不同。很多人的影片不講話，正因為一講話就破功。</p>
+  <h3>四、花錢前先問清楚管道</h3><p>MCP 通常比 API 划算；Higgsfield 在 Muse 只能走 API，就改用 Claude 或 Antigravity 串；不知道怎麼分配，就請 AI 依剩下的點數幫你算。</p>
+  <h3>五、版型可以學，觀點要自己加</h3><p>人人都能在十幾分鐘內復刻別人的風格，觀眾也越來越快滑過相同的封面；能留下記憶點的，是你自己的聲音、案例與觀點。</p>
+  <div class="golden"><div class="q">「所以麻煩你像我一樣講清楚，一開始的時候跟他講清楚」</div><div class="a">［52:00］五件事裡，講清楚是最不花錢、效果最明顯的一件。</div></div>
+</section>
+
+<section class="chapter" id="sec-quotes">
+  <span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--rose))">QUOTES</span>
+  <h2 class="ct">17. 老師金句</h2>
+  <div class="golden"><div class="q">「而那個AI不是學生去問AI，而是AI已經ready要去陪學生的。」</div><div class="a">［03:00］張原禎老師，說明「解題陪跑員」的出發點。</div></div>
+  <div class="golden"><div class="q">「我覺得 Agent 的時代真的很有一個可以開啟的機會這樣。」</div><div class="a">［09:00］張原禎老師，用三個代理人做出三個版本後的感想。</div></div>
+  <div class="golden"><div class="q">「所以我通常都是空間歸空間，HTML我就放Google site。」</div><div class="a">［12:19］益師傅，做好的工具怎麼給別人用。</div></div>
+  <div class="golden"><div class="q">「基本上我不教基礎的操作，我們就直接動手吧。」</div><div class="a">［13:31］益師傅，開始示範前的開場白。</div></div>
+  <div class="golden"><div class="q">「嘴型跟講話，有時候你不同步看起來就是很假，對不對？」</div><div class="a">［17:27］益師傅，提示詞為什麼要寫嘴型一致。</div></div>
+  <div class="golden"><div class="q">「你會發現又是一樣是大陸腔，可能我剛好抽盲盒都被我抽中了」</div><div class="a">［22:00］益師傅，播放第二支摘要影片後。</div></div>
+  <div class="golden"><div class="q">「這個錢就花了值得嘛，我的想法是這樣，該花的就得花。」</div><div class="a">［36:49］益師傅，為什麼升級 ElevenLabs 方案。</div></div>
+  <div class="golden"><div class="q">「但是MCP會比較便宜，你要記得用MCP的串接方式一定會比較便宜。」</div><div class="a">［37:39］益師傅，串接 ElevenLabs 的選擇。</div></div>
+  <div class="golden"><div class="q">「那我不能說 Muse 不好，也許我提示詞下的不好。」</div><div class="a">［43:19］益師傅，比較兩個動漫版本後對 Muse 的公道話。</div></div>
+  <div class="golden"><div class="q">「所以麻煩你像我一樣講清楚，一開始的時候跟他講清楚，他這個地方就會做。」</div><div class="a">［52:00］益師傅，Antigravity 教學短片補上操作畫面之後。</div></div>
+  <div class="golden"><div class="q">「等於Google Drive用 Muse 來做控制，您答對，簡單就是講這句話。」</div><div class="a">［66:00］益師傅，公開資料分享的一句話總結。</div></div>
+  <div class="golden"><div class="q">「你要做出就是要讓人家有記憶點，對不對？」</div><div class="a">［69:30］益師傅，談大家都在用 Muse 做影片的時候。</div></div>
+  <div class="golden"><div class="q">「所以到最後面就比誰的口袋深了？」</div><div class="a">［73:42］益師傅，對 AI 影音競爭的觀察。</div></div>
+  <div class="golden"><div class="q">「但慢慢慢慢你會發現一個狀況就是說，大家思考的能力就會變弱」</div><div class="a">［76:40］益師傅，復刻變容易之後的隱憂。</div></div>
+  <div class="golden"><div class="q">「還是把裡頭的場景給想好，還是穩扎穩打，會來的比較好。」</div><div class="a">［81:09］益師傅，談全自動生成像抽盲盒。</div></div>
+  <div class="golden"><div class="q">「版型可以學，觀點要自己加。」</div><div class="a">［02:24 介紹短片］益師傅在介紹短片裡的收尾句，對應錄影 79:23 的說法。</div></div>
+</section>
+
+<section class="chapter" id="sec-src">
+  <span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span>
+  <h2 class="ct">18. 資料來源與整理說明</h2>
+  <div class="twrap"><table>
+    <tr><th style="width:130px">來源</th><td>2026/12/27 ECF 影音製作分享會錄影一段，全長 1 小時 24 分 25 秒；益師傅事後製作的介紹短片 2 分 46 秒；公開資料分享建置提示詞（2026-12-27 版，僅摘要）</td></tr>
+    <tr><th>整理方式</th><td>全程本機處理：已處理 84 分鐘，總長 84 分 25 秒，無缺段。場景偵測取得 90 張關鍵畫面，另以每 20 秒一格共 253 格檢查畫面，產生 821 段逐字稿；再以介紹短片為骨架、依推展底稿手寫章節，正式頁收錄 27 張裁切後的安全畫面</td></tr>
+    <tr><th>時間戳</th><td>［mm:ss］對應錄影播放器時間；［mm:ss 介紹短片］對應介紹短片的時間</td></tr>
+    <tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr>
+  </table></div>
+  <h3>已知限制，請先看過再引用</h3>
+  <ul class="pt">
+    <li><b>逐字稿為機器辨識</b>，人名與工具名常聽錯。可由畫面或上下文確認者已修正，例如益師傅（易師傅、義師傅、伊師傅）、張原禎（袁貞、袁珍）、Higgsfield（多種寫法）、MCP（NCP）、ElevenLabs（11 Lab）、Antigravity、Claude（Cloud）、Grok（Groke、國可）、Seedance（Seed Dance、C-Dance）、Nano Banana、偽數據分析大師（微數據）、大陸腔（大陸牆、大路槍）、年繳（黏腳）；不確定處標〔待確認〕，沒有猜測補詞。</li>
+    <li>錄影中有數段為影片播放（約 20:20–21:00、22:00、25:00、29:00–29:50、40:00–42:30、53:30–54:00、60:55），逐字稿是影片旁白，本頁依畫面與字幕整理，不當作講者口述。</li>
+    <li>逐字稿中有數處辨識雜訊（重複字、外文亂碼），整理時已捨棄，不會出現在本頁。</li>
+    <li>Muse、ElevenLabs、VoAI、Higgsfield、Antigravity 的方案、額度、MCP 支援與介面都在變動；本頁記錄的是 2026/12/27 課堂當下的說法，不代表目前仍有效。</li>
+    <li>逐字稿中的學員稱呼、聊天室內容、他人姓名、雲端連結、價格、優惠與報名期限都不收入正式頁；示範用的人物照片與由照片轉成的 Q 版圖不收錄。</li>
+    <li>錄影畫面已逐格裁掉會議名單、視訊格、瀏覽器分頁與網址列、書籤列、工作列、Muse 左側功能欄、帳號與對話對象頭像、個人專案與對話清單、個人標籤與虛擬資料夾件數、儲存容量、雲端硬碟路徑列與檔案清單、檔案總管；原禎老師的手寫筆記只留生成的資訊圖表。課堂提示詞與指令只寫要點，不收錄原文畫面。介紹短片畫面為益師傅剪輯的成品畫面，未另裁切。未處理原圖不在專案內。</li>
+    <li>老師金句保留口語原貌，只修正上述可確定的辨識錯字。</li>
+    <li>引用課堂說法、平台政策或操作步驟前，請回看原始錄影與官方文件再次確認。</li>
+  </ul>
+  <div class="note gold">🔒 <div>本頁為整理者個人學習筆記，版權屬原作者；原始錄影與提示詞教材不公開。若原作者或課程方希望撤下，請告知後移除。</div></div>
+</section>
+</article>
+</div>
+
+<footer>
+  <p>📝 ECF 影音製作分享會課堂筆記 · ECF 2026 訂閱制（益師傅・開場分享張原禎老師）</p>
+  <p>依錄影關鍵畫面＋全程逐字稿＋介紹短片整理 · 整理：竹貞（Tarshar 的逐幀筆記專員） · <a href="s4-media1227-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="../index.html">🏠 回筆記包入口</a></p>
+</footer>
+</body>
+</html>
