@@ -18,7 +18,7 @@
 ## 界線
 
 - 日誌與解說仍待本人確認；公開閱讀不代表本人品味及實體蓋印已驗收。
-- 原印章平台維持私人；本次不發布平台程式、QA紀錄或私人部署設定。
+- 原印章平台的線上入口維持私人。完整程式碼已於 2026-12-29 依 TAR 指示公開：[tarshar4242/renmei-seal-studio](https://github.com/tarshar4242/renmei-seal-studio)；QA紀錄與私人部署設定仍不發布。（茜茜補記）
 - 有聲解說使用 macOS Meijia 語音，非 TAR 本人聲音；實際截圖經後製，非連續錄影。尚未輸出 MP4，正式 AI 解說員 Skill 尚未封裝。
 - 示範主體為第5版，第6版數位驗證與未部署狀態依手冊內的紀錄截點表述。
 - 首頁、文章列表索引由 `src/data/content.json` 維護；部署由 main 推送觸發 GitHub Pages 工作流程。

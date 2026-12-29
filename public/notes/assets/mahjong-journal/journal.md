@@ -361,7 +361,7 @@
 - 線上遊戲：https://tarshar-mahjong.onrender.com （目前版本 66890a75，含小白／高手與戰績紀錄）
 - 戰績統計頁：https://tarshar-mahjong.onrender.com/stats.html （主機重新部署或休眠後可能歸零）
 - 本日誌網頁版：https://tarshar4242.github.io/learn-ai-with-tarshar/notes/mahjong-ai-collaboration-journal.html （可直接傳連結，附 PDF、手冊版與 Markdown 下載）
-- 程式碼與日誌原稿：GitHub `tarshar4242/thesis-library`（`mahjong/` 資料夾、本日誌 Markdown、`docs/ai-journal/` 小D版手冊），已合併進 main
+- 完整程式碼與日誌原稿：[GitHub `tarshar4242/thesis-library`](https://github.com/tarshar4242/thesis-library/tree/main/mahjong)（`mahjong/` 資料夾、本日誌 Markdown、`docs/ai-journal/` 小D版手冊），已合併進 main
 - 遊戲說明：`mahjong/README.md`
 
 ## 試作／待確認

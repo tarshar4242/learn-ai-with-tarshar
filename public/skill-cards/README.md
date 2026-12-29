@@ -18,3 +18,4 @@
 
 - 圖卡館：https://tarshar4242.github.io/learn-ai-with-tarshar/skill-cards/
 - 雲端硬碟：https://drive.google.com/drive/folders/1qbfc38OeJqdUEj76ZukWjV5Ys9ezE1os
+- 產生器完整程式碼：https://github.com/tarshar4242/skill-cards
