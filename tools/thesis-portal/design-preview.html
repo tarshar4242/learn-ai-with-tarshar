@@ -1,0 +1,234 @@
+<title>論文總入口 設計預覽</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* 版面概念：A 的格狀指揮台 ＋ C 的時間軸 ＋ 論文大廳的配色（青綠、黃、橘、桃紅、紫，白底，視窗框）。只做亮色一種樣子。 */
+:root{
+  --bg:#FFFFFF;--ink:#1D2B3A;--mute:#6B7785;--line:#E6E8EB;--soft:#F6F6F4;
+  --teal:#21A6AD;--teal-d:#157C83;--yellow:#F7C64A;--orange:#F4A01C;--purple:#9A1FCB;--pink:#E8457A;--red:#E0412F;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --num:"Space Grotesk","Noto Sans TC",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.head .kicker{display:inline-block;background:#356B3A;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 10px;letter-spacing:.08em}
+.head h1{margin:6px 0 0;font-size:clamp(30px,5vw,42px);font-weight:900;line-height:1.15;letter-spacing:.04em}
+.head p{margin:2px 0 0;color:var(--mute)}
+.find{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:0 16px;min-height:46px;flex:0 1 400px;min-width:min(100%,260px);background:#fff}
+.find input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:var(--ink);padding:9px 0}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+
+/* 現在輪到你 */
+.next{grid-column:span 8;position:relative;overflow:hidden;background:var(--teal);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px 26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.next>*{position:relative;z-index:2}
+.next .eyebrow{background:var(--yellow);color:var(--ink);font-weight:900;font-size:13.5px;border-radius:6px;padding:1px 10px;border:2px solid var(--ink)}
+.next h2{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.3;letter-spacing:.02em;text-shadow:2px 2px 0 var(--teal-d);max-width:17em;text-wrap:balance}
+.next p{margin:0;max-width:34em;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:9px 18px;font-weight:900;font-size:16px;min-height:46px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:none;box-shadow:none}
+.steps{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:13.5px;margin-top:4px}
+.steps span{padding:2px 12px;border-radius:999px;border:2px solid #ffffff88;color:#fff;font-weight:500}
+.steps span.done{background:#ffffff33;border-color:#fff}
+.steps span.now{background:#fff;border-color:var(--ink);color:var(--ink);font-weight:900}
+.steps i{font-style:normal;opacity:.8}
+.clover path{fill:var(--leaf)}.clover .stem{fill:none;stroke:var(--leaf-d)}
+.clover.big{position:absolute;right:-30px;top:-20px;width:290px;height:290px;z-index:1;transform:rotate(12deg);--leaf:#A9D86E;--leaf-d:#7DB84A;opacity:.9}
+.mark{display:flex;align-items:center;gap:12px}
+.mark .clover{width:58px;height:58px;flex:none;--leaf:#78A943;--leaf-d:#356B3A;transition:transform .4s}
+.mark:hover .clover{transform:rotate(90deg)}
+
+/* 倒數 */
+.counts{grid-column:span 4;display:grid;gap:18px}
+.count{display:flex;align-items:center;gap:16px;border:3px solid var(--c);border-radius:14px;padding:14px 20px;background:#fff;transition:transform .15s,box-shadow .15s}
+.count:hover{transform:translateY(-3px);box-shadow:5px 6px 0 var(--c)}
+.count .n{font-family:var(--num);font-size:54px;font-weight:700;line-height:1;color:var(--c);min-width:2.1ch;text-align:right}
+.count b{display:block;font-size:17px;font-weight:900}
+.count span span{color:var(--mute);font-size:13.5px}
+
+/* 時間軸 */
+.road{grid-column:span 12;border:2px solid var(--line);border-radius:14px;padding:16px 22px 18px}
+.road h3{margin:0;font-size:16px;font-weight:900}
+.road h3 small{font-weight:500;color:var(--mute);font-size:13.5px;margin-left:8px}
+.track{position:relative;height:12px;border-radius:999px;border:2px solid var(--ink);background:#fff;margin:38px 8px 0}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--teal)}
+.track .me{position:absolute;top:-34px;transform:translateX(-50%);background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;font-weight:900;white-space:nowrap}
+.track .me::after{content:"";position:absolute;left:50%;top:26px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}
+.road ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.road li{border-left:5px solid var(--c);padding:1px 0 1px 12px}
+.road li .d{font-family:var(--num);font-weight:700;font-size:15px;color:var(--c)}
+.road li b{display:block;font-weight:900;line-height:1.4}
+.road li span{display:block;color:var(--mute);font-size:13px;line-height:1.5}
+.road li.now b::after{content:"現在";margin-left:8px;background:var(--yellow);border:2px solid var(--ink);border-radius:6px;font-size:12px;padding:0 6px;vertical-align:2px}
+
+/* 視窗框卡片 */
+.win{border:3px solid var(--c);border-radius:12px;overflow:hidden;background:#fff}
+.win .barz{display:flex;gap:7px;align-items:center;background:#F1F1F1;border-bottom:3px solid var(--c);padding:6px 10px}
+.win .barz i{width:8px;height:8px;border-radius:50%}
+.win .barz i:nth-child(1){background:#F25C54}.win .barz i:nth-child(2){background:#F7B731}.win .barz i:nth-child(3){background:#2BB673}
+.win .barz b{margin-left:6px;font-weight:900;font-size:15px;letter-spacing:.05em}
+.win .barz small{margin-left:auto;font-family:var(--num);font-weight:700;font-size:13px;color:var(--c)}
+.win .in{padding:12px 16px 14px}
+.w-todo{grid-column:span 5}.w-stat{grid-column:span 4}.w-wait{grid-column:span 3}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.todo:first-child{border-top:0}
+.todo input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--teal);flex:none}
+.todo label{flex:1;min-width:0;line-height:1.5}
+.todo input:checked+label{color:var(--mute);text-decoration:line-through}
+.todo a{color:var(--red);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex:none}
+.big{display:flex;gap:22px;flex-wrap:wrap}
+.big b{display:block;font-family:var(--num);font-size:36px;line-height:1.1}
+.big span{color:var(--mute);font-size:13.5px}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:2px solid var(--ink);margin:12px 0 4px}
+.bar i{height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--mute);font-size:12.5px}
+.lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--k)}
+.wait{padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.5}
+.wait:first-child{border-top:0}
+.wait b{background:#FDEBC8;color:#8A5A00;border-radius:6px;padding:0 8px;margin-right:6px;font-size:13px}
+
+/* 四個包 */
+.packs{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:6px}
+.hello{grid-column:span 12;border-left:4px solid var(--ink);padding:2px 0 2px 16px;margin:10px 0 -4px;font-size:17px;font-weight:500}
+.hello b{color:var(--teal-d)}
+.pack h2{margin:0;padding:10px 14px 12px;font-size:20px;font-weight:900;letter-spacing:.06em}
+.list{margin-top:8px}
+.row{display:flex;gap:8px;align-items:baseline;padding:6px;border-radius:7px;min-height:36px;transition:background .12s,transform .12s}
+.row:hover{background:var(--soft);transform:translateX(3px)}
+.row .ic{flex:none;width:22px;text-align:center}
+.row .t{flex:1;min-width:0;line-height:1.45}
+.row b{font-weight:500;text-decoration:underline;text-decoration-color:#C9CED4;text-underline-offset:4px}
+.row.key b{font-weight:700}
+.row .t span{display:block;color:var(--mute);font-size:13px}
+.none{color:var(--mute);padding:6px;font-size:14px}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){.next,.counts,.w-todo,.w-stat,.w-wait{grid-column:span 12}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.packs,.road ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.counts,.packs,.road ol{grid-template-columns:minmax(0,1fr)}.clover.big{opacity:.4;right:-110px}.count .n{font-size:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="head">
+    <div class="mark"><svg class="clover" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 96)"><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(90)"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(180)"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(270)"/></g><path class="stem" d="M100 100 C104 130 118 150 140 168" fill="none" stroke-width="7" stroke-linecap="round"/></svg><div><span class="kicker">Tarshar 的碩士論文</span><h1>論文總入口</h1><p id="sub"></p></div></div>
+    <label class="find"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="找檔案，例如：教授版、清冊、答案鍵" aria-label="搜尋檔案"></label>
+  </header>
+  <div class="grid">
+    <section class="next">
+      <svg class="clover big" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 96)"><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(90)"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(180)"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(270)"/></g><path class="stem" d="M100 100 C104 130 118 150 140 168" fill="none" stroke-width="7" stroke-linecap="round"/></svg>
+      <span class="eyebrow">現在輪到你</span>
+      <h2>用 Word 逐處看 20261230-1 的追蹤修訂</h2>
+      <p>12/30 再改 14 處引用的用語與頁碼，加上 12/29 的 54 項。引文還沒補齊，先不要給老師。</p>
+      <a class="btn" id="go" target="_blank" rel="noopener">開論文全文 →</a>
+      <div class="steps" id="steps"></div>
+    </section>
+    <div class="counts" id="counts"></div>
+    <section class="road" id="road"></section>
+    <section class="win w-todo" style="--c:var(--teal)"><div class="barz"><i></i><i></i><i></i><b>輪到你的事</b><small id="tn"></small></div><div class="in" id="todos"></div></section>
+    <section class="win w-stat" style="--c:var(--orange)"><div class="barz"><i></i><i></i><i></i><b>文獻現況</b></div><div class="in">
+      <div class="big"><div><b>33</b><span>篇採用文獻</span></div><div><b>232</b><span>處引用已回原文核對</span></div></div>
+      <div class="bar"><i style="width:78.8%;background:var(--teal)"></i><i style="width:12.1%;background:var(--yellow)"></i><i style="width:3%;background:var(--pink)"></i><i style="width:6.1%;background:#fff"></i></div>
+      <div class="lg"><span style="--k:var(--teal)">正式版 26</span><span style="--k:var(--yellow)">預印本 4</span><span style="--k:var(--pink)">只有節錄 1</span><span style="--k:#C9CED4">沒有 PDF 2</span></div>
+      <div class="bar"><i style="width:94%;background:var(--teal)"></i><i style="width:6%;background:var(--orange)"></i></div>
+      <div class="lg"><span style="--k:var(--teal)">與原文相符 218</span><span style="--k:var(--orange)">有出入、已改 14</span></div>
+    </div></section>
+    <section class="win w-wait" style="--c:var(--purple)"><div class="barz"><i></i><i></i><i></i><b>等別人</b><small>2</small></div><div class="in">
+      <div class="wait"><b>布布</b>找 Guest 等（2006）那篇的全文</div>
+      <div class="wait"><b>茜茜</b>等你看完修訂：核對 33 筆引文、出教授版</div>
+    </div></section>
+    <p class="hello">嗨！這裡是你的<b>論文大廳</b>，今天想去哪裡？📍</p>
+    <div class="packs" id="packs"></div>
+  </div>
+  <p class="foot"><span>這是設計預覽，還沒換到正式的論文總入口。打勾只記在這台裝置上。</span><a id="arch" target="_blank" rel="noopener">📦 歸檔：舊的 meeting 與研讀包</a></p>
+</div>
+
+<script>
+const P='https://tarshar4242.github.io/learn-ai-with-tarshar/thesis-library/purple/';
+const D=id=>'https://drive.google.com/file/d/'+id+'/view';
+const F=id=>'https://drive.google.com/drive/folders/'+id;
+const L={thesis:D('1kQDQpb4rJccfZgpsN98m9OBJ1EWEBL0P'),verify:D('1M1rg43eNrLCTnLGSByztj9KPsMQ25tza'),inv:D('1GdZjYSvINV0axGBT1iEvkWOZYBO9j-TK'),m08:P+'m08-1219/?k=145&v=1212b',oral:P+'oral-prep/?k=145',archive:P+'now/archive/?k=145',
+ test:'https://happened-settle-pie-complications.trycloudflare.com/v1/?t=GqoNwnfVuFP4G1eaHqHE2T162-Hex44oAOoM9rIYwgg'};
+const IC={W:'📘',P:'📕','網':'🌐','夾':'📁','表':'📊'};
+const PACKS=[
+ {id:'thesis',c:'var(--teal)',name:'論文本體',items:[
+  ['W','論文全文 最新版','20261230-1，追蹤修訂',L.thesis,1],
+  ['P','20261229-1 改了哪裡','106 頁，顯示刪除線',D('12-P-yJXypOJDOL6wPyBpvRlXksATHFyt')],
+  ['W','論文全文 教授版','20261223-7，寄給老師用',D('18sMuK0u5BQs3jd--s3uodS81Shah8V9n')],
+  ['網','論文檔案目錄','找任何檔案先來這裡',P+'files/?k=145'],
+  ['W','藍字待確認清單','59 條',D('1puT83q1OPzHu4NHe0_a5h3JoXCxKyDu9')],
+  ['P','Word 排版八章實作手冊','34 頁',D('1pAFpywrpxtMkYR2hpoI7gLLl8a1jmODr')],
+  ['W','論文第二版修改清單','20 處＋建議',D('1M2kqfRjF9ZlKDy1gIctBq5GtmYcz7Zif')]]},
+ {id:'lit',c:'var(--orange)',name:'文獻',items:[
+  ['夾','33 篇文獻總包','原文、中英對照、研讀摘要',F('1V4TBPmE1r4lQ-wDNl0QNd6fBsMXBRRJb'),1],
+  ['W','引用逐句回原文核對結果','14 處已改入論文',L.verify,1],
+  ['W','33 篇文獻詳細版','要放進論文的內容與理由',D('1xEZANiyVCHNLpdrvMzeNH9ZFhGJYjRL-')],
+  ['W','33 篇文獻一頁重點','口試可以怎麼說',D('1r33m4cGC0RpN_UBwQOo3khBvwkVXUW6i')],
+  ['W','33 篇文獻明細清冊','DOI、手上版本、書目查核',L.inv],
+  ['W','33 篇總目錄','每篇講什麼',D('18zUzoFVNYBVhqtYsFG6p12CjARKfFX4V')],
+  ['網','全文獻對照表（140 篇）','可只看採用的 33 篇',P+'all-papers/?k=145'],
+  ['P','18 篇文獻對照表','17 頁',D('1rekBwX_nmEbij6RylIPt19Uzewuu46WX')],
+  ['P','遺珠 5 篇評估','10 頁',D('1Rbu7UzrU0tXTGtDlrx4es0lEuy3SfZV0')],
+  ['夾','18 篇匯入包','匯入檔＋原文＋說明',F('1WaJ11yPJR_YCaph2sMyxeNGLzzUA8Jyv')],
+  ['表','文獻總表 1223-2','140 篇',D('10bQ7pO0Shz8Ko17PeNzT4551wOYi8fMZ')]]},
+ {id:'meet',c:'var(--pink)',name:'Meeting',items:[
+  ['網','3/6 內部口試準備','簡報、準備度盤點、委員可能提問',L.oral,1],
+  ['網','Meeting 八入口','1/2（六）晚上 7 點',L.m08,1],
+  ['網','Meeting 八總待辦','紅框 4 件最重要',P+'m08-1219/todo/?k=145&v=1212'],
+  ['夾','雲端 meeting-08 資料夾','這次開會的所有檔案',F('1rjoLx7kwnMPsjfWkhiuzuO-ZrDJ4L9Vc')],
+  ['網','12/12 老師建議處理情況','逐項處理結果',P+'m08-1219/progress/'],
+  ['網','Meeting 七｜教授入口','老師看過的頁面',P+'m07-1212/?v=1211'],
+  ['網','研究關聯圖','按研究問題點開文獻',P+'m07-1212/graph/?k=145']]},
+ {id:'plat',c:'var(--purple)',name:'平台與資料',items:[
+  ['網','測試平台（同學試測用）','不列入研究資料',L.test,1],
+  ['P','答案鍵覆核對照表','7 頁，覆核 6 題',D('1grWrr8fKx5ziA0qu0dLVNuLYZNr6cvPz')],
+  ['P','平台施測版規格','34 頁，20261223-3',D('1K5GvT4mbd_TG4dpGWu4seIViyD2tgzKr')],
+  ['W','法規清單','平台用的正式法規段落',D('1VhF2MsyOr-lAfA0Bf1nC8wKDd751BJh2')],
+  ['P','官方問答 144 題','查正式說法時對照',D('1XjSWraafZ7RgYSj0jXCGXaKC7UonY5YM')]]}
+];
+const TODO=[
+ ['t1','用 Word 逐處看 20261230-1 的追蹤修訂（12/30 的 14 處＋12/29 的 54 項）',L.thesis,'開論文'],
+ ['t2','對著核對結果清單第二節，決定每一處接受或拒絕',L.verify,'開清單'],
+ ['t3','文獻軟體改 3 筆書目（Hennink 與 Kaiser、Hertzum、林思妤），Furnas 重新匯入',L.inv,'看清冊'],
+ ['t4','1/2（六）晚上 7 點 Meeting 八：請老師確認新題目',L.m08,'會議入口']];
+const STEPS=['追蹤修訂稿','你逐處看修訂','接受修訂、另存 -2','引文進文獻軟體','出教授版'];
+
+const now=new Date(), d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const days=(y,m,d)=>Math.max(0,Math.ceil((new Date(y,m-1,d)-d0)/864e5));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const left=()=>TODO.filter(t=>store.get('tp-'+t[0])!=='1').length;
+const $=id=>document.getElementById(id);
+let q='';
+const hit=i=>!q||(i[1]+i[2]).toLowerCase().includes(q.toLowerCase());
+const row=i=>`<a class="row${i[4]?' key':''}" href="${esc(i[3])}" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">${IC[i[0]]}</span><span class="t"><b>${esc(i[1])}</b><span>${esc(i[2])}</span></span></a>`;
+
+function drawTop(){
+ const dm=days(2027,1,2), dor=days(2027,3,6);
+ $('sub').textContent=`今天 ${now.getMonth()+1}/${now.getDate()}｜還有 ${left()} 件事輪到你`;
+ $('go').href=L.thesis; $('arch').href=L.archive;
+ $('steps').innerHTML=STEPS.map((s,i)=>`<span class="${i<1?'done':i===1?'now':''}">${i<1?'✓ ':''}${s}</span>`).join('<i>→</i>');
+ $('counts').innerHTML=`<a class="count" style="--c:var(--orange)" href="${L.m08}" target="_blank" rel="noopener"><span class="n">${dm}</span><span><b>天後 Meeting 八</b><span>1/2（六）晚上 7 點</span></span></a><a class="count" style="--c:var(--pink)" href="${L.oral}" target="_blank" rel="noopener"><span class="n">${dor}</span><span><b>天後 內部口試</b><span>3/6（六）｜簡報、盤點、提問</span></span></a>`;
+ const s=new Date(2026,11,12), e=new Date(2027,2,6), pct=Math.min(100,Math.max(0,(d0-s)/(e-s)*100));
+ $('road').innerHTML=`<h3>到 3/6 內部口試的路<small>還有 ${dor} 天</small></h3><div class="track"><i style="width:${pct}%"></i><span class="me" style="left:${pct}%">今天 ${now.getMonth()+1}/${now.getDate()}</span></div>
+ <ol><li style="--c:var(--teal)"><span class="d">12/12</span><b>Meeting 七</b><span>老師建議已逐項處理</span></li>
+ <li class="now" style="--c:var(--teal)"><span class="d">12/30</span><b>論文 20261230-1</b><span>等你看追蹤修訂</span></li>
+ <li style="--c:var(--orange)"><span class="d">1/2（六）19:00</span><b>Meeting 八</b><span>請老師確認新題目</span></li>
+ <li style="--c:var(--pink)"><span class="d">3/6（六）</span><b>內部口試</b><span>簡報第一版已有</span></li></ol>`;
+ $('tn').textContent=(TODO.length-left())+' / '+TODO.length;
+ $('todos').innerHTML=TODO.map(t=>`<div class="todo"><input type="checkbox" id="${t[0]}" ${store.get('tp-'+t[0])==='1'?'checked':''}><label for="${t[0]}">${esc(t[1])}</label><a href="${esc(t[2])}" target="_blank" rel="noopener">${t[3]}</a></div>`).join('');
+}
+function drawPacks(){
+ $('packs').innerHTML=PACKS.map(p=>{const r=p.items.filter(hit);
+  return `<section class="pack"><div class="win" style="--c:${p.c}"><div class="barz"><i></i><i></i><i></i><small>${r.length} 項</small></div><h2>${p.name}</h2></div><div class="list">${r.length?r.map(row).join(''):'<div class="none">這一包沒有符合的檔案</div>'}</div></section>`}).join('');
+}
+document.addEventListener('change',e=>{if(e.target.matches('.todo input')){store.set('tp-'+e.target.id,e.target.checked?'1':'0');drawTop()}});
+$('q').addEventListener('input',e=>{q=e.target.value;drawPacks()});
+drawTop();drawPacks();
+</script>

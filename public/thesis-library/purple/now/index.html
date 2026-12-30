@@ -3,152 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>論文總入口</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
-:root{--ink:#292337;--sub:#5f566b;--pu:#56309a;--pu2:#806291;--bg:#fbf9ff;--red:#a33a2f;--line:#e4dcef}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Noto Sans TC",sans-serif;overflow-wrap:anywhere}
-main{max-width:760px;margin:auto;padding:24px 16px 48px}
-h1{font-size:28px;margin:0 0 4px}
-.sub{color:var(--sub);margin:0 0 14px;font-size:15px}
-a{color:var(--pu)}
-/* 三層示意 */
-.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 18px}
-.layers a{display:block;text-decoration:none;border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.4;color:var(--ink);border:2px solid var(--line);background:#fff}
-.layers a b{display:block;font-size:15px}
-.layers a.l1{background:var(--pu);border-color:var(--pu);color:#fff}
-.layers a.l2{border-color:var(--pu2)}
-.layers a.l3{border-style:dashed}
-h2{font-size:19px;margin:24px 0 8px;color:#4a2f7a}
-h2 small{font-weight:400;font-size:14px;color:#6b6475}
-/* 第 1 層：今天只看這三個 */
-.today{display:grid;gap:10px}
-.today a{display:block;padding:16px 18px;border-radius:16px;text-decoration:none;color:#fff;background:var(--pu)}
-.today a.red{background:var(--red)}
-.today a b{display:block;font-size:19px}
-.today a span{display:block;font-size:15px;opacity:.9}
-.today .num{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:#fff;color:var(--pu);font-weight:800;margin-right:8px;font-size:15px}
-.today a.red .num{color:var(--red)}
-/* 第 2 層：四個包 */
-details.pack{background:#fff;border:2px solid var(--pu2);border-radius:16px;margin:10px 0;padding:0 14px}
-details.pack>summary{list-style:none;cursor:pointer;padding:14px 0;display:flex;align-items:center;gap:10px}
-details.pack>summary::-webkit-details-marker{display:none}
-details.pack>summary .ic{font-size:24px}
-details.pack>summary .t{flex:1}
-details.pack>summary .t b{display:block;font-size:18px}
-details.pack>summary .t span{display:block;font-size:14px;color:var(--sub)}
-details.pack>summary .n{font-size:13px;color:var(--pu);border:1px solid var(--pu2);border-radius:999px;padding:2px 10px;white-space:nowrap}
-details.pack[open]>summary .n::after{content:" ▲"} details.pack:not([open])>summary .n::after{content:" ▼"}
-.grp{font-size:14px;font-weight:700;color:#4a2f7a;margin:12px 0 4px;border-top:1px solid var(--line);padding-top:10px}
-a.go{display:block;padding:12px 14px;margin:8px 0;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none}
-a.go b{display:block;font-size:17px}
-a.go span{display:block;font-size:14px;color:var(--sub)}
-a.go.key{border:2px solid var(--pu);background:#f5f0fc}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.pair a.go{margin:0}
-details.old{margin:8px 0 12px;font-size:15px}
-details.old summary{cursor:pointer;color:var(--sub)}
-details.old a.go{opacity:.85}
-.tip{padding:12px 14px;border-radius:14px;background:#fff3df;border:2px solid #ab6545;font-size:15px;margin:0 0 14px}
-a.arch{display:block;text-align:center;padding:14px;margin:22px 0 0;border:2px dashed var(--pu2);border-radius:16px;color:var(--pu);font-weight:700;text-decoration:none}
-.how{margin-top:26px;font-size:14px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
-footer{margin-top:18px;font-size:14px;color:#6b6475}
+/* 版面概念：A 的格狀指揮台 ＋ C 的時間軸 ＋ 論文大廳的配色（青綠、黃、橘、桃紅、紫，白底，視窗框）。只做亮色一種樣子。 */
+:root{
+  --bg:#FFFFFF;--ink:#1D2B3A;--mute:#6B7785;--line:#E6E8EB;--soft:#F6F6F4;
+  --teal:#21A6AD;--teal-d:#157C83;--yellow:#F7C64A;--orange:#F4A01C;--purple:#9A1FCB;--pink:#E8457A;--red:#E0412F;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --num:"Space Grotesk","Noto Sans TC",sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums}
+
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.head .kicker{display:inline-block;background:#356B3A;color:#fff;font-size:13px;font-weight:700;border-radius:6px;padding:1px 10px;letter-spacing:.08em}
+.head h1{margin:6px 0 0;font-size:clamp(30px,5vw,42px);font-weight:900;line-height:1.15;letter-spacing:.04em}
+.head p{margin:2px 0 0;color:var(--mute)}
+.find{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:999px;padding:0 16px;min-height:46px;flex:0 1 400px;min-width:min(100%,260px);background:#fff}
+.find input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;color:var(--ink);padding:9px 0}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px}
+
+/* 現在輪到你 */
+.next{grid-column:span 8;position:relative;overflow:hidden;background:var(--teal);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px 26px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.next>*{position:relative;z-index:2}
+.next .eyebrow{background:var(--yellow);color:var(--ink);font-weight:900;font-size:13.5px;border-radius:6px;padding:1px 10px;border:2px solid var(--ink)}
+.next h2{margin:0;font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.3;letter-spacing:.02em;text-shadow:2px 2px 0 var(--teal-d);max-width:17em;text-wrap:balance}
+.next p{margin:0;max-width:34em;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--yellow);color:var(--ink);border:3px solid var(--ink);border-radius:12px;padding:9px 18px;font-weight:900;font-size:16px;min-height:46px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn:active{transform:none;box-shadow:none}
+.steps{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:13.5px;margin-top:4px}
+.steps span{padding:2px 12px;border-radius:999px;border:2px solid #ffffff88;color:#fff;font-weight:500}
+.steps span.done{background:#ffffff33;border-color:#fff}
+.steps span.now{background:#fff;border-color:var(--ink);color:var(--ink);font-weight:900}
+.steps i{font-style:normal;opacity:.8}
+.clover path{fill:var(--leaf)}.clover .stem{fill:none;stroke:var(--leaf-d)}
+.clover.big{position:absolute;right:-30px;top:-20px;width:290px;height:290px;z-index:1;transform:rotate(12deg);--leaf:#A9D86E;--leaf-d:#7DB84A;opacity:.9}
+.mark{display:flex;align-items:center;gap:12px}
+.mark .clover{width:58px;height:58px;flex:none;--leaf:#78A943;--leaf-d:#356B3A;transition:transform .4s}
+.mark:hover .clover{transform:rotate(90deg)}
+
+/* 倒數 */
+.counts{grid-column:span 4;display:grid;gap:18px}
+.count{display:flex;align-items:center;gap:16px;border:3px solid var(--c);border-radius:14px;padding:14px 20px;background:#fff;transition:transform .15s,box-shadow .15s}
+.count:hover{transform:translateY(-3px);box-shadow:5px 6px 0 var(--c)}
+.count .n{font-family:var(--num);font-size:54px;font-weight:700;line-height:1;color:var(--c);min-width:2.1ch;text-align:right}
+.count b{display:block;font-size:17px;font-weight:900}
+.count span span{color:var(--mute);font-size:13.5px}
+
+/* 時間軸 */
+.road{grid-column:span 12;border:2px solid var(--line);border-radius:14px;padding:16px 22px 18px}
+.road h3{margin:0;font-size:16px;font-weight:900}
+.road h3 small{font-weight:500;color:var(--mute);font-size:13.5px;margin-left:8px}
+.track{position:relative;height:12px;border-radius:999px;border:2px solid var(--ink);background:#fff;margin:38px 8px 0}
+.track i{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--teal)}
+.track .me{position:absolute;top:-34px;transform:translateX(-50%);background:var(--yellow);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13px;font-weight:900;white-space:nowrap}
+.track .me::after{content:"";position:absolute;left:50%;top:26px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink)}
+.road ol{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.road li{border-left:5px solid var(--c);padding:1px 0 1px 12px}
+.road li .d{font-family:var(--num);font-weight:700;font-size:15px;color:var(--c)}
+.road li b{display:block;font-weight:900;line-height:1.4}
+.road li span{display:block;color:var(--mute);font-size:13px;line-height:1.5}
+.road li.now b::after{content:"現在";margin-left:8px;background:var(--yellow);border:2px solid var(--ink);border-radius:6px;font-size:12px;padding:0 6px;vertical-align:2px}
+
+/* 視窗框卡片 */
+.win{border:3px solid var(--c);border-radius:12px;overflow:hidden;background:#fff}
+.win .barz{display:flex;gap:7px;align-items:center;background:#F1F1F1;border-bottom:3px solid var(--c);padding:6px 10px}
+.win .barz i{width:8px;height:8px;border-radius:50%}
+.win .barz i:nth-child(1){background:#F25C54}.win .barz i:nth-child(2){background:#F7B731}.win .barz i:nth-child(3){background:#2BB673}
+.win .barz b{margin-left:6px;font-weight:900;font-size:15px;letter-spacing:.05em}
+.win .barz small{margin-left:auto;font-family:var(--num);font-weight:700;font-size:13px;color:var(--c)}
+.win .in{padding:12px 16px 14px}
+.w-todo{grid-column:span 5}.w-stat{grid-column:span 4}.w-wait{grid-column:span 3}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+.todo:first-child{border-top:0}
+.todo input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--teal);flex:none}
+.todo label{flex:1;min-width:0;line-height:1.5}
+.todo input:checked+label{color:var(--mute);text-decoration:line-through}
+.todo a{color:var(--red);font-weight:700;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;flex:none}
+.big{display:flex;gap:22px;flex-wrap:wrap}
+.big b{display:block;font-family:var(--num);font-size:36px;line-height:1.1}
+.big span{color:var(--mute);font-size:13.5px}
+.bar{display:flex;height:14px;border-radius:999px;overflow:hidden;border:2px solid var(--ink);margin:12px 0 4px}
+.bar i{height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--mute);font-size:12.5px}
+.lg span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--k)}
+.wait{padding:8px 0;border-top:1px dashed var(--line);font-size:14.5px;line-height:1.5}
+.wait:first-child{border-top:0}
+.wait b{background:#FDEBC8;color:#8A5A00;border-radius:6px;padding:0 8px;margin-right:6px;font-size:13px}
+
+/* 四個包 */
+.packs{grid-column:span 12;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:6px}
+.hello{grid-column:span 12;border-left:4px solid var(--ink);padding:2px 0 2px 16px;margin:10px 0 -4px;font-size:17px;font-weight:500}
+.hello b{color:var(--teal-d)}
+.pack h2{margin:0;padding:10px 14px 12px;font-size:20px;font-weight:900;letter-spacing:.06em}
+.list{margin-top:8px}
+.row{display:flex;gap:8px;align-items:baseline;padding:6px;border-radius:7px;min-height:36px;transition:background .12s,transform .12s}
+.row:hover{background:var(--soft);transform:translateX(3px)}
+.row .ic{flex:none;width:22px;text-align:center}
+.row .t{flex:1;min-width:0;line-height:1.45}
+.row b{font-weight:500;text-decoration:underline;text-decoration-color:#C9CED4;text-underline-offset:4px}
+.row.key b{font-weight:700}
+.row .t span{display:block;color:var(--mute);font-size:13px}
+.none{color:var(--mute);padding:6px;font-size:14px}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:980px){.next,.counts,.w-todo,.w-stat,.w-wait{grid-column:span 12}.counts{grid-template-columns:repeat(2,minmax(0,1fr))}.packs,.road ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.counts,.packs,.road ol{grid-template-columns:minmax(0,1fr)}.clover.big{opacity:.4;right:-110px}.count .n{font-size:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+html{-webkit-text-size-adjust:100%}body{margin:0;overflow-wrap:anywhere}
+.row{align-items:center}.row .main{display:flex;gap:8px;align-items:baseline;flex:1;min-width:0}
+.row .alt{flex:none;font-size:12.5px;font-weight:700;border:1.5px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--mute);min-height:28px;display:inline-flex;align-items:center}
+.row .alt:hover{border-color:var(--ink);color:var(--ink)}
+.grp{margin:12px 6px 2px;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;font-weight:900;color:var(--mute);letter-spacing:.04em}
+.list>.grp:first-child{border-top:0;margin-top:2px;padding-top:0}
+details.old{margin:8px 0 0;border:1.5px dashed var(--line);border-radius:10px;padding:0 6px}
+details.old summary{cursor:pointer;padding:8px 4px;color:var(--mute);font-size:14px;font-weight:700}
+details.old .row{opacity:.85}
+.tip{grid-column:span 12;border:2px solid var(--yellow);background:#FFF8E1;border-radius:12px;padding:10px 16px;font-size:14.5px}
+.tip summary{cursor:pointer}
+.how{grid-column:span 12;color:var(--mute);font-size:13.5px;border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+[hidden]{display:none!important}
 </style>
 </head>
-<body><main>
-<h1>論文總入口</h1>
-<p class="sub">只要記這一頁。最後更新：2026-12-29</p>
-
-<nav class="layers" aria-label="三層">
-<a class="l1" href="#today"><b>第 1 層</b>今天看 3 個</a>
-<a class="l2" href="#packs"><b>第 2 層</b>四個包</a>
-<a class="l3" href="archive/?k=145"><b>第 3 層</b>歸檔</a>
-</nav>
-
-<h2 id="today">第 1 層｜今天只看這 3 個</h2>
-<div class="today">
-<a href="https://drive.google.com/file/d/1kQDQpb4rJccfZgpsN98m9OBJ1EWEBL0P/view"><b><i class="num">1</i>論文全文 最新版（Word，20261230-1，追蹤修訂）</b><span>12/30 再改 14 處引用的用語與頁碼（依逐句回原文核對）＋參考文獻清單 3 筆；12/29 改 54 項：新題目、碩士在職專班、聚焦組合化、舊法效力、謝禮、新增 4 篇文獻句子、摘要。引文還沒補齊，先不要給老師。12/30 改了哪 14 處：<u>看下方「論文引用逐句回原文核對結果」第二節</u></span></a>
-<a class="red" href="../oral-prep/?k=145"><b><i class="num">2</i>3/6（六）內部口試準備</b><span>口試簡報第一版、準備度盤點、委員可能提問；（12/29 更新）</span></a>
-<a data-v1trial="1" href="https://happened-settle-pie-complications.trycloudflare.com/v1/?t=GqoNwnfVuFP4G1eaHqHE2T162-Hex44oAOoM9rIYwgg"><b><i class="num">3</i>測試平台（同學試測用）</b><span>手機或電腦都能開；不列入研究資料</span></a>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div class="mark"><svg class="clover" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 96)"><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(90)"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(180)"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(270)"/></g><path class="stem" d="M100 100 C104 130 118 150 140 168" fill="none" stroke-width="7" stroke-linecap="round"/></svg><div><span class="kicker">Tarshar 的碩士論文</span><h1>論文總入口</h1><p id="sub">只要記這一頁。最後更新：2026-12-31</p></div></div>
+    <label class="find"><span aria-hidden="true">🔎</span><input id="q" type="search" placeholder="找檔案，例如：教授版、清冊、答案鍵" aria-label="搜尋檔案"></label>
+  </header>
+  <div class="grid">
+    <section class="next" id="today">
+      <svg class="clover big" viewBox="0 0 200 200" aria-hidden="true"><g transform="translate(100 96)"><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(90)"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(180)"/><path d="M0 0 C-34 -18 -46 -52 -26 -66 C-12 -76 0 -64 0 -54 C0 -64 12 -76 26 -66 C46 -52 34 -18 0 0Z" transform="rotate(270)"/></g><path class="stem" d="M100 100 C104 130 118 150 140 168" fill="none" stroke-width="7" stroke-linecap="round"/></svg>
+      <span class="eyebrow">現在輪到你</span>
+      <h2>用 Word 逐處看 20261230-1 的追蹤修訂</h2>
+      <p>12/30 再改 14 處引用的用語與頁碼，加上 12/29 的 54 項。引文還沒補齊，先不要給老師。</p>
+      <a class="btn" href="https://drive.google.com/file/d/1kQDQpb4rJccfZgpsN98m9OBJ1EWEBL0P/view" target="_blank" rel="noopener">開論文全文 →</a>
+      <div class="steps"><span class="done">✓ 追蹤修訂稿</span><i>→</i><span class="now">你逐處看修訂</span><i>→</i><span class="">接受修訂、另存 -2</span><i>→</i><span class="">引文進文獻軟體</span><i>→</i><span class="">出教授版</span></div>
+    </section>
+    <div class="counts">
+      <a class="count" style="--c:var(--orange)" href="../m08-1219/?k=145&amp;v=1212b" target="_blank" rel="noopener"><span class="n" id="dm">·</span><span><b>天後 Meeting 八</b><span>1/2（六）晚上 7 點</span></span></a>
+      <a class="count" style="--c:var(--pink)" href="../oral-prep/?k=145" target="_blank" rel="noopener"><span class="n" id="dor">·</span><span><b>天後 內部口試</b><span>3/6（六）｜簡報、盤點、提問</span></span></a>
+    </div>
+    <section class="road">
+      <h3>到 3/6 內部口試的路<small id="roadn"></small></h3>
+      <div class="track"><i id="bar" style="width:23%"></i><span class="me" id="me" style="left:23%">今天</span></div>
+      <ol><li style="--c:var(--teal)"><span class="d">12/12</span><b>Meeting 七</b><span>老師建議已逐項處理</span></li>
+      <li class="now" style="--c:var(--teal)"><span class="d">12/30</span><b>論文 20261230-1</b><span>等你看追蹤修訂</span></li>
+      <li style="--c:var(--orange)"><span class="d">1/2（六）19:00</span><b>Meeting 八</b><span>請老師確認新題目</span></li>
+      <li style="--c:var(--pink)"><span class="d">3/6（六）</span><b>內部口試</b><span>簡報第一版已有</span></li></ol>
+    </section>
+    <section class="win w-todo" style="--c:var(--teal)"><div class="barz"><i></i><i></i><i></i><b>輪到你的事</b><small id="tn"></small></div><div class="in" id="todos"><div class="todo"><input type="checkbox" id="t1"><label for="t1">用 Word 逐處看 20261230-1 的追蹤修訂（12/30 的 14 處＋12/29 的 54 項）</label><a href="https://drive.google.com/file/d/1kQDQpb4rJccfZgpsN98m9OBJ1EWEBL0P/view" target="_blank" rel="noopener">開論文</a></div><div class="todo"><input type="checkbox" id="t2"><label for="t2">對著核對結果清單第二節，決定每一處接受或拒絕</label><a href="https://drive.google.com/file/d/1M1rg43eNrLCTnLGSByztj9KPsMQ25tza/view" target="_blank" rel="noopener">開清單</a></div><div class="todo"><input type="checkbox" id="t3"><label for="t3">文獻軟體改 3 筆書目（Hennink 與 Kaiser、Hertzum、林思妤），Furnas 重新匯入</label><a href="https://drive.google.com/file/d/1GdZjYSvINV0axGBT1iEvkWOZYBO9j-TK/view" target="_blank" rel="noopener">看清冊</a></div><div class="todo"><input type="checkbox" id="t4"><label for="t4">1/2（六）晚上 7 點 Meeting 八：請老師確認新題目</label><a href="../m08-1219/?k=145&amp;v=1212b" target="_blank" rel="noopener">會議入口</a></div></div></section>
+    <section class="win w-stat" style="--c:var(--orange)"><div class="barz"><i></i><i></i><i></i><b>文獻現況</b></div><div class="in">
+      <div class="big"><div><b>33</b><span>篇採用文獻</span></div><div><b>232</b><span>處引用已回原文核對</span></div></div>
+      <div class="bar"><i style="width:78.8%;background:var(--teal)"></i><i style="width:12.1%;background:var(--yellow)"></i><i style="width:3%;background:var(--pink)"></i><i style="width:6.1%;background:#fff"></i></div>
+      <div class="lg"><span style="--k:var(--teal)">正式版 26</span><span style="--k:var(--yellow)">預印本 4</span><span style="--k:var(--pink)">只有節錄 1</span><span style="--k:#C9CED4">沒有 PDF 2</span></div>
+      <div class="bar"><i style="width:94%;background:var(--teal)"></i><i style="width:6%;background:var(--orange)"></i></div>
+      <div class="lg"><span style="--k:var(--teal)">與原文相符 218</span><span style="--k:var(--orange)">有出入、已改 14</span></div>
+    </div></section>
+    <section class="win w-wait" style="--c:var(--purple)"><div class="barz"><i></i><i></i><i></i><b>等別人</b><small>2</small></div><div class="in">
+      <div class="wait"><b>布布</b>找 Guest 等（2006）那篇的全文</div>
+      <div class="wait"><b>茜茜</b>等你看完修訂：核對 33 筆引文、出教授版</div>
+    </div></section>
+    <p class="hello" id="packs">嗨！這裡是你的<b>論文大廳</b>，今天想去哪裡？📍</p>
+    <div class="packs"><section class="pack"><div class="win" style="--c:var(--teal)"><div class="barz"><i></i><i></i><i></i><small>7 項</small></div><h2>論文本體</h2></div><div class="list"><div class="row key"><a class="main" href="https://drive.google.com/file/d/1kQDQpb4rJccfZgpsN98m9OBJ1EWEBL0P/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>論文全文 最新版</b><span>Word，20261230-1，追蹤修訂。12/30 再改 14 處引用的用語與頁碼＋參考文獻清單 3 筆；12/29 改 54 項。引文還沒補齊，先不要給老師</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/12-P-yJXypOJDOL6wPyBpvRlXksATHFyt/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>20261229-1 改了哪裡</b><span>PDF，顯示刪除線，106 頁。上一版 12/29 的 54 項修改；不含 12/30 的 14 處</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/18sMuK0u5BQs3jd--s3uodS81Shah8V9n/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>論文全文 教授版</b><span>Word，20261223-7，寄給老師用</span></span></a></div><div class="row key"><a class="main" href="../files/?k=145" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>論文檔案目錄（只列現行版）</b><span>找任何檔案先來這裡；每份一個編號</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1puT83q1OPzHu4NHe0_a5h3JoXCxKyDu9/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>藍字待確認清單</b><span>59 條，20261211-1。每一處藍字的頁碼與原因，看完改黑字用</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1pAFpywrpxtMkYR2hpoI7gLLl8a1jmODr/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>智揚老師 Word 排版八章實作手冊</b><span>PDF，34 頁，照老師 1–8 節整理</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1M2kqfRjF9ZlKDy1gIctBq5GtmYcz7Zif/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>論文第二版修改清單</b><span>20 處＋建議；逐處接受或拒絕追蹤修訂時對照</span></span></a></div><details class="old"><summary>舊版論文 12 份（對照用，都已標舊版勿看）</summary><div class="row"><a class="main" href="https://drive.google.com/file/d/1jRhmKLW_kueTIofBjRDPos1C8s2i7jp7/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261223-6</b><span>答案鍵凍結、3.2.5 改「以同仁或雇主為提問者」</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1f9lei0SFzgomCwTjDEuDowEKfoYE6EZq/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261223-5</b><span>附錄三 FAQ-11 依編修同仁覆核修字</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/13oaK0DSPo8rB8vtKwYzKVB_I_YDGriUM/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261223-4</b><span>3.2.5 刪定稿句、第一章「個案」改「案件」</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1dbdUg1KMVc6K4NH0S4OrXGlrEZpUbgts/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261223-3</b><span>不再稱個案研究的第一版</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1bi350MBchLd5msYHXPUDb4GMscZ0_UhI/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261223-2</b><span>還稱為個案研究的那一版</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1Ekh0M_XQqozxVFgxRtw55YbtiglCNzr1/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261223-1</b><span>還有 5 處紅字括號待確認的那一版</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1sQogdC5HiT0T5znzfVkyUsnyanVdI9R7/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261215-6</b><span>內容和 20261223-1 相同，只差版次</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1j2ds-nnbqIphB80mBNGBmLdmB__hi5Zx/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261215-5</b><span>附錄一第九節加「□ 我已年滿 18 歲」</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1lGpp5aXQQz-SOqLgTw-dDaUy7zyllAYQ/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261215-4</b><span>書目整理成一份、放在參考文獻標題下</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1-onhxi5Sp5sKKNszfNt6Xh6QqICJzT4o/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261215-3（你 12/17 調好的那份）</b><span>第 8 句改案例說法、研究限制加一人編碼句</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/115USslN78Qq-b7KlFyXwxZWwCVPtP8Cu/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261215-1</b><span>新加 7 篇中文文獻的第一版</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1aMg6B9uFXBaGJ4cYaAgZVjxreRXqHGU6/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>20261212-4</b><span>受試者 24 位＋新加 4 篇</span></span></a></div></details><div class="none" hidden>這一包沒有符合的檔案</div></div></section><section class="pack"><div class="win" style="--c:var(--orange)"><div class="barz"><i></i><i></i><i></i><small>14 項</small></div><h2>文獻</h2></div><div class="list"><div class="grp">現行：33 篇</div><div class="row key"><a class="main" href="https://drive.google.com/drive/folders/1V4TBPmE1r4lQ-wDNl0QNd6fBsMXBRRJb" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📁</span><span class="t"><b>論文 33 篇文獻總包</b><span>雲端資料夾；一篇一個資料夾：原文、中英對照、研讀摘要；先開「00 總目錄」</span></span></a></div><div class="row key"><a class="main" href="https://drive.google.com/file/d/1M1rg43eNrLCTnLGSByztj9KPsMQ25tza/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>論文引用逐句回原文核對結果</b><span>12/30，研究者版。232 處引用：218 處相符、14 處有出入（已全部改入論文 20261230-1，第二節列出每一處改成什麼）；研讀摘要漏收的內容已補回 5 篇</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1xEZANiyVCHNLpdrvMzeNH9ZFhGJYjRL-/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>33 篇文獻詳細版</b><span>12/30，研究者版。每篇兩到三頁：要提取進論文的內容、必須放進論文的理由、回原文核對結果</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1r33m4cGC0RpN_UBwQOo3khBvwkVXUW6i/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>33 篇文獻一頁重點</b><span>12/29，研究者版。一篇一頁：三個重點、對本研究的幫助、引用在哪一節、口試可以怎麼說</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1GdZjYSvINV0axGBT1iEvkWOZYBO9j-TK/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>33 篇文獻明細清冊</b><span>12/30，研究者版。篇名、全部作者、年份、DOI、手上版本狀態、書目查核結果、需要另外找全文的清單</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/18zUzoFVNYBVhqtYsFG6p12CjARKfFX4V/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>33 篇總目錄</b><span>12/29。每篇講什麼；第 30～33 篇是 12/29 新增</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1lju799_QqodYl_y74Fk3qLS2f4a2sz2E/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>擴充完成清單</b><span>完成哪幾篇</span></span></a><a class="alt" href="https://drive.google.com/file/d/1ktV9ZMVZDShEL3V6rhVY5YJCKSPrOv6x/view" target="_blank" rel="noopener">Word</a></div><div class="grp">第二章整合用</div><div class="row"><a class="main" href="https://drive.google.com/file/d/1rekBwX_nmEbij6RylIPt19Uzewuu46WX/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>18 篇文獻對照表</b><span>17 頁；逐篇對照＋綜合討論草稿</span></span></a><a class="alt" href="https://drive.google.com/file/d/1FFTreV5F25vCbkpt13JqXEbr7rddMO8U/view" target="_blank" rel="noopener">Word</a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1Rbu7UzrU0tXTGtDlrx4es0lEuy3SfZV0/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>遺珠 5 篇評估</b><span>10 頁；18 篇不剔除、加入 5 篇</span></span></a><a class="alt" href="https://drive.google.com/file/d/12ocB3HKJOrBIc-rIpix_Zthr93vJCtP6/view" target="_blank" rel="noopener">Word</a></div><div class="grp">文獻管理軟體匯入（12/11）</div><div class="row"><a class="main" href="https://drive.google.com/drive/folders/1WaJ11yPJR_YCaph2sMyxeNGLzzUA8Jyv" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📁</span><span class="t"><b>18 篇匯入包</b><span>雲端資料夾；匯入檔＋18 篇原文＋匯入說明</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1Dj3wG2YNyzw-FywICEeUUGX0AGeZHvTV/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📊</span><span class="t"><b>18 篇書目匯入檔</b><span>版次 20261211-1</span></span></a></div><div class="row"><a class="main" href="../m07-1212/refs/?k=145" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>18 篇參考文獻（教授版頁面）</b><span>老師看到的樣子</span></span></a></div><div class="grp">要查時再點</div><div class="row"><a class="main" href="../all-papers/?k=145" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>全文獻對照表（140 篇）</b><span>最上方為本研究採用 33 篇索引；可只看採用的 33 篇、第二章引用或必讀</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/10bQ7pO0Shz8Ko17PeNzT4551wOYi8fMZ/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📊</span><span class="t"><b>文獻總表 1223-2</b><span>雲端；140 篇，和網頁全文獻對照表同一份</span></span></a></div><details class="old"><summary>舊版文獻總表（對照用）</summary><div class="row"><a class="main" href="https://drive.google.com/file/d/1uoD2hnBdE-0gstPT00y_hqhlXYWT2OUb/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>文獻總表 1209（已標舊版勿看）</b><span>133 篇，少 B49、B51–B56</span></span></a></div></details><div class="none" hidden>這一包沒有符合的檔案</div></div></section><section class="pack"><div class="win" style="--c:var(--pink)"><div class="barz"><i></i><i></i><i></i><small>11 項</small></div><h2>Meeting</h2></div><div class="list"><div class="grp">2027/3/6（六）內部口試</div><div class="row key"><a class="main" href="../oral-prep/?k=145" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>3/6（六）內部口試準備</b><span>口試簡報（PDF＋PowerPoint）、準備度盤點、委員可能提問（12/29）</span></span></a></div><div class="grp">下次：1/2（六）晚上 7 點 Meeting 八</div><div class="row key"><a class="main" href="../m08-1219/?k=145&amp;v=1212b" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>Meeting 八入口</b><span>12/26 未開，沿用同一入口；論文、平台、文獻、修訂、檔案</span></span></a></div><div class="row key"><a class="main" href="../m08-1219/todo/?k=145&amp;v=1212" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>Meeting 八總待辦</b><span>紅框 4 件最重要</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1ITvOmQUW3Hsmtih0xBgbEg05Z5GL2kMg/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>總待辦</b><span>手機看</span></span></a><a class="alt" href="https://drive.google.com/file/d/1zNOtdCdDfHWzN11bKko1VQhoi8q98d4t/view" target="_blank" rel="noopener">Word</a></div><div class="row"><a class="main" href="https://drive.google.com/drive/folders/1rjoLx7kwnMPsjfWkhiuzuO-ZrDJ4L9Vc" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📁</span><span class="t"><b>雲端 meeting-08 資料夾</b><span>這次開會的所有檔案</span></span></a></div><div class="row"><a class="main" href="../m08-1219/progress/" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>12/12 老師建議處理情況</b><span>第二章文獻整合、研究方法、參考論文與文獻管理軟體</span></span></a></div><div class="grp">上次：12/12 Meeting 七</div><div class="row"><a class="main" href="../m07-1212/?v=1211" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>Meeting 七｜教授入口</b><span>老師看過的頁面</span></span></a></div><div class="row"><a class="main" href="../m07-1212/todo/?k=145" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>12/12 老師建議（原始紀錄）</b><span>含文獻管理軟體書籍章節完整步驟</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1aS7of-2U9B3FRKmzHmZxSjUnxPtRLy03/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>老師建議</b><span>手機看</span></span></a><a class="alt" href="https://drive.google.com/file/d/1Au9NgHiSRWlVaJiS-ocPwZur3eLZZwk5/view" target="_blank" rel="noopener">Word</a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1WWTZY1usAPKI0Ie9K2TpPvEt_c8_Erbq/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>進度報告</b><span>7 頁，教授版</span></span></a><a class="alt" href="https://drive.google.com/file/d/1GvKfTN91CkDXBNohFM3bcs2ilmb81ap-/view" target="_blank" rel="noopener">Word</a></div><div class="row"><a class="main" href="../m07-1212/graph/?k=145" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>研究關聯圖</b><span>按研究問題點開文獻與交辦</span></span></a></div><div class="none" hidden>這一包沒有符合的檔案</div></div></section><section class="pack"><div class="win" style="--c:var(--purple)"><div class="barz"><i></i><i></i><i></i><small>5 項</small></div><h2>平台與資料</h2></div><div class="list"><div class="row key"><a class="main" data-v1trial="1" href="https://happened-settle-pie-complications.trycloudflare.com/v1/?t=GqoNwnfVuFP4G1eaHqHE2T162-Hex44oAOoM9rIYwgg" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🌐</span><span class="t"><b>測試平台（meeting 同學試測用，12/11）</b><span>兩張卡各用一種查找方式，再回答 5 題；手機或電腦都能開；不列入研究資料</span></span></a></div><div class="row key"><a class="main" href="https://drive.google.com/file/d/1grWrr8fKx5ziA0qu0dLVNuLYZNr6cvPz/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>答案鍵覆核對照表</b><span>7 頁；給 P 同仁覆核 6 題；列出和 11/27 凍結版的差異</span></span></a><a class="alt" href="https://drive.google.com/file/d/1NgMd0dgSj9uJVdMSxLHok1QKJ5UNaUSM/view" target="_blank" rel="noopener">Word</a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1K5GvT4mbd_TG4dpGWu4seIViyD2tgzKr/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>平台施測版規格</b><span>34 頁，20261223-3；轉正後版本：正式資料夾、18 歲勾選與作廢按鈕截圖</span></span></a><a class="alt" href="https://drive.google.com/file/d/11190hjfIVGac8fd8Rvkyh7yiyStpp9sJ/view" target="_blank" rel="noopener">Word</a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1VhF2MsyOr-lAfA0Bf1nC8wKDd751BJh2/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📘</span><span class="t"><b>法規清單（11/22）</b><span>平台用的正式法規段落；凍結答案時對照</span></span></a></div><div class="row"><a class="main" href="https://drive.google.com/file/d/1XjSWraafZ7RgYSj0jXCGXaKC7UonY5YM/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">📕</span><span class="t"><b>官方問答 144 題</b><span>查正式說法時對照</span></span></a><a class="alt" href="https://drive.google.com/file/d/1XUg-Y7FIS-YS2haDLk1VbtoAuwq5ewvE/view" target="_blank" rel="noopener">Word</a></div><details class="old"><summary>舊版規格（對照用，已標舊版勿看）</summary><div class="row"><a class="main" href="https://drive.google.com/file/d/1bTKnc-kvP5yyy6CXRRtQAVoVNUjKpfVH/view" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">🗂</span><span class="t"><b>規格 20261211-1</b><span>PDF</span></span></a><a class="alt" href="https://drive.google.com/file/d/1IdCcLyI6UxxWwWsvrBXQsH_GxQfFOtjr/view" target="_blank" rel="noopener">Word</a></div></details><div class="none" hidden>這一包沒有符合的檔案</div></div></section></div>
+    <details class="tip"><summary><b>把這頁放到手機桌面</b>（點開看做法）</summary>用 Safari 打開這頁 → 按下方「分享」方塊 → 選「加入主畫面」。之後點桌面圖示就到這裡。</details>
+    <div class="how"><b>這頁怎麼整理的</b>：分三層。第 1 層是最上面的「現在輪到你」、倒數、時間軸與三張卡，今天要用的都在這裡；第 2 層是四個包（論文本體、文獻、Meeting、平台與資料），每包先放現行的，舊版收在包內最下面；第 3 層是歸檔。維護規則：新東西放進對的包；換版時舊的移到包內「舊版」或第 3 層；連結一律不刪。打勾只記在這台裝置上。</div>
+  </div>
+  <p class="foot"><a href="archive/?k=145">📦 第 3 層｜歸檔：舊的 meeting、研讀包、歷史資料 ›</a><a href="../../?k=145">回研讀庫</a></p>
 </div>
-
-<h2 id="packs">第 2 層｜四個包 <small>點標題展開</small></h2>
-
-<details class="pack">
-<summary><span class="ic">📄</span><span class="t"><b>論文本體</b><span>全文（研究者版、教授版）、待確認清單、排版手冊、檔案目錄</span></span><span class="n">7 項＋舊版</span></summary>
-<a class="go key" href="https://drive.google.com/file/d/1kQDQpb4rJccfZgpsN98m9OBJ1EWEBL0P/view"><b>論文全文 最新版（Word，20261230-1，追蹤修訂）</b><span>和第 1 層同一份</span></a><a class="go key" href="https://drive.google.com/file/d/12-P-yJXypOJDOL6wPyBpvRlXksATHFyt/view"><b>20261229-1 改了哪裡（PDF，顯示刪除線，106 頁）</b><span>上一版 12/29 的 54 項修改；不含 12/30 的 14 處</span></a><a class="go" href="https://drive.google.com/file/d/18sMuK0u5BQs3jd--s3uodS81Shah8V9n/view"><b>論文全文 教授版（Word，20261223-7）</b><span>寄給老師用</span></a>
-<a class="go key" href="../files/?k=145"><b>論文檔案目錄（只列現行版）</b><span>找任何檔案先來這裡；每份一個編號</span></a>
-<a class="go" href="https://drive.google.com/file/d/1puT83q1OPzHu4NHe0_a5h3JoXCxKyDu9/view"><b>藍字待確認清單（59 條，20261211-1）</b><span>每一處藍字的頁碼與原因，看完改黑字用</span></a>
-<a class="go" href="https://drive.google.com/file/d/1pAFpywrpxtMkYR2hpoI7gLLl8a1jmODr/view"><b>智揚老師 Word 排版八章實作手冊（PDF，34 頁）</b><span>照老師 1–8 節整理</span></a>
-<a class="go" href="https://drive.google.com/file/d/1M2kqfRjF9ZlKDy1gIctBq5GtmYcz7Zif/view"><b>論文第二版修改清單（20 處＋建議）</b><span>逐處接受或拒絕追蹤修訂時對照</span></a>
-<details class="old"><summary>舊版論文（對照用，都已標舊版勿看）</summary>
-<a class="go" href="https://drive.google.com/file/d/1jRhmKLW_kueTIofBjRDPos1C8s2i7jp7/view"><b>20261223-6</b><span>答案鍵凍結、3.2.5 改「以同仁或雇主為提問者」</span></a><a class="go" href="https://drive.google.com/file/d/1f9lei0SFzgomCwTjDEuDowEKfoYE6EZq/view"><b>20261223-5</b><span>附錄三 FAQ-11 依編修同仁覆核修字</span></a>
-<a class="go" href="https://drive.google.com/file/d/13oaK0DSPo8rB8vtKwYzKVB_I_YDGriUM/view"><b>20261223-4</b><span>3.2.5 刪定稿句、第一章「個案」改「案件」</span></a>
-<a class="go" href="https://drive.google.com/file/d/1dbdUg1KMVc6K4NH0S4OrXGlrEZpUbgts/view"><b>20261223-3</b><span>不再稱個案研究的第一版</span></a>
-<a class="go" href="https://drive.google.com/file/d/1bi350MBchLd5msYHXPUDb4GMscZ0_UhI/view"><b>20261223-2</b><span>還稱為個案研究的那一版</span></a>
-<a class="go" href="https://drive.google.com/file/d/1Ekh0M_XQqozxVFgxRtw55YbtiglCNzr1/view"><b>20261223-1</b><span>還有 5 處紅字括號待確認的那一版</span></a>
-<a class="go" href="https://drive.google.com/file/d/1sQogdC5HiT0T5znzfVkyUsnyanVdI9R7/view"><b>20261215-6</b><span>內容和 20261223-1 相同，只差版次</span></a>
-<a class="go" href="https://drive.google.com/file/d/1j2ds-nnbqIphB80mBNGBmLdmB__hi5Zx/view"><b>20261215-5</b><span>附錄一第九節加「□ 我已年滿 18 歲」</span></a>
-<a class="go" href="https://drive.google.com/file/d/1lGpp5aXQQz-SOqLgTw-dDaUy7zyllAYQ/view"><b>20261215-4</b><span>書目整理成一份、放在參考文獻標題下</span></a>
-<a class="go" href="https://drive.google.com/file/d/1-onhxi5Sp5sKKNszfNt6Xh6QqICJzT4o/view"><b>20261215-3（你 12/17 調好的那份）</b><span>第 8 句改案例說法、研究限制加一人編碼句</span></a>
-<a class="go" href="https://drive.google.com/file/d/115USslN78Qq-b7KlFyXwxZWwCVPtP8Cu/view"><b>20261215-1</b><span>新加 7 篇中文文獻的第一版</span></a>
-<a class="go" href="https://drive.google.com/file/d/1aMg6B9uFXBaGJ4cYaAgZVjxreRXqHGU6/view"><b>20261212-4</b><span>受試者 24 位＋新加 4 篇</span></a>
-</details>
-</details>
-
-<details class="pack">
-<summary><span class="ic">📚</span><span class="t"><b>文獻</b><span>33 篇總包、18 篇對照與匯入、遺珠評估、140 篇總表</span></span><span class="n">14 項</span></summary>
-<div class="grp">現行：29 篇總包（12/15）</div>
-<a class="go key" href="https://drive.google.com/drive/folders/1V4TBPmE1r4lQ-wDNl0QNd6fBsMXBRRJb"><b>論文 33 篇文獻總包（雲端資料夾；12/29 加 4 篇）</b><span>一篇一個資料夾：原文、中英對照、研讀摘要；先開「00 總目錄」</span></a>
-<a class="go" href="https://drive.google.com/file/d/18zUzoFVNYBVhqtYsFG6p12CjARKfFX4V/view"><b>33 篇總目錄（Word，12/29）</b><span>每篇講什麼；第 30～33 篇是 12/29 新增</span></a>
-<a class="go" href="https://drive.google.com/file/d/1r33m4cGC0RpN_UBwQOo3khBvwkVXUW6i/view"><b>33 篇文獻一頁重點（Word，12/29，研究者版）</b><span>一篇一頁：原文篇名、作者、三個重點、對本研究的幫助、引用在哪一節、口試可以怎麼說</span></a>
-<a class="go" href="https://drive.google.com/file/d/1xEZANiyVCHNLpdrvMzeNH9ZFhGJYjRL-/view"><b>33 篇文獻詳細版（Word，12/30，研究者版）</b><span>每篇兩到三頁：要提取進論文的內容（對到論文哪一節、論文現在怎麼寫）、必須放進論文的理由、回原文核對結果</span></a>
-<a class="go" href="https://drive.google.com/file/d/1M1rg43eNrLCTnLGSByztj9KPsMQ25tza/view"><b>論文引用逐句回原文核對結果（Word，12/30，研究者版）</b><span>232 處引用逐處回原文核對：218 處相符、14 處有出入（12/30 已全部改入論文 20261230-1，第二節列出每一處改成什麼）、研讀摘要漏收的內容（已補回 5 篇研讀摘要）、書目與標錯檔案的處理結果</span></a>
-<a class="go" href="https://drive.google.com/file/d/1GdZjYSvINV0axGBT1iEvkWOZYBO9j-TK/view"><b>33 篇文獻明細清冊（Word，12/30，研究者版）</b><span>篇名、全部作者、年份、DOI、手上版本狀態、書目查核結果、需要另外找全文的清單</span></a>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1lju799_QqodYl_y74Fk3qLS2f4a2sz2E/view"><b>擴充完成清單（PDF）</b><span>完成哪幾篇</span></a><a class="go" href="https://drive.google.com/file/d/1ktV9ZMVZDShEL3V6rhVY5YJCKSPrOv6x/view"><b>擴充完成清單（Word）</b><span>可編輯版</span></a></div>
-<div class="grp">第二章整合用</div>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1rekBwX_nmEbij6RylIPt19Uzewuu46WX/view"><b>18 篇文獻對照表（PDF，17 頁）</b><span>逐篇對照＋綜合討論草稿</span></a><a class="go" href="https://drive.google.com/file/d/1FFTreV5F25vCbkpt13JqXEbr7rddMO8U/view"><b>18 篇文獻對照表（Word）</b><span>可編輯版</span></a></div>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1Rbu7UzrU0tXTGtDlrx4es0lEuy3SfZV0/view"><b>遺珠 5 篇評估（PDF，10 頁）</b><span>18 篇不剔除、加入 5 篇</span></a><a class="go" href="https://drive.google.com/file/d/12ocB3HKJOrBIc-rIpix_Zthr93vJCtP6/view"><b>遺珠評估（Word）</b><span>可編輯版</span></a></div>
-<div class="grp">文獻管理軟體匯入（12/11）</div>
-<a class="go" href="https://drive.google.com/drive/folders/1WaJ11yPJR_YCaph2sMyxeNGLzzUA8Jyv"><b>18 篇匯入包（雲端資料夾）</b><span>匯入檔＋18 篇原文＋匯入說明</span></a>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1Dj3wG2YNyzw-FywICEeUUGX0AGeZHvTV/view"><b>18 篇書目匯入檔</b><span>版次 20261211-1</span></a><a class="go" href="../m07-1212/refs/?k=145"><b>18 篇參考文獻（教授版頁面）</b><span>老師看到的樣子</span></a></div>
-<div class="grp">要查時再點</div>
-<a class="go" href="../all-papers/?k=145"><b>全文獻對照表（140 篇）</b><span>最上方為本研究採用 33 篇索引；DOI、內容概述、跟論文的關係；可只看採用的 33 篇、第二章引用或必讀</span></a>
-<a class="go" href="https://drive.google.com/file/d/10bQ7pO0Shz8Ko17PeNzT4551wOYi8fMZ/view"><b>文獻總表 1223-2（雲端）</b><span>140 篇，和網頁全文獻對照表同一份；舊版 <span style="display:inline">1209</span> 在下一行</span></a><a class="go" style="opacity:.75" href="https://drive.google.com/file/d/1uoD2hnBdE-0gstPT00y_hqhlXYWT2OUb/view"><b>文獻總表 1209（已標舊版勿看）</b><span>133 篇，少 B49、B51–B56</span></a>
-</details>
-
-<details class="pack">
-<summary><span class="ic">🧪</span><span class="t"><b>平台與資料</b><span>測試平台、答案鍵覆核、平台規格、法規清單、官方問答</span></span><span class="n">8 項</span></summary>
-<a class="go key" data-v1trial="1" href="https://happened-settle-pie-complications.trycloudflare.com/v1/?t=GqoNwnfVuFP4G1eaHqHE2T162-Hex44oAOoM9rIYwgg"><b>測試平台（meeting 同學試測用，12/11）</b><span>兩張卡各用一種查找方式，再回答 5 題；不列入研究資料</span></a>
-<div class="pair"><a class="go key" href="https://drive.google.com/file/d/1grWrr8fKx5ziA0qu0dLVNuLYZNr6cvPz/view"><b>答案鍵覆核對照表（PDF，7 頁）</b><span>給 P 同仁覆核 6 題；列出和 11/27 凍結版的差異</span></a><a class="go" href="https://drive.google.com/file/d/1NgMd0dgSj9uJVdMSxLHok1QKJ5UNaUSM/view"><b>答案鍵覆核對照表（Word）</b><span>可編輯版</span></a></div>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1K5GvT4mbd_TG4dpGWu4seIViyD2tgzKr/view"><b>平台施測版規格（PDF，34 頁，20261223-3）</b><span>轉正後版本：正式資料夾、18 歲勾選與作廢按鈕截圖</span></a><a class="go" href="https://drive.google.com/file/d/11190hjfIVGac8fd8Rvkyh7yiyStpp9sJ/view"><b>平台施測版規格（Word）</b><span>可編輯版</span></a></div>
-<details class="old"><summary>舊版規格（對照用）</summary><div class="pair"><a class="go" href="https://drive.google.com/file/d/1bTKnc-kvP5yyy6CXRRtQAVoVNUjKpfVH/view"><b>規格 20261211-1（PDF）</b><span>已標舊版勿看</span></a><a class="go" href="https://drive.google.com/file/d/1IdCcLyI6UxxWwWsvrBXQsH_GxQfFOtjr/view"><b>規格 20261211-1（Word）</b><span>已標舊版勿看</span></a></div></details>
-<a class="go" href="https://drive.google.com/file/d/1VhF2MsyOr-lAfA0Bf1nC8wKDd751BJh2/view"><b>法規清單（11/22）</b><span>平台用的正式法規段落；凍結答案時對照</span></a>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1XjSWraafZ7RgYSj0jXCGXaKC7UonY5YM/view"><b>官方問答 144 題（PDF）</b><span>查正式說法時對照</span></a><a class="go" href="https://drive.google.com/file/d/1XUg-Y7FIS-YS2haDLk1VbtoAuwq5ewvE/view"><b>官方問答 144 題（Word）</b><span>可編輯版</span></a></div>
-</details>
-
-<details class="pack">
-<summary><span class="ic">🗓</span><span class="t"><b>Meeting</b><span>這次 1/2（六）晚上 7 點 Meeting 八（12/26 未開）、上次 12/12 Meeting 七</span></span><span class="n">13 項</span></summary>
-<div class="grp">本次：2027/3/6（六）內部口試</div>
-<a class="go key" href="../oral-prep/?k=145"><b>3/6（六）內部口試準備</b><span>口試簡報（PDF＋PowerPoint）、準備度盤點、委員可能提問（12/29）</span></a>
-<div class="grp">下次會議：2027/1/2（六）晚上 7 點 Meeting 八（12/26 未開，沿用同一入口）</div>
-<div class="pair"><a class="go key" href="../m08-1219/?k=145&amp;v=1212b"><b>Meeting 八入口</b><span>論文、平台、文獻、修訂、檔案</span></a><a class="go key" href="../m08-1219/todo/?k=145&amp;v=1212"><b>Meeting 八總待辦</b><span>紅框 4 件最重要</span></a></div>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1zNOtdCdDfHWzN11bKko1VQhoi8q98d4t/view"><b>總待辦（Word）</b><span>可編輯版</span></a><a class="go" href="https://drive.google.com/file/d/1ITvOmQUW3Hsmtih0xBgbEg05Z5GL2kMg/view"><b>總待辦（PDF）</b><span>手機看</span></a></div>
-<a class="go" href="https://drive.google.com/drive/folders/1rjoLx7kwnMPsjfWkhiuzuO-ZrDJ4L9Vc"><b>雲端 meeting-08 資料夾</b><span>這次開會的所有檔案</span></a>
-<a class="go" href="../m08-1219/progress/"><b>12/12 老師建議處理情況</b><span>第二章文獻整合、研究方法、參考論文與文獻管理軟體</span></a>
-<div class="grp">上次：12/12 Meeting 七</div>
-<a class="go" href="../m07-1212/?v=1211"><b>Meeting 七｜教授入口</b><span>老師看過的頁面</span></a>
-<a class="go" href="../m07-1212/todo/?k=145"><b>12/12 老師建議（原始紀錄）</b><span>含文獻管理軟體書籍章節完整步驟</span></a>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1Au9NgHiSRWlVaJiS-ocPwZur3eLZZwk5/view"><b>老師建議（Word）</b><span>可編輯版</span></a><a class="go" href="https://drive.google.com/file/d/1aS7of-2U9B3FRKmzHmZxSjUnxPtRLy03/view"><b>老師建議（PDF）</b><span>手機看</span></a></div>
-<div class="pair"><a class="go" href="https://drive.google.com/file/d/1WWTZY1usAPKI0Ie9K2TpPvEt_c8_Erbq/view"><b>進度報告（PDF，7 頁）</b><span>教授版</span></a><a class="go" href="https://drive.google.com/file/d/1GvKfTN91CkDXBNohFM3bcs2ilmb81ap-/view"><b>進度報告（Word）</b><span>可編輯版</span></a></div>
-<a class="go" href="../m07-1212/graph/?k=145"><b>研究關聯圖</b><span>按研究問題點開文獻與交辦</span></a>
-</details>
-
-<a class="arch" href="archive/?k=145">📦 第 3 層｜歸檔：舊的 meeting、研讀包、歷史資料 ›</a>
-
-<details class="tip" style="margin-top:18px"><summary><b>把這頁放到手機桌面</b>（點開看做法）</summary>用 Safari 打開這頁 → 按下方「分享」方塊 → 選「加入主畫面」。之後點桌面圖示就到這裡。</details>
-
-<div class="how"><b>這頁怎麼整理的</b>：分三層，第 1 層是今天要用的，第 2 層是要用時才點開的，第 3 層是封存，這是照雷蒙課程記憶系統的分層做法。第 2 層照「用途」分成四個包（論文本體、文獻、平台與資料、Meeting），每包裡先放現行的，舊版收在包內最下面，這是參考 PARA 分類法（進行中的專案、長期維護的領域、參考資源、封存）。<br>維護規則：新東西放進對的包；換版時舊的移到包內「舊版」或第 3 層；連結一律不刪。</div>
-<footer><a href="../../?k=145">回研讀庫</a></footer>
-</main></body>
+<script>
+(function(){
+var now=new Date(),d0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+function days(y,m,d){return Math.max(0,Math.ceil((new Date(y,m-1,d)-d0)/864e5))}
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function $(id){return document.getElementById(id)}
+var boxes=[].slice.call(document.querySelectorAll('.todo input'));
+function drawTop(){
+ var left=boxes.filter(function(b){return !b.checked}).length,dor=days(2027,3,6);
+ $('sub').textContent='今天 '+(now.getMonth()+1)+'/'+now.getDate()+'｜還有 '+left+' 件事輪到你｜最後更新 12/31';
+ $('dm').textContent=days(2027,1,2);$('dor').textContent=dor;$('roadn').textContent='還有 '+dor+' 天';
+ var s=new Date(2026,11,12),e=new Date(2027,2,6),pct=Math.min(100,Math.max(0,(d0-s)/(e-s)*100));
+ $('bar').style.width=pct+'%';$('me').style.left=pct+'%';$('me').textContent='今天 '+(now.getMonth()+1)+'/'+now.getDate();
+ $('tn').textContent=(boxes.length-left)+' / '+boxes.length;
+}
+boxes.forEach(function(b){b.checked=store.get('tp-'+b.id)==='1';b.addEventListener('change',function(){store.set('tp-'+b.id,b.checked?'1':'0');drawTop()})});
+$('q').addEventListener('input',function(ev){
+ var q=ev.target.value.trim().toLowerCase();
+ [].forEach.call(document.querySelectorAll('.pack'),function(p){
+  var n=0;
+  [].forEach.call(p.querySelectorAll('.row'),function(r){var ok=!q||r.textContent.toLowerCase().indexOf(q)>=0;r.hidden=!ok;if(ok&&!r.closest('details'))n++});
+  [].forEach.call(p.querySelectorAll('details.old'),function(d){var m=d.querySelectorAll('.row:not([hidden])').length;d.hidden=!!q&&!m;if(q&&m){d.open=true;n+=m}});
+  [].forEach.call(p.querySelectorAll('.grp'),function(g){g.hidden=!!q});
+  p.querySelector('.none').hidden=n>0;
+ });
+});
+drawTop();
+})();
+</script>
+</body>
 </html>
