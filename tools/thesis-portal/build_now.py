@@ -8,7 +8,7 @@ css = design.split('<style>')[1].split('</style>')[0]
 D = lambda i: f'https://drive.google.com/file/d/{i}/view'
 F = lambda i: f'https://drive.google.com/drive/folders/{i}'
 TEST = 'https://happened-settle-pie-complications.trycloudflare.com/v1/?t=GqoNwnfVuFP4G1eaHqHE2T162-Hex44oAOoM9rIYwgg'
-THESIS = D('1IEEPsyoTZmFMQC8bPykz29ALus6DmZzQ'); VERIFY = D('1M1rg43eNrLCTnLGSByztj9KPsMQ25tza'); INV = D('1GdZjYSvINV0axGBT1iEvkWOZYBO9j-TK')
+THESIS = D('1-9gBek1Z_0xz9nlUU6lnaH1UK7IPm4ZC'); VERIFY = D('1M1rg43eNrLCTnLGSByztj9KPsMQ25tza'); INV = D('1GdZjYSvINV0axGBT1iEvkWOZYBO9j-TK')
 M08 = '../m08-1219/?k=145&v=1212b'; ORAL = '../oral-prep/?k=145'; ARCH = 'archive/?k=145'
 IC = {'W': '📘', 'P': '📕', '網': '🌐', '夾': '📁', '表': '📊', '舊': '🗂'}
 e = lambda s: html.escape(s, quote=True)
@@ -17,14 +17,15 @@ e = lambda s: html.escape(s, quote=True)
 def R(k, t, d, h, key=0, al=None, ah=None): return (k, t, d, h, key, al, ah)
 PACKS = [
  ('論文本體', 'var(--teal)', [
-  R('W', '論文全文 最新版', 'Word，20261231-1，追蹤修訂。12/31 依受試者預演改：開始頁說明、問題卡、正式 4 張卡不寫「同仁」；含 12/30 的 14 處與 12/29 的 54 項。引文還沒補齊，先不要給老師', THESIS, 1),
+  R('W', '論文全文 最新版', 'Word，20261231-2，追蹤修訂。12/31 改：問題卡與開始頁說明、附錄三日期、3.9 生成式 AI 使用揭露（紅字待你確認）、附錄與參考文獻頁首頁碼；含 12/30 的 14 處與 12/29 的 54 項。引文還沒補齊，先不要給老師', THESIS, 1),
   R('P', '20261229-1 改了哪裡', 'PDF，顯示刪除線，106 頁。上一版 12/29 的 54 項修改；不含 12/30 的 14 處', D('12-P-yJXypOJDOL6wPyBpvRlXksATHFyt')),
   R('W', '論文全文 教授版', 'Word，20261223-7，寄給老師用', D('18sMuK0u5BQs3jd--s3uodS81Shah8V9n')),
   R('網', '論文檔案目錄（只列現行版）', '找任何檔案先來這裡；每份一個編號', '../files/?k=145', 1),
   R('W', '藍字待確認清單', '59 條，20261211-1。每一處藍字的頁碼與原因，看完改黑字用', D('1puT83q1OPzHu4NHe0_a5h3JoXCxKyDu9')),
   R('P', '智揚老師 Word 排版八章實作手冊', 'PDF，34 頁，照老師 1–8 節整理', D('1pAFpywrpxtMkYR2hpoI7gLLl8a1jmODr')),
   R('W', '論文第二版修改清單', '20 處＋建議；逐處接受或拒絕追蹤修訂時對照', D('1M2kqfRjF9ZlKDy1gIctBq5GtmYcz7Zif')),
-  ('old', '舊版論文 13 份（對照用，都已標舊版勿看）', [
+  ('old', '舊版論文 14 份（對照用，都已標舊版勿看）', [
+   R('舊', '20261231-1', '問題卡、開始頁說明、正式 4 張卡不寫同仁（已併入 20261231-2）', D('1IEEPsyoTZmFMQC8bPykz29ALus6DmZzQ')),
    R('舊', '20261230-1', '12/30 改 14 處引用用語與頁碼（已併入 20261231-1）', D('1kQDQpb4rJccfZgpsN98m9OBJ1EWEBL0P')),
    R('舊', '20261223-6', '答案鍵凍結、3.2.5 改「以同仁或雇主為提問者」', D('1jRhmKLW_kueTIofBjRDPos1C8s2i7jp7')),
    R('舊', '20261223-5', '附錄三 FAQ-11 依編修同仁覆核修字', D('1f9lei0SFzgomCwTjDEuDowEKfoYE6EZq')),
@@ -84,7 +85,7 @@ PACKS = [
    R('舊', '規格 20261211-1', 'PDF', D('1bTKnc-kvP5yyy6CXRRtQAVoVNUjKpfVH'), 0, 'Word', D('1IdCcLyI6UxxWwWsvrBXQsH_GxQfFOtjr'))])]),
 ]
 TODO = [
- ('t1', '用 Word 逐處看 20261231-1 的追蹤修訂（12/31 的問題卡與開始頁說明＋12/30 的 14 處＋12/29 的 54 項）', THESIS, '開論文'),
+ ('t1', '用 Word 逐處看 20261231-2 的追蹤修訂（12/31 兩輪＋12/30 的 14 處＋12/29 的 54 項），3.9 紅字確認 AI 工具與用途', THESIS, '開論文'),
  ('t2', '對著核對結果清單第二節，決定每一處接受或拒絕', VERIFY, '開清單'),
  ('t3', '文獻軟體改 3 筆書目（Hennink 與 Kaiser、Hertzum、林思妤），Furnas 重新匯入', INV, '看清冊'),
  ('t4', '1/2（六）晚上 7 點 Meeting 八：請老師確認新題目', M08, '會議入口')]
@@ -147,8 +148,8 @@ page = f"""<!doctype html>
     <section class="next" id="today">
       {big}
       <span class="eyebrow">現在輪到你</span>
-      <h2>用 Word 逐處看 20261231-1 的追蹤修訂</h2>
-      <p>12/31 改問題卡與開始頁說明，加上 12/30 的 14 處與 12/29 的 54 項。引文還沒補齊，先不要給老師。</p>
+      <h2>用 Word 逐處看 20261231-2 的追蹤修訂</h2>
+      <p>12/31 改問題卡、開始頁說明、附錄日期、生成式 AI 揭露與頁首頁碼，加上 12/30 的 14 處與 12/29 的 54 項。引文還沒補齊，先不要給老師。</p>
       <a class="btn" href="{e(THESIS)}" target="_blank" rel="noopener">開論文全文 →</a>
       <div class="steps">{steps_html}</div>
     </section>
@@ -160,7 +161,7 @@ page = f"""<!doctype html>
       <h3>到 3/6 內部口試的路<small id="roadn"></small></h3>
       <div class="track"><i id="bar" style="width:23%"></i><span class="me" id="me" style="left:23%">今天</span></div>
       <ol><li style="--c:var(--teal)"><span class="d">12/12</span><b>Meeting 七</b><span>老師建議已逐項處理</span></li>
-      <li class="now" style="--c:var(--teal)"><span class="d">12/31</span><b>論文 20261231-1</b><span>等你看追蹤修訂</span></li>
+      <li class="now" style="--c:var(--teal)"><span class="d">12/31</span><b>論文 20261231-2</b><span>等你看追蹤修訂</span></li>
       <li style="--c:var(--orange)"><span class="d">1/2（六）19:00</span><b>Meeting 八</b><span>請老師確認新題目</span></li>
       <li style="--c:var(--pink)"><span class="d">3/6（六）</span><b>內部口試</b><span>簡報第一版已有</span></li></ol>
     </section>
