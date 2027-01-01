@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP70 課堂筆記｜FigureLabs：從論文文字到可編輯的學術圖表</title><meta name="description" content="生成式 AI 應用電台 EP70（黃晨，2026/12/31 直播）。介紹專做學術圖的 FigureLabs：註冊與點數怎麼算、用 MCP 接到 ChatGPT 與 Claude、插圖／影片／流程圖／資料圖四種模式、配色與模型與風格與尺寸四個設定、請 ChatGPT 先寫製圖提示詞、研究架構圖與無人機構造圖兩個實作、匯出 PNG／JPG／PPTX／SVG 的差別與 PowerPoint 逐字修改、畫布編輯工具、範本、草圖生圖與參考生圖、資料圖與影片的限制，再補上簡報裡的提示詞六要素、投稿查核與 AI 使用聲明，最後整理用在論文圖上可以怎麼做。依錄影 42 分 9 秒、62 張關鍵畫面＋487 段逐字稿＋25 頁簡報整理。">
+<style>
+:root{
+  --paper:#F7F6F3; --card:#ffffff; --ink:#191919; --ink2:#5f5f5f; --ink3:#9B9B9B;
+  --line:#E7E6E3; --line2:#DBD9D5; --accent:#2f6f62; --accent2:color-mix(in srgb,var(--accent) 55%,#fff); --code:#F4F3F0;
+  --maxw:1080px;
+  --cyan:#2f7d92; --blue:#3b6bb0; --purple:#5645D4; --pink:#b25269; --green:#3f8560; --orange:#bf6a1e; --amber:#9c7b23; --teal:#0d8f80; --rose:#b5476a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:0 22px;min-height:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.topbar b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.topbar .right{margin-left:auto;display:flex;gap:8px}
+.topbar a.btn{font-size:13px;text-decoration:none;border:1px solid var(--line2)!important;border-radius:8px;padding:7px 13px;color:var(--ink2);background:#fff;white-space:nowrap;font-weight:500;transition:.15s}
+.topbar a.btn:hover{border-color:var(--ink3)!important;color:var(--ink)}
+.hero{max-width:var(--maxw);margin:0 auto;padding:46px 24px 8px;text-align:center}
+.hero .ep{display:inline-block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 28%,#fff);border-radius:999px;padding:5px 14px;background:color-mix(in srgb,var(--accent) 8%,#fff);margin-bottom:18px;font-weight:600}
+.hero h1{font-size:clamp(26px,4.4vw,42px);font-weight:800;line-height:1.14;letter-spacing:-.025em;color:var(--ink)}
+.hero h1 span{background:none!important;-webkit-text-fill-color:var(--accent);color:var(--accent)}
+.hero .lead{margin:16px auto 0;max-width:760px;font-size:16px;color:var(--ink2);line-height:1.7}
+.hero .lead b,.hero h1 b{color:var(--ink);font-weight:600}
+.hero .meta{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:20px;font-size:12.5px;color:var(--ink2)}
+.hero .meta span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px}
+.layout{max-width:var(--maxw);margin:26px auto 0;padding:0 24px;display:grid;grid-template-columns:230px 1fr;gap:32px;align-items:start}
+nav.toc{position:sticky;top:72px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 12px;font-size:13.5px;max-height:calc(100vh - 90px);overflow-y:auto}
+nav.toc .t{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;font-weight:600}
+nav.toc a{display:block;color:var(--ink2);text-decoration:none;padding:6px 10px;border-radius:7px;border-left:none;font-size:13px}
+nav.toc a:hover{background:var(--paper);color:var(--accent)}
+article{min-width:0}
+section.chapter{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:20px;scroll-margin-top:70px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.1em;font-weight:700;color:#fff;border-radius:999px;padding:5px 13px;margin-bottom:14px;text-transform:uppercase}
+h2.ct{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:4px;color:var(--ink)}
+p.cd{color:var(--ink2);font-size:14px;margin-bottom:8px}
+h3{font-size:17px;font-weight:700;margin:28px 0 10px;padding-left:12px;border-left:3px solid var(--accent);color:var(--ink)}
+h4{font-size:15px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+p{font-size:14.5px;color:var(--ink2)}
+p b,li b{color:var(--ink);font-weight:600}
+ul.pt{list-style:none;margin:8px 0}
+ul.pt li{position:relative;padding:5px 0 5px 22px;font-size:14.5px;color:var(--ink2)}
+ul.pt li::before{content:"";position:absolute;left:3px;top:11px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+ol.st{margin:8px 0 8px 4px;counter-reset:n;list-style:none}
+ol.st li{counter-increment:n;position:relative;padding:6px 0 6px 34px;font-size:14.5px;color:var(--ink2)}
+ol.st li::before{content:counter(n);position:absolute;left:0;top:6px;width:23px;height:23px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.note{display:flex;gap:10px;border-radius:10px;padding:12px 15px;font-size:13.5px;margin:12px 0;line-height:1.8;border:1px solid var(--line);background:var(--paper);color:var(--ink2)}
+.note.gold{background:#FBF7EC;border-color:#EFE3C4;color:#7a5b12}
+.note.blue{background:#EEF4FB;border-color:#CFE0F1;color:#1d5e8f}
+.note.green{background:#EDF7F1;border-color:#CBE6D5;color:#166a4c}
+.note.steel{background:#EEF2F5;border-color:#D2DFE7;color:#255066}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+th{background:var(--paper);padding:9px 12px;text-align:left;font-size:12.5px;border:1px solid var(--line);color:var(--ink);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);color:var(--ink2);vertical-align:top}
+.twrap{overflow-x:auto;border-radius:10px}
+.code{position:relative;background:var(--code);border:1px solid var(--line2);border-radius:10px;padding:13px 15px;margin:10px 0;font-size:13px;line-height:1.75;color:var(--ink);white-space:pre-wrap;font-family:"Cascadia Code",Consolas,monospace;overflow-x:auto}
+.svgwrap,.diagram{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.svgwrap svg,.diagram svg{display:block;width:100%;height:auto}
+.svgwrap .cap,.svgwrap figcaption,.diagram figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+figure.shot{margin:16px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+figure.shot img{display:block;width:100%;height:auto}
+figure.shot figcaption{font-size:12.5px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--line);background:var(--paper);line-height:1.7}
+.shotgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.shotgrid figure.shot{margin:0}
+.golden{background:color-mix(in srgb,var(--accent) 6%,#fff);border:1px solid color-mix(in srgb,var(--accent) 22%,#fff);border-radius:12px;padding:16px 20px;margin:16px 0}
+.golden .q{font-size:16px;font-weight:700;color:var(--accent);letter-spacing:-.01em}
+.golden .a{font-size:13px;color:var(--ink2);margin-top:4px}
+footer{max-width:var(--maxw);margin:20px auto 0;padding:30px 24px 50px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.9;border-top:1px solid var(--line)}
+footer a{color:var(--ink2)}
+@media (max-width:900px){ .layout{grid-template-columns:1fr} nav.toc{position:static;max-height:none} section.chapter{padding:22px 18px} .shotgrid{grid-template-columns:1fr} }
+@media print{ .topbar,nav.toc{display:none} .layout{grid-template-columns:1fr} body{background:#fff} }
+</style></head>
+<body>
+<div class="topbar"><a class="btn" href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio" style="border-color:#c5dcd6" onclick="if(history.length>1){history.back();return false}">← 回直播筆記</a><b>📝 EP70 課堂筆記</b><div class="right"><a class="btn" href="ep70-ai-skills.html">🗺️ 互動技能地圖</a></div></div>
+<header class="hero"><span class="ep">生成式 AI 應用電台 · EP70 · FigureLabs：從論文文字到可編輯的學術圖表</span><h1>把研究文字變成學術圖，重點不在生成，在<span>匯出後每個字都還能改</span></h1>
+<p class="lead">老師用今年最後一場直播介紹 <b>FigureLabs</b>：一個專門做學術圖表的網站，可以挑不同的繪圖模型，最後的輸出邏輯已經設定成學術用途。<br>主線走一遍完整流程：<b>註冊與點數</b> → 用 <b>MCP</b> 接到 ChatGPT、Claude → <b>插圖、影片、流程圖、資料圖</b>四種模式 → 配色、模型、風格、尺寸四個設定 → 請 ChatGPT 先寫製圖提示詞 → 生成後在畫布上改 → 匯出 <b>PNG、JPG、PPTX、SVG</b>，在 PowerPoint 裡逐字修改。老師也講了哪些圖不值得花點數、資料圖與影片的限制。<br>本頁依<b>錄影 42 分 9 秒、62 張關鍵畫面、487 段逐字稿與 25 頁課程簡報</b>整理，重點段落附影片時間戳。</p>
+<div class="meta"><span>📅 2026/12/31（四）上午直播</span><span>👤 講師：黃晨（生成式 AI 應用電台）</span><span>⏱️ 全長 42 分 9 秒（單段錄影）</span><span>🧩 主題：學術繪圖 × MCP 連接 × 可編輯匯出</span><span>🔰 小白友善</span></div></header>
+<div class="layout"><nav class="toc"><div class="t">目 錄</div><a href="#sec-info">0. 課程資訊與教材</a><a href="#sec-overview">1. 一張圖看懂這堂</a><a href="#sec-what">2. FigureLabs 是什麼：把各家繪圖模型收進一個學術繪圖平台</a><a href="#sec-signup">3. 先註冊，再弄懂點數：哪些動作會扣、免費與付費差在哪</a><a href="#sec-mcp">4. 接到常用的 AI：ChatGPT 一鍵連線，Claude 自己加連接器</a><a href="#sec-modes">5. 四種模式與輸入區：每顆按鈕在做什麼</a><a href="#sec-framework">6. 實作一：研究架構圖畫得出來，但老師說別把點數花在這</a><a href="#sec-settings">7. 生成前的四個設定：配色、模型、風格、尺寸</a><a href="#sec-prompt">8. 不會下指令：請 ChatGPT 只寫製圖提示詞，先不要畫</a><a href="#sec-drone">9. 實作二：無人機構造圖，從 ChatGPT 下指令到畫布上的成品</a><a href="#sec-export">10. 匯出才是重點：PNG、JPG、PPTX、SVG 到底差在哪</a><a href="#sec-tools">11. 畫布上的編輯工具：改字、重繪、消除、升解析度、拆圖層</a><a href="#sec-templates">12. 要放進內文的圖：流程圖、架構圖、循環圖、時間序列都有範本</a><a href="#sec-sketch">13. 手上已經有圖：草圖生圖與參考生圖</a><a href="#sec-plot">14. 資料圖：設定很完整，但這次沒給資料所以沒畫出來</a><a href="#sec-model">15. 字不好看不是解析度的問題，是模型的問題</a><a href="#sec-video">16. 影片：做得出來，但是最耗點數的功能</a><a href="#sec-account">17. 帳號選單裡的其他東西：作者計畫、邀請、API 與聯繫</a><a href="#sec-slides1">18. 簡報補課一：提示詞六要素與只改一個錯誤</a><a href="#sec-slides2">19. 簡報補課二：投稿前的查核、AI 使用聲明與版本紀錄</a><a href="#sec-thesis">20. 用在論文上可以怎麼做</a><a href="#sec-recap">21. 這堂課真正在教的事</a><a href="#sec-quotes">22. 老師金句</a><a href="#sec-src">23. 資料來源與整理說明</a></nav><article>
+
+
+<section class="chapter" id="sec-info"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--accent))">COURSE INFO</span><h2 class="ct">0. 課程資訊與教材</h2>
+<div class="twrap"><table><tr><th style="width:110px">課程名稱</th><td>EP70｜FigureLabs：從論文文字到可編輯的學術圖表</td></tr><tr><th>直播日期</th><td>2026/12/31（四）上午，線上直播，單段錄影 42 分 9 秒。</td></tr><tr><th>講師</th><td>黃晨（生成式 AI 應用電台）</td></tr><tr><th>本堂主題</th><td>用 FigureLabs 把文字、草圖或參考圖變成學術圖，並匯出成可以在 PowerPoint 逐字修改的檔案；同時示範怎麼從 ChatGPT、Claude 透過 MCP 呼叫它。</td></tr><tr><th>示範題材</th><td>計畫行為理論（TPB）套用在綠色消費的概念圖、生成式 AI 對學習成效的研究架構圖、四軸無人機構造圖、動物細胞結構圖、臺灣 12 月氣象資料圖、一支 AI Agent 概念短片。</td></tr><tr><th>要先準備</th><td>一個 Google 帳號（註冊 FigureLabs 用）；想從 AI 助理呼叫的話，再準備已登入的 ChatGPT 或 Claude；要改匯出的檔案需要 PowerPoint。</td></tr></table></div>
+<h3>🧰 這一頁用到的材料</h3>
+<div class="twrap"><table><tr><th>材料</th><th>在本頁怎麼用</th></tr><tr><td>直播錄影 42 分 9 秒</td><td>章節時間戳、操作順序與老師原話都以錄影為準。</td></tr><tr><td>課程簡報 25 頁</td><td>第 1 頁是整頁圖片的封面（課名、直播時間與主題：研究架構、研究方法、理論概念），第 2 到 25 頁是文字頁。直播只翻到封面與第 4 頁，其餘沒有逐頁講；第 18、19 章以重點摘要補課，不轉貼原投影片。</td></tr><tr><td>關鍵畫面 62 張</td><td>依畫面切換擷取，另外逐段補抓操作畫面，最後挑出 46 張裁成只剩工具內容區；投影片畫面一張都不收。</td></tr><tr><td>FigureLabs 官方網站與文件</td><td>2027/01/01 查核官方首頁、Docs、Publication Authorization 說明頁，用來核對功能的官方英文名稱；本頁標「官方文件」的句子來自這裡，不是課堂內容。</td></tr></table></div>
+<div class="note gold">🔒 <div>錄影是螢幕分享，畫面裡會出現會議室視訊格、聊天室、帳號名稱與信箱、書籤列、分頁與網址列、工作列、點數餘額與促銷橫幅。本頁截圖一律只裁出工具的內容區；帳號、點數餘額、每個動作的點數花費與促銷訊息用淺灰色塊遮蓋，所以圖上看到灰色方塊是刻意遮的，不是畫面壞掉。逐字稿裡的與會者稱呼也已隱去。</div></div>
+<div class="note steel">📖 <div>原始錄影與簡報教材版權屬原作者，簡報是給訂閱夥伴的材料。本頁只放整理後的筆記與裁切畫面，不提供原檔、不嵌入錄影、不放完整提示詞，也不放課堂上分享的贈點連結。方案價格與各動作的點數數字本頁一律不寫，請以官網 Pricing 頁為準。</div></div></section>
+
+
+<section class="chapter" id="sec-overview"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--accent))">OVERVIEW</span><h2 class="ct">1. 一張圖看懂這堂</h2>
+<figure class="svgwrap"><svg viewBox="0 0 760 330" role="img" aria-label="FigureLabs 的工作流程：先準備文字、草圖或參考圖，再選模式與四個設定，生成後在畫布上編輯，最後匯出。PNG 與 JPG 是不能改字的圖片，PPTX 與 SVG 是可以逐字修改的檔案。全程都要由研究者自己核對內容。">
+<rect x="14" y="18" width="170" height="150" rx="12" fill="#FBF7EC" stroke="#EFE3C4"/><text x="99" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#7a5b12">① 準備素材</text><text x="99" y="72" text-anchor="middle" font-size="12.5" fill="#5f5f5f">研究文字或方法段落</text><text x="99" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">手繪草圖</text><text x="99" y="116" text-anchor="middle" font-size="12.5" fill="#5f5f5f">參考圖</text><text x="99" y="138" text-anchor="middle" font-size="12.5" fill="#5f5f5f">CSV 或 Excel 資料</text>
+<text x="188" y="98" font-size="18" fill="#9B9B9B">→</text>
+<rect x="206" y="18" width="170" height="150" rx="12" fill="#EEF4FB" stroke="#CFE0F1"/><text x="291" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#1d5e8f">② 選模式與設定</text><text x="291" y="72" text-anchor="middle" font-size="12.5" fill="#5f5f5f">插圖、流程圖、資料圖</text><text x="291" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">配色、模型、風格、尺寸</text><text x="291" y="116" text-anchor="middle" font-size="12.5" fill="#5f5f5f">不會寫就請 ChatGPT</text><text x="291" y="138" text-anchor="middle" font-size="12.5" fill="#5f5f5f">先寫製圖提示詞</text>
+<text x="380" y="98" font-size="18" fill="#9B9B9B">→</text>
+<rect x="398" y="18" width="170" height="150" rx="12" fill="#EDF7F1" stroke="#CBE6D5"/><text x="483" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#166a4c">③ 生成後在畫布改</text><text x="483" y="72" text-anchor="middle" font-size="12.5" fill="#5f5f5f">文字編輯、區域重繪</text><text x="483" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">智慧消除、移除背景</text><text x="483" y="116" text-anchor="middle" font-size="12.5" fill="#5f5f5f">提升解析度到 8K</text><text x="483" y="138" text-anchor="middle" font-size="12.5" fill="#5f5f5f">圖層拆分、重新著色</text>
+<text x="572" y="98" font-size="18" fill="#9B9B9B">→</text>
+<rect x="590" y="18" width="156" height="150" rx="12" fill="#EEF2F5" stroke="#D2DFE7"/><text x="668" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#255066">④ 匯出</text><text x="668" y="72" text-anchor="middle" font-size="12.5" fill="#5f5f5f">PNG、JPG：圖片</text><text x="668" y="94" text-anchor="middle" font-size="12.5" fill="#5f5f5f">不能改字，不另扣點</text><text x="668" y="116" text-anchor="middle" font-size="12.5" fill="#5f5f5f">PPTX、SVG：可編輯</text><text x="668" y="138" text-anchor="middle" font-size="12.5" fill="#5f5f5f">要扣點</text>
+<rect x="14" y="192" width="732" height="120" rx="12" fill="#F4F3F0" stroke="#DBD9D5"/><text x="380" y="220" text-anchor="middle" font-size="14.5" font-weight="700" fill="#191919">三個入口都能叫它畫：FigureLabs 自己的工作區、ChatGPT、Claude（透過 MCP）</text><text x="380" y="246" text-anchor="middle" font-size="12.5" fill="#5f5f5f">從哪個入口畫都會扣 FigureLabs 的點數；請 ChatGPT 只寫提示詞、不畫圖，就不會扣。</text><text x="380" y="270" text-anchor="middle" font-size="12.5" fill="#5f5f5f">簡單的方框箭頭圖交給 Word 旁邊的 ChatGPT 畫；需要細節的示意圖才值得用 FigureLabs。</text><text x="380" y="294" text-anchor="middle" font-size="12.5" fill="#5f5f5f">每一步之後都要由研究者拿原文核對：步驟、標籤、箭頭方向有沒有被 AI 多加或畫錯。</text>
+</svg><figcaption>整堂課的流程：準備素材、選模式與設定、生成後在畫布上修、匯出。真正讓它跟一般 AI 繪圖不一樣的是第四步，匯出的 PPTX 在 PowerPoint 裡每個字、每個零件都還能動。</figcaption></figure>
+<div class="note blue">💡 <div>如果只記得一句話，記這句：<b>不是每張圖都值得用它畫。</b>老師自己就說，簡單的研究架構圖在 Word 裡請 ChatGPT 畫就好；FigureLabs 的點數要留給需要細節、需要可編輯檔的圖。</div></div></section>
+
+
+<section class="chapter" id="sec-what"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--blue))">00:00–02:40</span><h2 class="ct">2. FigureLabs 是什麼：把各家繪圖模型收進一個學術繪圖平台</h2>
+<p class="cd">老師開場先定位這個工具，再說今天會怎麼走。</p>
+<p>老師的說法是：現在 ChatGPT、Gemini 這些語言模型都有自己的繪圖模型，而 <b>FigureLabs</b> 比較像一個大型的整合平台，你可以挑自己想用的模型來畫，但它最後的輸出邏輯已經幫你設定好，就是<b>專門做學術圖表</b>。</p>
+<ul class="pt"><li><b>能畫什麼：</b>簡報要用的研究架構圖、剖面圖，或是不同領域（科學調查、細胞、生物）需要的輔助說明圖。</li><li><b>除了生成還有什麼：</b>圖的修正、調整、顏色與配比，這套工具都有比較完整的選擇。</li><li><b>今天的順序：</b>先做行政面的環境設定、點數與介紹，再講可以用在什麼情況。</li><li><b>付費態度：</b>老師說不用急著付費，先充分用過再決定。</li></ul>
+<figure class="shot"><img src="ep70-img/01-official-home.jpg" alt="FigureLabs 官方網站首頁，中央是標語與一個輸入框" loading="lazy"><figcaption>官方網站首頁（figurelabs.ai）。上方選單是 Products、Resources、Pricing，右上黑色按鈕是 Start for free，再右邊的 EN 可以切換語言；中央輸入框下面列了幾種常見圖型（Graphical Abstract、Signaling Pathway、PRISMA、Bar Plot）。下一步：按右上的 Start for free 進入註冊。圖右上的灰色塊是遮掉的促銷訊息。［03:12］</figcaption></figure>
+<div class="twrap"><table><tr><th style="width:150px">官方名稱（已查核）</th><th>內容</th></tr><tr><td>產品名稱</td><td>FigureLabs（F、L 大寫，中間不空格）。首頁標題寫 AI Scientific Figure Generator。</td></tr><tr><td>官方網站</td><td>www.figurelabs.ai；登入後的工作區網址是 chat.figurelabs.ai。</td></tr><tr><td>四種產品</td><td>Illustration（介面中文：插圖）、Academic Video（影片）、Flowchart（流程圖）、Plot（資料圖）。</td></tr><tr><td>五種生成方式</td><td>Text-to-Figure、Image-to-Figure、Reference-to-Figure、Enhance Figure、Data-to-Plot。</td></tr><tr><td>官方說的四步驟</td><td>INPUT、GENERATE、EDIT、EXPORT，和這堂課的順序一致。</td></tr></table></div>
+<div class="note steel">🔧 <div>上表是整理者 2027/01/01 到官方首頁與 Docs 查到的寫法，用來核對名稱，不是老師在課堂上唸的內容。逐字稿把 FigureLabs 辨識成好幾種拼法，本頁一律改回官方寫法。</div></div></section>
+
+
+<section class="chapter" id="sec-signup"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--teal))">02:40–07:00 · 39:00–39:40</span><h2 class="ct">3. 先註冊，再弄懂點數：哪些動作會扣、免費與付費差在哪</h2>
+<p class="cd">註冊本身很快，重點是要知道點數怎麼來、怎麼花。</p>
+<h3>註冊四步驟</h3>
+<ol class="st"><li>開官方網站。進來是英文介面不用怕，右上角可以切到<b>繁體中文</b>。</li><li>按 <b>Start for free</b>（免費開始）。</li><li>選你的 <b>Google 帳戶</b>登入。老師說這只是用 Google 帳號綁定這個工具，跟平常註冊 ChatGPT 一樣。</li><li>進到工作區，畫面問候語是「早安，研究者。」，右上角會看到目前的點數。註冊就會先拿到一筆基本點數。</li></ol>
+<figure class="shot"><img src="ep70-img/02-workspace-home.jpg" alt="FigureLabs 工作區首頁，中央是輸入框，上方有插圖、影片、流程圖、資料圖四個分頁" loading="lazy"><figcaption>登入後的工作區首頁。中央大框是輸入區，框上方四個分頁是四種模式；右上「在你的 Agent 中使用」是接到 ChatGPT、Claude 的入口（第 4 章），它右邊原本顯示點數餘額與帳號頭像，已用灰色塊遮蓋。下一步：想直接畫就在輸入框打字；想先接 AI 助理就按右上那顆。［04:20］</figcaption></figure>
+<h3>點數分成幾種</h3>
+<p>按右上角的點數，會展開一張小卡，列出目前方案與點數來源。</p>
+<figure class="shot"><img src="ep70-img/03-credit-types.jpg" alt="點數小卡，列出可用點數、贈送點數、方案點數、充值點數與每日免費點數" loading="lazy"><figcaption>點數小卡。最上面是目前方案（這個帳號是 Free）與「升級」鈕；「可用點數」底下拆成<b>贈送點數、方案點數、充值點數</b>三種來源；再下面是<b>每日免費點數</b>，註明「每天重置」；最底下的「查看使用情況」可以看扣點紀錄。數字欄已遮蓋。下一步：開始畫之前先看一眼這裡，確認今天還有多少可以用。［04:40］</figcaption></figure>
+<div class="twrap"><table><tr><th style="width:170px">這個動作</th><th style="width:120px">會不會扣點</th><th>出處</th></tr><tr><td>生成一張圖</td><td>會</td><td>老師口述，送出鈕旁也會顯示。</td></tr><tr><td>文字編輯後按「應用」</td><td>會</td><td>畫面上「應用」鈕旁有點數標示（第 6 章）。</td></tr><tr><td>提升解析度</td><td>會</td><td>老師口述，建議定稿後再做（第 11 章）。</td></tr><tr><td>匯出 PNG、JPG</td><td>不另外扣</td><td>老師口述，匯出選單這兩項旁邊沒有點數標示（第 10 章）。</td></tr><tr><td>匯出 PPTX、SVG</td><td>會，而且比生成多</td><td>老師口述，匯出選單這兩項旁邊有點數標示。</td></tr><tr><td>生成影片</td><td>會，全場最多</td><td>老師口述（第 16 章）。</td></tr><tr><td>從 ChatGPT、Claude 透過 MCP 叫它畫</td><td>會，一樣扣 FigureLabs 的點數</td><td>老師特別強調（第 4 章）。</td></tr><tr><td>請 ChatGPT 只寫製圖提示詞、不畫</td><td>不會</td><td>老師口述（第 8 章）。</td></tr></table></div>
+<h3>免費與付費，功能上差在哪</h3>
+<div class="twrap"><table><tr><th style="width:170px">項目</th><th>免費方案</th><th>付費方案</th></tr><tr><td>影片模型</td><td>課堂畫面：Seedance、HappyWan 等模型上鎖，顯示「升級方案後即可使用」。</td><td>可以選用。</td></tr><tr><td>可編輯的向量匯出（SVG、PPTX）</td><td>官方文件的方案比較表：不含。</td><td>含。老師示範匯出 PPTX 時用的是付費帳號。</td></tr><tr><td>內建向量畫布（Built-in Canvas）</td><td>官方文件：不含。</td><td>含。</td></tr><tr><td>出版授權證書（Publication Authorization）</td><td>官方文件：不含。</td><td>含，匯出時可以勾選附上證書。</td></tr><tr><td>圖片最高解析度</td><td>官方文件：較低。</td><td>依方案可到 4K 或 8K。</td></tr><tr><td>可選的繪圖模型</td><td>官方文件：只有基本模型。</td><td>依方案開放更多模型。</td></tr><tr><td>每日免費點數</td><td>有，每天重置。</td><td>數量依方案而定。</td></tr><tr><td>使用範圍</td><td>官方 FAQ：限非商業使用。</td><td>含商用與發表權利。</td></tr></table></div>
+<div class="note gold">⚠️ <div>上表標「官方文件」的列，是整理者 2027/01/01 查官方 Docs 的方案比較表與 FAQ，不是課堂內容。課堂上老師只說「匯出 PPTX、SVG 要扣點」，沒有說免費帳號能不能匯出；官方文件寫免費方案不含這一項。方案內容會變，動手前請自己到官網 Pricing 頁再看一次。</div></div>
+<h3>其他老師提到的事</h3>
+<ul class="pt"><li>這場直播有給聽眾的限量贈點活動，做法是先登入，再把主辦方給的連結貼到<b>同一個瀏覽器視窗</b>的網址列（老師強調是複製後貼上）。活動連結本頁不收。</li><li>每天都會有一筆免費點數回來，測完沒點數可以隔天再用。</li><li>匯出之後，畫面跳出一份使用者體驗問卷，寫著填完可以再拿到點數。</li><li>老師會把這場錄影提供給 FigureLabs，讓他們知道繁體中文社群怎麼使用。</li></ul>
+<div class="golden"><div class="q">「不用急著付費。我覺得大家體驗完再考慮要不要付費使用它。」</div><div class="a">［39:00］收尾時再講一次：每天都有免費點數，先把它用熟。</div></div></section>
+
+
+<section class="chapter" id="sec-mcp"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--amber))">07:00–14:30</span><h2 class="ct">4. 接到常用的 AI：ChatGPT 一鍵連線，Claude 自己加連接器</h2>
+<p class="cd">FigureLabs 可以當成外掛程式，接進你平常在用的 AI 助理。</p>
+<p>老師說這種外掛程式的接法叫 <b>MCP</b>。白話講：要用 ChatGPT 連它可以，要用 Claude 連它也可以，其他 AI Agent（老師點名 Codex、Muse）也都可以。入口在工作區右上角的「在你的 Agent 中使用」。</p>
+<figure class="shot"><img src="ep70-img/04-connect-agent.jpg" alt="連接到你的 Agent 小視窗，列出 ChatGPT、Claude 與其他 MCP Agent 三種接法" loading="lazy"><figcaption>按下「在你的 Agent 中使用」後的小視窗。三段分別是：<b>ChatGPT</b>（一顆「新增至 ChatGPT」按鈕）、<b>Claude</b>（一串 MCP 網址，右邊有複製鈕）、<b>其他 MCP Agent</b>（同一串網址）；右下「查看指南」會開官方教學。看網址結尾是 /mcp，老師說看到這個結尾就代表可以用 MCP 接。下一步：用 ChatGPT 就按黑色按鈕；用 Claude 就按複製鈕。［07:20］</figcaption></figure>
+<h3>接到 ChatGPT（最簡單）</h3>
+<ol class="st"><li>在上面的小視窗按<b>「新增至 ChatGPT」</b>。</li><li>跳到授權頁，按 <b>Allow</b>。</li><li>回到 ChatGPT，看到「FigureLabs 已可使用」，按<b>「設定 FigureLabs」</b>。老師建議第一次先讓它跑這個設定。</li><li>ChatGPT 會確認連線成功，並列出能做的事與可以直接用的指令。</li><li>之後在對話框把 FigureLabs 叫出來，直接用中文講要畫什麼。</li></ol>
+<figure class="shot"><img src="ep70-img/05-chatgpt-allow.jpg" alt="授權頁面，詢問是否允許 ChatGPT 使用你的 FigureLabs 帳號" loading="lazy"><figcaption>授權頁。標題問你是否允許 ChatGPT 使用你的 FigureLabs 帳號；第二段寫得很清楚：ChatGPT 會用你的 FigureLabs 帳號生成圖，並且<b>花用你的 FigureLabs 點數</b>。下一步：按左邊的 Allow（畫面上正在連線，所以按鈕顯示 Connecting）。［08:00］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/06-chatgpt-ready.jpg" alt="ChatGPT 顯示 FigureLabs 已可使用的確認視窗" loading="lazy"><figcaption>授權完成後 ChatGPT 跳出的確認視窗：「FigureLabs 已可使用」。兩顆按鈕是「稍後再說」與「設定 FigureLabs」。下一步：按「設定 FigureLabs」，讓 ChatGPT 跑一次初始設定。［08:20］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/07-chatgpt-commands.jpg" alt="ChatGPT 列出 FigureLabs 可以做的事與四句可以直接使用的指令" loading="lazy"><figcaption>設定完成後 ChatGPT 的回覆。上半部是能力表：流程圖（研究設計、實驗流程、教學流程）、圖像編輯（用自然語言改文字、顏色與排版）、圖層拆解、動畫生成；下半部給了四句可以直接用的指令，包含畫科技接受模型研究架構圖、把論文摘要轉成圖像摘要、把 Excel 資料畫成長條圖、畫準實驗研究設計流程圖。最後一行提醒：生成、編輯、拆圖及動畫都會消耗點數。下一步：在下面的輸入框叫出 FigureLabs 開始下指令。［09:00］</figcaption></figure>
+<div class="golden"><div class="q">「你在 GPT 操控跟使用它，還是會扣點數的。」</div><div class="a">［08:00］老師特別提醒：不要以為從 ChatGPT 走 MCP 就不會扣 FigureLabs 的點數。</div></div>
+<h3>第一次從 ChatGPT 下指令</h3>
+<p>老師在對話框叫出 FigureLabs，輸入「製作一張有關於 無人機相關功能拆解示意圖說明」。有人問為什麼不直接用 ChatGPT 自己的繪圖模型，老師的回答是：用 FigureLabs 不用下太多指令，因為它的設計主軸本來就是學術用途。</p>
+<figure class="shot"><img src="ep70-img/08-chatgpt-generating.jpg" alt="ChatGPT 對話中呼叫 FigureLabs 生成無人機拆解圖，顯示生成進度" loading="lazy"><figcaption>ChatGPT 呼叫 FigureLabs 的過程。最上面是老師下的一句話；中間卡片顯示已開啟 Create FigureLabs illustration，狀態是 Generating，旁邊寫通常 2 分鐘內完成；下面 ChatGPT 說明它替你決定的規格：16:9、3D 爆炸分解圖、繁體中文標註，並先列出圖上會拆解的模組。重點是這些規格你一個字都沒講，是它補的。下一步：等它畫完，成品也會同步出現在 FigureLabs 的專案裡（第 9 章）。［10:00］</figcaption></figure>
+<h3>另一個入口：從 ChatGPT 的外掛程式頁找</h3>
+<p>如果想從 ChatGPT 這邊進去：左側選單點<b>外掛程式</b>，老師說 FigureLabs 本來就已經寫在裡面，找不到就用右上角的搜尋框搜，按一下就可以連線。</p>
+<figure class="shot"><img src="ep70-img/09-chatgpt-plugins.jpg" alt="ChatGPT 的外掛程式頁面，上方有搜尋框與新增按鈕" loading="lazy"><figcaption>ChatGPT 的「外掛程式」頁。上方有「搜尋外掛程式」框與「新增」鈕，下面是熱門與最新精選清單。下一步：在搜尋框輸入 FigureLabs，找到後按連線。［11:00］</figcaption></figure>
+<h3>接到 Claude（要自己加）</h3>
+<p>老師說 Claude 比較複雜，它沒有內建，要自己把網址加進去。</p>
+<ol class="st"><li>回 FigureLabs 的「在你的 Agent 中使用」視窗，按 Claude 那一列的<b>複製</b>鈕，複製 MCP 網址。</li><li>到 Claude，從<b>設定</b>進入外掛程式（連接器）頁面。</li><li>按右上的<b>「新增」</b>，選<b>「新增自訂連接器」</b>。</li><li>在「伺服器 URL」貼上剛剛複製的網址，按<b>「繼續」</b>。</li><li>接著會要你登入 FigureLabs。老師說連線一定需要帳號，因為它要扣點數，所以用同一個 Google 帳號登入就好。</li></ol>
+<figure class="shot"><img src="ep70-img/10-claude-add-connector.jpg" alt="Claude 外掛程式頁面的新增選單，游標停在新增自訂連接器" loading="lazy"><figcaption>Claude 外掛程式頁右上的「新增」選單。選項由上到下是：上傳外掛程式、<b>新增自訂連接器</b>、新增其他帳戶、建立外掛程式、使用 Claude 建立、新增市集。下一步：按第二項「新增自訂連接器」。［12:20］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/11-claude-connector-url.jpg" alt="Claude 的新增自訂連接器視窗，有一個伺服器 URL 欄位與安全警語" loading="lazy"><figcaption>「新增自訂連接器」視窗。只有一個欄位「伺服器 URL」，把 FigureLabs 給的 MCP 網址貼進去；下面黃色框是 Claude 的警語：這個連接器未經 Anthropic 驗證，請只使用你信任的開發人員提供的連接器。下一步：貼上網址後按右下黑色的「繼續」，再用 Google 帳號登入 FigureLabs。［12:40］</figcaption></figure>
+<div class="note steel">📖 <div>白話：MCP 是讓 AI 助理去操作外部工具的共通接法。逐字稿把全名辨識成另一個詞，正確名稱是 Model Context Protocol。官方提供的 MCP 網址是 https://mcp.figurelabs.ai/mcp，這是公開寫在官網首頁的位址，不是個人連結。</div></div></section>
+
+
+<section class="chapter" id="sec-modes"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--purple))">14:30–15:10</span><h2 class="ct">5. 四種模式與輸入區：每顆按鈕在做什麼</h2>
+<p class="cd">連線講完，回到 FigureLabs 自己的介面。</p>
+<figure class="shot"><img src="ep70-img/12-four-modes.jpg" alt="放大的輸入區，上方四個分頁：插圖、影片 Beta、流程圖、資料圖" loading="lazy"><figcaption>老師把輸入區放大給大家看。問候語下面那行小字是這個工具的自我介紹：把文本、草圖和參考圖像轉換為可編輯、可供發表的科學圖。四個分頁由左到右是<b>插圖、影片（標著 Beta）、流程圖、資料圖</b>；下面的「＋」是上傳檔案，灰字是輸入提示。下一步：先選分頁，再打字。［14:40］</figcaption></figure>
+<div class="twrap"><table><tr><th style="width:110px">分頁</th><th>用來做什麼</th><th style="width:150px">這堂課講到哪</th></tr><tr><td>插圖</td><td>老師最常用。做簡報要介紹圖形、構造、概念的時候用。</td><td>完整示範（第 6 到 11 章）</td></tr><tr><td>影片（Beta）</td><td>把概念做成幾秒的學術動畫。</td><td>看設定與舊成品（第 16 章）</td></tr><tr><td>流程圖</td><td>流程圖、架構圖、循環圖、時間序列，有範本。</td><td>只看範本分類（第 12 章）</td></tr><tr><td>資料圖</td><td>統計用的圖，上傳 CSV 或 Excel。</td><td>看設定，沒畫成功（第 14 章）</td></tr></table></div>
+<h3>輸入區下方的按鈕（插圖模式）</h3>
+<div class="twrap"><table><tr><th style="width:170px">位置</th><th>按鈕</th><th>作用</th></tr><tr><td>輸入框左上</td><td>＋</td><td>上傳草圖、參考圖或文件。</td></tr><tr><td>輸入框左下</td><td>調色盤圖示</td><td>選配色。</td></tr><tr><td>輸入框右下第一顆</td><td>自動（方塊圖示）</td><td>選繪圖模型，預設自動。</td></tr><tr><td>輸入框右下第二顆</td><td>風格</td><td>開風格庫。</td></tr><tr><td>輸入框右下第三顆</td><td>自動（比例圖示）</td><td>選尺寸比例，預設自動。</td></tr><tr><td>輸入框最右</td><td>向上箭頭</td><td>送出，開始生成。</td></tr><tr><td>輸入框正下方</td><td>從範本建立</td><td>跳到範本區。</td></tr></table></div>
+<p>四個設定的細節在第 7 章。頁面往下捲還有「工具」與「最近專案」兩區，分別在第 11 章與第 16 章會看到。</p></section>
+
+
+<section class="chapter" id="sec-framework"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--pink))">15:10–18:50</span><h2 class="ct">6. 實作一：研究架構圖畫得出來，但老師說別把點數花在這</h2>
+<p class="cd">這一段是整堂課對做論文的人最直接的一段：它能畫研究架構圖，可是老師不建議。</p>
+<p>很多人會問它能不能畫常見的研究架構圖。老師說<b>可以</b>，但如果只是自變項、依變項那種方框加箭頭的圖，用它畫太浪費，這種圖搭配 ChatGPT 在 Word 裡畫就好。</p>
+<h3>示範：只給一句很鬆的話</h3>
+<ol class="st"><li>在插圖分頁的輸入框打一句「繪製TPB應用在購買綠色消費產品」。</li><li>配色、模型、風格、尺寸都不動，直接按送出箭頭。</li><li>畫面切到專案頁，左邊是對話，右邊是畫布，畫布上先出現一個灰色方框寫「生成中」。</li></ol>
+<figure class="shot"><img src="ep70-img/13-type-prompt.jpg" alt="在插圖模式的輸入框打字，內容是繪製 TPB 應用在" loading="lazy"><figcaption>在插圖分頁直接打字。畫面上老師正打到「繪製TPB應用在」，其他設定都維持預設的「自動」。下一步：打完按右下的向上箭頭送出。［15:40］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/14-generating.jpg" alt="專案頁面，左側是對話與 AI 的說明文字，右側畫布顯示生成中" loading="lazy"><figcaption>送出後的專案頁。左上是你下的那一句話；它下面 FigureLabs 旁邊的小標籤 Auto、Auto、Flat 是這次自動選的模型、尺寸與風格；再下面是它對這張圖的理解，用英文寫出它打算畫購買態度、主觀規範、知覺行為控制如何影響購買意圖與實際行為。右邊灰色方框就是正在生成的圖。看這段英文說明，可以在圖出來前先確認它有沒有誤會你的意思。［16:20］</figcaption></figure>
+<p>老師的評語：你給它很鬆的話，它就會很隨意地畫給你。它是抓到關鍵字就畫，所以圖上會出現態度、主觀規範、知覺行為控制、行為意向這些 TPB 的標準構面。給得越明確，它畫得越好。</p>
+<h3>對照：寫清楚變項的研究架構圖</h3>
+<p>老師接著打開另一個事先做好的專案。這次的指令把每個變項都寫明了：要一張適合社會科學 SSCI 期刊的研究架構圖，主題是生成式 AI 使用對大學生學習成效的影響，自變項 X 是生成式 AI 使用程度，中介變項 M 是自主學習能力，依變項 Y 是學習成效，調節變項 W 是 AI 素養。</p>
+<figure class="shot"><img src="ep70-img/15-framework-result.jpg" alt="畫布上一張黑白的研究架構圖，四個方框以箭頭相連，上方是一排編輯工具" loading="lazy"><figcaption>生成的研究架構圖。畫布上四個方框：生成式 AI 使用程度（X）指向自主學習能力（M）再指向學習成效（Y），下方的 AI 素養（W）用虛線往上指。選取這張圖時，上方會浮出一排工具：快速編輯、區域重繪、智慧消除、文字編輯、提升解析度、移除背景、移除文字、更多（三個點）、放大檢視、匯出。左欄「處理結果」是同一張圖的縮圖，它下面的「選擇另一個要生成的模型」可以換模型重畫。下一步：要改字就按「文字編輯」。右上灰色塊是遮掉的點數與帳號。［16:40］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/16-text-edit.jpg" alt="文字編輯模式，圖上每一段文字都被框起來可以點選修改" loading="lazy"><figcaption>按下「文字編輯」後，圖上每一段文字都被辨識出來、各自框成可以點的區塊。上方小工具列變成三顆：文字編輯、<b>應用</b>、關閉。改完字要按「應用」才會生效，「應用」旁邊原本有點數標示（已遮蓋），代表這一步要再扣一次點。下一步：點要改的那一段字、輸入新文字、按「應用」。［17:40］</figcaption></figure>
+<div class="golden"><div class="q">「像這種簡易的流程圖，你千萬不要浪費時間在這邊做。我只是要示範給大家看。」</div><div class="a">［17:25］看完這張方框箭頭圖後老師的結論：生成要扣一次點，改字再扣一次，不划算。</div></div>
+<h3>老師建議的做法：Word 旁邊的 ChatGPT</h3>
+<p>把同一段中文指令貼到 Word 側邊欄的 ChatGPT，請它直接畫。老師說這是 EP65 教過的側邊欄助理。</p>
+<figure class="shot"><img src="ep70-img/17-word-chatgpt.jpg" alt="Word 文件右側開著 ChatGPT 側邊欄，輸入框裡叫出了 FigureLabs" loading="lazy"><figcaption>Word 的「常用」分頁右邊有 ChatGPT 按鈕，按下去會在右側開出 ChatGPT 側邊欄。畫面上側邊欄裡是同一份研究架構圖的指令（研究主題、自變項、中介變項、依變項），輸入框裡還出現了 FigureLabs 的標籤，代表在 Word 裡的 ChatGPT 也叫得出 FigureLabs。下一步：簡單的圖直接請 ChatGPT 畫；需要細緻的圖才在這裡叫 FigureLabs。［18:40］</figcaption></figure>
+<ul class="pt"><li>因為是透過 MCP 連在一起，所以三個地方都能叫它：ChatGPT 的網頁、FigureLabs 自己的介面、Word 裡的 ChatGPT 側邊欄。</li><li>老師的原則是讓每個工具待在適合它的地方：簡單的方框圖留給 ChatGPT，FigureLabs 留給它擅長的圖。</li></ul>
+<div class="golden"><div class="q">「他應該在他合適的地方來做使用。」</div><div class="a">［18:49］示範完三個入口都叫得出 FigureLabs 之後，老師補的一句。</div></div>
+<div class="note blue">💡 <div>圖上「可不可以改字？」老師的回答是可以，每個字都可以改。改字有兩條路：在 FigureLabs 用「文字編輯」直接改（扣點），或匯出 PPTX 到 PowerPoint 改（匯出時扣一次點，之後怎麼改都不再扣，見第 10 章）。</div></div></section>
+
+
+<section class="chapter" id="sec-settings"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--cyan))">18:50–21:25</span><h2 class="ct">7. 生成前的四個設定：配色、模型、風格、尺寸</h2>
+<p class="cd">老師依序把輸入框下方的四個設定點開來看。四個都可以不設，不設就是自動。</p>
+<h3>設定一：配色</h3>
+<p>按輸入框左下的調色盤圖示。老師說內建的配色是依學科做的，比較偏生物、物理實驗這一類，可以自己挑。</p>
+<figure class="shot"><img src="ep70-img/18-color-palette.jpg" alt="配色選單，每個選項是一組四個色點加上名稱" loading="lazy"><figcaption>配色選單。每個選項是一組色點加一個名稱，畫面上看得到溫和檢測、冷鏈藍、有機融合、臨床潔淨、實驗室藍、紫羅蘭水藍，上下還能捲動看更多。下一步：點一組就套用，不點就讓它自動配。官方文件另外提到可以匯入一張參考圖，自動抽出主色變成自己的配色（Custom Palette），課堂沒有示範。［19:20］</figcaption></figure>
+<h3>設定二：模型</h3>
+<p>按輸入框右下第一顆「自動」。清單裡可以選不同公司的繪圖模型。老師的建議很直接：不知道怎麼選，就用自動，它會依你的需求配模型給你。</p>
+<figure class="shot"><img src="ep70-img/19-model-choice.jpg" alt="模型偏好選單，右上有自動開關，下面列出可選的繪圖模型" loading="lazy"><figcaption>「模型偏好」選單。右上角有一個「自動」開關，開著就是讓系統選；下面每個模型一格，寫著模型名稱、一句說明與大約要等的秒數，畫面上看得到 Nano Banana Pro（約 30 秒）與 seedream 5.5，最上面那格是 OpenAI 的模型（約 90 秒）。模型名稱右邊原本有每張圖的點數標示，已遮蓋。下一步：要指定模型就點那一格；不指定就保持自動。［19:40］</figcaption></figure>
+<h3>設定三：風格</h3>
+<p>按「風格」會開一整面風格庫，這是四個設定裡選項最多的。</p>
+<figure class="shot"><img src="ep70-img/20-style-gallery.jpg" alt="風格庫，每種風格一張範例圖，分成通用風格與期刊風格" loading="lazy"><figcaption>風格庫。上方三個分頁是「全部風格、我的收藏、我的風格」，右上可以搜尋。第一排是通用風格 Flat、2.5D、3D、Sketch；第二排 Line-Art、Hand-Drawn，接著是以期刊命名的 Nature-Style、Cell-Style、Science-Style；第三排 NEJM-Style、JAMA-Style、JACS-Style、AM-Style、IEEE-Style。每格的縮圖就是那種風格畫出來的樣子。下一步：點一格選定；最左上的空白格可以上傳自己的風格圖。［20:20］</figcaption></figure>
+<div class="twrap"><table><tr><th style="width:130px">風格</th><th>老師怎麼說</th><th>官方文件的說明</th></tr><tr><td>Flat</td><td>比較偏流程圖那一種。</td><td>平面 2D 向量風格，適合流程圖。</td></tr><tr><td>2.5D</td><td>看需求選。</td><td>在 2D 上加透視與層次，適合細胞、組織、器官。</td></tr><tr><td>3D</td><td>選 3D 做示意圖效果蠻好。</td><td>完整立體渲染，適合分子結構、儀器。</td></tr><tr><td>Sketch</td><td>比較偏插畫型。</td><td>草稿風格，保留線條與簡單標註，適合概念說明與實驗設計。</td></tr><tr><td>Line-Art</td><td>老師自己比較喜歡的線條風格。</td><td>只有輪廓線的黑白或單色風格，強調結構。</td></tr><tr><td>Hand-Drawn</td><td>沒有特別說明。</td><td>手繪插畫風格，適合科普與教科書插圖。</td></tr><tr><td>期刊風格</td><td>依不同期刊的繪圖模式做的。</td><td>Nature、Cell、Science、NEJM、JAMA、JACS、AM、IEEE、MAYO 等。</td></tr></table></div>
+<div class="golden"><div class="q">「老師怎麼感覺好像社會科學，或者是教育、管理、商學的比較少。」</div><div class="a">［20:27］老師替大家先問了這一題，答案是：生醫與自然科學的圖本來就有比較固定的版型，所以風格庫以這些領域為主；社會科學的人可以從裡面挑接近的用。</div></div>
+<ul class="pt"><li><b>固定自己的風格：</b>可以上傳你習慣的風格圖，讓它之後都照這個風格畫。官方文件把這個功能叫 Visual Consistency，用途是讓同一篇論文裡的圖示、箭頭、字型與整體風格一致。</li></ul>
+<h3>設定四：尺寸</h3>
+<p>按最右邊的「自動」（比例圖示）可以選尺寸比例。老師說這跟一般 AI 繪圖工具差不多，只是選項比較多，示範時選了 1:1。</p>
+<figure class="shot"><img src="ep70-img/21-ratio-and-tools.jpg" alt="輸入框右下的比例已改成 1 比 1，下方是工具區" loading="lazy"><figcaption>選完比例後，輸入框右下第三顆從「自動」變成「1:1」。完整的比例選項在第 14 章的圖可以看到，包含自動、16:9、1:1、2:3、3:2、3:4、4:3、4:5、5:4、9:16、21:9。輸入框下面是「從範本建立」，再往下的「工具」區在第 11 章說明。下一步：四個設定都看過之後，回到輸入框寫要畫什麼。［21:20］</figcaption></figure>
+<div class="note blue">💡 <div>四個設定老師的用法整理：配色看學科挑或不挑；模型不會選就自動；風格是最值得花時間選的一項；尺寸依用途，簡報用 16:9。</div></div></section>
+
+
+<section class="chapter" id="sec-prompt"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--rose))">21:25–23:45</span><h2 class="ct">8. 不會下指令：請 ChatGPT 只寫製圖提示詞，先不要畫</h2>
+<p class="cd">對繪圖不熟、不知道怎麼描述的人，老師給了一個輔助的做法。</p>
+<p>前面已經把 FigureLabs 接到 ChatGPT 了，所以可以在 ChatGPT 裡把 FigureLabs 叫出來，但這次<b>不叫它畫</b>，只請它把你的需求改寫成適合 FigureLabs 的提示詞。</p>
+<ol class="st"><li>在 ChatGPT 的輸入框叫出 <b>FigureLabs</b>。</li><li>第一行先寫<b>「不要繪製，提供製圖的PROMPTS」</b>。</li><li>空一行，再寫你要畫的主題。老師打的是要介紹動物細胞的學術圖。</li><li>送出。ChatGPT 會回一份「建議設定」加上幾段不同版本的提示詞。</li><li>複製其中一段提示詞，貼回 FigureLabs 的輸入框。</li><li>照它的建議設定選風格（這次是 2.5D），配色沒選，按送出生成。</li></ol>
+<figure class="shot"><img src="ep70-img/22-ask-for-prompt.jpg" alt="ChatGPT 輸入框裡叫出 FigureLabs 並寫著不要繪製，提供製圖的 PROMPTS" loading="lazy"><figcaption>在 ChatGPT 輸入框裡的寫法。藍色的 FigureLabs 標籤代表已經叫出這個外掛；第一行「不要繪製，提供製圖的PROMPTS」是關鍵，沒有這一句它會直接開始畫並扣點；第二段才是要畫的內容。下一步：把主題寫完後按右邊的送出箭頭。［22:20］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/23-prompt-settings.jpg" alt="ChatGPT 回覆的製圖提示詞，開頭先列出建議設定" loading="lazy"><figcaption>ChatGPT 的回覆開頭。標題是這份提示詞的主題，接著「建議設定」列了五項：圖片類型（Scientific Illustration 科學插圖）、圖片比例（16:9）、繪圖風格（2.5D 立體剖面圖）、標示語言（繁體中文加英文）、適用情境；再往下才是一段一段可以複製的提示詞。這五項正好對應 FigureLabs 的模式、尺寸與風格設定，照著選就好。下一步：複製第一段提示詞，回 FigureLabs 貼上。提示詞全文本頁不收。［23:00］</figcaption></figure>
+<ul class="pt"><li>ChatGPT 因為讀得到 FigureLabs 這個外掛的說明，寫提示詞時會順便告訴你建議用哪種風格、哪種標示方式。</li><li>這一步<b>不會扣 FigureLabs 的點數</b>，因為只是請它寫字，沒有生成圖。</li><li>它一次給了好幾個版本（完整結構解析、局部放大的進階版、講機制的版本），可以挑一個用。</li><li>生成的速度老師說不會太慢。生成過程中左欄會顯示它在思考你的需求，像一個 AI Agent。</li></ul>
+<div class="note green">✅ <div>這一招的好處：提示詞是免費拿到的，而且已經照 FigureLabs 的習慣寫好；等於先用不扣點的方式把需求想清楚，再花一次點數生成。</div></div></section>
+
+
+<section class="chapter" id="sec-drone"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--orange))">08:40–10:00 · 23:45–24:00</span><h2 class="ct">9. 實作二：無人機構造圖，從 ChatGPT 下指令到畫布上的成品</h2>
+<p class="cd">第 4 章在 ChatGPT 裡下的那一句話，成品在這裡回來看。</p>
+<p>老師在 ChatGPT 只打了一句「製作一張有關於 無人機相關功能拆解示意圖說明」，其他規格都是 ChatGPT 與 FigureLabs 自己決定的。畫完之後，這張圖也出現在 FigureLabs 的專案裡，可以直接在畫布上接著改。</p>
+<figure class="shot"><img src="ep70-img/24-drone-result.jpg" alt="畫布上的四軸無人機構造圖，左側是處理結果縮圖與對話區" loading="lazy"><figcaption>無人機構造圖的專案頁。畫布上的成品標題是「四軸無人機的構造與功能」，一架拆開的無人機，左右各四條引線標出螺旋槳、無刷馬達、電子調速器、飛行控制器、衛星定位模組、電池、通訊模組、雲台相機。左欄「處理結果」有縮圖，縮圖下面一排小圖示可以評價、複製、重新生成與收藏；再下面可以「選擇另一個要生成的模型」重畫，最下面的輸入框可以繼續用對話修改。下一步：點一下畫布上的圖，上方工具列最右邊就是「匯出」。［24:00］</figcaption></figure>
+<ul class="pt"><li>老師的評語：就是把整架無人機的構造做一個簡單的介紹，這種圖很適合放簡報。</li><li>底部中間那排小工具是畫布工具：選取、上傳圖片、標記圖片、框架、文字、形狀、線條、畫筆、留言、復原與重做。</li><li>左下角可以看到目前的顯示比例，旁邊的加減號用來放大縮小畫布。</li></ul>
+<div class="note steel">🔧 <div>整理者觀察：這張成品上每個標籤都重複了兩行（例如「螺旋槳」下面又一行「螺旋槳」），看起來是原本要放中英對照的位置兩行都填了中文。老師在課堂上沒有提到這件事。這正好說明為什麼需要下一章的可編輯匯出：這種小錯在 PowerPoint 裡刪掉一行就好，不用重新生成。</div></div></section>
+
+
+<section class="chapter" id="sec-export"><span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--green))">24:00–26:00 · 28:40–29:47</span><h2 class="ct">10. 匯出才是重點：PNG、JPG、PPTX、SVG 到底差在哪</h2>
+<p class="cd">課名裡的「可編輯」指的就是這一章。先講結論，再看畫面。</p>
+<div class="twrap"><table><tr><th style="width:90px">格式</th><th style="width:150px">是什麼</th><th>能不能改字</th><th>用什麼軟體開</th><th style="width:110px">扣點</th></tr><tr><td>PNG</td><td>點陣圖片</td><td>不能。字已經變成圖的一部分。</td><td>任何看圖軟體，可直接插入 Word、PowerPoint。</td><td>不另外扣</td></tr><tr><td>JPG</td><td>點陣圖片</td><td>不能。</td><td>同上。</td><td>不另外扣</td></tr><tr><td>PPTX</td><td>PowerPoint 簡報檔</td><td><b>能。</b>每段文字是文字方塊，每個零件是獨立物件。</td><td>PowerPoint。</td><td>要扣</td></tr><tr><td>SVG</td><td>向量圖檔</td><td>能，但要先在軟體裡轉換或解開。</td><td>老師示範放進 PowerPoint；官方文件另外提到 Adobe Illustrator、BioRender。</td><td>要扣</td></tr></table></div>
+<figure class="shot"><img src="ep70-img/25-export-menu.jpg" alt="匯出選單，列出 PNG、JPG、PPTX、SVG 四種格式與授權證書選項" loading="lazy"><figcaption>按下工具列最右邊「匯出」展開的選單。最上面顯示這張圖的分辨率與比例（16:9）；下面四種格式 PNG、JPG、PPTX、SVG，其中 PPTX 與 SVG 右邊原本有點數標示（已遮蓋），PNG 與 JPG 沒有；最下面藍色那一列是<b>授權證書</b>，說明文字是「本次匯出附上證書」，右邊有勾選框。下一步：只是要貼進文件就選 PNG；之後還要改字就選 PPTX。［24:25］</figcaption></figure>
+<div class="golden"><div class="q">「它就要點數，因為它可以改。SVG 也可以改。」</div><div class="a">［24:12］老師解釋為什麼 PNG、JPG 不另外扣點，而 PPTX、SVG 要：差別就在檔案能不能改。</div></div>
+<h3>SVG 這條路：放進 PowerPoint 再轉換成圖形</h3>
+<ol class="st"><li>匯出選單選 <b>SVG</b>，瀏覽器下載一個 .svg 檔。</li><li>開一份空白的 PowerPoint，把 SVG 檔放進投影片。</li><li>點選這張圖，功能區會多出<b>「圖形格式」</b>分頁。</li><li>按左邊的<b>「轉換成圖形」</b>，PowerPoint 會試著把它拆成一個一個可以動的圖形。</li></ol>
+<figure class="shot"><img src="ep70-img/26-svg-in-powerpoint.jpg" alt="PowerPoint 投影片上放著匯出的 SVG 無人機圖，功能區是圖形格式分頁" loading="lazy"><figcaption>SVG 放進 PowerPoint 之後。圖被選取時，上方出現「圖形格式」分頁，最左邊第二顆就是「轉換成圖形」；這時整張圖還是一個物件，四周只有一組控制點。下一步：按「轉換成圖形」。［25:10］</figcaption></figure>
+<div class="note steel">🔧 <div>照實記錄：老師在這裡按了好幾次轉換，錄影畫面上沒有看到這張 SVG 成功拆開，之後他就改示範 PPTX。他補充的解法是：在 PowerPoint 轉不了的話，可以請 ChatGPT 或其他模型幫忙把 SVG 解開、轉換。所以 SVG 這條路是可行但這次沒有完整示範成功的做法。</div></div>
+<h3>PPTX 這條路：打開就能逐字改</h3>
+<ol class="st"><li>匯出選單選 <b>PPTX</b>，右上角按鈕會變成「正在導出PPTX…」，等它下載。</li><li>用 PowerPoint 打開下載的檔案，整張圖在一頁投影片上。</li><li>點任何一段標籤文字，它是真正的<b>文字方塊</b>，可以改字、改字型、改大小。</li><li>點圖上的零件，每一塊都是獨立物件，可以單獨拖開、刪除或換位置。</li></ol>
+<figure class="shot"><img src="ep70-img/30-pptx-font.jpg" alt="PowerPoint 開啟匯出的 PPTX，選取標籤文字後展開字型清單" loading="lazy"><figcaption>匯出的 PPTX 在 PowerPoint 裡。老師選了一段標籤文字，左上字型欄顯示它目前的字型，展開的清單裡可以換成任何電腦裡有的字型。這證明圖上的字是真的文字，不是圖片。下一步：在清單裡選你要的字型。老師說可以改成自己習慣的字型，他舉的例子在逐字稿裡辨識不清，標〔待確認〕。［29:25］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/31-pptx-parts.jpg" alt="PowerPoint 裡把無人機上蓋零件拖離原位，顯示每個零件都是獨立物件" loading="lazy"><figcaption>同一份 PPTX 放大後。老師把機身上方的零件拖開，可以看到上蓋、電池這些部位都是各自獨立的圖塊，右邊的標籤文字與紅色引線也各自分開。下一步：想刪掉多餘的標籤就直接選取後刪除；想調整位置就拖曳。［29:35］</figcaption></figure>
+<div class="golden"><div class="q">「每一個字都可以動。裡面每一個東西都可以動。」</div><div class="a">［26:00］老師形容匯出成 PPT 之後的樣子，這就是課名說的「可編輯」。</div></div>
+<ul class="pt"><li>老師的比喻：很像 Canva 的魔法圖層，走的是同一種形式，但它拆得比魔法圖層更細一點。</li><li>限制也講了：它不是把電池內部的細節都畫出來，拆開的是它畫出來的那些圖塊，不會多出原圖沒有的東西。</li><li>匯出之後畫面會跳出使用者體驗問卷，填了可以再拿點數；老師也提到給它回饋可以再得到點數。</li></ul>
+<div class="golden"><div class="q">「它拆解的比那個魔法圖層再更細一點點。」</div><div class="a">［29:43］在 PowerPoint 裡把零件一塊一塊拖開之後的評語。</div></div>
+<div class="note gold">⚠️ <div>課堂的匯出選單只有 PNG、JPG、PPTX、SVG 四項。官方文件的匯出格式另外列了 PDF 與（資料圖的）Python 程式碼，課堂畫面沒有出現；授權證書在官方說明頁寫的是付費方案才支援。這幾項本頁照官方文件註記，沒有實測。</div></div></section>
+
+
+<section class="chapter" id="sec-tools"><span class="chip" style="background:linear-gradient(90deg,var(--cyan),var(--purple))">26:00–27:30 · 28:10–28:40 · 40:00–40:45</span><h2 class="ct">11. 畫布上的編輯工具：改字、重繪、消除、升解析度、拆圖層</h2>
+<p class="cd">不想出去 PowerPoint，也可以直接在 FigureLabs 的畫布上修。</p>
+<p>點一下畫布上的圖，上方就會浮出一排工具。老師說畫得不好的地方可以用上面的功能改，不需要的東西也可以逐步清掉。</p>
+<div class="twrap"><table><tr><th style="width:130px">工具列上的名稱</th><th>做什麼</th><th style="width:170px">官方英文名稱</th></tr><tr><td>快速編輯</td><td>用一句話描述要怎麼改。</td><td>〔待確認〕</td></tr><tr><td>區域重繪</td><td>框選一塊區域，只重畫那一塊，其他不動。</td><td>Region Redraw</td></tr><tr><td>智慧消除</td><td>把不需要的東西清掉。</td><td>〔待確認〕</td></tr><tr><td>文字編輯</td><td>辨識圖上的文字，點了直接改，不用重新生成。</td><td>Text Edit</td></tr><tr><td>提升解析度</td><td>把圖提高到 2K、4K 或 8K。</td><td>Upscale</td></tr><tr><td>移除背景</td><td>去掉背景，留下主體。</td><td>Remove BG</td></tr><tr><td>移除文字</td><td>把圖上的字清掉。</td><td>Remove Text</td></tr><tr><td>圖層拆分</td><td>把一張平面的圖拆成各自獨立的圖層。</td><td>Split Layers</td></tr><tr><td>長寬比</td><td>改成另一種比例。</td><td>Aspect Ratio</td></tr><tr><td>重新著色</td><td>換一套配色。</td><td>Recolor</td></tr><tr><td>裁剪圖像</td><td>裁切。</td><td>〔待確認〕</td></tr></table></div>
+<figure class="shot"><img src="ep70-img/27-more-tools-menu.jpg" alt="工具列的更多選單展開，列出移除背景、移除文字、圖層拆分、長寬比、重新著色、裁剪圖像等" loading="lazy"><figcaption>按工具列上的三個點展開「更多」選單。由上到下看得到：移除背景、移除文字、圖層拆分、兩三個被游標擋住的項目、長寬比、重新著色、裁剪圖像，最下面的「自訂工具列」可以決定哪些工具要放在外面那一排。右上角按鈕顯示「正在導出PPTX…」，是上一章匯出進行中的樣子。下一步：點要用的工具；有向下箭頭的項目還有子選項。［26:40］</figcaption></figure>
+<div class="note steel">🔧 <div>被游標擋住的那幾項，老師口頭唸到的是做成動態 GIF 的，以及轉成影片的；畫面上字看不清楚，確切名稱標〔待確認〕。</div></div>
+<h3>提升解析度：定稿之後再做</h3>
+<p>老師打開先前用提示詞生成的動物細胞圖，覺得字有點小，示範把它調高解析度。他說一開始生成出來大概是 1K、2K，點一下可以到 8K。</p>
+<figure class="shot"><img src="ep70-img/29-upscale-8k.jpg" alt="動物細胞結構圖正在提升到 8K，左側對話顯示提升解析度的指令" loading="lazy"><figcaption>提升解析度進行中的畫面。畫布上是「動物細胞的結構與功能」，左右各列出細胞膜、細胞質、細胞核到運輸囊泡共 15 個編號構造，中英並列還附一行功能說明。左欄可以看到按下「提升解析度」後系統自動送出的指令（把這張圖提高到 8K、更銳利清楚），下面的狀態是 Enhancing to 8K。工具列在處理期間變成灰色不能按。下一步：等它處理完，畫布上會多一張高解析度的版本。［28:40］</figcaption></figure>
+<div class="golden"><div class="q">「當然這個是定稿之後再來做選擇。」</div><div class="a">［26:32］講到可以升到 8K 時馬上補的一句：升解析度要扣點，圖還在改的時候不要急著升。</div></div>
+<h3>首頁的「工具」區：直接拿自己的圖來用</h3>
+<p>工作區首頁往下捲有一個「工具」區。老師說這些功能本來是畫完圖之後提供的，但你也可以直接拿自己的圖片進來用，不一定要先在這裡生成。</p>
+<figure class="shot"><img src="ep70-img/43-tools.jpg" alt="首頁的工具區，六張卡片：拆分圖層、組圖功能、移除背景、文字編輯、局部重繪、提升解析度" loading="lazy"><figcaption>首頁的「工具」區。第一排是<b>拆分圖層</b>（將圖示元素拆分為獨立圖層）、<b>組圖功能</b>（多圖組合，完成科研繪圖）、<b>移除背景</b>（扣出主體，透明匯出）；第二排是<b>文字編輯、局部重繪、提升解析度</b>；右邊箭頭還能往右看更多，草圖生圖與參考生圖就在後面（第 13 章）。前兩張卡片右上角有「新」的標記。下一步：點任一張卡片，會跳出上傳圖片的視窗。［40:00］</figcaption></figure>
+<ul class="pt"><li><b>組圖功能：</b>老師特別點出來，它可以把幾張不同的圖形搭配在同一張圖裡，用來解釋相關的內容；做實作課、要示範實際東西的時候很好用。</li><li><b>風格搭配：</b>以插圖來說，選 3D 或示意圖類的風格，它都能做得蠻好。</li><li>這些畫布上的基本繪圖功能（畫布底部那排加文字、加形狀、畫線），老師說目前有一些是不用扣點的。</li></ul></section>
+
+
+<section class="chapter" id="sec-templates"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--amber))">27:30–28:10</span><h2 class="ct">12. 要放進內文的圖：流程圖、架構圖、循環圖、時間序列都有範本</h2>
+<p class="cd">前面的插圖，老師認為以社會科學來說比較適合放簡報。那放論文內文的呢？</p>
+<p>老師的答案是範本。常見的流程圖、核心架構圖、循環圖，還有用來說明時程進展的時間序列，都有內建的範本可以直接拿來用。</p>
+<figure class="shot"><img src="ep70-img/28-templates.jpg" alt="範本區，分類有推薦、Flowchart、Model Architecture、Cycle Diagram、Timeline" loading="lazy"><figcaption>首頁的「範本」區。分類標籤由左到右是<b>推薦、Flowchart、Model Architecture、Cycle Diagram、Timeline</b>，畫面選在 Cycle Diagram，下面列出四個循環圖範本。滑鼠移到某個範本上會出現「使用範本」按鈕；右上的「全部範本」可以看完整清單。下一步：先選分類，再在喜歡的範本上按「使用範本」。［28:00］</figcaption></figure>
+<div class="twrap"><table><tr><th style="width:170px">範本分類</th><th>對應的圖</th><th>老師提到的用途</th></tr><tr><td>Flowchart</td><td>流程圖</td><td>常見的流程說明。</td></tr><tr><td>Model Architecture</td><td>架構圖</td><td>核心的架構圖。</td></tr><tr><td>Cycle Diagram</td><td>循環圖</td><td>循環關係。</td></tr><tr><td>Timeline</td><td>時間序列</td><td>說明一個時程的進展。</td></tr></table></div>
+<div class="golden"><div class="q">「有沒有其他比較適合放在內文的呢？」</div><div class="a">［27:36］老師自問自答的轉折：插圖偏簡報，內文要的是流程圖、架構圖這一類，所以接著介紹範本。</div></div>
+<div class="note steel">🔧 <div>照實記錄：這一段老師只點開範本分類給大家看，沒有實際選一個範本做出成品，也沒有示範「流程圖」分頁的生成過程。官方文件對流程圖的說明是：可以從文字、草圖或參考圖生成，也可以從範本開始；生成後節點可以拖曳、連接線可以調整、文字可以直接改，並支援匯出 PNG、JPG 與可編輯的 PPTX、SVG。這些本頁沒有課堂畫面可以佐證。</div></div></section>
+
+
+<section class="chapter" id="sec-sketch"><span class="chip" style="background:linear-gradient(90deg,var(--pink),var(--orange))">29:47–30:05 · 39:40–41:26</span><h2 class="ct">13. 手上已經有圖：草圖生圖與參考生圖</h2>
+<p class="cd">不一定要從文字開始。老師在課程中段提了一句，收尾前又回來補完。</p>
+<p>如果你已經手繪了一張草圖，或是手上有一張想參考的圖，可以直接丟給它。</p>
+<figure class="shot"><img src="ep70-img/44-new-project.jpg" alt="新專案頁面，左側問準備怎麼開始畫你的科研圖，有上傳參考圖、上傳草圖、修復圖片三個選項" loading="lazy"><figcaption>開一個新專案時的畫面。左欄標題問「準備怎麼開始畫你的科研圖？」，給三個起點：<b>上傳參考圖、上傳草圖、修復圖片</b>；下面一樣有輸入框可以直接描述。右邊空白畫布上方的設定列有版面配置（自動、自由版面）、標籤、寬度與高度。下一步：有草圖就按「上傳草圖」；有參考圖就按「上傳參考圖」。［40:20］</figcaption></figure>
+<div class="shotgrid"><figure class="shot"><img src="ep70-img/45-sketch-to-figure.jpg" alt="草圖生圖視窗，說明將草圖或照片轉化為精緻的科研插圖" loading="lazy"><figcaption><b>草圖生圖。</b>說明文字：將草圖或照片轉化為精緻的科研插圖，以原圖結構與構圖為基礎，完善畫面表現。範例圖左邊是手繪線稿，右邊是轉出來的彩色成品。上傳區寫明僅支援一張 JPG、JPEG 或 PNG 圖片。下一步：按「從本機上傳」選你的草圖。［41:00］</figcaption></figure><figure class="shot"><img src="ep70-img/46-reference-to-figure.jpg" alt="參考生圖視窗，說明參考已有圖片生成新的科研插圖" loading="lazy"><figcaption><b>參考生圖。</b>說明文字：參考已有圖片，生成新的科研插圖，藉鑑風格、構圖與視覺元素，呈現你的研究思路。範例圖示意「參考圖加一段提示詞」會產生一張新圖。上傳區同樣只收一張 JPG、JPEG 或 PNG，也可以「從資產選取」之前存過的圖。下一步：上傳參考圖後，用文字說明你要畫的內容。［41:20］</figcaption></figure></div>
+<ol class="st"><li>手繪一張草圖，拍照或掃描成圖片檔（JPG 或 PNG）。</li><li>在首頁工具區或新專案頁選「草圖生圖」或「上傳草圖」。</li><li>上傳圖片，補一段文字說明要保留什麼、要標什麼。</li><li>生成後一樣可以用第 11 章的工具修改、用第 10 章的方式匯出。</li></ol>
+<div class="golden"><div class="q">「不要去一模一樣的圖片。那會很麻煩。」</div><div class="a">［41:20］講參考生圖時的提醒：參考別人的圖是借風格與構圖來畫新的，不要抄襲。</div></div>
+<div class="note gold">⚠️ <div>參考生圖用到別人的圖時，要注意那張圖的授權。簡報也提醒：使用他人圖稿前，先核對原始授權是否允許上傳、改作與發表（見第 19 章）。</div></div></section>
+
+
+<section class="chapter" id="sec-plot"><span class="chip" style="background:linear-gradient(90deg,var(--blue),var(--teal))">30:05–32:19 · 38:40</span><h2 class="ct">14. 資料圖：設定很完整，但這次沒給資料所以沒畫出來</h2>
+<p class="cd">資料圖是統計上在用的圖。這一段設定看得很清楚，結果則要照實講。</p>
+<p>老師說資料圖比較像統計在使用的圖，口頭舉的例子有前後測的比較、生存分析等。示範一樣先請 ChatGPT 寫提示詞。</p>
+<ol class="st"><li>在 ChatGPT 告訴它：要做資料圖，請給一個整合的資料圖的提示詞。主題是臺灣今年 12 月的氣溫、降雨量等天氣數據，放在同一張。</li><li>ChatGPT 回了一份多格整合圖的提示詞。老師提醒：這種圖要有真的數據再放會比較好。</li><li>複製提示詞，回 FigureLabs 切到<b>資料圖</b>分頁貼上。</li><li>輸入框左下有三個圖示，依序設定<b>圖表類型、期刊樣式、配色</b>。</li><li>右下設定比例，簡報用就選 16:9。</li><li>按送出。進入專案頁後，左欄會出現<b>「上傳CSV/Excel或直接粘貼資料」</b>的區塊。</li></ol>
+<figure class="shot"><img src="ep70-img/32-plot-chart-types.jpg" alt="資料圖模式的圖表類型選單：自動、長條圖、折線圖、散佈圖、箱形圖、小提琴圖、熱圖" loading="lazy"><figcaption>資料圖分頁左下第一個圖示：圖表類型。選項是<b>自動、長條圖、折線圖、散佈圖、箱形圖、小提琴圖、熱圖</b>，畫面上游標剛好停在熱圖。注意切到資料圖之後，問候語下面那行小字也換成「上傳 CSV 或 Excel 資料並描述圖表」。下一步：知道要哪種圖就直接選，不確定就選自動。老師示範時選回自動，讓它自己判斷。［31:25］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/33-plot-journal-style.jpg" alt="資料圖模式的期刊樣式選單：Nature、Science、Cell、PLOS ONE、ACS、General Academic" loading="lazy"><figcaption>左下第二個圖示（書本）：期刊樣式。選項是 <b>Nature、Science、Cell、PLOS ONE、ACS、General Academic</b>。沒有特定目標期刊的話，最後一項 General Academic 是通用的學術樣式。後面看得到貼進來的提示詞片段，其中一句要求：如果沒有原始資料，只建立圖表框架並標示待匯入，不得生成虛構數值。下一步：選一個樣式，再按旁邊的調色盤選配色。［31:40］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/34-plot-ratio.jpg" alt="比例選單，列出自動與十種長寬比" loading="lazy"><figcaption>右下的比例選單。第一格是自動，其餘是 16:9、1:1、2:3、3:2、3:4、4:3、4:5、5:4、9:16、21:9。左下角可以看到前兩步選好的結果：圖表類型、期刊樣式與一組配色色點。下一步：選好比例後按最右邊的送出箭頭。［31:55］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/35-plot-generating.jpg" alt="資料圖專案頁，左側有上傳 CSV 或 Excel 或直接粘貼資料的區塊，右側畫布生成中" loading="lazy"><figcaption>送出後的資料圖專案頁。左欄上方是貼進去的提示詞（可按「展開」看全文），中間狀態是「思考中」；游標指的那一塊就是<b>上傳 CSV、Excel 或直接貼上資料</b>的地方；最下面保留了圖表類型、期刊樣式、配色與比例的設定。下一步：按這一塊上傳你的資料檔，或直接把資料貼進去。［32:15］</figcaption></figure>
+<div class="golden"><div class="q">「所以它上傳基本的 Excel 或者是 CSV 是非常非常正常的。」</div><div class="a">［32:00］老師強調資料圖是統計圖表，本來就應該給它真的資料。</div></div>
+<figure class="shot"><img src="ep70-img/36-plot-not-supported.jpg" alt="資料圖專案的回覆訊息，表示目前不支援這個請求" loading="lazy"><figcaption>後來回到這個專案時看到的結果。FigureLabs 的回覆是一句英文，意思是目前不支援這個請求，請等之後的功能更新；右邊畫布是空的，沒有圖。下一步：如果你也遇到，先上傳真的 CSV 或 Excel 資料再試，而不是只給文字描述。［38:40］</figcaption></figure>
+<div class="note steel">🔧 <div>照實記錄：這次資料圖的示範沒有畫出圖。過程中沒有上傳任何資料檔，只貼了文字提示詞，最後系統回覆不支援這個請求。老師在直播中沒有針對這個結果說明原因，本頁不替他下結論，只記錄畫面上發生的事。老師口頭提到的第一種統計圖，逐字稿辨識不清，標〔待確認〕。</div></div>
+<div class="golden"><div class="q">「如果指令越完整的時候，它在畫的時候就會更方便。」</div><div class="a">［32:00］設定完資料圖後的提醒，和第 6 章「給得越明確畫得越好」是同一件事。</div></div></section>
+
+
+<section class="chapter" id="sec-model"><span class="chip" style="background:linear-gradient(90deg,var(--orange),var(--rose))">32:19–33:00 · 35:14–35:50</span><h2 class="ct">15. 字不好看不是解析度的問題，是模型的問題</h2>
+<p class="cd">細胞圖升到 8K 之後，老師回來檢查，發現了一件值得記下來的事。</p>
+<p>8K 的版本確實比較清楚，圖本身看起來也不錯，但老師注意到圖上的字看起來還是不理想。他的判斷是：這跟解析度幾 K 沒有關係，是生成模型本身的差別。</p>
+<div class="golden"><div class="q">「這個跟幾K 沒有關係。跟模型有關。」</div><div class="a">［32:19］放大 8K 的細胞圖之後的結論：升解析度只會讓原本的東西更清楚，不會把字變好看。</div></div>
+<ul class="pt"><li><b>自動會配到什麼：</b>老師說一開始選自動，原則上它會配給你 Nano Banana 系列的模型。</li><li><b>想要更好：</b>要挑好一點，就在模型清單裡改選 OpenAI 的模型。老師口述的型號逐字稿辨識不清，標〔待確認〕；選單上那一格的說明寫的是 OpenAI 最進階的圖像模型。</li><li><b>事後也能換：</b>專案左欄的「選擇另一個要生成的模型」可以用同一段指令換模型重畫，不用重打。</li></ul>
+<figure class="shot"><img src="ep70-img/41-model-compare.jpg" alt="同一張畫布上並排兩個版本的動物細胞圖，左邊淡色線條風格，右邊顏色飽和" loading="lazy"><figcaption>同一個專案的畫布上並排了兩個版本的「動物細胞的結構與功能」。左邊是一開始用自動模型畫的，色調淡、字較細；右邊是換成 OpenAI 模型畫的，顏色飽和、每個標籤有底色框、字比較粗。同一段提示詞，兩個模型畫出來的差異一眼看得出來。畫面上方的黃色提示只是說畫布載入了較新的版本。下一步：比較之後，點選要留的那一張再匯出。［35:20］</figcaption></figure>
+<div class="golden"><div class="q">「所以大家可以感受一下不同模型在繪製的時候，他還是有一些差異的。」</div><div class="a">［35:28］把兩個版本放在一起看的時候說的。</div></div>
+<div class="note blue">💡 <div>順序上的提醒：先用模型把字與構圖弄對，確定是定稿了，最後才升解析度。反過來做，等於花點數把不滿意的圖放大。</div></div></section>
+
+
+<section class="chapter" id="sec-video"><span class="chip" style="background:linear-gradient(90deg,var(--purple),var(--blue))">33:00–35:14</span><h2 class="ct">16. 影片：做得出來，但是最耗點數的功能</h2>
+<p class="cd">四個分頁裡的「影片」還標著 Beta。老師建議把它當成一個體驗。</p>
+<p>圖畫完之後，FigureLabs 也有做影片的功能，搭配了幾個影片模型。老師先講清楚兩件事：影片模型要付費才能用；做影片也可以用其他工具或 AI Agent 另外做，不一定要在這裡。</p>
+<figure class="shot"><img src="ep70-img/37-video-models-locked.jpg" alt="影片模式的模型選單，每個模型旁邊都有鎖頭並寫著升級方案後即可使用" loading="lazy"><figcaption>免費帳號切到「影片」分頁，按右下「選擇模型」展開的清單。Seedance 2.5、Seedance 2.0、HappyWan、HappyWan Prime 每一格都有鎖頭圖示，下面一行小字寫「升級方案後即可使用」。輸入框的提示文字是：像向同事講解一樣，描述機制變化及你希望呈現的動態過程。下一步：免費帳號在這裡選不了模型；要做影片得先升級方案。［33:40］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/38-video-settings.jpg" alt="付費帳號的影片輸入框，右下顯示模型、比例、解析度、秒數與音訊設定，下方是最近專案" loading="lazy"><figcaption>付費帳號的影片輸入框。右下第一顆是模型（這時是 Auto），第二顆是「影片設定」，目前顯示自動比例、480p、4 秒、靜音；最右邊送出鈕上原本會直接顯示這支影片要扣多少點（已遮蓋），設定一改數字就跟著變。下半部「最近專案」可以看到今天做的幾個專案縮圖：動物細胞結構與功能、資料圖、TPB 綠色消費。下一步：先把秒數、解析度調到你要的，看一眼要扣的點數再決定要不要送出。［34:00］</figcaption></figure>
+<div class="twrap"><table><tr><th style="width:130px">影片設定</th><th>課堂畫面上看到的選項</th></tr><tr><td>模型</td><td>Auto，或指定 Seedance 等模型。</td></tr><tr><td>比例</td><td>自動、16:9 等。</td></tr><tr><td>解析度</td><td>480p、1080p。</td></tr><tr><td>長度</td><td>以秒計，畫面上出現過 4 秒與 14 秒。</td></tr><tr><td>音訊</td><td>可以開或關，老師說也可以加人聲。</td></tr></table></div>
+<div class="golden"><div class="q">「不過你看，他其實做影片就很貴了。」</div><div class="a">［34:00］老師把解析度、長度、音訊往上調，送出鈕上的點數跟著暴增。他說這是必須告訴大家的限制。</div></div>
+<h3>看一支做好的成品</h3>
+<figure class="shot"><img src="ep70-img/39-video-result.jpg" alt="畫布上的影片成品與同畫面的靜態圖，影片上方有變清晰、影片編輯、延長影片、匯出" loading="lazy"><figcaption>老師打開之前做的影片專案，主題是 AI Agent 的概念畫面：中間一座資料庫塔，四周用線連著四個小圖示節點。畫布左邊是影片（下方有播放列），右邊是同一個畫面的靜態圖。選取影片時上方工具列是<b>變清晰、影片編輯、延長影片、匯出</b>。下一步：按播放鍵預覽；滿意就按「匯出」。［34:40］</figcaption></figure>
+<figure class="shot"><img src="ep70-img/40-video-upscale.jpg" alt="按下變清晰後出現目標解析度的下拉選單與取消、執行按鈕" loading="lazy"><figcaption>按「變清晰」會跳出小視窗，選「目標解析度」後按「執行」。老師說這支本來就是 1080，不用再提高。匯出的影片檔是 MP4。下一步：不需要提高就按「取消」，直接用工具列的「匯出」下載。［35:00］</figcaption></figure>
+<ul class="pt"><li>老師的評價：效果還可以，放在簡報裡可以用。</li><li>影片一樣可以匯出、調解析度、延長，也可以再編輯。這支示範的影片沒有加聲音。</li><li>老師提到做影片也可以用其他工具，他唸到的工具名稱逐字稿辨識不清，標〔待確認〕。</li></ul></section>
+
+
+<section class="chapter" id="sec-account"><span class="chip" style="background:linear-gradient(90deg,var(--teal),var(--green))">35:50–39:40</span><h2 class="ct">17. 帳號選單裡的其他東西：作者計畫、邀請、API 與聯繫</h2>
+<p class="cd">收尾前老師點開右上角的帳號選單，說旁邊有一些有趣的東西。</p>
+<figure class="shot"><img src="ep70-img/42-account-menu.jpg" alt="帳號選單，列出點數、管理帳號、開發者 API、文件、聯盟計劃、作者計畫、語言、主題、登出" loading="lazy"><figcaption>點右上角頭像展開的帳號選單（帳號名稱與信箱已裁掉，點數餘額已遮蓋）。由上到下：目前方案與「新增點數」、點數、<b>管理賬號、開發者 API、文件、聯盟計劃、作者計畫</b>、邀請（被游標擋住）、聯繫我們、語言（繁體中文）、主題（淺色）、登出。下一步：想換介面語言就按「語言」；想看官方教學就按「文件」。［36:00］</figcaption></figure>
+<div class="twrap"><table><tr><th style="width:130px">選單項目</th><th>老師怎麼說</th><th style="width:170px">官方英文名稱</th></tr><tr><td>作者計畫</td><td>如果你發表的論文或書籍用了它，可以把發表的文章貼給他們，就能得到獎勵；這是官方鼓勵大家使用的方式。</td><td>Author Program</td></tr><tr><td>邀請</td><td>透過邀請連結，邀請的人與被邀請的人都會得到點數。老師請現場的人互相貼連結。連結本頁不收。</td><td>Referral Program</td></tr><tr><td>聯盟計劃</td><td>老師沒有說明。</td><td>Affiliate Program</td></tr><tr><td>開發者 API</td><td>老師自己有時會直接串它的 API，讓自己的 AI Agent 直接連。這不是 MCP，費用另外算，用多少算多少；在這裡取得 API 金鑰就能串出去。</td><td>API</td></tr><tr><td>聯繫我們</td><td>有任何疑問或需求、想法，都可以從這裡聯繫官方。</td><td>〔待確認〕</td></tr><tr><td>文件</td><td>老師沒有說明。</td><td>Docs</td></tr></table></div>
+<ul class="pt"><li><b>收尾的建議：</b>點數用完沒關係，每天會重置一筆免費點數，先好好用，不用急著付費。</li><li>老師說課堂上做的成品（例如那張 8K 的細胞圖）可以從分享出來的 ChatGPT 對話最下面看到；該連結本頁不收。</li></ul>
+<div class="note steel">📖 <div>白話：MCP 與 API 是兩條不同的路。MCP 是讓 ChatGPT、Claude 這種現成的助理去叫 FigureLabs，用的是你帳號裡的點數；API 是給自己寫程式或自己架 AI Agent 的人用的，另外儲值、另外計費。一般使用者用 MCP 就夠了。</div></div></section>
+
+
+<section class="chapter" id="sec-slides1"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--accent))">簡報 2–15 頁</span><h2 class="ct">18. 簡報補課一：提示詞六要素與只改一個錯誤</h2>
+<p class="cd">這一章與下一章來自課程簡報。直播沒有逐頁講，這裡只做重點摘要，不轉貼原投影片。</p>
+<p>簡報用一個很小的例子貫穿全部：一位老師想了解學生對課程的滿意度，用匿名問卷蒐集回饋，研究程序只有四步，<b>發放問卷、回收問卷、剔除無效問卷、計算各題平均分數</b>。整份簡報就是在教怎麼把這四步畫成一張正確的流程圖。</p>
+<h3>研究者用它畫圖的三件事（簡報第 3 頁）</h3>
+<ol class="st"><li><b>先寫清楚研究步驟。</b>把從頭到尾的步驟列出來。</li><li><b>讓 AI 畫第一版。</b>指定步驟順序、箭頭方向和標籤。</li><li><b>由研究者逐項核對。</b>拿研究方法的原文對照圖稿，刪掉沒有執行的程序。</li></ol>
+<h3>手上的素材決定用哪種方式（簡報第 5、6 頁）</h3>
+<div class="twrap"><table><tr><th style="width:190px">你手上有什麼</th><th>用哪一種</th></tr><tr><td>只有文字或研究文件</td><td>Text-to-Figure：貼上方法段落，或提供已去識別的研究文件。</td></tr><tr><td>已經有手繪草圖</td><td>Image-to-Figure：指定要保留的構圖、標籤和箭頭方向。</td></tr><tr><td>有參考圖或現成圖稿</td><td>Reference-to-Figure 參考版面，或用 Enhance Figure 改善原稿。</td></tr><tr><td>要解釋概念或步驟</td><td>Illustration 呈現概念關係；Flowchart 交代研究程序。</td></tr><tr><td>要比較實際數值</td><td>Plot 畫成統計圖，並保留 Python 程式碼供複核。</td></tr></table></div>
+<h3>繪圖提示詞的六個要素（簡報第 12 頁）</h3>
+<div class="twrap"><table><tr><th style="width:90px">要素</th><th>要寫什麼</th><th>問卷例子裡怎麼寫</th></tr><tr><td>任務</td><td>這張圖的用途。</td><td>課堂簡報用。</td></tr><tr><td>元素</td><td>圖上要出現哪些東西，名稱寫完整。</td><td>四個研究步驟的完整名稱。</td></tr><tr><td>關係</td><td>元素之間怎麼連。</td><td>用單向箭頭表示先後順序。</td></tr><tr><td>版面</td><td>怎麼排。</td><td>四個步驟由左到右排成一列。</td></tr><tr><td>標籤</td><td>語言與樣式。</td><td>繁體中文、白底黑字。</td></tr><tr><td>限制</td><td>不准它自己加什麼。</td><td>禁止新增樣本數、研究程序或結果。</td></tr></table></div>
+<div class="note blue">💡 <div>六要素裡最容易漏的是最後一項「限制」。AI 很會自動補內容，論文的圖最怕它補出你沒做過的步驟或沒有的數字，所以要明寫不准加。簡報另外附了一組中英文提示詞範例，本頁不轉貼。</div></div>
+<h3>用第二種畫法交叉核對（簡報第 14 頁）</h3>
+<p>簡報建議把同樣的四個步驟用 Mermaid 語法（一種用文字寫流程圖的格式）再寫一次，貼到 Mermaid 編輯器產生另一張流程圖，然後<b>比對兩張圖</b>：步驟數一樣嗎、箭頭數一樣嗎、順序對嗎（例如是不是先排除無效問卷才計分）。兩張圖對得起來，才表示 AI 畫的那張沒有多加或畫反。</p>
+<h3>發現錯誤時，只修那一個地方（簡報第 11、15 頁）</h3>
+<ul class="pt"><li><b>初稿檢查：</b>每個步驟應該各出現一次。如果圖上多了訪談或實驗分組這種你沒做的事，要刪掉。</li><li><b>例子：</b>假設第三步被畫成「刪除低分問卷」。這是錯的，低分只是評價較低，仍然可能是有效回覆，正確的是「剔除無效問卷」。</li><li><b>修法：</b>下指令只改這一格的文字，並明說其餘文字、位置、字級與箭頭方向都保留。</li><li><b>工具順序：</b>先用 Text Edit（文字編輯）改標籤；如果箭頭跟著跑掉，再用 Region Redraw（區域重繪）修。</li></ul>
+<h3>第一次進工作區與匯出（簡報第 9、10、16 頁）</h3>
+<ul class="pt"><li>登入後先確認目前的帳戶、可用點數，以及這個方案能匯出哪些格式。</li><li>練習用虛構的資料就好，不需要上傳學生名冊。</li><li>如果之後同事要在 PowerPoint 改字，先確認方案支援 PPTX 匯出。</li><li>匯出格式看下一步工作：放講義或網站選 PNG、JPG，並用實際展示的大小檢查小字與細線；要交給別人接手修改選 SVG 或 PPTX，開檔後先試改一個標籤，看群組和箭頭會不會移位；統計圖要保留 Python 程式碼與原始資料，重新執行比對數值。</li><li>匯出後一定要重新打開檔案，確認文字能正常顯示。</li></ul>
+<div class="note steel">🔧 <div>簡報第 7、8 頁列了各方案的月費、點數與一張圖要花多少點的試算。簡報自己註明查核日是 2026 年 12 月 30 日，而且當時官方 Docs 與 Pricing 兩頁的標價不同，提醒購買前要核對結帳金額與續訂價格。本頁不列任何價格與點數數字。</div></div></section>
+
+
+<section class="chapter" id="sec-slides2"><span class="chip" style="background:linear-gradient(90deg,var(--rose),var(--purple))">簡報 16–25 頁</span><h2 class="ct">19. 簡報補課二：投稿前的查核、AI 使用聲明與版本紀錄</h2>
+<p class="cd">簡報後半講的是直播完全沒有時間講的部分：圖畫出來之後，能不能用、要怎麼交代。</p>
+<h3>作者負責判斷，AI 負責畫（簡報第 17 頁）</h3>
+<p>簡報舉了已發表論文的例子：有作者用 FigureLabs 生成 SVG 元件，再到 PowerPoint 組裝成圖；標籤、配置、元件之間的關係由研究團隊決定，並逐一驗證科學內容。另一個例子的作者提供詳細提示詞，再審查、編輯與核准概念圖。共同點是：<b>判斷與核可都是人做的。</b></p>
+<h3>AI 使用聲明怎麼寫（簡報第 18 頁）</h3>
+<ol class="st"><li><b>交代工具與用途。</b>哪一張圖用了哪個工具、工具負責哪一部分。</li><li><b>交代人做了什麼。</b>作者如何核對、修訂、確認最終版本。</li><li><b>依實際操作寫。</b>只生成圖示就寫圖示；另外有別的模型或程式參與也要如實寫。</li></ol>
+<p>簡報給了一句問卷案例的範例聲明，大意是：本研究使用 FigureLabs 繪製某張圖的流程初稿，作者依研究紀錄核對各步驟、修訂標籤並確認最終版本。官方的 Publication Authorization 說明頁也建議在論文中註明圖是用 FigureLabs（figurelabs.ai）製作的。</p>
+<h3>先分清楚是哪一種圖（簡報第 19 頁）</h3>
+<div class="twrap"><table><tr><th style="width:170px">圖的類型</th><th>投稿前要做的事</th></tr><tr><td>概念圖與圖文摘要</td><td>查目標期刊對生成式圖像的規定，確認圖文摘要有沒有另外的要求。</td></tr><tr><td>統計圖</td><td>逐項核對資料來源、分母、單位與座標軸，保留可重現的分析紀錄。</td></tr><tr><td>原始研究影像</td><td>保留原始檔案。不要用生成式工具補畫、移除或改變會影響判讀的細節。</td></tr></table></div>
+<h3>哪些素材可以上傳（簡報第 20 頁）</h3>
+<ul class="pt"><li><b>先確認使用權：</b>用別人的圖稿前，核對原始授權是否允許上傳、改作與發表。</li><li><b>移除可識別資訊：</b>檢查姓名、學號，以及開放式回答裡的身分線索。</li><li><b>確認資料使用範圍：</b>未公開的研究或受限制的資料，先核對研究同意書、機構規範與平台條款。</li></ul>
+<h3>出版授權證明能說明什麼（簡報第 21 頁）</h3>
+<ul class="pt"><li>先確認你的方案有沒有提供 Publication Authorization，並分清楚要投稿的是哪一個版本的圖。</li><li>把授權證明和對應的匯出圖檔放在一起，記下匯出日期與之後做過的修改。</li><li><b>證明只能說明平台授權。</b>期刊接不接受這類圖像，仍然由編輯政策決定，要另外查。</li></ul>
+<h3>一張圖要留哪些版本紀錄（簡報第 22 頁）</h3>
+<div class="twrap"><table><tr><th style="width:110px">時間點</th><th>要保存什麼</th></tr><tr><td>生成前</td><td>研究方法原文、繪圖提示詞、使用日期、工具或模型名稱。</td></tr><tr><td>修訂時</td><td>初稿與修訂稿，以及誰改了什麼、為什麼改。</td></tr><tr><td>投稿時</td><td>定稿、授權證明、使用聲明一起歸檔，檔名與稿件的圖號一致。</td></tr></table></div>
+<h3>三個課堂討論題（簡報第 23 頁）</h3>
+<div class="twrap"><table><tr><th style="width:230px">問題</th><th>簡報給的答案</th></tr><tr><td>流程圖多了一個訪談步驟怎麼辦？</td><td>回到研究方法逐項核對。研究沒做訪談，就移除該步驟並把箭頭接回去。</td></tr><tr><td>匯出 PPTX 就一定能逐字編輯嗎？</td><td>先試改一段文字。如果只能選到整張圖，檢查物件是不是被群組起來，或重新建立文字。</td></tr><tr><td>拿到授權證明就能投稿嗎？</td><td>還要查目標期刊的圖像政策，並依規定提交 AI 使用聲明。</td></tr></table></div>
+<ul class="pt"><li><b>課堂作業（簡報第 24 頁）：</b>繳交問卷流程圖的初稿、修訂稿、中英文提示詞與一段 AI 使用聲明。評分看四項：研究正確性佔最重，其次是可讀性、可追溯性與倫理揭露。直播中老師沒有提到這份作業。</li><li><b>參考資料（簡報第 25 頁）：</b>簡報列的來源包含 FigureLabs 官方文件與條款、幾家出版社與期刊的生成式 AI 政策，以及三篇論文案例；查核日期是 2026 年 12 月 30 日。</li></ul>
+<div class="note gold">⚠️ <div>這一章的內容來自簡報摘要，屬於「投稿期刊」的情境。學位論文適用的是學校與系所自己的規定，不能直接套用期刊政策，見下一章的「要自己再確認的事」。</div></div></section>
+
+
+<section class="chapter" id="sec-thesis"><span class="chip" style="background:linear-gradient(90deg,var(--accent),var(--blue))">整理者延伸</span><h2 class="ct">20. 用在論文上可以怎麼做</h2>
+<p class="cd">這一章不是課堂內容，是整理者把前面示範過的功能，對照寫論文會遇到的圖重新排一次。以一篇知識管理方向的碩士論文為例。</p>
+<div class="note steel">🔧 <div>界線先講清楚：下面只用這堂課<b>示範過或簡報提過</b>的功能；每一種圖都標明課堂示範到什麼程度。圖要畫什麼內容、變項怎麼定、架構對不對，是研究者與指導老師的判斷，這一頁不替論文做任何學術判斷，例子裡的方括號都是要你自己填的位置。把圖放進 Word 的步驟是一般的 Office 操作，課堂沒有示範。</div></div>
+<h3>共通流程（每一種圖都照這個順序）</h3>
+<ol class="st"><li><b>先用文字寫清楚。</b>把圖上要出現的每個方框、每條箭頭寫成條列，名稱用論文裡的正式用語。（第 18 章六要素）</li><li><b>請 ChatGPT 只寫提示詞。</b>開頭寫「不要繪製」，並加上限制：不得新增沒列出的步驟、變項或數字。（第 8 章）</li><li><b>選模式與設定。</b>風格選 Flat 或 Line-Art 這類乾淨的樣式，比例依放在直式頁面的寬度決定。（第 5、7 章）</li><li><b>生成後逐項核對。</b>拿論文原文一格一格對：有沒有多、有沒有少、箭頭方向對不對。（第 18 章）</li><li><b>只修錯的地方。</b>改字用文字編輯，箭頭跑掉再用區域重繪。（第 11、18 章）</li><li><b>匯出 PPTX，到 PowerPoint 做最後調整。</b>把字型換成論文格式要求的字型、刪掉多餘標籤。（第 10 章）</li><li><b>放進 Word。</b>見本章最後一節。</li></ol>
+<h3>可以畫哪些論文圖</h3>
+<div class="twrap"><table><tr><th style="width:120px">論文圖</th><th>要準備的文字</th><th>照哪幾章做</th><th style="width:170px">課堂示範到哪</th></tr><tr><td>研究架構圖</td><td>變項清單與彼此的關係。例：［自變項］影響［依變項］，是否有［中介］或［調節］。</td><td>第 6 章（兩種做法都看）、第 7 章選風格、第 10 章匯出。</td><td>有完整成品。老師建議簡單的方框箭頭圖優先在 Word 請 ChatGPT 畫，比較省點數。</td></tr><tr><td>研究流程圖</td><td>從研究動機到結論的步驟，依先後順序條列，每步一個短名稱。</td><td>第 18 章（六要素、交叉核對）、第 12 章 Flowchart 範本、第 10 章匯出。</td><td>簡報有完整寫法；直播只看到範本分類，沒有做出成品。</td></tr><tr><td>實驗設計與流程圖</td><td>組別、每一組做什麼、施測或比較的時間點、依序的步驟。</td><td>第 18 章、第 12 章（Flowchart 或 Timeline 範本）、第 4 章 ChatGPT 能力表裡有「準實驗研究設計流程圖」這一句指令。</td><td>沒有成品。只出現在 ChatGPT 列出的可用指令與範本分類裡。</td></tr><tr><td>系統架構圖</td><td>系統有哪些元件、資料從哪裡流到哪裡、每個元件的名稱。</td><td>第 12 章 Model Architecture 範本，或第 6 章的插圖做法；第 10 章匯出後在 PowerPoint 調整。</td><td>沒有成品。只看到範本分類名稱。</td></tr><tr><td>文獻脈絡圖、概念圖</td><td>要呈現的概念、彼此的先後或包含關係、分期或分類。</td><td>第 12 章（Timeline 或 Cycle Diagram 範本）、第 8 章請 ChatGPT 寫提示詞。</td><td>沒有成品。課堂有概念圖（TPB）的生成過程可以參考。</td></tr><tr><td>統計結果圖</td><td>整理好的 CSV 或 Excel，加上想要的圖表類型與座標軸名稱。</td><td>第 14 章。</td><td>設定有示範；沒有上傳資料，圖沒畫出來。數值圖務必自己核對。</td></tr><tr><td>把手繪草稿變成正式圖</td><td>一張手繪的架構或流程草圖（JPG 或 PNG），加上要保留的構圖說明。</td><td>第 13 章草圖生圖。</td><td>看到上傳視窗與功能說明，沒有實際上傳。</td></tr></table></div>
+<h3>哪種圖用哪個工具比較划算</h3>
+<ul class="pt"><li><b>只有方框與箭頭的圖</b>（研究架構圖、簡單流程圖）：照老師的建議，先用 Word 側邊欄的 ChatGPT 畫；不滿意再用 FigureLabs。</li><li><b>需要圖示或立體示意的圖</b>（系統架構示意、概念示意）：這是 FigureLabs 擅長的，值得花點數。</li><li><b>之後一定會被老師要求改字的圖</b>：直接以 PPTX 為目標，匯出一次，之後在 PowerPoint 怎麼改都不再扣點。</li></ul>
+<h3>匯出後怎麼放進 Word</h3>
+<div class="twrap"><table><tr><th style="width:150px">你匯出的是</th><th>放進 Word 的做法（一般 Office 操作）</th><th>適合什麼時候</th></tr><tr><td>PNG 或 JPG</td><td>Word 的「插入」選「圖片」，選檔案放進去，再加上圖號與圖說。</td><td>圖已經定稿、不會再改字。</td></tr><tr><td>PPTX</td><td>先在 PowerPoint 把字型、文字改好。之後兩種放法：把整張圖選起來複製，到 Word 貼上；或在 PowerPoint 另存成圖片，再用 Word 插入圖片。</td><td>還要配合排版改字型、改用語。PPTX 檔留著當原稿，之後要改再回來改。</td></tr><tr><td>SVG</td><td>課堂上放進 PowerPoint 後沒有成功轉換，建議改用 PPTX 這條路。</td><td>有在用向量繪圖軟體的人。</td></tr></table></div>
+<div class="note gold">📌 <div><b>要自己再確認的事</b>（課堂沒有講，但做論文會需要知道）：<br>1. 學校、系所與指導老師對「AI 生成的圖」有沒有規定，要不要在論文裡揭露、寫在哪裡。<br>2. 學位論文格式對圖的要求：解析度、字型、字級、圖號與圖說位置、彩色或黑白列印。<br>3. 官方文件寫免費方案限非商業使用，授權證書屬於付費方案；學位論文算哪一種、需不需要證書，要自己向學校或官方確認。<br>4. 上傳到平台的內容如果包含未發表的研究內容或受訪者資料，先確認資料能不能外傳，並看過平台的條款與隱私政策。<br>5. 匯出的 PPTX 換成指定字型後，文字方塊會不會跑位、會不會換行，要實際開檔試。<br>6. 圖縮到 Word 版面寬度之後，最小的字印出來還看不看得清楚。<br>7. 圖上每一個詞、每一條箭頭都和論文內文一致；AI 補上去、而你沒寫的內容一律刪掉。</div></div></section>
+
+
+<section class="chapter" id="sec-recap"><span class="chip" style="background:linear-gradient(90deg,var(--green),var(--cyan))">RECAP</span><h2 class="ct">21. 這堂課真正在教的事</h2>
+<h3>一、工具要放在適合它的位置</h3>
+<p>老師示範了研究架構圖，然後叫大家不要這樣用。簡單的方框箭頭交給 Word 旁邊的 ChatGPT，FigureLabs 留給需要細節與風格的圖。知道什麼不該用它畫，跟知道怎麼用一樣重要。</p>
+<h3>二、「可編輯」才是它跟一般 AI 繪圖的差別</h3>
+<p>一般 AI 畫出來的是一張死的圖，字錯一個就要重畫。這裡匯出 PPTX 之後，每段字是文字方塊、每個零件是獨立物件，錯了在 PowerPoint 改就好。代價是這種匯出要扣比較多點，所以要留到定稿才做。</p>
+<h3>三、點數是用來做決定的</h3>
+<p>生成、改字、升解析度、可編輯匯出、影片，每一步都在扣點；寫提示詞、匯出 PNG 不扣。整堂課老師反覆在做同一件事：先用不扣點的方式把事情想清楚，再花點數。</p>
+<h3>四、品質看模型，不是看解析度</h3>
+<p>字不好看，升到 8K 也不會變好。先換模型把內容弄對，最後才放大。</p>
+<h3>五、AI 畫的圖，正確性是研究者的責任</h3>
+<p>直播裡的無人機圖標籤重複、資料圖沒有畫出來，簡報則整份都在講核對、聲明與紀錄。圖可以交給 AI 畫，但每一個方框和箭頭對不對，只有寫論文的人能判斷。</p></section>
+
+
+<section class="chapter" id="sec-quotes"><span class="chip" style="background:linear-gradient(90deg,var(--amber),var(--rose))">QUOTES</span><h2 class="ct">22. 老師金句</h2>
+<div class="golden"><div class="q">「你在 GPT 操控跟使用它，還是會扣點數的。」</div><div class="a">［08:00］從 ChatGPT 透過 MCP 叫它畫，扣的一樣是 FigureLabs 的點數。</div></div>
+<div class="golden"><div class="q">「如果你讓它來畫這種，XY軸的這種太浪費了。」</div><div class="a">［15:09］回答「能不能畫研究架構圖」：能，但自變項依變項這種方框圖不值得。</div></div>
+<div class="golden"><div class="q">「像這種簡易的流程圖，你千萬不要浪費時間在這邊做。我只是要示範給大家看。」</div><div class="a">［17:25］示範完研究架構圖之後的結論。</div></div>
+<div class="golden"><div class="q">「他應該在他合適的地方來做使用。」</div><div class="a">［18:49］三個入口都叫得出它，不代表每件事都該用它。</div></div>
+<div class="golden"><div class="q">「老師怎麼感覺好像社會科學，或者是教育、管理、商學的比較少。」</div><div class="a">［20:27］老師先替大家問：風格庫以生醫與自然科學為主，因為那些領域的圖有固定版型。</div></div>
+<div class="golden"><div class="q">「它就要點數，因為它可以改。SVG 也可以改。」</div><div class="a">［24:12］為什麼 PPTX 與 SVG 匯出要扣點、PNG 與 JPG 不另外扣。</div></div>
+<div class="golden"><div class="q">「每一個字都可以動。裡面每一個東西都可以動。」</div><div class="a">［26:00］形容匯出成 PPT 之後的檔案。</div></div>
+<div class="golden"><div class="q">「當然這個是定稿之後再來做選擇。」</div><div class="a">［26:32］升到 8K 要扣點，圖定稿了再升。</div></div>
+<div class="golden"><div class="q">「它拆解的比那個魔法圖層再更細一點點。」</div><div class="a">［29:43］拿 Canva 的魔法圖層來比 PPTX 裡拆開的零件。</div></div>
+<div class="golden"><div class="q">「如果指令越完整的時候，它在畫的時候就會更方便。」</div><div class="a">［32:00］資料圖的設定與提示詞都適用。</div></div>
+<div class="golden"><div class="q">「這個跟幾K 沒有關係。跟模型有關。」</div><div class="a">［32:19］8K 的圖字還是不理想時的判斷。</div></div>
+<div class="golden"><div class="q">「不過你看，他其實做影片就很貴了。」</div><div class="a">［34:00］影片是全場最耗點數的功能。</div></div>
+<div class="golden"><div class="q">「不用急著付費。我覺得大家體驗完再考慮要不要付費使用它。」</div><div class="a">［39:00］整堂課的收尾建議。</div></div>
+<div class="golden"><div class="q">「不要去一模一樣的圖片。那會很麻煩。」</div><div class="a">［41:20］用參考生圖時不要抄襲。</div></div></section>
+
+
+<section class="chapter" id="sec-src"><span class="chip" style="background:linear-gradient(90deg,var(--ink3),var(--ink2))">SOURCE</span><h2 class="ct">23. 資料來源與整理說明</h2>
+<div class="twrap"><table><tr><th style="width:110px">來源</th><td>2026/12/31 直播錄影單段，全長 42 分 9 秒；課程簡報 25 頁；FigureLabs 官方網站首頁、Docs 與 Publication Authorization 說明頁（2027/01/01 查核）。</td></tr><tr><th>整理方式</th><td>全程本機處理：依畫面切換擷取 62 張關鍵畫面，另外逐段補抓操作畫面；本機語音辨識產生 487 段逐字稿，再依逐字稿手寫章節目錄，對照畫面核對按鈕與選單名稱；第 18、19 章為簡報重點摘要；第 20 章為整理者延伸。</td></tr><tr><th>時間戳</th><td>章節標題與引文後方的［mm:ss］對應錄影播放器時間；第 18、19 章的「簡報頁」對應課程簡報頁碼。</td></tr><tr><th>整理</th><td>竹貞（Tarshar 的逐幀筆記專員）</td></tr></table></div>
+<h3>已知限制，請先看過再引用</h3>
+<ul class="pt"><li>這一集的逐字稿辨識品質不佳，工具名與英文縮寫大量聽錯。可確定的已依畫面與官方文件校正（FigureLabs、ChatGPT、Claude、MCP、PPTX、SVG、PNG、JPG、Nano Banana、Seedance、Word、PowerPoint 等）；不確定的標〔待確認〕保留，沒有猜測補詞。</li><li>金句只收逐字稿裡辨識完整的句子，照原話保留；辨識破碎的段落一律改寫成敘述，不放進引號。</li><li>錄影開頭、等待生成與操作的靜音時段有語音辨識產生的重複字幻覺，整理時已捨棄。</li><li>介面上的中文名稱照課堂畫面抄錄，英文官方名稱照官方文件；兩邊對不上或查不到的標〔待確認〕。</li><li>標示「官方文件」的內容是整理者查核的結果，不是老師在課堂上說的；方案內容與功能隨時會變，以官網當下為準。</li><li>方案價格、各動作的點數數字、點數餘額與促銷訊息，本頁文字不寫、截圖遮蓋。</li><li>課堂截圖只保留工具的內容區，已裁掉線上會議室視訊格、聊天室、分頁與網址列、書籤列、側邊欄的對話與專案清單、工作列，以及帳號名稱與信箱；投影片畫面一張都不收。逐字稿中出現的與會者稱呼一律隱去。</li><li>直播裡三件事沒有完整成功或沒有完整示範，本頁照實記錄：SVG 在 PowerPoint 轉換成圖形、資料圖的生成、流程圖分頁的生成過程。</li><li>簡報是給訂閱夥伴的材料，本頁只做重點摘要，不轉貼投影片、提示詞範例與語法原文。</li><li>第 20 章是整理者延伸，不是課堂內容，也不是學術建議；引用到論文、作業或簡報之前，請對照錄影原始段落與官方文件再確認一次。</li></ul>
+<div class="note gold">📄 <div>原始錄影、簡報檔、逐字稿、完整提示詞與課堂上分享的連結不放在這一頁。</div></div></section>
+</article></div>
+<footer><p>📝 EP70 課堂筆記 · 生成式 AI 應用電台（黃晨） · 整理：竹貞（Tarshar 的逐幀筆記專員）</p><p>依錄影關鍵畫面＋全程逐字稿＋課程簡報整理 · <a href="ep70-ai-skills.html">🗺️ 互動技能地圖</a> · <a href="ep69-notes.html">📝 上一集：EP69 課堂筆記</a> · <a href="https://tarshar4242.github.io/learn-ai-with-tarshar/radio/?k=145#radio">🏠 回直播筆記</a></p><p>本頁為整理者個人學習筆記，版權屬原作者；原始錄影與簡報教材不公開。若原作者或課程方希望撤下，請告知後移除。</p></footer></body></html>
