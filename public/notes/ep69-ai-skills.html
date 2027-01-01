@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP69 互動技能地圖｜讓幾個 AI 一起做事：同一個資料夾、一份規則、一張任務表</title>
+<meta name="description" content="EP69 Orca VS Herdr 的課後練習地圖：選兩三個 Agent 連到同一個資料夾、寫 AGENTS.md 與任務表、設定定時檢查、跑一輪真實任務並寫成 SOP、選跨電腦同步方式、試用 Orca 或 Herdr、最後由人驗收，每完成一項就打勾。">
+<style>
+body{margin:0;background:#f7f1f4;color:#2d1f27;font:1rem/1.7 -apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+main{max-width:760px;margin:auto;padding:1.2rem}
+a{color:#8a4f6e}
+h1{line-height:1.3;font-size:1.6rem;margin:.6rem 0}
+.lead{color:#6a5060}
+.bar{position:sticky;top:0;background:#f7f1f4;padding:.6rem 0;z-index:5}
+progress{width:100%;height:12px;accent-color:#8a4f6e}
+#status{margin:.2rem 0;font-weight:600;color:#8a4f6e}
+section{margin:1rem 0;padding:1rem 1.25rem;background:#fff;border:1px solid #e6d3dd;border-radius:12px}
+section.done{border-color:#9fc4ad;background:#f6fbf8}
+h2{font-size:1.1rem;margin:0 0 .3rem}
+.tag{display:inline-block;font-size:.75rem;color:#fff;background:#8a4f6e;border-radius:999px;padding:.05rem .6rem;margin-right:.4rem;vertical-align:middle}
+.why{font-size:.92rem;color:#72596a;margin:.2rem 0 .5rem}
+label{display:flex;gap:.6rem;align-items:flex-start;padding:.35rem 0;cursor:pointer}
+input{accent-color:#8a4f6e;margin-top:.35rem;flex:none;width:18px;height:18px}
+.back{font-size:.9rem}
+.tip{font-size:.88rem;background:#f6ecf1;border:1px solid #e6cfdb;border-radius:8px;padding:.5rem .8rem;margin:.5rem 0;color:#6b3a55}
+code{background:#f1e6ec;border-radius:4px;padding:0 .3rem;font-size:.9em}
+button{font:inherit;border:1px solid #dcc4d1;background:#fff;border-radius:8px;padding:.35rem .9rem;color:#6a5060;cursor:pointer}
+footer{padding:1rem 0 2rem;color:#7d6674;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<a href="ep69-notes.html">← 回 EP69 課堂筆記</a>
+<h1>讓幾個 AI 一起做事：同一個資料夾、一份規則、一張任務表</h1>
+<p class="lead">照著這堂課的順序，用你自己的一件真實工作練一遍。每完成一項就打勾，進度只記在這個瀏覽器，不會上傳。</p>
+<div class="bar"><progress aria-label="技能練習進度" id="progress"></progress><p id="status" aria-live="polite"></p></div>
+
+<section data-stage="0"><h2><span class="tag">選人</span>挑兩三個 Agent，定好誰當總管</h2><p class="why">規劃端用高階模型當頭，執行端用比較便宜的模型；看的是模型，不是工具。</p>
+<label><input id="s0-0" type="checkbox">列出你手上已登入、常用的兩三個 Agent（例如 Muse、Codex、Antigravity、Claude Code）。</label>
+<label><input id="s0-1" type="checkbox">決定誰當總管（負責匯整、管進度、驗收），誰負責收集資料，誰負責產出成品。</label>
+<label><input id="s0-2" type="checkbox">分清楚哪些是主動型 Agent（自己會回來看），哪些是你叫它才會動的工具。</label>
+<a class="back" href="ep69-notes.html#sec-verdict">回看課堂段落：先講結論 ›</a> · <a class="back" href="ep69-notes.html#sec-space">為什麼空間不夠 ›</a></section>
+
+<section data-stage="1"><h2><span class="tag">空間</span>三個 Agent 連到同一個資料夾</h2><p class="why">關鍵是每個工具都選同一個資料夾；最快的方法是複製資料夾位址直接貼。</p>
+<label><input id="s1-0" type="checkbox">新增一個「共同作業區」資料夾，先確認裡面沒有不該給 AI 看的檔案。</label>
+<label><input id="s1-1" type="checkbox">在每個 Agent 裡把專案或工作資料夾指到這個共同作業區。</label>
+<label><input id="s1-2" type="checkbox">請每個 Agent 回報「看得到這個資料夾、目前裡面有什麼」，確認真的連上了。</label>
+<a class="back" href="ep69-notes.html#sec-folder">回看課堂段落 ›</a></section>
+
+<section data-stage="2"><h2><span class="tag">規則</span>寫 AGENTS.md 與任務表</h2><p class="why">AGENTS.md 管分工規則，任務表當留言板；改完請總管去通知大家，不用你一個一個貼。</p>
+<label><input id="s2-0" type="checkbox">請總管寫一份 <code>AGENTS.md</code>：誰負責什麼、不要互相覆寫、交接要寫在哪裡。</label>
+<label><input id="s2-1" type="checkbox">建一份 <code>任務表.md</code>：任務編號、負責人、狀態（待辦、進行中、待驗收、完成）、交接紀錄。</label>
+<label><input id="s2-2" type="checkbox">請總管通知其他 Agent 先讀這兩份檔案，再各自確認自己的任務。</label>
+<a class="back" href="ep69-notes.html#sec-rules">回看課堂段落 ›</a></section>
+
+<section data-stage="3"><h2><span class="tag">交接</span>設定定時回來檢查</h2><p class="why">沒有管理工具時，交接只能靠每 5 分鐘掃一次資料夾；這也是最花時間與 Token 的地方。</p>
+<label><input id="s3-0" type="checkbox">請「叫它才會動」的 Agent 在專案期間每 5 分鐘檢查一次任務表與資料夾變動。</label>
+<label><input id="s3-1" type="checkbox">規定專案結案就停止檢查，避免一直消耗用量。</label>
+<label><input id="s3-2" type="checkbox">要求兩個 Agent 錯開檢查時間，寫入前再讀一次任務表，避免同時修改。</label>
+<p class="tip">🎯 交接通常是最難的一步：做完的人更新任務表，下一個人要等排程掃到才會動。</p>
+<a class="back" href="ep69-notes.html#sec-poll">回看課堂段落：定時檢查 ›</a> · <a class="back" href="ep69-notes.html#sec-handoff">交接 ›</a></section>
+
+<section data-stage="4"><h2><span class="tag">實跑</span>跑一輪真實任務，再寫成 SOP</h2><p class="why">一回生，二回熟：第一次人盯著跑，第二次把流程寫成 Skill 或寫進 AGENTS.md。</p>
+<label><input id="s4-0" type="checkbox">選一件你真的要做的事（例如一份簡報或一份資料整理），對總管下任務。</label>
+<label><input id="s4-1" type="checkbox">記下這一輪哪裡卡住、哪裡需要你確認、誰等了誰。</label>
+<label><input id="s4-2" type="checkbox">把角色、交付檔名、交接條件寫成一份 SOP 或 Skill，下一次直接套用。</label>
+<a class="back" href="ep69-notes.html#sec-sop">回看課堂段落 ›</a></section>
+
+<section data-stage="5"><h2><span class="tag">跨電腦</span>選一種同步方式</h2><p class="why">五種做法由簡到難：Google Drive 桌面版、GitHub 私人儲存庫、Supabase 或 Firebase、MCP Server、遠端主機。</p>
+<label><input id="s5-0" type="checkbox">判斷你的工作是一般文件（Google Drive 桌面版就夠）還是程式開發（用 GitHub 留版本紀錄）。</label>
+<label><input id="s5-1" type="checkbox">如果用雲端硬碟，確認裝的是下載到電腦的桌面版，每台電腦登入同一個帳號、同一個資料夾。</label>
+<a class="back" href="ep69-notes.html#sec-sync">回看課堂段落 ›</a></section>
+
+<section data-stage="6"><h2><span class="tag">工具</span>試用 Orca 或 Herdr</h2><p class="why">想先上手、要手機遙控選 Orca；熟悉終端機、想用腳本協調選 Herdr。兩者都只管理既有的 Agent。</p>
+<label><input id="s6-0" type="checkbox">先確認你要用的 Agent 命令列版本都已安裝並登入。</label>
+<label><input id="s6-1" type="checkbox">請 Muse（或其他能操作電腦的 Agent）手把手安裝 Orca，記得告訴它要裝在哪個位置。</label>
+<label><input id="s6-2" type="checkbox">到設定的「AI 供應商帳戶」把要用的 Agent 接上，看一下用量顯示。</label>
+<label><input id="s6-3" type="checkbox">試一次工作樹：同一件事分給兩個 Agent 在不同工作樹做，再比較差異。</label>
+<p class="tip">💡 Agent 在幫你點畫面時不要插手，你一點它就會把主控權還給你。Agent 之間互相溝通一樣會用到 Token。</p>
+<a class="back" href="ep69-notes.html#sec-orca">回看課堂段落：Orca ›</a> · <a class="back" href="ep69-notes.html#sec-install">安裝交給 Muse ›</a> · <a class="back" href="ep69-notes.html#sec-slides1">工作樹 ›</a> · <a class="back" href="ep69-notes.html#sec-herdr">Herdr ›</a></section>
+
+<section data-stage="7"><h2><span class="tag">驗收</span>最後由人看成品</h2><p class="why">狀態顯示完成，不代表成果正確；必須打開實際檔案與差異來看。</p>
+<label><input id="s7-0" type="checkbox">打開每一份交付檔，核對來源、數字與用字，不只看任務表上的「完成」。</label>
+<label><input id="s7-1" type="checkbox">★ 最重要：把「人負責分工與驗收，Agent 負責執行」寫進你的 AGENTS.md 第一段。</label>
+<a class="back" href="ep69-notes.html#sec-slides3">回看課堂段落 ›</a> · <a class="back" href="ep69-notes.html#sec-recap">這堂課真正在教的事 ›</a></section>
+
+<p><button id="reset" type="button">清除我的打勾紀錄</button></p>
+<footer>EP69 課堂筆記延伸練習 · 逐幀筆記整理：竹貞（Tarshar 的逐幀筆記專員） · <a href="ep69-notes.html">回課堂筆記</a><br>本頁為整理者個人學習筆記，版權屬原作者；原始錄影與簡報教材不公開。若原作者或課程方希望撤下，請告知後移除。</footer>
+</main>
+<script>
+const key = 'tarshar-ep69-skills';
+const checks = [...document.querySelectorAll('input[type="checkbox"]')];
+const progress = document.querySelector('#progress');
+const status = document.querySelector('#status');
+let saved = [];
+try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) {}
+for (const check of checks) check.checked = Array.isArray(saved) && saved.includes(check.id);
+function update() {
+  const completed = checks.filter(c => c.checked).map(c => c.id);
+  progress.max = checks.length;
+  progress.value = completed.length;
+  status.textContent = completed.length === checks.length ? `全部完成 ${checks.length}／${checks.length} 項，可以用自己的 AI 工作團隊正式上工了` : `已完成 ${completed.length}／${checks.length} 項`;
+  for (const sec of document.querySelectorAll('section[data-stage]')) {
+    const boxes = [...sec.querySelectorAll('input')];
+    sec.classList.toggle('done', boxes.length > 0 && boxes.every(b => b.checked));
+  }
+  try { localStorage.setItem(key, JSON.stringify(completed)); } catch (e) {}
+}
+for (const check of checks) check.addEventListener('change', update);
+document.querySelector('#reset').addEventListener('click', () => { for (const c of checks) c.checked = false; update(); });
+update();
+</script>
+</body>
+</html>
