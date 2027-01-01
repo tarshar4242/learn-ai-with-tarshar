@@ -52,11 +52,21 @@ footer a{color:var(--accent-d)}
     <label for="style">② 圖案風格</label>
     <select id="style"></select>
 
+    <div id="lineOpts">
+      <label for="hero">主角圖案</label>
+      <select id="hero"></select>
+      <label for="word">圖裡的字（可以不填）</label>
+      <input id="word" type="text" maxlength="8" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="例如 HELLO">
+      <p class="hint">會用線條畫在圖裡。只能放英文字母和數字，最多 8 個；網址越短，放得下的字越多。</p>
+    </div>
+
     <label for="color">③ 顏色</label>
     <select id="color"></select>
 
-    <label for="center">④ 中間的小圖</label>
-    <select id="center"></select>
+    <div id="stickerOpts">
+      <label for="center">④ 中間的小圖</label>
+      <select id="center"></select>
+    </div>
 
     <label for="frame">⑤ 外框</label>
     <select id="frame"></select>
@@ -85,12 +95,14 @@ footer a{color:var(--accent-d)}
 
 <script src="qrcode.js"></script>
 <script src="jsQR.js"></script>
+<script src="doodle.js"></script>
 <script>
 'use strict';
 qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
 
 /* ---------- 選項 ---------- */
 const STYLES = {
+  line:   {name:'手繪線條（整張都是小塗鴉）', line:true, singles:['heart','star','flower']},
   heart:  {name:'愛心糖果', singles:['heart','heart','dot'], bigs:['bigheart','candy'], run:'pill',  eye:'heart',   ring:'sq',  ears:null},
   garden: {name:'小花園',   singles:['flower','flower','dot','leaf'], bigs:['bigflower','ladybug'], run:'bumpy', eye:'flower', ring:'round', ears:null},
   star:   {name:'星星晚安', singles:['star','star','dot','gem'], bigs:['moon','planet'], run:'pill', eye:'round', ring:'round', ears:null},
@@ -190,7 +202,19 @@ function alignPos(ver){
 
 /* ---------- 畫圖：level 0＝最花俏，1＝保守一點，2＝最保守 ---------- */
 function buildSVG(text, o, level){
-  const st=STYLES[o.style], pal=COLORS[o.color], R=rng(o.seed);
+  let st=STYLES[o.style]; const pal=COLORS[o.color];
+  let g, n, info=null;
+  if(st.line&&level<2){
+    info=LineQR.compose(text,{word:o.word,hero:o.hero==='random'?null:o.hero,seed:o.seed});
+    g=LineQR.render(info,pal.inks,o.seed,level); n=info.n;
+  }else{
+    if(st.line) st=STYLES.doodle;
+    const r=sticker(text,o,level,st,pal); g=r.g; n=r.n;
+  }
+  return layoutSVG(g,n,o,st,pal,info);
+}
+function sticker(text, o, level, st, pal){
+  const R=rng(o.seed);
   let qr=qrcode(0,'H'); qr.addData(text,'Byte'); qr.make();
   let soft=false;
   if(qr.getModuleCount()>41){qr=qrcode(0,'Q'); qr.addData(text,'Byte'); qr.make(); soft=true}
@@ -260,7 +284,10 @@ function buildSVG(text, o, level){
     g+=`<g transform="translate(${cx} ${cx}) scale(${n2(k*.4)})">${MASCOT[o.center](main)}</g>`;
   }
 
-  // 版面
+  return {g,n};
+}
+function layoutSVG(g,n,o,st,pal,info){
+  const main=pal.inks[0];
   const M=20, quiet=3.2, frameW=o.frame==='none'?0.8:2.6;
   const pad=quiet+frameW, side=(n+pad*2)*M;
   const cap=(o.caption||'').trim();
@@ -287,7 +314,7 @@ function buildSVG(text, o, level){
     svg+=`<text x="${n2(side/2)}" y="${n2(side+capH*.42)}" text-anchor="middle" dominant-baseline="middle" font-family="'Hiragino Maru Gothic ProN','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif" font-weight="700" font-size="${n2(fs)}" fill="${main}">${esc(cap)}</text>`;
   }
   svg+='</svg>';
-  return {svg, w:side, h:H, n};
+  return {svg, w:side, h:H, n, info};
 }
 
 /* ---------- 轉成圖片＋自動試掃 ---------- */
@@ -311,7 +338,7 @@ function scans(cv,text,mods){
 }
 async function make(text,o){
   let last=null;
-  const plan=o.onlyLevel==null?[[0,0],[0,1],[1,0],[2,0]]:[[o.onlyLevel,0]];
+  const plan=o.onlyLevel==null?(STYLES[o.style].line?[[0,0],[1,0],[2,0]]:[[0,0],[0,1],[1,0],[2,0]]):[[o.onlyLevel,0]];
   for(const [level,bump] of plan){
     const b=buildSVG(text,bump?{...o,safeEye:true}:o,level);
     const cv=await rasterize(b.svg,b.w,b.h,Math.round(b.w/20*8));
@@ -327,7 +354,9 @@ async function make(text,o){
 /* ---------- 畫面 ---------- */
 const $=id=>document.getElementById(id);
 function fill(sel,map,get){for(const k in map){const op=document.createElement('option');op.value=k;op.textContent=get?get(map[k]):map[k];sel.appendChild(op)}}
-fill($('style'),STYLES,v=>v.name); fill($('color'),COLORS,v=>v.name); fill($('center'),CENTERS); fill($('frame'),FRAMES);
+fill($('style'),STYLES,v=>v.name); fill($('color'),COLORS,v=>v.name); fill($('center'),CENTERS); fill($('frame'),FRAMES); fill($('hero'),LineQR.HEROES);
+function toggle(){const line=!!STYLES[$('style').value].line;$('lineOpts').hidden=!line;$('stickerOpts').hidden=line}
+toggle();
 $('center').value='cat';
 let seed=Math.floor(Math.random()*1e6)+1, busy=false, queued=false, current=null;
 function normUrl(v){
@@ -342,12 +371,16 @@ async function run(){
   if(!text){$('out').hidden=true;$('acts').hidden=true;$('savehint').hidden=true;$('empty').hidden=false;setStatus('請先貼上網址','warn');current=null;return}
   busy=true; setStatus('畫畫中…');
   try{
-    const o={style:$('style').value,color:$('color').value,center:$('center').value,frame:$('frame').value,caption:$('cap').value,seed};
+    const o={style:$('style').value,color:$('color').value,center:$('center').value,frame:$('frame').value,caption:$('cap').value,hero:$('hero').value,word:$('word').value,seed};
     const r=await make(text,o);
     current=r; $('out').src=r.png; $('out').hidden=false; $('empty').hidden=true; $('acts').hidden=false; $('savehint').hidden=false;
     const dense=r.n>53?'　網址比較長，圖案會比較密，印小張時請放大一點。':'';
-    if(r.ok&&r.level===0) setStatus('已自動試掃：掃得到 ✓'+dense,'ok');
-    else if(r.ok) setStatus('已自動試掃：掃得到 ✓（這個網址要畫得保守一點才掃得穩，已自動調整）'+dense,'ok');
+    const raw=$('word').value.trim(), cw=LineQR.cleanWord(raw);
+    let wn='';
+    if(STYLES[o.style].line&&raw){ if(r.info&&r.info.wordDropped) wn='　這個網址搭配這些字放不下，這張先不放字；請把字縮短再試。'; else if(cw!==raw.toUpperCase()) wn='　圖裡的字只能放英文字母和數字，其他的字已略過。'; }
+    if(STYLES[o.style].line&&r.info&&!r.info.heroOk&&o.hero!=='random') wn+='　這個網址比較長，主角大圖放不下，只畫得出小圖案；改用短一點的網址會更好看。';
+    if(r.ok&&r.level===0) setStatus('已自動試掃：掃得到 ✓'+dense+wn,'ok');
+    else if(r.ok) setStatus('已自動試掃：掃得到 ✓（這個網址要畫得保守一點才掃得穩，已自動調整）'+dense+wn,'ok');
     else setStatus('這張自動試掃沒有成功，請按「換一張排法」或把網址縮短再試','warn');
   }catch(e){
     current=null; $('out').hidden=true; $('acts').hidden=true; $('savehint').hidden=true; $('empty').hidden=false;
@@ -357,9 +390,10 @@ async function run(){
 }
 let tm=null; const later=()=>{clearTimeout(tm);tm=setTimeout(run,450)};
 $('go').addEventListener('click',async()=>{await run();if(current&&innerWidth<800)$('out').scrollIntoView({behavior:'smooth',block:'center'})});
-$('url').addEventListener('input',later); $('cap').addEventListener('input',later);
+$('url').addEventListener('input',later); $('cap').addEventListener('input',later); $('word').addEventListener('input',later);
+$('style').addEventListener('change',toggle);
 $('url').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
-['style','color','center','frame'].forEach(id=>$(id).addEventListener('change',run));
+['style','color','center','frame','hero'].forEach(id=>$(id).addEventListener('change',run));
 $('again').addEventListener('click',()=>{seed=Math.floor(Math.random()*1e6)+1;run()});
 $('save').addEventListener('click',async()=>{
   if(!current) return;
@@ -371,7 +405,7 @@ $('save').addEventListener('click',async()=>{
     const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
   }catch(e){ if(e&&e.name==='AbortError') return; setStatus('存檔沒有成功，請直接長按圖片儲存','warn') }
 });
-window.__make=make; window.__options={STYLES,COLORS,CENTERS,FRAMES};
+window.__make=make; window.__options={STYLES,COLORS,CENTERS,FRAMES};window.__build=buildSVG;
 </script>
 </body>
 </html>
