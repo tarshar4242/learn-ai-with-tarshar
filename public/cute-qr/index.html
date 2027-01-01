@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>可愛 QR Code 小畫室｜Learn AI with Tarshar</title>
+<meta name="description" content="貼上網址、選一種圖案風格，就畫出一張可愛的 QR Code。全部在你的裝置裡完成，網址不會上傳。">
+<style>
+:root{--bg:#fff6f1;--card:#ffffff;--ink:#4a2f3a;--soft:#8a6b76;--line:#f3d9df;--accent:#e0567f;--accent-d:#c2185b;--ok:#2e7d5b;--warn:#b26a00}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Hiragino Maru Gothic ProN","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:8px 0 14px}
+h1{font-size:clamp(24px,6vw,34px);margin:0 0 4px;letter-spacing:.04em}
+.sub{margin:0;color:var(--soft);font-size:15px}
+.grid{display:grid;gap:16px;grid-template-columns:1fr}
+@media(min-width:800px){.grid{grid-template-columns:380px 1fr;align-items:start}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px}
+label{display:block;font-weight:700;font-size:15px;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fffafb;border:2px solid var(--line);border-radius:14px;padding:11px 12px;min-height:48px}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23c2185b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #f7b6c9;outline-offset:1px}
+.hint{font-size:13px;color:var(--soft);margin:6px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+button{font:inherit;font-weight:700;font-size:16px;border-radius:999px;border:2px solid var(--accent-d);padding:11px 20px;min-height:48px;cursor:pointer;background:#fff;color:var(--accent-d)}
+button.main{background:var(--accent-d);color:#fff;flex:1 1 100%}
+button:disabled{opacity:.45;cursor:not-allowed}
+.stage{text-align:center}
+#out{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;border-radius:18px;background:#fff}
+#empty{padding:48px 12px;color:var(--soft);border:2px dashed var(--line);border-radius:18px}
+#status{margin:12px 0 0;font-weight:700;font-size:15px;min-height:1.6em}
+#status.ok{color:var(--ok)}#status.warn{color:var(--warn)}
+.note{font-size:13px;color:var(--soft);margin:10px 0 0}
+footer{margin-top:22px;text-align:center;font-size:13px;color:var(--soft)}
+footer a{color:var(--accent-d)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>可愛 QR Code 小畫室</h1>
+  <p class="sub">貼上網址、選一種風格，就畫出一張可愛的 QR Code</p>
+</header>
+<div class="grid">
+  <section class="card" aria-label="設定">
+    <label for="url">① 貼上網址</label>
+    <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 https://www.example.com">
+    <p class="hint">網址只在你的手機或電腦裡處理，不會上傳到任何地方。</p>
+
+    <label for="style">② 圖案風格</label>
+    <select id="style"></select>
+
+    <label for="color">③ 顏色</label>
+    <select id="color"></select>
+
+    <label for="center">④ 中間的小圖</label>
+    <select id="center"></select>
+
+    <label for="frame">⑤ 外框</label>
+    <select id="frame"></select>
+
+    <label for="cap">⑥ 下方小字（可以不填）</label>
+    <input id="cap" type="text" maxlength="24" placeholder="例如：掃我逛逛">
+
+    <div class="btns">
+      <button class="main" id="go" type="button">幫我畫</button>
+    </div>
+  </section>
+
+  <section class="card stage" aria-label="結果">
+    <div id="empty">貼上網址後，可愛的 QR Code 會出現在這裡</div>
+    <img id="out" alt="產生的 QR Code 圖片" hidden>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div class="btns" id="acts" hidden>
+      <button id="save" type="button">存成圖片</button>
+      <button id="again" type="button">換一張排法</button>
+    </div>
+    <p class="note" id="savehint" hidden>手機也可以長按圖片，選「儲存到照片」。印出來之前，建議先用手機相機掃一次。</p>
+  </section>
+</div>
+<footer>Learn AI with Tarshar · 這個小工具不會收集任何資料<br>使用開放原始碼：qrcode-generator（MIT）、jsQR（Apache-2.0）</footer>
+</div>
+
+<script src="qrcode.js"></script>
+<script src="jsQR.js"></script>
+<script>
+'use strict';
+qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+
+/* ---------- 選項 ---------- */
+const STYLES = {
+  heart:  {name:'愛心糖果', singles:['heart','heart','dot'], bigs:['bigheart','candy'], run:'pill',  eye:'heart',   ring:'sq',  ears:null},
+  garden: {name:'小花園',   singles:['flower','flower','dot','leaf'], bigs:['bigflower','ladybug'], run:'bumpy', eye:'flower', ring:'round', ears:null},
+  star:   {name:'星星晚安', singles:['star','star','dot','gem'], bigs:['moon','planet'], run:'pill', eye:'round', ring:'round', ears:null},
+  cat:    {name:'貓咪腳印', singles:['paw','paw','dot','heart'], bigs:['cat','cat','fishbowl'], run:'pill', eye:'sq', ring:'sq', ears:'cat'},
+  animal: {name:'動物好朋友', singles:['dot','heart','gem'], bigs:['bear','cat','chick'], run:'bumpy', eye:'sq', ring:'sq', ears:null},
+  cloud:  {name:'雲朵彩虹', singles:['drop','dot','heart'], bigs:['cloud','sun'], run:'cloud', eye:'round', ring:'round', ears:null},
+  fruit:  {name:'水果派對', singles:['dot','leaf','gem'], bigs:['apple','strawberry','orange'], run:'pill', eye:'sq', ring:'sq', ears:'leaf'},
+  doodle: {name:'手繪塗鴉（什麼都來一點）', singles:['dot','heart','star','flower','gem','drop'], bigs:['cat','bigheart','bigflower','cloud','apple','bear','moon','chick'], run:'bumpy', eye:'sq', ring:'sq', ears:null},
+};
+const COLORS = {
+  berry: {name:'莓果粉', inks:['#c2185b'], tint:'#ffe9f0', pale:['#ffc9d9','#ffdbe6','#ffd3b8']},
+  navy:  {name:'海軍藍', inks:['#1e3a8a'], tint:'#e9f0ff', pale:['#c9d8ff','#d9e6ff','#ffe2a8']},
+  forest:{name:'森林綠', inks:['#1b5e3f'], tint:'#e8f6ec', pale:['#c4e8cf','#d8f0c8','#ffe2a8']},
+  choco: {name:'巧克力', inks:['#5d3a1a'], tint:'#fbf0e2', pale:['#f3d9b8','#ffd9c2','#f6e3a8']},
+  grape: {name:'葡萄紫', inks:['#5b2a86'], tint:'#f2eaff', pale:['#dcc9ff','#e9dcff','#ffcfe2']},
+  black: {name:'經典黑', inks:['#1a1a1a'], tint:'#f6f3ee', pale:['#e2ddd4','#ece7df','#ffd9c2']},
+  candy: {name:'彩色糖果', inks:['#c2185b','#5b2a86','#1554a8','#00695c','#b8410e'], tint:'#fff3e6', pale:['#ffc9d9','#dcc9ff','#c9e6ff','#c4e8cf','#ffe2a8']},
+};
+const CENTERS = {none:'不放', cat:'貓咪', bear:'小熊', bunny:'兔兔', chick:'小雞', heart:'愛心', flower:'小花', star:'星星'};
+const FRAMES = {sprinkle:'撒滿小圖案', dash:'虛線框', none:'不要外框'};
+
+/* ---------- 小工具 ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const n2=v=>+v.toFixed(3);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function starPts(ro,ri,n=5){let p=[];for(let i=0;i<n*2;i++){const r=i%2?ri:ro,a=Math.PI*i/n-Math.PI/2;p.push(n2(r*Math.cos(a))+','+n2(r*Math.sin(a)))}return p.join(' ')}
+const W='#fff';
+const FACE=`<circle cx="-.3" cy="0" r=".085" fill="${W}"/><circle cx=".3" cy="0" r=".085" fill="${W}"/><path d="M-.1 .09 Q0 .2 .1 .09" fill="none" stroke="${W}" stroke-width=".06" stroke-linecap="round"/>`;
+const SLEEP=`<path d="M-.4 -.02 Q-.3 .1 -.2 -.02M.2 -.02 Q.3 .1 .4 -.02" fill="none" stroke="${W}" stroke-width=".06" stroke-linecap="round"/><circle cx="0" cy=".12" r=".05" fill="${W}"/>`;
+const HEART_BIG='M0 .98 C-.5 .78 -1 .38 -1 -.3 C-1 -.8 -.55 -1 -.25 -.9 C-.1 -.85 0 -.72 0 -.58 C0 -.72 .1 -.85 .25 -.9 C.55 -1 1 -.8 1 -.3 C1 .38 .5 .78 0 .98Z';
+
+/* 一格大小的圖案：中心一定是實心，才掃得到（單位：一格＝1，中心在 0,0） */
+const SINGLE = {
+  dot:   c=>`<circle r=".45" fill="${c}"/>`,
+  heart: c=>`<path d="M0 .45 C-.52 .12 -.54 -.2 -.38 -.36 C-.23 -.49 -.06 -.42 0 -.25 C.06 -.42 .23 -.49 .38 -.36 C.54 -.2 .52 .12 0 .45Z" fill="${c}"/>`,
+  star:  c=>`<polygon points="${starPts(.5,.33)}" fill="${c}" stroke="${c}" stroke-width=".08" stroke-linejoin="round"/>`,
+  flower:c=>`<g fill="${c}"><circle cy="-.24" r=".24"/><circle cy=".24" r=".24"/><circle cx="-.24" r=".24"/><circle cx=".24" r=".24"/><circle r=".26"/></g>`,
+  gem:   c=>`<rect x="-.36" y="-.36" width=".72" height=".72" rx=".16" fill="${c}" transform="rotate(45)"/>`,
+  paw:   c=>`<g fill="${c}"><ellipse cy=".1" rx=".36" ry=".32"/><circle cx="-.31" cy="-.17" r=".125"/><circle cy="-.33" r=".13"/><circle cx=".31" cy="-.17" r=".125"/></g>`,
+  drop:  c=>`<path d="M0 -.49 C.28 -.14 .42 .02 .42 .16 A.42 .32 0 0 1 -.42 .16 C-.42 .02 -.28 -.14 0 -.49Z" fill="${c}"/>`,
+  leaf:  c=>`<path d="M-.46 .4 C-.5 -.2 -.1 -.48 .46 -.44 C.5 .16 .12 .5 -.46 .4Z" fill="${c}"/>`,
+  plain: c=>`<rect x="-.47" y="-.47" width=".94" height=".94" rx=".2" fill="${c}"/>`,
+};
+/* 兩格乘兩格的大圖案（單位：整塊是 -1 到 1，四個格子中心在 ±.5,±.5，這四點一定是實心） */
+const sq=(c,rx=.62)=>`<rect x="-.96" y="-.96" width="1.92" height="1.92" rx="${rx}" fill="${c}"/>`;
+const BIG = {
+  bigheart: c=>`<path d="${HEART_BIG}" fill="${c}"/><path d="M-.12 -.06 Q0 .08 .12 -.06" fill="none" stroke="${W}" stroke-width=".06" stroke-linecap="round"/>`,
+  candy: c=>sq(c,.9)+`<path d="M0 0 C.1 -.14 -.16 -.16 -.13 .02 C-.1 .17 .15 .14 .17 -.04" fill="none" stroke="${W}" stroke-width=".06" stroke-linecap="round"/>`,
+  bigflower: c=>`<g fill="${c}"><circle cx="-.47" cy="-.47" r=".5"/><circle cx=".47" cy="-.47" r=".5"/><circle cx="-.47" cy=".47" r=".5"/><circle cx=".47" cy=".47" r=".5"/><circle r=".5"/></g><circle r=".2" fill="${W}"/>`,
+  ladybug: c=>sq(c,.85)+`<path d="M0 -.96 V.96" stroke="${W}" stroke-width=".06"/><circle cx="-.16" cy="0" r=".07" fill="${W}"/><circle cx=".16" cy="0" r=".07" fill="${W}"/>`,
+  moon: c=>sq(c,.9)+SLEEP,
+  planet: c=>sq(c,.9)+`<path d="M-.92 .1 Q0 -.14 .92 .1" fill="none" stroke="${W}" stroke-width=".07" stroke-linecap="round"/>`,
+  cat: c=>`<rect x="-.96" y="-.8" width="1.92" height="1.76" rx=".6" fill="${c}"/><path d="M-.96 -.3 L-.92 -1 L-.3 -.76Z M.96 -.3 L.92 -1 L.3 -.76Z" fill="${c}" stroke="${c}" stroke-width=".06" stroke-linejoin="round"/><circle cx="-.3" cy="0" r=".085" fill="${W}"/><circle cx=".3" cy="0" r=".085" fill="${W}"/><path d="M-.12 .1 Q-.06 .2 0 .1 Q.06 .2 .12 .1" fill="none" stroke="${W}" stroke-width=".055" stroke-linecap="round"/>`,
+  bear: c=>`<circle cx="-.68" cy="-.7" r=".3" fill="${c}"/><circle cx=".68" cy="-.7" r=".3" fill="${c}"/><rect x="-.96" y="-.86" width="1.92" height="1.82" rx=".78" fill="${c}"/><circle cx="-.3" cy="-.03" r=".08" fill="${W}"/><circle cx=".3" cy="-.03" r=".08" fill="${W}"/><ellipse cy=".12" rx=".16" ry=".1" fill="${W}"/>`,
+  chick: c=>sq(c,.86)+`<path d="M-.1 -.96 Q0 -1.12 .02 -.94 Q.14 -1.08 .12 -.9" fill="none" stroke="${c}" stroke-width=".09" stroke-linecap="round"/><circle cx="-.3" cy="-.04" r=".085" fill="${W}"/><circle cx=".3" cy="-.04" r=".085" fill="${W}"/><path d="M-.13 .06 L.13 .06 L0 .2Z" fill="${W}"/>`,
+  frog: c=>`<circle cx="-.55" cy="-.62" r=".38" fill="${c}"/><circle cx=".55" cy="-.62" r=".38" fill="${c}"/><rect x="-.96" y="-.7" width="1.92" height="1.66" rx=".7" fill="${c}"/><path d="M-.18 .04 Q0 .2 .18 .04" fill="none" stroke="${W}" stroke-width=".06" stroke-linecap="round"/>`,
+  fishbowl: c=>sq(c,.8)+`<path d="M-.2 0 Q0 -.16 .14 0 Q0 .16 -.2 0Z M.14 0 L.24 -.1 V.1Z" fill="${W}"/>`,
+  cloud: c=>`<g fill="${c}"><circle cx="-.46" cy="-.42" r=".52"/><circle cx=".42" cy="-.46" r=".54"/><rect x="-.96" y="-.3" width="1.92" height="1.22" rx=".56"/></g>`+FACE,
+  sun: c=>sq(c,.92)+FACE,
+  apple: c=>`<path d="M0 -.7 C-.3 -1 -.98 -.86 -.98 -.1 C-.98 .5 -.6 .97 -.2 .97 C-.08 .97 -.04 .92 0 .92 C.04 .92 .08 .97 .2 .97 C.6 .97 .98 .5 .98 -.1 C.98 -.86 .3 -1 0 -.7Z" fill="${c}"/><path d="M0 -.72 Q.02 -.9 .12 -.98" fill="none" stroke="${c}" stroke-width=".09" stroke-linecap="round"/>`+FACE,
+  strawberry: c=>`<path d="M0 .98 C-.62 .8 -.98 .3 -.98 -.35 C-.98 -.8 -.6 -.92 0 -.92 C.6 -.92 .98 -.8 .98 -.35 C.98 .3 .62 .8 0 .98Z" fill="${c}"/><g fill="${W}"><circle cx="-.12" cy="-.08" r=".045"/><circle cx=".12" cy="-.08" r=".045"/><circle cx="0" cy=".12" r=".045"/><circle cx="-.13" cy=".15" r=".03"/><circle cx=".13" cy=".15" r=".03"/></g>`,
+  orange: c=>sq(c,.94)+`<g stroke="${W}" stroke-width=".05" stroke-linecap="round"><path d="M0 -.18 V.18M-.18 0 H.18M-.13 -.13 L.13 .13M-.13 .13 L.13 -.13"/></g>`,
+};
+/* 連在一起的長條（單位：格子中心在 x=0..L-1, y=0） */
+const RUN = {
+  pill:  (c,L)=>`<rect x="-.45" y="-.42" width="${n2(L-1+.9)}" height=".84" rx=".42" fill="${c}"/>`,
+  bumpy: (c,L)=>{let s=`<rect x="0" y="-.3" width="${L-1}" height=".6" fill="${c}"/>`;for(let i=0;i<L;i++)s+=`<circle cx="${i}" r=".47" fill="${c}"/>`;return s+`<circle cx="${n2(L-1+.16)}" cy="-.14" r=".07" fill="${W}"/>`},
+  cloud: (c,L)=>{let s=`<rect x="-.46" y="-.08" width="${n2(L-1+.92)}" height=".52" rx=".26" fill="${c}"/>`;for(let i=0;i<L;i++)s+=`<circle cx="${i}" cy="-.02" r=".45" fill="${c}"/>`;return s},
+};
+/* 三個角落的大眼睛中心（單位：一格＝1，中心在 0,0，要蓋滿 3×3） */
+const EYE = {
+  round: c=>`<circle r="1.5" fill="${c}"/>`,
+  sq:    c=>`<rect x="-1.5" y="-1.5" width="3" height="3" rx=".95" fill="${c}"/>`,
+  heart: c=>`<path d="${HEART_BIG}" transform="translate(0 .08) scale(1.62)" fill="${c}"/>`,
+  flower:c=>{let s='';for(let i=0;i<6;i++){const a=Math.PI*i/3;s+=`<circle cx="${n2(1.02*Math.cos(a))}" cy="${n2(1.02*Math.sin(a))}" r=".62" fill="${c}"/>`}return s+`<circle r="1.15" fill="${c}"/>`},
+  star:  c=>`<polygon points="${starPts(1.78,1.22)}" fill="${c}" stroke="${c}" stroke-width=".3" stroke-linejoin="round"/>`,
+};
+/* 中間的小圖（單位：-1 到 1；o＝描邊色） */
+const MASCOT = {
+  cat: o=>`<g stroke="${o}" stroke-width=".07" stroke-linejoin="round" stroke-linecap="round"><path d="M-.74 -.22 L-.7 -.9 L-.2 -.6Z M.74 -.22 L.7 -.9 L.2 -.6Z" fill="#ffd9a8"/><ellipse cy=".12" rx=".84" ry=".7" fill="#ffe9c9"/><path d="M-.1 .24 Q-.05 .34 0 .24 Q.05 .34 .1 .24M-.92 .16 H-.62M-.9 .34 L-.62 .28M.92 .16 H.62M.9 .34 L.62 .28" fill="none"/></g><circle cx="-.32" cy=".06" r=".085" fill="${o}"/><circle cx=".32" cy=".06" r=".085" fill="${o}"/><path d="M-.07 .16 H.07 L0 .24Z" fill="#f48fb1"/><circle cx="-.5" cy=".34" r=".12" fill="#ffb3c7" opacity=".8"/><circle cx=".5" cy=".34" r=".12" fill="#ffb3c7" opacity=".8"/>`,
+  bear: o=>`<g stroke="${o}" stroke-width=".07"><circle cx="-.62" cy="-.58" r=".3" fill="#d9a678"/><circle cx=".62" cy="-.58" r=".3" fill="#d9a678"/><circle cy=".08" r=".8" fill="#e8bd92"/><ellipse cy=".32" rx=".3" ry=".22" fill="#fff3e2"/></g><circle cx="-.32" cy="0" r=".085" fill="${o}"/><circle cx=".32" cy="0" r=".085" fill="${o}"/><ellipse cy=".25" rx=".1" ry=".07" fill="${o}"/><circle cx="-.54" cy=".3" r=".12" fill="#ffb3c7" opacity=".8"/><circle cx=".54" cy=".3" r=".12" fill="#ffb3c7" opacity=".8"/>`,
+  bunny: o=>`<g stroke="${o}" stroke-width=".07" stroke-linecap="round"><ellipse cx="-.32" cy="-.58" rx=".2" ry=".42" fill="#fff"/><ellipse cx=".32" cy="-.58" rx=".2" ry=".42" fill="#fff"/><ellipse cy=".28" rx=".78" ry=".62" fill="#fff"/><path d="M-.1 .42 Q-.05 .5 0 .42 Q.05 .5 .1 .42" fill="none"/></g><ellipse cx="-.32" cy="-.56" rx=".08" ry=".26" fill="#ffc9d9"/><ellipse cx=".32" cy="-.56" rx=".08" ry=".26" fill="#ffc9d9"/><circle cx="-.3" cy=".22" r=".085" fill="${o}"/><circle cx=".3" cy=".22" r=".085" fill="${o}"/><ellipse cy=".34" rx=".07" ry=".05" fill="#f48fb1"/><circle cx="-.5" cy=".44" r=".12" fill="#ffb3c7" opacity=".8"/><circle cx=".5" cy=".44" r=".12" fill="#ffb3c7" opacity=".8"/>`,
+  chick: o=>`<g stroke="${o}" stroke-width=".07" stroke-linecap="round" stroke-linejoin="round"><path d="M-.1 -.74 Q0 -.98 .04 -.72 Q.2 -.92 .16 -.68" fill="none"/><circle cy=".1" r=".8" fill="#ffe27a"/><path d="M-.16 .16 H.16 L0 .36Z" fill="#ffab40"/></g><circle cx="-.34" cy="0" r=".085" fill="${o}"/><circle cx=".34" cy="0" r=".085" fill="${o}"/><circle cx="-.54" cy=".26" r=".12" fill="#ffab91" opacity=".8"/><circle cx=".54" cy=".26" r=".12" fill="#ffab91" opacity=".8"/>`,
+  heart: o=>`<path d="${HEART_BIG}" transform="scale(.88)" fill="#ff8fb0" stroke="${o}" stroke-width=".08" stroke-linejoin="round"/><path d="M-.52 -.38 Q-.42 -.6 -.22 -.58" fill="none" stroke="#fff" stroke-width=".09" stroke-linecap="round"/>`,
+  flower: o=>{let s='';for(let i=0;i<5;i++){const a=Math.PI*2*i/5-Math.PI/2;s+=`<circle cx="${n2(.5*Math.cos(a))}" cy="${n2(.5*Math.sin(a))}" r=".38" fill="#ffc9d9" stroke="${o}" stroke-width=".07"/>`}return s+`<circle r=".3" fill="#ffe27a" stroke="${o}" stroke-width=".07"/>`},
+  star: o=>`<polygon points="${starPts(.92,.48)}" fill="#ffe27a" stroke="${o}" stroke-width=".09" stroke-linejoin="round"/><circle cx="-.2" cy=".02" r=".07" fill="${o}"/><circle cx=".2" cy=".02" r=".07" fill="${o}"/><path d="M-.09 .16 Q0 .26 .09 .16" fill="none" stroke="${o}" stroke-width=".06" stroke-linecap="round"/>`,
+};
+
+function alignPos(ver){
+  if(ver===1) return [];
+  const size=ver*4+17, num=Math.floor(ver/7)+2;
+  const step=ver===32?26:Math.ceil((ver*4+4)/(num*2-2))*2;
+  const res=[6];
+  for(let p=size-7;res.length<num;p-=step) res.splice(1,0,p);
+  return res;
+}
+
+/* ---------- 畫圖：level 0＝最花俏，1＝保守一點，2＝最保守 ---------- */
+function buildSVG(text, o, level){
+  const st=STYLES[o.style], pal=COLORS[o.color], R=rng(o.seed);
+  let qr=qrcode(0,'H'); qr.addData(text,'Byte'); qr.make();
+  let soft=false;
+  if(qr.getModuleCount()>41){qr=qrcode(0,'Q'); qr.addData(text,'Byte'); qr.make(); soft=true}
+  const n=qr.getModuleCount(), ver=(n-17)/4;
+  const used=[]; for(let r=0;r<n;r++) used.push(new Array(n).fill(false));
+  const mark=(r0,c0,h,w)=>{for(let r=Math.max(0,r0);r<Math.min(n,r0+h);r++)for(let c=Math.max(0,c0);c<Math.min(n,c0+w);c++)used[r][c]=true};
+  const ink=()=>pal.inks[Math.floor(R()*pal.inks.length)];
+  const main=pal.inks[0];
+  let g='';
+
+  // 三個角落
+  if(soft) o={...o,safeEye:true};
+  const eyes=[[0,0],[0,n-7],[n-7,0]];
+  const eyeShape=level>=2?'sq':((level===1||o.safeEye)?(st.ring==='sq'?'sq':'round'):st.eye);
+  const ringRx=level>=2?1.2:(st.ring==='round'?3:1.9);
+  eyes.forEach(([r,c],i)=>{
+    mark(r-1,c-1,9,9);
+    const col=pal.inks[i%pal.inks.length];
+    let e='';
+    const ears=level===0&&!o.safeEye?st.ears:null;
+    if(ears==='cat') e+=`<path d="M.75 1.1 L.55 -.55 L2.5 .35Z M6.25 1.1 L6.45 -.55 L4.5 .35Z" fill="${col}" stroke="${col}" stroke-width=".2" stroke-linejoin="round"/>`;
+    if(ears==='bear') e+=`<circle cx=".85" cy=".4" r=".62" fill="${col}"/><circle cx="6.15" cy=".4" r=".62" fill="${col}"/>`;
+    if(ears==='leaf') e+=`<path d="M3.5 .2 C3.6 -.5 4.3 -.78 5 -.62 C4.9 .02 4.2 .3 3.5 .2Z" fill="${col}"/>`;
+    e+=`<rect x=".5" y=".5" width="6" height="6" rx="${ringRx}" fill="#fff" stroke="${col}" stroke-width="1"/>`;
+    e+=`<g transform="translate(3.5 3.5)">${EYE[eyeShape](col)}</g>`;
+    g+=`<g transform="translate(${c} ${r})">${e}</g>`;
+  });
+  // 小定位點
+  const ap=alignPos(ver);
+  for(const r of ap) for(const c of ap){
+    if((r<9&&c<9)||(r<9&&c>n-10)||(r>n-10&&c<9)) continue;
+    mark(r-2,c-2,5,5);
+    g+=`<g transform="translate(${c+.5} ${r+.5})"><rect x="-2" y="-2" width="4" height="4" rx="${level>=2?.5:1.3}" fill="#fff" stroke="${main}" stroke-width="1"/><circle r=".52" fill="${main}"/></g>`;
+  }
+  // 中間留白放小圖
+  let zone=null;
+  if(o.center!=='none'&&level<2&&n>=25){
+    let k=Math.round(n*(soft?.19:(level===0?.25:.21))); if(k%2===0) k-=1; k=Math.max(5,k);
+    const z0=(n-k)/2; mark(z0,z0,k,k); zone={z0,k};
+  }
+
+  // 其餘的黑格子
+  const dark=(r,c)=>r>=0&&c>=0&&r<n&&c<n&&!used[r][c]&&qr.isDark(r,c);
+  const pBig=level===0?.85:0, pRun=level===0?.55:(level===1?.35:0);
+  const place=(x,y,rot,sc,inner)=>`<g transform="translate(${n2(x)} ${n2(y)})${rot?` rotate(${n2(rot)})`:''}${sc!==1?` scale(${n2(sc)})`:''}">${inner}</g>`;
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++){
+    if(!dark(r,c)) continue;
+    if(pBig&&dark(r,c+1)&&dark(r+1,c)&&dark(r+1,c+1)&&R()<pBig){
+      mark(r,c,2,2);
+      const b=st.bigs[Math.floor(R()*st.bigs.length)];
+      g+=place(c+1,r+1,(R()-.5)*6,1,BIG[b](ink())); continue;
+    }
+    if(pRun&&R()<pRun){
+      let L=1; while(L<3&&dark(r,c+L)) L++;
+      if(L>=2){mark(r,c,1,L); g+=place(c+.5,r+.5,0,1,RUN[st.run](ink(),L)); continue;}
+      L=1; while(L<3&&dark(r+L,c)) L++;
+      if(L>=2){mark(r,c,L,1); g+=place(c+.5,r+.5,90,1,RUN[st.run==='cloud'?'pill':st.run](ink(),L)); continue;}
+    }
+    used[r][c]=true;
+    const s=level>=2?'plain':st.singles[Math.floor(R()*st.singles.length)];
+    const jig=level===0?1:0;
+    g+=place(c+.5+(R()-.5)*.06*jig, r+.5+(R()-.5)*.06*jig, s==='plain'?0:(R()-.5)*(s==='dot'?0:18)*jig, level===0?.94+R()*.08:1.04, SINGLE[s](ink()));
+  }
+  if(zone){
+    const {z0,k}=zone, cx=n/2;
+    g+=`<rect x="${n2(z0+.25)}" y="${n2(z0+.25)}" width="${n2(k-.5)}" height="${n2(k-.5)}" rx="${n2(k*.28)}" fill="#fff"/>`;
+    g+=`<g transform="translate(${cx} ${cx}) scale(${n2(k*.4)})">${MASCOT[o.center](main)}</g>`;
+  }
+
+  // 版面
+  const M=20, quiet=3.2, frameW=o.frame==='none'?0.8:2.6;
+  const pad=quiet+frameW, side=(n+pad*2)*M;
+  const cap=(o.caption||'').trim();
+  const capH=cap?3.6*M:0, H=side+capH;
+  let deco='';
+  if(o.frame==='sprinkle'){
+    const R2=rng(o.seed*7+3), names=st.singles.filter(s=>s!=='dot').concat(['dot','heart']);
+    const per=Math.max(7,Math.round((n+pad*2)/3.4));
+    const putAt=(x,y)=>{const nm=names[Math.floor(R2()*names.length)],col=pal.pale[Math.floor(R2()*pal.pale.length)];deco+=`<g transform="translate(${n2(x)} ${n2(y)}) rotate(${n2((R2()-.5)*50)}) scale(${n2(M*(1.25+R2()*.8))})">${SINGLE[nm](col)}</g>`};
+    const band=frameW*M*.5+M*.2;
+    for(let i=0;i<per;i++){const t=(i+.5)/per*side;
+      putAt(t+(R2()-.5)*M,band+(R2()-.5)*M*.5); putAt(t+(R2()-.5)*M,side-band+(R2()-.5)*M*.5);
+      if(i>0&&i<per-1){putAt(band+(R2()-.5)*M*.5,t+(R2()-.5)*M); putAt(side-band+(R2()-.5)*M*.5,t+(R2()-.5)*M);}
+    }
+  }
+  const inner=frameW*M, innerSide=side-inner*2;
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n2(side)} ${n2(H)}" width="${n2(side)}" height="${n2(H)}">`;
+  svg+=`<rect width="${n2(side)}" height="${n2(H)}" rx="${M*1.6}" fill="${o.frame==='none'?'#fff':pal.tint}"/>`;
+  svg+=deco;
+  svg+=`<rect x="${n2(inner)}" y="${n2(inner)}" width="${n2(innerSide)}" height="${n2(innerSide)}" rx="${M*1.8}" fill="#fff"${o.frame==='dash'?` stroke="${main}" stroke-opacity=".55" stroke-width="${M*.22}" stroke-dasharray="${M*.1} ${M*.62}" stroke-linecap="round"`:''}/>`;
+  svg+=`<g transform="translate(${n2(pad*M)} ${n2(pad*M)}) scale(${M})">${g}</g>`;
+  if(cap){
+    const fs=Math.min(M*2.1, side*.86/Math.max(4,[...cap].reduce((a,ch)=>a+(ch.charCodeAt(0)>255?1:.6),0)));
+    svg+=`<text x="${n2(side/2)}" y="${n2(side+capH*.42)}" text-anchor="middle" dominant-baseline="middle" font-family="'Hiragino Maru Gothic ProN','PingFang TC','Microsoft JhengHei','Noto Sans TC',sans-serif" font-weight="700" font-size="${n2(fs)}" fill="${main}">${esc(cap)}</text>`;
+  }
+  svg+='</svg>';
+  return {svg, w:side, h:H, n};
+}
+
+/* ---------- 轉成圖片＋自動試掃 ---------- */
+function rasterize(svg,w,h,px){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    img.onload=()=>{const cv=document.createElement('canvas');cv.width=px;cv.height=Math.round(px*h/w);const x=cv.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(img,0,0,cv.width,cv.height);res(cv)};
+    img.onerror=()=>rej(new Error('img'));
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  });
+}
+function scans(cv,text,mods){
+  for(const px of [8,5,3.5].map(m=>Math.min(cv.width,Math.round(m*mods)))){
+    let c=cv;
+    if(px!==cv.width){c=document.createElement('canvas');c.width=px;c.height=Math.round(px*cv.height/cv.width);c.getContext('2d').drawImage(cv,0,0,c.width,c.height)}
+    const d=c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height);
+    const r=jsQR(d.data,d.width,d.height,{inversionAttempts:'dontInvert'});
+    if(!r||r.data!==text) return false;
+  }
+  return true;
+}
+async function make(text,o){
+  let last=null;
+  const plan=o.onlyLevel==null?[[0,0],[0,1],[1,0],[2,0]]:[[o.onlyLevel,0]];
+  for(const [level,bump] of plan){
+    const b=buildSVG(text,bump?{...o,safeEye:true}:o,level);
+    const cv=await rasterize(b.svg,b.w,b.h,Math.round(b.w/20*8));
+    const ok=scans(cv,text,b.w/20);
+    last={...b,level,ok,safeEye:!!bump};
+    if(ok) break;
+  }
+  const big=await rasterize(last.svg,last.w,last.h,1400);
+  last.png=big.toDataURL('image/png');
+  return last;
+}
+
+/* ---------- 畫面 ---------- */
+const $=id=>document.getElementById(id);
+function fill(sel,map,get){for(const k in map){const op=document.createElement('option');op.value=k;op.textContent=get?get(map[k]):map[k];sel.appendChild(op)}}
+fill($('style'),STYLES,v=>v.name); fill($('color'),COLORS,v=>v.name); fill($('center'),CENTERS); fill($('frame'),FRAMES);
+$('center').value='cat';
+let seed=Math.floor(Math.random()*1e6)+1, busy=false, queued=false, current=null;
+function normUrl(v){
+  v=v.trim(); if(!v) return '';
+  if(!/^[a-z][a-z0-9+.-]*:/i.test(v)&&/^[^\s\/]+\.[^\s]{2,}/.test(v)) v='https://'+v;
+  return v;
+}
+function setStatus(t,cls){const s=$('status');s.textContent=t;s.className=cls||''}
+async function run(){
+  if(busy){queued=true;return}
+  const text=normUrl($('url').value);
+  if(!text){$('out').hidden=true;$('acts').hidden=true;$('savehint').hidden=true;$('empty').hidden=false;setStatus('請先貼上網址','warn');current=null;return}
+  busy=true; setStatus('畫畫中…');
+  try{
+    const o={style:$('style').value,color:$('color').value,center:$('center').value,frame:$('frame').value,caption:$('cap').value,seed};
+    const r=await make(text,o);
+    current=r; $('out').src=r.png; $('out').hidden=false; $('empty').hidden=true; $('acts').hidden=false; $('savehint').hidden=false;
+    const dense=r.n>53?'　網址比較長，圖案會比較密，印小張時請放大一點。':'';
+    if(r.ok&&r.level===0) setStatus('已自動試掃：掃得到 ✓'+dense,'ok');
+    else if(r.ok) setStatus('已自動試掃：掃得到 ✓（這個網址要畫得保守一點才掃得穩，已自動調整）'+dense,'ok');
+    else setStatus('這張自動試掃沒有成功，請按「換一張排法」或把網址縮短再試','warn');
+  }catch(e){
+    current=null; $('out').hidden=true; $('acts').hidden=true; $('savehint').hidden=true; $('empty').hidden=false;
+    setStatus(/overflow/i.test(String(e&&e.message||e))?'這串內容太長，放不進 QR Code，請改用短一點的網址':'畫不出來，請確認網址後再試一次','warn');
+  }
+  busy=false; if(queued){queued=false;run()}
+}
+let tm=null; const later=()=>{clearTimeout(tm);tm=setTimeout(run,450)};
+$('go').addEventListener('click',async()=>{await run();if(current&&innerWidth<800)$('out').scrollIntoView({behavior:'smooth',block:'center'})});
+$('url').addEventListener('input',later); $('cap').addEventListener('input',later);
+$('url').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+['style','color','center','frame'].forEach(id=>$(id).addEventListener('change',run));
+$('again').addEventListener('click',()=>{seed=Math.floor(Math.random()*1e6)+1;run()});
+$('save').addEventListener('click',async()=>{
+  if(!current) return;
+  const name='可愛QRCode.png';
+  try{
+    const blob=await (await fetch(current.png)).blob();
+    const file=new File([blob],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)){await navigator.share({files:[file]});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  }catch(e){ if(e&&e.name==='AbortError') return; setStatus('存檔沒有成功，請直接長按圖片儲存','warn') }
+});
+window.__make=make; window.__options={STYLES,COLORS,CENTERS,FRAMES};
+</script>
+</body>
+</html>
